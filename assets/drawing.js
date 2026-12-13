@@ -3,13 +3,13 @@
 
   const examples = [
     [
-      'a = 3',
-      'b = 2',
+      'a = 3 // [1,12,1]',
+      'b = 2 // [1,12,1]',
       "parametric('240*cos(a*t)', '240*sin(b*t)', 0, 2*PI)",
       "point(240*cos(a*time), 240*sin(b*time), '#d54c26', 10)"
     ],
     [
-      'r = 180',
+      'r = 180 // [10,320,10]',
       'circle(0, 0, r)',
       "rect(-r/2, -r/2, r, r, '#d54c26', false, 4)",
       'line(-r, -r, r, r)',
@@ -18,35 +18,38 @@
       "text(12, r/2, '半径 r', '#514092', 22)"
     ],
     [
-      "plot('100*sin(x/60)', -450, 450)",
-      "plot('100*cos(x/60)', -450, 450, '#c44c27', 3)",
-      "plot('100*tan(x/60)', -450, 450, '#514092', 2)",
+      'A = 100 // [10,260,10]',
+      'B = 60 // [15,120,1]',
+      "plot('A*sin(x/B)', -450, 450)",
+      "plot('A*cos(x/B)', -450, 450, '#c44c27', 3)",
+      "plot('A*tan(x/B)', -450, 450, '#514092', 2)",
       "text(-440, 290, 'sin', '#146847', 25)",
       "text(-350, 290, 'cos', '#c44c27', 25)",
       "text(-260, 290, 'tan', '#514092', 25)"
     ],
     [
       '// 分割を繰り返す回数を0〜7で指定',
-      'n = 5',
+      'n = 5 // [0,7,1]',
       'sierpinski(-340, -294, 680, n)'
     ],
     [
       '// 糸の長さと振れ角の近似式',
-      'L = 340',
-      'angle = 0.7*cos(2*time)',
+      'L = 340 // [60,500,10]',
+      's = 0.7 // [0.1,1.4,0.1]',
+      'angle = s*cos(2*time)',
       'x = L*sin(angle)',
       'y = 210-L*cos(angle)',
-      "parametric('L*sin(t)', '210-L*cos(t)', -0.7, 0.7, '#9bd1bb', 4)",
+      "parametric('L*sin(t)', '210-L*cos(t)', -s, s, '#9bd1bb', 4)",
       'line(0, 210, x, y)',
       "point(0, 210, '#1c2226', 7)",
       "circle(x, y, 22, '#d54c26', true)"
     ],
     [
       '// 実部を横、虚部を縦に取る',
-      'a = 200',
-      'b = 60',
-      'c = -70',
-      'd = 170',
+      'a = 200 // [-240,240,5]',
+      'b = 60 // [-170,170,5]',
+      'c = -70 // [-240,240,5]',
+      'd = 170 // [-170,170,5]',
       'arrow(0, 0, a, b)',
       "arrow(0, 0, c, d, '#514092', 3)",
       "arrow(a, b, a+c, b+d, '#514092', 2)",
@@ -54,6 +57,28 @@
       "text(a+10, b, 'z1', '#146847', 26)",
       "text(c-42, d, 'z2', '#514092', 26)",
       "text(a+c+10, b+d, 'z1 + z2', '#d54c26', 26)"
+    ],
+    [
+      'n = 5 // [1,12,1]',
+      'r = 260 // [40,310,10]',
+      "parametric('r*cos(n*t)*cos(t)', 'r*cos(n*t)*sin(t)', 0, 2*PI, '#9a3263', 4)",
+      "point(r*cos(n*time)*cos(time), r*cos(n*time)*sin(time), '#183850', 10)"
+    ],
+    [
+      '// 大円と小円の半径の比を k とする',
+      'k = 5 // [2,12,1]',
+      'd = 80 // [0,110,5]',
+      'r = 240/k',
+      'a = 240-r',
+      'x = a*cos(time)',
+      'y = a*sin(time)',
+      "circle(0, 0, 240, '#a8bfba', false, 2)",
+      "circle(x, y, r, '#7594ad', false, 2)",
+      "parametric('a*cos(t)+d*cos((k-1)*t)', 'a*sin(t)-d*sin((k-1)*t)', 0, 2*PI, '#514092', 4)",
+      'u = x+d*cos((k-1)*time)',
+      'v = y-d*sin((k-1)*time)',
+      "line(x, y, u, v, '#7594ad', 2)",
+      "point(u, v, '#d54c26', 10)"
     ]
   ];
 
@@ -432,12 +457,13 @@
     return true;
   }
 
-  function run() {
-    pause();
+  function run(interactive = false) {
+    if (!interactive) pause();
     const previous = program;
     try {
       program = parseProgram(input.value);
     } catch (error) {
+      pause();
       report(error.message, true);
       return false;
     }
@@ -445,7 +471,8 @@
       program = previous;
       return false;
     }
-    report('描画しました。');
+    if (!interactive) buildControls();
+    report(frame === null ? '描画しました。' : '再生中です。');
     return true;
   }
 
@@ -474,7 +501,7 @@
   }
 
   function loadExample() {
-    input.value = examples[byId('example').value].join('\n');
+    replaceSource(examples[byId('example').value].join('\n'));
     time = 0;
     resetView();
     run();
@@ -500,7 +527,7 @@
   byId('resetTime').onclick = () => {
     pause();
     time = 0;
-    if (render()) report('0秒に戻しました。');
+    if (run()) report('0秒に戻しました。');
   };
   byId('clear').onclick = () => {
     pause();
@@ -534,7 +561,7 @@
     if (event.isComposing || !(event.ctrlKey || event.metaKey)) return;
     if (event.key === 'Enter') {
       event.preventDefault();
-      run();
+      if (run()) showResult();
     } else if (event.key.toLowerCase() === 's') {
       event.preventDefault();
       byId('save').click();
@@ -549,21 +576,138 @@
     };
   }
 
-  let drag = null;
+  // A complete gesture is a single undo step, including sliders and IME input.
+  const past = [], future = [];
+  const controls = byId('knobs');
+  let saved = null;
+  function updateHistory() {
+    byId('back').disabled = !past.length && saved === input.value;
+    byId('forward').disabled = !future.length || saved !== input.value;
+  }
+  function checkpoint() {
+    if (saved === null) return;
+    if (saved !== input.value) {
+      past.push(saved);
+      if (past.length > 50) past.shift();
+      saved = input.value;
+      future.length = 0;
+    }
+    updateHistory();
+  }
+  function replaceSource(source) {
+    checkpoint();
+    input.value = source;
+    if (saved === null) saved = input.value;
+    checkpoint();
+    controls.hidden = true;
+  }
+  function travel(from, to) {
+    checkpoint();
+    if (!from.length) return;
+    to.push(saved);
+    input.value = saved = from.pop();
+    controls.hidden = true;
+    time = 0;
+    resetView();
+    run();
+    updateHistory();
+  }
+  byId('back').onclick = () => travel(past, future);
+  byId('forward').onclick = () => travel(future, past);
+  input.oninput = () => {
+    pause();
+    controls.hidden = true;
+    updateHistory();
+    report('編集中です。「描画」で反映します。');
+  };
+  input.onchange = checkpoint;
+
+  // The range annotation is a comment, so the same text still runs in older versions.
+  const parameter = /^(\s*([a-zA-Z_]\w*)\s*=\s*)([+-]?(?:\d+\.?\d*|\.\d+))(\s*\/\/\s*\[([^\]]+)\]\s*)$/;
+  function buildControls() {
+    checkpoint();
+    controls.replaceChildren();
+    input.value.split('\n').forEach((row, index) => {
+      const match = parameter.exec(row);
+      if (!match) return;
+      const [, prefix, name, literal, comment, bounds] = match;
+      const range = bounds.split(',').map(n => Number(n.trim() || NaN));
+      const [min, max, step] = range;
+      const value = Number(literal);
+      if (range.length !== 3 || !range.every(Number.isFinite) || !(min < max)
+          || step <= 0 || value < min || value > max || (max - min) / step > 100000) return;
+      const label = document.createElement('label');
+      const slider = document.createElement('input');
+      const output = document.createElement('output');
+      Object.assign(slider, { type: 'range', min, max, step, value });
+      if (slider.valueAsNumber !== value) return;
+      slider.setAttribute('aria-label', name);
+      output.textContent = literal;
+      label.append(name, slider, output);
+      controls.append(label);
+      slider.oninput = () => {
+        const rows = input.value.split('\n');
+        rows[index] = prefix + slider.value + comment;
+        input.value = rows.join('\n');
+        output.textContent = slider.value;
+        updateHistory();
+        run(true);
+      };
+      slider.onchange = checkpoint;
+    });
+    controls.hidden = !controls.childElementCount;
+  }
+
+  byId('exportSource').onclick = () => {
+    const link = document.createElement('a');
+    link.download = 'drawing.txt';
+    link.href = URL.createObjectURL(new Blob([input.value], { type: 'text/plain;charset=utf-8' }));
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href), 30000);
+  };
+  const file = byId('sourceFile');
+  byId('importSource').onclick = () => file.click();
+  file.onchange = async () => {
+    const selected = file.files[0], before = input.value;
+    file.value = '';
+    if (!selected) return;
+    try {
+      if (selected.size > 96000) throw Error('ファイルが大きすぎます。24,000文字までの式を選んでください。');
+      const source = await selected.text();
+      if (input.value !== before) return;
+      parseProgram(source);
+      replaceSource(source);
+      time = 0;
+      resetView();
+      if (run()) showResult();
+    } catch (error) {
+      report('読み込めませんでした。' + error.message, true);
+    }
+  };
+
+  const pointers = new Map();
+  function gesture() {
+    const [a, b] = pointers.values();
+    if (!b) return a;
+    return { x: (a.x+b.x)/2, y: (a.y+b.y)/2, distance: Math.hypot(a.x-b.x, a.y-b.y) };
+  }
   canvas.onpointerdown = event => {
-    if (!event.isPrimary || event.button !== 0) return;
-    drag = canvasPosition(event);
+    if (event.button !== 0 || pointers.size >= 2) return;
+    pointers.set(event.pointerId, canvasPosition(event));
     canvas.setPointerCapture(event.pointerId);
   };
   canvas.onpointermove = event => {
-    if (!drag || !canvas.hasPointerCapture(event.pointerId)) return;
-    const point = canvasPosition(event);
-    view.x += point.x - drag.x;
-    view.y += point.y - drag.y;
-    drag = point;
-    render();
+    if (!pointers.has(event.pointerId)) return;
+    const before = gesture();
+    pointers.set(event.pointerId, canvasPosition(event));
+    const after = gesture();
+    view.x += after.x - before.x;
+    view.y += after.y - before.y;
+    if (before.distance > 1 && after.distance > 1) zoom(after.distance / before.distance, after.x, after.y);
+    else render();
   };
-  canvas.onlostpointercapture = () => { drag = null; };
+  canvas.onpointerup = canvas.onpointercancel = canvas.onlostpointercapture =
+    event => pointers.delete(event.pointerId);
   canvas.addEventListener('wheel', event => {
     if (event.ctrlKey || event.metaKey) return;
     event.preventDefault();

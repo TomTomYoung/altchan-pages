@@ -6,7 +6,7 @@
   <title>数式で描く | Altchan Pages</title>
   <link rel="canonical" href="https://tomtomyoung.github.io/altchan-pages/addition.html">
   <link rel="icon" type="image/png" href="assets/cat.png">
-  <meta name="description" content="ブラウザで数式を編集して、リサージュ曲線、三角関数、振り子の運動を描けます。6つの作例とコマンドの解説、アニメーションの再生、PNG保存に対応しています。">
+  <meta name="description" content="ブラウザで数式を編集して、リサージュ曲線、三角関数、振り子の運動を描けます。8つの作例とコマンドの解説、アニメーションの再生、PNG保存に対応しています。">
   <link rel="stylesheet" href="assets/site.css">
   <link rel="stylesheet" href="assets/drawing.css">
   <script src="assets/drawing.js" defer></script>
@@ -31,12 +31,20 @@
 
 <main id="main" class="drawing">
   <h1>数式で描く</h1>
-  <p>式の数字を変えて「描画」を押すと、曲線の形が変わります。「再生」で点の動きを追ってみてください。<a href="#commands">コマンドの書き方</a></p>
+  <p>スライダーを動かして、曲線の形を変えてみましょう。「再生」で点の動きを追えます。<a href="#commands">コマンドの書き方</a></p>
   <noscript><p>作図と画像の保存には JavaScript が必要です。下の解説はそのまま読めます。</p></noscript>
   <div class="drawing-layout">
     <section aria-label="作図結果">
       <div class="drawing-canvas">
         <canvas id="canvas" width="1000" height="700" aria-label="入力した数式を描画した座標平面。横軸は右、縦軸は上が正方向です。">作図には Canvas 対応のブラウザが必要です。</canvas>
+      </div>
+      <div id="knobs" hidden></div>
+      <div class="drawing-row playback">
+        <button id="play" type="button">再生</button>
+        <button id="resetTime" type="button">0秒に戻す</button>
+        <span id="time">0.0 秒</span>
+        <label>速度 <input id="animSpeed" type="range" min="0.1" max="5" step="0.1" value="1"></label>
+        <output id="speed" for="animSpeed">1.0倍</output>
       </div>
       <div class="drawing-row drawing-display">
         <button id="zoomOut" type="button" aria-label="縮小">−</button>
@@ -47,14 +55,7 @@
         <label><input type="checkbox" id="grid" checked>方眼</label>
         <label>間隔 <input id="gridSize" type="number" value="50" min="1" max="1000" inputmode="numeric"></label>
       </div>
-      <div class="drawing-row">
-        <button id="play" type="button">再生</button>
-        <button id="resetTime" type="button">0秒に戻す</button>
-        <span id="time">0.0 秒</span>
-        <label>速度 <input id="animSpeed" type="range" min="0.1" max="5" step="0.1" value="1"></label>
-        <output id="speed" for="animSpeed">1.0倍</output>
-      </div>
-      <p class="drawing-note">ドラッグで移動、ホイールまたは＋・−で拡大縮小。PNGには表示中の座標軸と方眼も入ります。</p>
+      <p class="drawing-note">ドラッグで移動、2本指かホイールで拡大縮小。PNGには表示中の座標軸と方眼も入ります。</p>
     </section>
     <section class="drawing-editor" aria-label="数式の編集">
       <div class="drawing-row">
@@ -66,11 +67,17 @@
           <option value="3">シェルピンスキーの三角形</option>
           <option value="4">振り子の運動</option>
           <option value="5">複素数の和</option>
+          <option value="6">ばら曲線</option>
+          <option value="7">内転トロコイド</option>
         </select>
         <button id="load" type="button">読み込む</button>
       </div>
-      <label for="commandInput">描画コマンド</label>
-      <textarea id="commandInput" rows="9" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" placeholder="circle(0, 0, 150)"></textarea>
+      <div class="drawing-row history-actions">
+        <label for="commandInput">描画コマンド</label>
+        <button id="back" type="button" disabled>戻す</button>
+        <button id="forward" type="button" disabled>進む</button>
+      </div>
+      <textarea id="commandInput" rows="7" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" placeholder="circle(0, 0, 150)"></textarea>
       <div class="drawing-row">
         <button id="run" type="button">描画</button>
         <button id="clear" type="button">図を消す</button>
@@ -78,11 +85,16 @@
       </div>
       <p id="status" role="status"></p>
       <div class="drawing-row">
+        <button id="exportSource" type="button">式を保存</button>
+        <button id="importSource" type="button">式を開く</button>
+        <input id="sourceFile" type="file" accept=".txt,text/plain" hidden>
+      </div>
+      <div class="drawing-row">
         <label>標準色 <input type="color" id="colorPicker" value="#146847"></label>
         <label>線幅 <input id="lineWidth" type="range" min="1" max="20" value="3"></label>
         <output id="lineWidthValue" for="lineWidth">3px</output>
       </div>
-      <p class="drawing-note">標準色と線幅は、式で指定していない箇所に適用されます。作例を読み込むと入力内容が置き換わります。</p>
+      <p class="drawing-note">標準色と線幅は、式で指定していない箇所に適用されます。作例を読み込む前の式には「戻す」で戻れます。</p>
       <div id="variables"></div>
     </section>
   </div>
@@ -91,6 +103,12 @@
     <p>左右に動く点と、上下に動く点を一つに重ねたとします。横の位置を決めるのが <code>240*cos(3*t)</code>、縦の位置を決めるのが <code>240*sin(2*t)</code> です。横に3往復する間に縦に2往復するため、点は途中で何度も同じ場所を通り、結び目のような形を描きます。</p>
     <pre><code>parametric('240*cos(3*t)', '240*sin(2*t)', 0, 2*PI)</code></pre>
     <p>作例では横と縦の往復数を <code>a</code> と <code>b</code> に代入しています。まず両方を1にして描くと円になります。次に <code>a = 2</code>、<code>b = 2</code> で試してみてください。見た目は同じ円でも「再生」で赤い点を見ると、同じ時間に円を2周することが分かります。静止画だけでは分からない違いです。</p>
+    <h2>自分の式にスライダーを付ける</h2>
+    <p>定数を代入する行の末尾に、最小値・最大値・刻み幅を角括弧で書き、「描画」を押します。例えば、下の <code>n</code> は1から12まで1ずつ変えられます。スライダーを動かすと式の数字も変わります。</p>
+    <pre><code>n = 5 // [1,12,1]
+parametric('260*cos(n*t)*cos(t)', '260*cos(n*t)*sin(t)', 0, 2*PI)</code></pre>
+    <p>この式は、中心からの距離を角度に合わせて伸び縮みさせる「ばら曲線」です。<code>n = 5</code> なら花びらは5枚、<code>n = 4</code> なら8枚です。角度を半周ずらしたとき、奇数では距離の符号と向きが両方反転し、同じ点をもう一度通ります。偶数では向きだけが反転して、反対側に花びらが増えます。</p>
+    <p>「式を保存」で入力欄の内容をテキストファイルに保存できます。「式を開く」で読み込み、編集を再開してください。色や太さを残したい場合はコマンドの引数に書きます。画面の拡大率や再生時刻はファイルに含みません。</p>
     <h2>関数のグラフを描く</h2>
     <pre><code>plot('100*sin(x/60)', -450, 450)
 plot('100*cos(x/60)', -450, 450, '#c44c27', 3)</code></pre>
@@ -118,7 +136,7 @@ plot('100*cos(x/60)', -450, 450, '#c44c27', 3)</code></pre>
       <summary>式に使える記号と関数、キーボード操作</summary>
       <p>四則演算は <code>+ - * /</code>、余りは <code>%</code>、累乗は <code>^</code> または <code>**</code> です。定数に <code>PI</code> と <code>E</code> が使えます。掛け算の記号は省略できません。</p>
       <p><code>sin cos tan sqrt abs exp log floor ceil round</code> は引数を1つ、<code>pow</code> は2つ取ります。例えば <code>pow(3, 2)</code> は9です。<code>log</code> は自然対数です。</p>
-      <p>入力欄で Ctrl ＋ Enter は描画、Ctrl ＋ S はPNG保存です。Macでは Ctrl の代わりに ⌘ を使います。入力した式はブラウザ内で計算し、ページを閉じると保存されません。</p>
+      <p>入力欄で Ctrl ＋ Enter は描画、Ctrl ＋ S はPNG保存です。Macでは Ctrl の代わりに ⌘ を使います。入力した式はブラウザ内で計算します。編集履歴はページを離れると消えるため、残したい式は「式を保存」で保存してください。</p>
     </details>
   </article>
 </main>
