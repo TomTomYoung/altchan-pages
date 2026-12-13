@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>技術室と設定資料室｜Altchan Pages</title>
+  <meta name="description" content="迷宮の生成から物理演算、音の合成まで、TomTomYoung の作品の仕組みを図と実験で解説。『灯帰りの迷宮』の土地、歴史、仲間の物語も収録。">
+  <meta name="author" content="TomTomYoung">
+  <link rel="canonical" href="https://tomtomyoung.github.io/altchan-pages/library.html">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="技術室と設定資料室｜Altchan Pages">
+  <meta property="og:description" content="迷宮の生成から物理演算、音の合成まで、TomTomYoung の作品の仕組みを図と実験で解説。『灯帰りの迷宮』の土地、歴史、仲間の物語も収録。">
+  <meta property="og:url" content="https://tomtomyoung.github.io/altchan-pages/library.html">
+  <meta property="og:image" content="https://tomtomyoung.github.io/altchan-pages/assets/coast.png">
+  <link rel="icon" type="image/png" href="assets/cat.png">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/retro.css">
+</head>
+<body>
+<a href="#main" class="skip">本文へ移動</a>
+<header class="mast">
+  <div class="wrap bar">
+    <a class="brand" href="./"><img src="assets/cat.png" width="40" height="40" alt="">Altchan Pages</a>
+    <nav class="nav" aria-label="メインメニュー">
+      <a href="./#works">作品一覧</a>
+      <a href="./#notes">制作ノート</a>
+      <a href="addition.html">数式で描く</a>
+      <a href="library.html#tech">技術室</a>
+      <a href="library.html#world">設定資料室</a>
+      <a href="bbs.html">掲示板</a>
+    </nav>
+    <a class="git" href="https://github.com/TomTomYoung"><svg class="icon github" aria-hidden="true"><use href="assets/icons.svg#github"></use></svg> GitHub <svg class="icon external" aria-hidden="true"><use href="assets/icons.svg#external"></use></svg></a>
+  </div>
+</header>
+<main id="main" class="wrap library">
+<h1>技術室と設定資料室</h1>
+<p>ゲームの中で通路を一本増やしたら、出口まで何歩縮むでしょう。そもそも、この町の人たちはなぜ暗い地下へ降りていくのでしょう。作品の仕組みや舞台裏を、二つの部屋に集めました。</p>
+<div class="pair jump"><a class="old-button" href="#tech">技術室へ</a><a class="old-button" href="#world">設定資料室へ</a></div>
+<h2 id="tech">技術室　アルゴリズムと数式</h2>
+<a class="room-link" href="maze.html">
+  <span><small>灯帰りの迷宮　／　迷宮生成・経路探索</small><strong>迷宮の壁を一つ開けると、なぜ8歩縮む？</strong><span class="intro">迷路を掘る手順を一手ずつ再生。深さ優先探索で掘った通路に、抜け道を足します。最短経路を探す幅優先探索と比べてみましょう。</span></span>
+  <svg class="icon right" aria-hidden="true"><use href="assets/icons.svg#right"></use></svg>
+</a>
+<a class="room-link" href="damage.html">
+  <span><small>灯帰りの迷宮　／　属性とダメージ</small><strong>水をまとうと、なぜ一撃が弱くなる？</strong><span class="intro">アダのウォーターエッジを続けて使うと、物理と水の配分が変わります。敵の防御と耐性を動かして、通常攻撃と2回の技を比べられます。</span></span>
+  <svg class="icon right" aria-hidden="true"><use href="assets/icons.svg#right"></use></svg>
+</a>
+<a class="room-link" href="city.html">
+  <span><small>kingdom　／　都市建設・ダイクストラ法</small><strong>開拓者はどこに町を建てる？</strong><span class="intro">近くの平原と、少し遠い草原。『黎明王国』のAIが道のりにかかる費用を調べ、都市の産出を点数にして建設地を選ぶ過程を、六角形の地図で試します。</span></span>
+  <svg class="icon right" aria-hidden="true"><use href="assets/icons.svg#right"></use></svg>
+</a>
+<a class="room-link" href="impact.html">
+  <span><small>Pinball6　／　衝突と反射</small><strong>なぜ壁すれすれの球は失速しにくいのか</strong><span class="intro">『雷鳴発電所』の銀球を同じ速さで壁に当てます。角度を変えながら、跳ね返る方向と速さ、やがて壁に沿って転がり始める条件を確かめます。</span></span>
+  <svg class="icon right" aria-hidden="true"><use href="assets/icons.svg#right"></use></svg>
+</a>
+<a class="room-link" href="mahjong.html">
+  <span><small>Mahjong6　／　符・翻・点差</small><strong>同じ3,900点で、なぜ順位が変わる？</strong><span class="intro">『六巡麻雀』の南四局。二索と五索、どちらで上がるか。首位の人が切ったらどうなるか。手牌を読み、点数計算から逆転の条件を見つけます。</span></span>
+  <svg class="icon right" aria-hidden="true"><use href="assets/icons.svg#right"></use></svg>
+</a>
+<a class="room-link" href="selection.html">
+  <span><small>vector　／　図形の選択判定</small><strong>輪の中をクリックしても選べない理由</strong><span class="intro">塗りのない円に触れるには、どこまで近づけばいいのでしょう。クリックで選ぶ場合と、四角で囲む場合の違いを距離と線幅から考えます。</span></span>
+  <svg class="icon right" aria-hidden="true"><use href="assets/icons.svg#right"></use></svg>
+</a>
+<a class="room-link" href="synthesis.html">
+  <span><small>AIMusic　／　正弦波と音色</small><strong>ベルの余韻から高い音が先に消える仕組み</strong><span class="intro">基音だけの音、三つの波を重ねた音、時間とともに成分の比率が変わるベル。三つの音源を聴き比べ、余韻を決める式を読み解きます。</span></span>
+  <svg class="icon right" aria-hidden="true"><use href="assets/icons.svg#right"></use></svg>
+</a>
+<a class="room-link" href="camera.html">
+  <span><small>D3　／　画角と遠近法</small><strong>同じ構図でカメラを近づけると、手は何倍に見える？</strong><span class="intro">顔を同じ大きさに保ったまま、手前に伸ばした手を大きく描くには。D3 Pose Studio の画角と表示範囲を使い、カメラの位置を図と式で求めます。</span></span>
+  <svg class="icon right" aria-hidden="true"><use href="assets/icons.svg#right"></use></svg>
+</a>
+<h2 id="world">設定資料室　灯帰りの迷宮</h2><p>ゲームの序盤に登場する土地と人物を紹介します。依頼の結末や人物の秘密に触れるところは、見出しを押すと開きます。</p>
+<a class="room-link" href="water.html">
+  <span><small>灯帰りの迷宮　／　土地と生業</small><strong>水の豊かな土地で、なぜ灯番が要るのか</strong><span class="intro">晴れているのに鳴りやまない増水の鐘。水門を守る人と地下を巡る灯番の仕事から、町の暮らしと「くらがり」の関係をたどります。</span></span>
+  <svg class="icon right" aria-hidden="true"><use href="assets/icons.svg#right"></use></svg>
+</a>
+<a class="room-link" href="border.html">
+  <span><small>灯帰りの迷宮　／　地理と歴史</small><strong>山を越えずに隣国へ　トルネアとオッドランド</strong><span class="intro">国境宿場で働く夫婦は、なぜ一緒に夕食を取れないのか。地下の道順図と、六百年前の宗教戦争から続く二国の歴史をひもときます。</span></span>
+  <svg class="icon right" aria-hidden="true"><use href="assets/icons.svg#right"></use></svg>
+</a>
+<a class="room-link" href="party.html">
+  <span><small>灯帰りの迷宮　／　人物名鑑</small><strong>アダと仲間たち　迷宮へ向かう十人の事情</strong><span class="intro">帰り道を教える剣士、靴底を描き続ける斥候。十人の肖像とともに、それぞれの家族や仕事、彼らが抱えている事情と仲間の連作の始め方を紹介します。</span></span>
+  <svg class="icon right" aria-hidden="true"><use href="assets/icons.svg#right"></use></svg>
+</a>
+</main>
+<div class="stamp-line">
+  <div class="stamps">
+    <a href="./"><img src="assets/altchan.svg" alt="Altchan Pages" width="88" height="31"></a>
+    <a href="bbs.html"><img src="assets/bbs.svg" alt="おしゃべり掲示板" width="88" height="31"></a>
+  </div>
+  <span>サイト更新日　<time datetime="2026-12-13">2026年12月13日</time></span>
+</div>
+<footer class="foot">
+  <div class="wrap">
+    <div class="pair">
+      <a href="./">ホーム</a>
+      <a href="about.html">運営者情報</a>
+      <a href="about.html#contact">お問い合わせ</a>
+      <a href="privacy.html">プライバシーポリシー</a>
+      <a href="https://tomtomyoung.github.io/">ゲームガイド <svg class="icon external" aria-hidden="true"><use href="assets/icons.svg#external"></use></svg></a>
+    </div>
+    <small>© TomTomYoung</small>
+  </div>
+</footer>
+</body>
+</html>

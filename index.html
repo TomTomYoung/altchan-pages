@@ -4,19 +4,21 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Altchan Pages｜ブラウザゲームと創作ツール</title>
-  <meta name="description" content="TomTomYoungの自作ゲームと、絵・音楽・文章の制作に使えるツールを公開しています。数独の解き方やドット絵の描き方を実例で紹介します。">
+  <meta name="description" content="TomTomYoungの自作ゲームと、絵・音楽・文章の制作に使えるツールを公開しています。迷宮の作り方や音の合成を試せる技術室と、『灯帰りの迷宮』の設定資料室もあります。">
   <meta name="author" content="TomTomYoung">
   <link rel="canonical" href="https://tomtomyoung.github.io/altchan-pages/">
   <meta property="og:locale" content="ja_JP">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Altchan Pages｜ブラウザゲームと創作ツール">
-  <meta property="og:description" content="TomTomYoungの自作ゲームと、絵・音楽・文章の制作に使えるツールを公開しています。数独の解き方やドット絵の描き方を実例で紹介します。">
+  <meta property="og:description" content="TomTomYoungの自作ゲームと、絵・音楽・文章の制作に使えるツールを公開しています。迷宮の作り方や音の合成を試せる技術室と、『灯帰りの迷宮』の設定資料室もあります。">
   <meta property="og:url" content="https://tomtomyoung.github.io/altchan-pages/">
   <meta property="og:image" content="https://tomtomyoung.github.io/altchan-pages/assets/coast.png">
   <link rel="icon" type="image/png" href="assets/cat.png">
   <link rel="stylesheet" href="assets/site.css">
   <meta name="google-adsense-account" content="ca-pub-3158661764333175">
   <script src="assets/catalog.js" defer></script>
+  <link rel="stylesheet" href="assets/retro.css">
+  <script src="assets/visits.js" defer></script>
 </head>
 <body>
 <a href="#main" class="skip">本文へ移動</a>
@@ -27,7 +29,9 @@
       <a href="./#works">作品一覧</a>
       <a href="./#notes">制作ノート</a>
       <a href="addition.html">数式で描く</a>
-      <a href="about.html">運営者情報</a>
+      <a href="library.html#tech">技術室</a>
+      <a href="library.html#world">設定資料室</a>
+      <a href="bbs.html">掲示板</a>
     </nav>
     <a class="git" href="https://github.com/TomTomYoung"><svg class="icon github" aria-hidden="true"><use href="assets/icons.svg#github"></use></svg> GitHub <svg class="icon external" aria-hidden="true"><use href="assets/icons.svg#external"></use></svg></a>
   </div>
@@ -36,12 +40,24 @@
   <div class="hero">
     <div class="wrap hero-inner">
       <h1>遊ぶ、描く、つくる。</h1>
-      <p>TomTomYoung の自作ゲームと創作ツール。<br>遊び方や制作のコツを、実例と一緒に紹介します。</p>
+      <p>TomTomYoung の自作ゲームと創作ツール。<br>遊び方からゲームの数式、物語の舞台裏まで。</p>
       <a href="#works" class="button">作品一覧を見る <svg class="icon down" aria-hidden="true"><use href="assets/icons.svg#down"></use></svg></a>
     </div>
   </div>
+  <div class="retro-strip">
+    <div class="welcome">
+      <div class="tally" id="visitor-line" aria-live="polite" hidden><span>あなたは</span><span id="visitor-number">-------</span><span>番目のお客様です</span></div>
+      <small id="visitor-message">キリ番を踏んだらご報告を♪</small>
+      <a class="old-button" href="bbs.html"><img class="pixel" src="assets/post.png" width="32" height="32" alt="">掲示板へ</a>
+    </div>
+  </div>
+  <div class="wrap banner-row">
+    <a class="banner" href="library.html#tech"><img class="pixel" src="assets/pc.png" width="54" height="54" alt=""><span>技術室<small>アルゴリズムと数式</small></span><em aria-hidden="true">▶</em></a>
+    <a class="banner" href="library.html#world"><img class="pixel" src="assets/book.png" width="54" height="54" alt=""><span>設定資料室<small>灯帰りの迷宮</small></span><em aria-hidden="true">▶</em></a>
+    <a class="banner" href="addition.html"><img class="pixel" src="assets/palm.png" width="54" height="54" alt=""><span>数式で描く<small>動く絵の実験室</small></span><em aria-hidden="true">▶</em></a>
+  </div>
   <div class="wrap">
-    <section class="group">
+    <section class="group home-picks">
       <div class="section-head"><h2><svg class="icon mark" aria-hidden="true"><use href="assets/icons.svg#star"></use></svg>ピックアップ</h2><a class="go" href="#notes">制作ノートを読む <svg class="icon right" aria-hidden="true"><use href="assets/icons.svg#right"></use></svg></a></div>
       <div class="features">
         <article class="feature">
@@ -105,6 +121,9 @@
           <div class="pair">
             <a class="go" href="https://tomtomyoung.github.io/adv/" aria-label="灯帰りの迷宮を開く">遊ぶ <svg class="icon external" aria-hidden="true"><use href="assets/icons.svg#external"></use></svg></a>
             <a class="go" href="gate.html"><svg class="icon book" aria-hidden="true"><use href="assets/icons.svg#book"></use></svg> 探索ガイド</a>
+            <a class="go" href="maze.html">迷宮の生成</a>
+            <a class="go" href="damage.html">ダメージ計算</a>
+            <a class="go" href="water.html">世界設定</a>
             <a class="go source" href="https://github.com/TomTomYoung/adv" aria-label="adv の GitHub リポジトリ"><svg class="icon github" aria-hidden="true"><use href="assets/icons.svg#github"></use></svg> GitHub <svg class="icon external" aria-hidden="true"><use href="assets/icons.svg#external"></use></svg></a>
           </div>
         </article>
@@ -150,6 +169,7 @@
           <p>地図上で都市を築き、部隊を動かすターン制の戦略ゲーム。単独開拓で土地ごとの産出を確かめてから、都市争奪戦に挑めます。</p>
           <div class="pair">
             <a class="go" href="https://tomtomyoung.github.io/kingdom/" aria-label="黎明王国を開く">遊ぶ <svg class="icon external" aria-hidden="true"><use href="assets/icons.svg#external"></use></svg></a>
+            <a class="go" href="city.html">都市を選ぶAI</a>
             <a class="go source" href="https://github.com/TomTomYoung/kingdom" aria-label="kingdom の GitHub リポジトリ"><svg class="icon github" aria-hidden="true"><use href="assets/icons.svg#github"></use></svg> GitHub <svg class="icon external" aria-hidden="true"><use href="assets/icons.svg#external"></use></svg></a>
           </div>
         </article>
@@ -160,6 +180,7 @@
           <div class="pair">
             <a class="go" href="https://tomtomyoung.github.io/Pinball6/" aria-label="雷鳴発電所を開く">遊ぶ <svg class="icon external" aria-hidden="true"><use href="assets/icons.svg#external"></use></svg></a>
             <a class="go" href="pinball.html"><svg class="icon book" aria-hidden="true"><use href="assets/icons.svg#book"></use></svg> 得点と軌道</a>
+            <a class="go" href="impact.html">反射の計算</a>
             <a class="go source" href="https://github.com/TomTomYoung/Pinball6" aria-label="Pinball6 の GitHub リポジトリ"><svg class="icon github" aria-hidden="true"><use href="assets/icons.svg#github"></use></svg> GitHub <svg class="icon external" aria-hidden="true"><use href="assets/icons.svg#external"></use></svg></a>
           </div>
         </article>
@@ -205,6 +226,7 @@
           <p>CPU3人と卓を囲む四人打ちリーチ麻雀。南四局から始める練習では、逆転に必要な点差を見ながら手を作ります。</p>
           <div class="pair">
             <a class="go" href="https://tomtomyoung.github.io/Mahjong6/" aria-label="六巡麻雀を開く">遊ぶ <svg class="icon external" aria-hidden="true"><use href="assets/icons.svg#external"></use></svg></a>
+            <a class="go" href="mahjong.html">点数と順位</a>
             <a class="go source" href="https://github.com/TomTomYoung/Mahjong6" aria-label="Mahjong6 の GitHub リポジトリ"><svg class="icon github" aria-hidden="true"><use href="assets/icons.svg#github"></use></svg> GitHub <svg class="icon external" aria-hidden="true"><use href="assets/icons.svg#external"></use></svg></a>
           </div>
         </article>
@@ -251,6 +273,7 @@
           <p>SVGのキャンバス上で図形を編集します。図形ごとに形を調整したり、レイヤーで重なりを管理したりできます。</p>
           <div class="pair">
             <a class="go" href="https://tomtomyoung.github.io/vector/" aria-label="ベクターエディタを開く">ツールを開く <svg class="icon external" aria-hidden="true"><use href="assets/icons.svg#external"></use></svg></a>
+            <a class="go" href="selection.html">選択の仕組み</a>
             <a class="go source" href="https://github.com/TomTomYoung/vector" aria-label="vector の GitHub リポジトリ"><svg class="icon github" aria-hidden="true"><use href="assets/icons.svg#github"></use></svg> GitHub <svg class="icon external" aria-hidden="true"><use href="assets/icons.svg#external"></use></svg></a>
           </div>
         </article>
@@ -260,6 +283,7 @@
           <p>漫画の下描き用に3Dの人物を配置します。ポーズを固定したままカメラを動かし、俯瞰とあおりの見え方を比べられます。</p>
           <div class="pair">
             <a class="go" href="https://tomtomyoung.github.io/D3/" aria-label="D3 Pose Studioを開く">ツールを開く <svg class="icon external" aria-hidden="true"><use href="assets/icons.svg#external"></use></svg></a>
+            <a class="go" href="camera.html">画角の計算</a>
             <a class="go source" href="https://github.com/TomTomYoung/D3" aria-label="D3 の GitHub リポジトリ"><svg class="icon github" aria-hidden="true"><use href="assets/icons.svg#github"></use></svg> GitHub <svg class="icon external" aria-hidden="true"><use href="assets/icons.svg#external"></use></svg></a>
           </div>
         </article>
@@ -268,6 +292,7 @@
           <div class="slug">創作ツール / AIMusic</div>
           <p>ピアノロールに音符を置き、複数のトラックを重ねる作曲ツール。音声はWAVに、演奏データはMIDIに書き出せます。</p>
           <div class="pair">
+            <a class="go" href="synthesis.html">ベルの合成</a>
             <a class="go source" href="https://github.com/TomTomYoung/AIMusic" aria-label="AIMusic の GitHub リポジトリ"><svg class="icon github" aria-hidden="true"><use href="assets/icons.svg#github"></use></svg> GitHub <svg class="icon external" aria-hidden="true"><use href="assets/icons.svg#external"></use></svg></a>
           </div>
         </article>
@@ -294,14 +319,6 @@
           <div class="pair">
             <a class="go" href="https://tomtomyoung.github.io/wordSerial/" aria-label="Word Serial Labを開く">ツールを開く <svg class="icon external" aria-hidden="true"><use href="assets/icons.svg#external"></use></svg></a>
             <a class="go source" href="https://github.com/TomTomYoung/wordSerial" aria-label="wordSerial の GitHub リポジトリ"><svg class="icon github" aria-hidden="true"><use href="assets/icons.svg#github"></use></svg> GitHub <svg class="icon external" aria-hidden="true"><use href="assets/icons.svg#external"></use></svg></a>
-          </div>
-        </article>
-        <article class="work" id="repo-isekai_zasshi" data-group="言葉・実験">
-          <h3><a href="https://github.com/TomTomYoung/isekai_zasshi">異世界雑誌</a></h3>
-          <div class="slug">言葉・実験 / isekai_zasshi</div>
-          <p>架空の世界の事件や店、そこに暮らす人を雑誌の特集として描きます。商品の広告まで含めた誌面づくりの記録です。</p>
-          <div class="pair">
-            <a class="go source" href="https://github.com/TomTomYoung/isekai_zasshi" aria-label="isekai_zasshi の GitHub リポジトリ"><svg class="icon github" aria-hidden="true"><use href="assets/icons.svg#github"></use></svg> GitHub <svg class="icon external" aria-hidden="true"><use href="assets/icons.svg#external"></use></svg></a>
           </div>
         </article>
         <article class="work" id="repo-bleach" data-group="言葉・実験" data-live>
@@ -387,6 +404,13 @@
     </section>
   </div>
 </main>
+<div class="stamp-line">
+  <div class="stamps">
+    <a href="./"><img src="assets/altchan.svg" alt="Altchan Pages" width="88" height="31"></a>
+    <a href="bbs.html"><img src="assets/bbs.svg" alt="おしゃべり掲示板" width="88" height="31"></a>
+  </div>
+  <span>サイト更新日　<time datetime="2026-12-13">2026年12月13日</time></span>
+</div>
 <footer class="foot">
   <div class="wrap">
     <div class="pair">

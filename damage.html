@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>水をまとうと、なぜ一撃が弱くなる？｜Altchan Pages</title>
+  <meta name="description" content="アダのウォーターエッジを続けて使うと、物理と水の配分が変わります。敵の防御と耐性を動かして、通常攻撃と2回の技を比べられます。">
+  <meta name="author" content="TomTomYoung">
+  <link rel="canonical" href="https://tomtomyoung.github.io/altchan-pages/damage.html">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="水をまとうと、なぜ一撃が弱くなる？｜Altchan Pages">
+  <meta property="og:description" content="アダのウォーターエッジを続けて使うと、物理と水の配分が変わります。敵の防御と耐性を動かして、通常攻撃と2回の技を比べられます。">
+  <meta property="og:url" content="https://tomtomyoung.github.io/altchan-pages/damage.html">
+  <meta property="og:image" content="https://tomtomyoung.github.io/altchan-pages/assets/coast.png">
+  <link rel="icon" type="image/png" href="assets/cat.png">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/retro.css">
+  <link rel="stylesheet" href="assets/advtech.css">
+  <script src="assets/advtech.js" defer></script>
+</head>
+<body>
+<a href="#main" class="skip">本文へ移動</a>
+<header class="mast">
+  <div class="wrap bar">
+    <a class="brand" href="./"><img src="assets/cat.png" width="40" height="40" alt="">Altchan Pages</a>
+    <nav class="nav" aria-label="メインメニュー">
+      <a href="./#works">作品一覧</a>
+      <a href="./#notes">制作ノート</a>
+      <a href="addition.html">数式で描く</a>
+      <a href="library.html#tech">技術室</a>
+      <a href="library.html#world">設定資料室</a>
+      <a href="bbs.html">掲示板</a>
+    </nav>
+    <a class="git" href="https://github.com/TomTomYoung"><svg class="icon github" aria-hidden="true"><use href="assets/icons.svg#github"></use></svg> GitHub <svg class="icon external" aria-hidden="true"><use href="assets/icons.svg#external"></use></svg></a>
+  </div>
+</header>
+<main id="main" class="read wrap narrow">
+<div class="crumb"><a href="library.html#tech">技術室</a>　/　灯帰りの迷宮　/　属性とダメージ</div>
+<h1>水をまとうと、なぜ一撃が弱くなる？</h1>
+<div class="byline">TomTomYoung　<time datetime="2026-12-13">2026年12月13日</time></div>
+<p>『灯帰りの迷宮』でアダがウォーターエッジを使うと、剣に水をまといます。次の攻撃にも水が乗るので、もう一度同じ技を選ぶとどうなるでしょう。相手を替えて試すと、ある敵には初撃より強く、別の敵には初撃より弱くなります。鍵は<strong>水に変わった分だけ、物理の取り分が減る</strong>ことです。</p>
+
+<h2>一撃の中に、二つの計算がある</h2>
+<p>例として、アダの力を40、相手の防御を20にそろえます。ここでは技が命中したものとし、職業や隊列、会心、防御姿勢、迷宮などによる補正はすべて等倍に固定します。アダの初期能力を再現した数値ではありません。</p>
+<p>通常攻撃とウォーターエッジは、どちらも攻撃する側の力を使います。まず、力から相手の防御の半分を引きます。防御が奇数なら、半分にしたところで小数点以下を切り捨てます。結果が1を下回ったときは1に戻します。</p>
+<div class="adv-equation">
+  <span>物理の基礎値 ＝ max(1, 力 − ⌊防御 ÷ 2⌋)</span>
+  <span>水の基礎値 ＝ max(1, 力 − ⌊0 ÷ 2⌋)</span>
+</div>
+<p>⌊　⌋ は小数点以下の切り捨て、max は大きい方の値を取る記号です。物理には防御20が効くので、40 − 10 ＝ <strong>30</strong>。水の分を求めるときは、同じ式の防御に0を入れるので<strong>40</strong>です。力で威力が決まる水属性の技が、相手の高い防御を一部すり抜けられる理由です。</p>
+
+<h2>水属性付与が移すのは、残った物理の4割</h2>
+<p>ウォーターエッジはMPを3使い、最初から物理60％と水40％を持つ技です。両方が等倍で通る相手なら、初撃の内訳は物理が 30 × 0.6 ＝ 18、水が 40 × 0.4 ＝ 16。合計は<strong>34</strong>です。</p>
+<p>この攻撃のあと、アダに3ターンの「水属性付与」が付きます。効果中にもう一度ウォーターエッジを使うと、もともとある物理60％のうち4割が水に移ります。移るのは全体の 60％ × 0.4 ＝ 24％。物理は36％に減り、水は64％に増えます。</p>
+<figure class="adv-share">
+  <svg viewBox="0 0 540 188" role="img" aria-labelledby="adv-share-title adv-share-desc">
+    <title id="adv-share-title">水属性付与による、攻撃の配分の変化</title>
+    <desc id="adv-share-desc">最初は物理60％と水40％。物理部分の4割が水に移り、次は物理36％と水64％になる。</desc>
+    <g fill="#182e45" font-size="20" font-weight="700">
+      <text x="10" y="23">1回目</text>
+      <text x="10" y="132">付与中</text>
+    </g>
+    <path d="M10 33h312v46H10zM10 141h187.2v46H10z" fill="#81401d"/>
+    <path d="M322 33h208v46H322zM197.2 141H530v46H197.2z" fill="#146783"/>
+    <path d="M197.2 79v57M322 79v57" stroke="#375462" stroke-width="2" stroke-dasharray="5 4"/>
+    <path d="M205 109h107m-14-8 14 8-14 8" stroke="#146783" stroke-width="3" fill="none"/>
+    <g fill="#fff" text-anchor="middle" font-size="22" font-weight="700">
+      <text x="166" y="64">物理 60%</text>
+      <text x="426" y="64">水 40%</text>
+      <text x="104" y="172">物理 36%</text>
+      <text x="364" y="172">水 64%</text>
+    </g>
+    <text x="336" y="116" font-size="20" fill="#146783">24ポイント移る</text>
+  </svg>
+  <figcaption>棒の長さは技に設定された配分です。防御や耐性が違うと、実際に減るHPの内訳も変わります。</figcaption>
+</figure>
+<p>付与中の一撃は 30 × 0.36 ＋ 40 × 0.64 ＝ 10.8 ＋ 25.6 ＝ 36.4。整数にするのは二つを足したあとです。表示は<strong>36</strong>になります。先に10と25に切り捨てると、合計が1点少なくなります。</p>
+
+<h2>どの相手なら2回目が得か</h2>
+<p>相手が受けるダメージの倍率を変えて比較してみましょう。1倍が標準、0.5倍が半減、0倍なら無効です。まず水だけを0.5倍にすると、物理のまま戦う方が有利になるのが分かります。</p>
+<section class="adv-lab" id="adv-damage-lab" aria-label="物理と水のダメージ比較">
+  <div class="adv-controls" hidden>
+    <label>相手の防御 <output for="adv-vit" id="adv-vit-count">20</output>
+      <input id="adv-vit" type="range" min="0" max="80" step="1" value="20">
+    </label>
+    <label>物理の倍率
+      <select id="adv-physical">
+        <option value="0">0倍</option><option value="0.5">0.5倍</option><option value="1" selected>1倍</option><option value="1.5">1.5倍</option><option value="2">2倍</option>
+      </select>
+    </label>
+    <label>水の倍率
+      <select id="adv-water">
+        <option value="0">0倍</option><option value="0.5">0.5倍</option><option value="0.75">0.75倍</option><option value="1" selected>1倍</option><option value="1.5">1.5倍</option><option value="2">2倍</option>
+      </select>
+    </label>
+  </div>
+  <div class="adv-results" aria-live="polite" aria-atomic="true">
+    <div><span>通常攻撃（付与なし）</span><strong>30</strong><small>物理 30 ＋ 水 0</small></div>
+    <div><span>ウォーターエッジ（付与なし）</span><strong>34</strong><small>物理 18 ＋ 水 16</small></div>
+    <div><span>ウォーターエッジ（付与中）</span><strong>36</strong><small>物理 10.8 ＋ 水 25.6</small></div>
+  </div>
+  <button type="button" hidden>最初の条件に戻す</button>
+  <noscript>力40、防御20、両方の倍率が1のときの結果です。JavaScriptを有効にすると条件を変更できます。</noscript>
+</section>
+<p>物理が等倍で水が半減なら、初撃は 18 ＋ 16 × 0.5 ＝ <strong>26</strong>、付与中は 10.8 ＋ 25.6 × 0.5 ＝ 23.6 で<strong>23</strong>です。防御を通り抜ける利点より、水を半減される損の方が大きくなりました。</p>
+
+<h2>境目は水の倍率が0.75のとき</h2>
+<p>攻撃をすべて物理にした場合に通る量を <var>P</var>、すべて水にした場合に通る量を <var>W</var>、水の割合を <var>w</var> とします。耐性はすでに <var>P</var> と <var>W</var> に反映したものとすると、切り捨てる前のダメージ <var>D</var> は次の式で書けます。</p>
+<div class="adv-equation">
+  <span><var>D</var> ＝ (1 − <var>w</var>) × <var>P</var> ＋ <var>w</var> × <var>W</var></span>
+  <span>付与中の一撃 − 初撃 ＝ 0.24 × (<var>W</var> − <var>P</var>)</span>
+</div>
+<p>水の方がよく通るなら差は正、物理の方がよく通るなら差は負です。力40、防御20、物理等倍の例では <var>P</var> ＝ 30 ですから、水の倍率が 30 ÷ 40 ＝ <strong>0.75倍</strong>なら、どんな配分でも30になります。防御を40に上げると <var>P</var> は20に下がり、境目も0.5倍に下がります。</p>
+<p>実際の戦闘では、一撃の合計が正で1に届かなければ最低1、両方無効なら0です。端数が切り捨てられ、計算上のわずかな差が画面に表れない場合もあります。攻撃の回数はあくまで1回。物理と水に分けて計算しても、2回攻撃した扱いにはなりません。</p>
+<div class="refs"><strong>この記事の資料</strong><br>adv の版 <code>b65a3ab</code> を参照しました。<br>doc/battle/DAMAGE_COMPONENTS.md、SKILL_CATALOG.md、data/formulas.json、data/skills.json、src/core/battle.js、damage-components.js</div>
+<nav class="actions" aria-label="次に読む">
+  <a class="go" href="city.html">開拓者はどこに町を建てる？ <svg class="icon right" aria-hidden="true"><use href="assets/icons.svg#right"></use></svg></a>
+  <p class="pair"><a href="library.html#tech">技術室の目次</a><a href="./#repo-adv">作品紹介</a><a href="bbs.html">掲示板に感想を書く</a></p>
+</nav>
+</main>
+<div class="stamp-line">
+  <div class="stamps">
+    <a href="./"><img src="assets/altchan.svg" alt="Altchan Pages" width="88" height="31"></a>
+    <a href="bbs.html"><img src="assets/bbs.svg" alt="おしゃべり掲示板" width="88" height="31"></a>
+  </div>
+  <span>サイト更新日　<time datetime="2026-12-13">2026年12月13日</time></span>
+</div>
+<footer class="foot">
+  <div class="wrap">
+    <div class="pair">
+      <a href="./">ホーム</a>
+      <a href="about.html">運営者情報</a>
+      <a href="about.html#contact">お問い合わせ</a>
+      <a href="privacy.html">プライバシーポリシー</a>
+      <a href="https://tomtomyoung.github.io/">ゲームガイド <svg class="icon external" aria-hidden="true"><use href="assets/icons.svg#external"></use></svg></a>
+    </div>
+    <small>© TomTomYoung</small>
+  </div>
+</footer>
+</body>
+</html>

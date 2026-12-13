@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>輪の中をクリックしても選べない理由｜Altchan Pages</title>
+  <meta name="description" content="塗りのない円に触れるには、どこまで近づけばいいのでしょう。クリックで選ぶ場合と、四角で囲む場合の違いを距離と線幅から考えます。">
+  <meta name="author" content="TomTomYoung">
+  <link rel="canonical" href="https://tomtomyoung.github.io/altchan-pages/selection.html">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="輪の中をクリックしても選べない理由｜Altchan Pages">
+  <meta property="og:description" content="塗りのない円に触れるには、どこまで近づけばいいのでしょう。クリックで選ぶ場合と、四角で囲む場合の違いを距離と線幅から考えます。">
+  <meta property="og:url" content="https://tomtomyoung.github.io/altchan-pages/selection.html">
+  <meta property="og:image" content="https://tomtomyoung.github.io/altchan-pages/assets/coast.png">
+  <link rel="icon" type="image/png" href="assets/cat.png">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/retro.css">
+</head>
+<body>
+<a href="#main" class="skip">本文へ移動</a>
+<header class="mast">
+  <div class="wrap bar">
+    <a class="brand" href="./"><img src="assets/cat.png" width="40" height="40" alt="">Altchan Pages</a>
+    <nav class="nav" aria-label="メインメニュー">
+      <a href="./#works">作品一覧</a>
+      <a href="./#notes">制作ノート</a>
+      <a href="addition.html">数式で描く</a>
+      <a href="library.html#tech">技術室</a>
+      <a href="library.html#world">設定資料室</a>
+      <a href="bbs.html">掲示板</a>
+    </nav>
+    <a class="git" href="https://github.com/TomTomYoung"><svg class="icon github" aria-hidden="true"><use href="assets/icons.svg#github"></use></svg> GitHub <svg class="icon external" aria-hidden="true"><use href="assets/icons.svg#external"></use></svg></a>
+  </div>
+</header>
+<main id="main" class="read wrap narrow">
+<div class="crumb"><a href="library.html#tech">技術室</a>　/　vector　/　図形の選択判定</div>
+<h1>輪の中をクリックしても選べない理由</h1>
+<div class="byline">TomTomYoung　<time datetime="2026-12-13">2026年12月13日</time></div>
+<p>塗りを消した円の真ん中をクリックしても、円は選べません。ところが輪郭の少し手前をクリックすると、まだ白いところなのに選べます。ベクターエディタは、この二つの空白をどう見分けているのでしょうか。</p>
+<h2>線の太さを含めて、あと何ピクセルか</h2>
+<p>画面に半径30ピクセル、線幅8ピクセルの円を一つ描きます。SVGの円の半径は線の中心までの距離です。線の半分は内側に、残り半分は外側に広がるので、色が付くのは中心から26〜34ピクセルの帯です。ここではすべて画面上の長さをCSSピクセルで測ります。</p>
+<figure style="margin:1.5em 0">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 248" role="img" aria-labelledby="ring-title ring-desc" style="display:block;width:100%;height:auto">
+    <title id="ring-title">中空の円に対する3回のクリック</title>
+    <desc id="ring-desc">同じ円の中心、中心から右へ21ピクセル、30ピクセルの3点を比較。半径6の探索範囲は後の2点で線に届く。</desc>
+    <rect width="660" height="248" rx="16" fill="#edf3ef"/>
+    <g fill="none" stroke="#146847" stroke-width="20">
+      <circle cx="110" cy="104" r="75"/><circle cx="330" cy="104" r="75"/><circle cx="550" cy="104" r="75"/>
+    </g>
+    <g fill="#ffd180" fill-opacity=".65" stroke="#983515" stroke-width="2.8" stroke-dasharray="5 3">
+      <circle cx="110" cy="104" r="15"/><circle cx="382.5" cy="104" r="15"/><circle cx="625" cy="104" r="15"/>
+    </g>
+    <g fill="#932a0c" stroke="white" stroke-width="1.6">
+      <circle cx="110" cy="104" r="6"/><circle cx="382.5" cy="104" r="6"/><circle cx="625" cy="104" r="6"/>
+    </g>
+    <g fill="#182e45" font-size="25" text-anchor="middle" font-weight="700">
+      <text x="110" y="227">中心</text><text x="330" y="227">右へ 21 px</text><text x="550" y="227">右へ 30 px</text>
+    </g>
+  </svg>
+  <figcaption>赤い点はクリック位置、点線は半径6ピクセルの探索範囲です。中央の図では、点線の右端だけが輪にかかります。</figcaption>
+</figure>
+<p>中心を O、クリック位置を P、両者の距離を d とします。たとえば O が（100, 100）、P が（121, 100）なら、d は21です。輪の内縁までは 26 − 21 で、あと5ピクセル。初期値のクリック半径6では選べますが、半径4では届きません。半径0にすると、描かれた線を直接押したときだけ選べます。</p>
+<p>線の内側にも外側にも使えるように、輪までの最短距離を式にまとめてみます。半径を R、線幅を w とします。</p>
+<p style="text-align:center;font-size:1.1em"><strong>最短距離 ＝ max(0, |d − R| − w / 2)</strong></p>
+<p>まず、線の中心までどれだけ離れているかを絶対値で求めます。そこから線幅の半分を引き、すでに線の上にいれば距離を0にします。最初の図の3か所は、順に26、5、0ピクセルです。中心にいても、円を小さくして内側の半径が6ピクセルを下回れば、クリックで拾えるようになります。</p>
+<h2>ドラッグで囲むと、答えが二通りになる</h2>
+<p>今度は円と中心をそろえた正方形を、空白からドラッグして作ります。「ツール固有プロパティ」で、クリック選択半径を0にし、「ドラッグ選択の形状」を「矩形」にして試してください。半径6のままだと、小さな正方形の角から操作を始めたときに近くの輪をつかんでしまいます。</p>
+<figure style="margin:1.5em 0">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 260" role="img" aria-labelledby="rect-title rect-desc" style="display:block;width:100%;height:auto">
+    <title id="rect-title">同じ輪を3種類の大きさの正方形で囲む</title>
+    <desc id="rect-desc">一辺30の正方形は輪の内側、60は線に重なるが外縁がはみ出す。70なら輪全体を囲む。</desc>
+    <rect width="660" height="260" rx="16" fill="#edf3ef"/>
+    <g fill="none" stroke="#146847" stroke-width="20">
+      <circle cx="110" cy="110" r="75"/><circle cx="330" cy="110" r="75"/><circle cx="550" cy="110" r="75"/>
+    </g>
+    <g fill="#86bced" fill-opacity=".21" stroke="#1b4483" stroke-dasharray="8 4" stroke-width="3">
+      <rect x="72.5" y="72.5" width="75" height="75"/><rect x="255" y="35" width="150" height="150"/><rect x="462.5" y="22.5" width="175" height="175"/>
+    </g>
+    <g fill="#182e45" font-size="25" text-anchor="middle" font-weight="700">
+      <text x="110" y="237">一辺 30 px</text><text x="330" y="237">一辺 60 px</text><text x="550" y="237">一辺 70 px</text>
+    </g>
+  </svg>
+  <figcaption>左から、どちらの設定でも選べない場合、「触れた対象」でだけ選べる場合、「触れた対象」と「完全に内包した対象」の両方で選べる場合です。</figcaption>
+</figure>
+<p>一辺30なら、中心から最も遠い角までの距離は 15√2 ≈ 21.2 ピクセルです。内縁の26に届きません。一辺60にすると、四辺が輪の線に重なります。ただし線の外縁は上下左右に4ピクセルずつはみ出します。一辺70なら、最も狭い場所にも1ピクセルの余裕ができます。</p>
+<p>この違いを作るのは、判定を打ち切る条件です。「触れた対象」では、描かれた部分のうち1か所でも選択範囲に入れば、その図形を採用できます。「完全に内包した対象」では逆に、外にはみ出した部分を1か所見つけた時点で、その図形を候補から外せます。</p>
+<h2>破線や画像にも同じ考え方を使う</h2>
+<p>先ほどの距離の式は、切れ目のない円専用です。破線の隙間や、画像の透明な余白にも対応するため、エディタはまず図形を囲む長方形で調べる場所を絞ります。通常の図形への直接クリックには、ブラウザの <code>Path2D</code> を使って塗りと線を調べます。直接当たらなかったときの近傍探索や、ドラッグによる選択には、画面とは別に用意した計算用キャンバスを使います。</p>
+<p>ここでの1マスは、画面上の縦横それぞれ0.25ピクセル。余白を含めて図形を小分けに描き、透明度を表すアルファ値が0より大きいマスだけを調べます。たとえば256×256マスの計算用画像1枚で、画面上の64×64ピクセルを扱えます。細かなマスを使うぶん、境界のわずかな違いを見分けられますが、極端に細い線や接する寸前の判定には丸めの影響が残ります。</p>
+<p>小さな図形同士が近すぎて選びづらいときは、図面を拡大してみてください。2倍に拡大すると図形同士の隙間も2倍になります。クリック半径は画面上の6ピクセルのままなので、狙った線と隣の線を区別しやすくなります。</p>
+<div class="refs"><strong>この記事の資料</strong><br>vector の版 <code>55596b8</code> を参照しました。<br>doc/selection.md、src/model/selectionRegion.js</div>
+<nav class="actions" aria-label="次に読む">
+  <a class="go" href="synthesis.html">ベルの余韻から高い音が先に消える仕組み <svg class="icon right" aria-hidden="true"><use href="assets/icons.svg#right"></use></svg></a>
+  <p class="pair"><a href="library.html#tech">技術室の目次</a><a href="./#repo-vector">作品紹介</a><a href="bbs.html">掲示板に感想を書く</a></p>
+</nav>
+</main>
+<div class="stamp-line">
+  <div class="stamps">
+    <a href="./"><img src="assets/altchan.svg" alt="Altchan Pages" width="88" height="31"></a>
+    <a href="bbs.html"><img src="assets/bbs.svg" alt="おしゃべり掲示板" width="88" height="31"></a>
+  </div>
+  <span>サイト更新日　<time datetime="2026-12-13">2026年12月13日</time></span>
+</div>
+<footer class="foot">
+  <div class="wrap">
+    <div class="pair">
+      <a href="./">ホーム</a>
+      <a href="about.html">運営者情報</a>
+      <a href="about.html#contact">お問い合わせ</a>
+      <a href="privacy.html">プライバシーポリシー</a>
+      <a href="https://tomtomyoung.github.io/">ゲームガイド <svg class="icon external" aria-hidden="true"><use href="assets/icons.svg#external"></use></svg></a>
+    </div>
+    <small>© TomTomYoung</small>
+  </div>
+</footer>
+</body>
+</html>

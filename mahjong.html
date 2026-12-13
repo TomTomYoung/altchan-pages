@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>同じ3,900点で、なぜ順位が変わる？｜Altchan Pages</title>
+  <meta name="description" content="『六巡麻雀』の南四局。二索と五索、どちらで上がるか。首位の人が切ったらどうなるか。手牌を読み、点数計算から逆転の条件を見つけます。">
+  <meta name="author" content="TomTomYoung">
+  <link rel="canonical" href="https://tomtomyoung.github.io/altchan-pages/mahjong.html">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="同じ3,900点で、なぜ順位が変わる？｜Altchan Pages">
+  <meta property="og:description" content="『六巡麻雀』の南四局。二索と五索、どちらで上がるか。首位の人が切ったらどうなるか。手牌を読み、点数計算から逆転の条件を見つけます。">
+  <meta property="og:url" content="https://tomtomyoung.github.io/altchan-pages/mahjong.html">
+  <meta property="og:image" content="https://tomtomyoung.github.io/altchan-pages/assets/coast.png">
+  <link rel="icon" type="image/png" href="assets/cat.png">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/retro.css">
+  <script src="assets/lab.js" defer></script>
+</head>
+<body>
+<a href="#main" class="skip">本文へ移動</a>
+<header class="mast">
+  <div class="wrap bar">
+    <a class="brand" href="./"><img src="assets/cat.png" width="40" height="40" alt="">Altchan Pages</a>
+    <nav class="nav" aria-label="メインメニュー">
+      <a href="./#works">作品一覧</a>
+      <a href="./#notes">制作ノート</a>
+      <a href="addition.html">数式で描く</a>
+      <a href="library.html#tech">技術室</a>
+      <a href="library.html#world">設定資料室</a>
+      <a href="bbs.html">掲示板</a>
+    </nav>
+    <a class="git" href="https://github.com/TomTomYoung"><svg class="icon github" aria-hidden="true"><use href="assets/icons.svg#github"></use></svg> GitHub <svg class="icon external" aria-hidden="true"><use href="assets/icons.svg#external"></use></svg></a>
+  </div>
+</header>
+<main id="main" class="read wrap narrow">
+<div class="crumb"><a href="library.html#tech">技術室</a>　/　Mahjong6　/　符・翻・点差</div>
+<h1>同じ3,900点で、なぜ順位が変わる？</h1>
+<div class="byline">TomTomYoung　<time datetime="2026-12-13">2026年12月13日</time></div>
+<p>『六巡麻雀』の練習で、南四局に自分が27,000点、首位が32,500点という場面があります。差は5,500点。手の中にはあと1枚で三つの組がそろう形ができています。同じ待ち方をしていても、どの牌が出るか、誰が出すかで、逆転できる条件が変わります。</p>
+<h2>あと一枚で揃う三つの色</h2>
+<p>九萬を切った直後の13枚を、組になりそうなところで区切ってみます。萬・筒・索は牌の種類です。数字が同じでも種類が違えば別の牌です。</p>
+<div class="hand" aria-label="三四五萬、三四五筒、二二筒、三四索、七八九索">
+  <span>三四五<small>萬</small></span><span>三四五<small>筒</small></span><span>二二<small>筒</small></span><span class="wait">三四<small>索</small></span><span>七八九<small>索</small></span>
+</div>
+<p>三四索の左に二索が来ると二三四、右に五索が来ると三四五です。後者なら萬子・筒子・索子の全種類で三四五の並びがそろいます。これが「三色同順」。人の捨て牌を鳴かずに作ったので2翻が加わります。</p>
+<h2>翻が二つ増えると、丸める前の点数は4倍</h2>
+<p>ここでは子が、他家の捨て牌で和了するロンだけを考えます。0本場でドラや一発はなく、ほかの人のリーチ棒もありません。どちらで上がっても、両側で待てる順子だけの手で、二筒の対子に符が付かないため、平和が成立します。符は基本の20符に門前ロンの10符を加えた30符です。</p>
+<div class="equation">基本点 ＝ 30 × 2<sup>翻数＋2</sup><br>子のロン ＝ 100 × ⌈4 × 基本点 ÷ 100⌉</div>
+<p>この式は今回の1〜4翻、30符の手に使えます。⌈　⌉ は整数への切り上げです。リーチをした二索なら、リーチと平和の2翻。30 × 16 ＝ 480 を4倍して1,920点、100点単位に切り上げて<strong>2,000点</strong>です。五索なら4翻。30 × 64 ＝ 1,920 を4倍して7,680点、切り上げると<strong>7,700点</strong>です。本作ではこの手を8,000点の満貫に引き上げません。</p>
+<h2>誰がその牌を切ったか</h2>
+<p>本編の局面練習で和了牌を切るのは22,000点の人です。ここでは、もし首位の人が同じ牌を切ったらどうなるかも比べられます。</p>
+<div class="lab" id="mahjong-lab" hidden>
+  <label>和了牌<select id="tile"><option value="5">五索</option><option value="2">二索</option></select></label>
+  <label><input type="checkbox" id="reach" checked> リーチをかける</label>
+  <label>捨てた人<select id="loser"><option value="0">22,000点の人</option><option value="1">首位の人</option></select></label>
+  <output id="score-out" aria-live="polite"></output>
+</div>
+<p>リーチをせず五索で上がると、平和と三色同順の3翻で3,900点です。22,000点の人から受け取ると自分は30,900点。首位は32,500点のままなので1,600点届きません。</p>
+<p>同じ3,900点でも、首位の人から受け取れば、その人の持ち点は28,600点です。自分は同じ30,900点で、今度は2,300点のリード。<strong>直接取り合った二人の差は、和了点の2倍だけ縮まります。</strong>この局で5,500点差を追い越すには、直撃なら2,750点を超えれば足ります。</p>
+<p>なお自分がリーチした場合は、いったん出した1,000点が自分の和了で戻ります。27,000点からの増減を見るときに、リーチ棒をもう一度足してしまわないようにします。</p>
+<div class="refs"><strong>この記事の資料</strong><br>Mahjong6 の版 <code>a066e2a</code> を参照しました。<br>doc/SPECIFICATION.md、src/engine.js、vendor/majiang/hule.js</div>
+<nav class="actions" aria-label="次に読む">
+  <a class="go" href="selection.html">輪の中をクリックしても選べない理由 <svg class="icon right" aria-hidden="true"><use href="assets/icons.svg#right"></use></svg></a>
+  <p class="pair"><a href="library.html#tech">技術室の目次</a><a href="./#repo-Mahjong6">作品紹介</a><a href="bbs.html">掲示板に感想を書く</a></p>
+</nav>
+</main>
+<div class="stamp-line">
+  <div class="stamps">
+    <a href="./"><img src="assets/altchan.svg" alt="Altchan Pages" width="88" height="31"></a>
+    <a href="bbs.html"><img src="assets/bbs.svg" alt="おしゃべり掲示板" width="88" height="31"></a>
+  </div>
+  <span>サイト更新日　<time datetime="2026-12-13">2026年12月13日</time></span>
+</div>
+<footer class="foot">
+  <div class="wrap">
+    <div class="pair">
+      <a href="./">ホーム</a>
+      <a href="about.html">運営者情報</a>
+      <a href="about.html#contact">お問い合わせ</a>
+      <a href="privacy.html">プライバシーポリシー</a>
+      <a href="https://tomtomyoung.github.io/">ゲームガイド <svg class="icon external" aria-hidden="true"><use href="assets/icons.svg#external"></use></svg></a>
+    </div>
+    <small>© TomTomYoung</small>
+  </div>
+</footer>
+</body>
+</html>

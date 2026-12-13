@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 88 31" width="88" height="31" shape-rendering="crispEdges">
+  <path fill="#29304e" d="M0 0h88v31H0z"/><path fill="#ffdc77" d="M1 1h86v29H1z"/><path fill="#fff7d5" d="M1 1h86v2H3v25H1z"/>
+  <path fill="#bd702c" d="M1 28h84V3h2v27H1z"/><path fill="#253f61" d="M7 8h24v16H7z"/><path fill="#fff" d="M9 10h20v12H9z"/>
+  <path fill="none" stroke="#253f61" stroke-width="2" d="m8 10 11 7 11-7"/><path fill="#c92053" d="M67 12h4v3h3v-3h4v7h-2v2h-2v2h-3v-2h-2v-2h-2z"/>
+  <text x="35" y="21" font-family="monospace" font-size="15" fill="#263254" font-weight="bold">BBS</text>
+</svg>
