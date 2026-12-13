@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>4回に1発のつもりが、なぜ倍の弾が出る？｜Altchan Pages</title>
+  <meta name="description" content="星環航路の連射間隔を一刻みずつ比較し、弾の移動、命中、得点とアイテム取得までをゲームのコードで試します。">
+  <meta name="author" content="TomTomYoung">
+  <link rel="canonical" href="https://tomtomyoung.github.io/altchan-pages/stg.html">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="4回に1発のつもりが、なぜ倍の弾が出る？｜Altchan Pages">
+  <meta property="og:description" content="星環航路の連射間隔を一刻みずつ比較し、弾の移動、命中、得点とアイテム取得までをゲームのコードで試します。">
+  <meta property="og:url" content="https://tomtomyoung.github.io/altchan-pages/stg.html">
+  <meta property="og:image" content="https://tomtomyoung.github.io/altchan-pages/assets/coast.png">
+  <link rel="icon" type="image/png" href="assets/cat.png">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/stg.css">
+  <script defer src="apps/shoot/utils.js"></script>
+  <script defer src="apps/shoot/data/core.js"></script>
+  <script defer src="apps/shoot/data/library/bullets.js"></script>
+  <script defer src="apps/shoot/data/library/enemies.js"></script>
+  <script defer src="apps/shoot/engine.js"></script>
+  <script defer src="apps/shoot/art.js"></script>
+  <script defer src="assets/stg.js"></script>
+  <link rel="stylesheet" href="assets/retro.css">
+</head>
+<body>
+<a href="#main" class="skip">本文へ移動</a>
+<header class="mast">
+  <div class="wrap bar">
+    <a class="brand" href="./"><img src="assets/cat.png" width="40" height="40" alt="">Altchan Pages</a>
+    <nav class="nav" aria-label="メインメニュー">
+      <a href="./#works">作品一覧</a>
+      <a href="./#notes">制作ノート</a>
+      <a href="addition.html">数式で描く</a>
+      <a href="library.html#tech">技術室</a>
+      <a href="library.html#world">設定資料室</a>
+      <a href="bbs.html">掲示板</a>
+    </nav>
+    <a class="git" href="https://github.com/TomTomYoung"><svg class="icon github" aria-hidden="true"><use href="assets/icons.svg#github"></use></svg> GitHub <svg class="icon external" aria-hidden="true"><use href="assets/icons.svg#external"></use></svg></a>
+  </div>
+</header>
+<main id="main" class="read wrap narrow">
+<article>
+<a class="crumb" href="./#notes">制作ノート</a>　/　星環航路
+<h1>4回に1発のつもりが、なぜ倍の弾が出る？</h1>
+<div class="byline">TomTomYoung　·　2026年12月13日</div>
+<p>自機を右へ動かしながら撃ち続けてみます。5回目の更新が終わったところで画面を止めると、同じ発射条件を使った二つの画面で、弾が1発ずれています。どの時点から差がつくでしょうか。</p>
+<section class="lab shot-lab" aria-label="射撃を一刻みずつ比較">
+  <div class="traces">
+    <div><strong>旧版の再現</strong><canvas id="previous" width="260" height="440" aria-hidden="true"></canvas><span id="old-count"></span></div>
+    <div><strong>公開版の実行結果</strong><canvas id="current" width="260" height="440" aria-hidden="true"></canvas><span id="new-count"></span></div>
+  </div>
+  <label for="tick">更新の回数　<b id="tick-number"></b> / 12</label>
+  <input id="tick" type="range" min="1" max="12" step="1" value="5">
+  <div class="stepper">
+    <button id="prev" type="button">1回戻す</button>
+    <button id="next" type="button">1回進める</button>
+    <button id="first" type="button">最初へ</button>
+  </div>
+  <output id="report" for="tick"></output>
+  <small>自機は三角、弾は縦線。発射時の横位置が見やすいように、横方向を拡大しています。下の12マスのうち、色のついたマスが発射した回です。</small>
+</section>
+<h2>3回目にもう一度撃てた理由</h2>
+<p>「自機の年齢を4で割った余りが0なら撃つ」。年齢は出現してから何回更新したかを数える変数 <code>age</code> です。最初は0なので、初回はどちらも撃てます。</p>
+<p>旧版は操作を反映した直後に自機の年齢を1増やし、続けて画面内の全員の年齢を1増やしていました。自機もその全員に入っています。発射の判定をするたびに読む数は 0、2、4、6、8。3回目にはもう4です。</p>
+<p>公開版は全員を更新する箇所だけで数えます。初回からの値は 0、1、2、3、4。ここでようやく2発目です。1秒に60回更新すれば、強化前の通常弾は毎秒15発になります。</p>
+<h2>右へ移動したのに、どこから撃った？</h2>
+<p>「最初へ」を押して、いちばん下の自機と弾の横位置を見比べてください。出発点は (300, 700)。右へ5動いたので、自機の横位置は305です。旧版が弾を出すときに読んだのは、前の更新で計算した座標でした。弾の横位置は300で、自機より5だけ左に残ります。</p>
+<p>公開版では移動を反映してから、機首に近い (305, 686) に弾を置きます。画面の上へ行くほど縦座標は小さくなります。新しい弾もその回に15進むので、画面に初めて描かれるときには (305, 671) です。</p>
+<h2 id="hits">当たったら、どちらが消える？</h2>
+<p>次は、耐久値4の敵を自機の正面に1機置きます。強化前の通常弾が一度に与えるダメージは2です。撃破した瞬間と、落としたアイテムを取った瞬間の得点を分けて見てみましょう。</p>
+<section class="lab shot-lab" aria-label="命中と得点の実験">
+  <div id="encounter">
+    <canvas width="236" height="306" id="lane" aria-hidden="true"></canvas>
+    <div>
+      <strong id="phase"></strong>
+      <output id="reading"></output>
+    </div>
+  </div>
+  <div class="stepper"><button id="contact" type="button">1発目を当てる</button><button id="reset-hit" type="button">やり直す</button></div>
+  <p id="reason" role="status"></p>
+</section>
+<p>旧版では、弾が触れた相手にも「接触したら消える」という処理が走り、耐久値が残っている敵まで消えることがありました。これでは撃破時の加点にもたどり着けません。公開版は弾を消費し、残りの耐久値を調べ、0以下になったときに撃破を記録します。</p>
+<p>さらに、Pに触れたら強化と加点を済ませ、Pをその場で回収します。強化の前後で残機はどちらも3です。同じ接触でも、拾ったものに被弾の処理が走るとこの数が変わってしまいます。</p>
+<h2>実際に試す</h2>
+<p><a href="apps/shoot/?route=fantasy">星環航路の初級「雲海の竜」</a>を自動射撃で始め、最初は動かずに待ってください。正面の敵が落としたPが自機まで流れ、強化の表示が1になります。敵の耐久値と得点は機種ごとに違います。</p>
+<p><a href="apps/shoot/?route=lab">衝突実験室</a>では、出発前に自動射撃を切ってみてください。最初の試験弾は敵を貫通します。重なっている間に何度もダメージを与えないよう、すでに命中した相手を弾ごとに記録しています。</p>
+<details>
+  <summary>実験に使ったコードと条件</summary>
+  <p>左の図は<a href="dict-shoot-04.html#stg-tick">旧版の連射テスト</a>にある年齢と座標の規則を再現します。右の図と命中実験は公開版と同じ <a href="https://github.com/TomTomYoung/shoot/blob/41c7f186398629dbaa80fe162ff2a428f253556d/engine.js">engine.js</a> を読み込み、敵や壁を自動で追加しない場面で実行しています。命中実験では自機の前に fighter を置き、発射ボタンを必要な回だけ押しています。</p>
+  <p><a href="dict-shoot-03.html#stg-pierce">貫通弾と命中履歴</a>　／　<a href="dictionary.html#shoot">シューティングの辞典 全20項目</a>　／　<a href="https://github.com/TomTomYoung/shoot/blob/41c7f186398629dbaa80fe162ff2a428f253556d/test/engine.test.cjs">回帰テスト</a></p>
+</details>
+</article>
+</main>
+<div class="stamp-line">
+  <div class="stamps">
+    <a href="./"><img src="assets/altchan.svg" alt="Altchan Pages" width="88" height="31"></a>
+    <a href="bbs.html"><img src="assets/bbs.svg" alt="おしゃべり掲示板" width="88" height="31"></a>
+  </div>
+  <span>サイト更新日　<time datetime="2026-12-13">2026年12月13日</time></span>
+</div>
+<footer class="foot">
+  <div class="wrap">
+    <div class="pair">
+      <a href="./">ホーム</a>
+      <a href="about.html">運営者情報</a>
+      <a href="about.html#contact">お問い合わせ</a>
+      <a href="privacy.html">プライバシーポリシー</a>
+      <a href="https://tomtomyoung.github.io/">ゲームガイド <svg class="icon external" aria-hidden="true"><use href="assets/icons.svg#external"></use></svg></a>
+    </div>
+    <small>© TomTomYoung</small>
+  </div>
+</footer>
+</body>
+</html>
