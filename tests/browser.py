@@ -97,6 +97,27 @@ def catalog(page):
     page.wait_for_selector('#repo-SimpleDotEditor')
 
 
+def tools(page):
+    for keyword, app in [('うるう年', 'calendar'), ('絵コンテ', 'multimodal')]:
+        page.goto(origin)
+        page.check('#filters [type=checkbox]')
+        page.fill('[type=search]', keyword)
+        card = page.locator('#repo-' + app)
+        assert card.is_visible() and card.locator('a.source').count() == 1
+        card.locator('.pair a.go:not(.source)').click()
+        page.wait_for_url(origin + 'apps/' + app + '/')
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+        if app == 'calendar':
+            page.fill('#yearInput', '2024')
+            page.click('#export')
+            assert '366日' in page.inner_text('#exportTitle')
+        else:
+            page.click('[data-camera=reverse]')
+            assert 'Hero on the right' in page.input_value('#promptRaw')
+        page.go_back()
+        assert page.input_value('[type=search]') == keyword
+
+
 with sync_playwright() as pw:
     browser = pw.chromium.launch(executable_path=os.getenv('CHROMIUM'))
     errors = []
@@ -108,6 +129,7 @@ with sync_playwright() as pw:
         page.route('**/*', lambda r: r.continue_() if r.request.url.startswith(origin) else r.abort())
         drawing(page)
         catalog(page)
+        tools(page)
         for name in ['index', 'addition', 'pixels', 'sudoku', 'privacy']:
             page.goto(origin + name + '.html')
             assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), (name, width)
