@@ -1,0 +1,19 @@
+.shot-lab { border-radius: 0 12px 12px 0; font-size: .96rem }
+.traces { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 0 auto 15px; max-width: 440px; text-align: center }
+.traces span { font-size: .94em; font-variant-numeric: tabular-nums }
+.shot-lab canvas { display: block; border-radius: 10px; width: 100%; height: auto; margin: 5px auto }
+.stepper { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px }
+.stepper button { color: #fff; background: #145339; border: 1px solid #145339; font-size: .93rem; min-height: 44px; border-radius: 6px; padding: 5px 12px }
+.stepper button:last-child { color: #145339; background: #fff }
+.stepper button:disabled { opacity: .55; cursor: default }
+.shot-lab small { display: block; margin-top: 10px }
+.shot-lab output { white-space: pre-line; font-variant-numeric: tabular-nums }
+#encounter { display: grid; grid-template-columns: minmax(80px, 175px) 1fr; align-items: center; gap: 18px }
+#encounter output { padding: 8px 12px; margin-top: 5px; font-weight: normal }
+.shot-lab #reason { margin-bottom: 0; line-height: 1.7 }
+@media(max-width: 520px) {
+    .traces { font-size: .82rem; gap: 7px }
+    .stepper { gap: 5px }
+    .stepper button { padding-inline: 7px; font-size: .85rem }
+    #encounter { grid-template-columns: 36% 1fr; gap: 10px; font-size: .86rem }
+}

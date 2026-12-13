@@ -11,6 +11,12 @@ from subprocess import check_output
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCES = {
+    "shoot": ("41c7f186398629dbaa80fe162ff2a428f253556d", (
+        "index.html", "style.css", "utils.js", "engine.js", "art.js", "arcade.js",
+        "data/core.js", "data/library/enemies.js", "data/library/bosses.js",
+        "data/library/bullets.js", "data/library/terrains.js", "data/library/scripts.js",
+        "data/collision_lab_pack.js", "data/bullet_hell.js", "data/fantasy.js", "data/scifi.js",
+    )),
     "GeoMaster": ("b30b957e8f65441eef97ad60f548abe505a520de", (
         "index.html", "src/app.js", "src/interaction.js", "src/geometry.js", "src/renderer.js",
     )),

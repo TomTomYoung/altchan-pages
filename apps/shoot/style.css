@@ -1,0 +1,126 @@
+:root {
+    color-scheme: dark;
+    --accent: #80ffe2;
+    --border: #32456b;
+    --muted: #b5c7e6;
+    font-family: system-ui, "Yu Gothic", sans-serif;
+    background: #070e20;
+    color: #f1f7ff;
+}
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+body {
+    margin: 0;
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: grid;
+    place-items: center;
+    background: radial-gradient(ellipse at 30% 22%, #122f51, transparent 64%);
+    padding: max(6px, env(safe-area-inset-top)) 8px max(6px, env(safe-area-inset-bottom));
+}
+button {
+    color: inherit;
+    background: #121f38;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    min-height: 44px;
+    font: inherit;
+    font-weight: 650;
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+    -webkit-user-select: none;
+}
+button:focus-visible, button:hover { outline: 2px solid var(--accent); outline-offset: 2px }
+button[aria-pressed="true"], button:active { color: var(--accent); border-color: var(--accent); background: #15313e }
+button:disabled { opacity: .55; cursor: default }
+.primary { background: var(--accent); color: #081524; min-height: 52px; font-size: 1.08rem; border: 0; letter-spacing: .06em }
+.primary:active { background: white; color: #081524 }
+main { display: flex; gap: clamp(20px, 4vw, 64px); align-items: center; max-width: 100%; min-width: 0 }
+.console { width: min(49vw, 600px, calc(75dvh - 95px)); flex: none }
+.title .console { width: min(48vw, 560px, 69dvh) }
+.screen {
+    width: 100%;
+    aspect-ratio: 3/4;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 0 0 1px #47628a, 0 20px 65px #0005;
+    border-radius: 6px;
+    isolation: isolate;
+    user-select: none;
+    -webkit-user-select: none;
+}
+.title .screen { border-radius: 18px }
+canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: crosshair }
+.title canvas { touch-action: pan-y; cursor: auto }
+#poster { position: absolute; inset: 0; padding: 9% 8%; text-shadow: 0 3px 25px #071026; pointer-events: none }
+small, #poster > span, .coords { font: bold .78rem ui-monospace, monospace; letter-spacing: .12em; color: var(--accent) }
+h1 { margin: 3% 0 1%; font-size: min(7.4vw, 5.2rem, 10.5dvh); font-weight: 900; letter-spacing: .06em; font-style: italic }
+#poster > span { color: white; letter-spacing: .32em }
+.coords { position: absolute; bottom: 6%; display: flex; align-items: center; gap: 10px; background: #061026ae; padding: 9px 13px; border-radius: 20px }
+i { display: inline-block; background: var(--accent); width: 7px; height: 7px; border-radius: 50%; box-shadow: 0 0 9px var(--accent) }
+aside { width: min(375px, 40vw); display: grid; gap: 18px }
+header, .record { display: flex; align-items: center; justify-content: space-between; gap: 6px }
+h2, p { margin: 0 }
+h2 { font-size: 1.4rem; letter-spacing: .04em }
+#auto, #sound { font-size: .84rem; font-weight: 500; padding: 6px 12px; min-height: 36px }
+#routes { display: grid; grid-template-columns: 1fr 1fr; gap: 10px }
+#routes button { position: relative; text-align: left; padding: 13px 15px; font-size: 1.05rem }
+#routes small { display: block; margin-bottom: 6px; color: var(--tint); font-size: .72rem }
+#routes button[aria-pressed="true"]::after { content: "✓"; position: absolute; top: 10px; right: 14px; color: var(--accent) }
+.brief { display: grid; gap: 10px; font-size: .9rem; line-height: 1.65 }
+.brief p { min-height: 3.3em }
+.record { color: var(--muted); font-size: .84rem }
+.record b, .hud b, .hud strong { font: bold 1.1rem ui-monospace, monospace; letter-spacing: .04em; color: white }
+.guide { border-top: 1px solid var(--border); padding-top: 12px; color: var(--muted); font-size: .82rem; line-height: 1.75 }
+.guide p + p { margin-top: 7px }
+kbd { border-radius: 4px; padding: 2px 5px; background: #1e3151; color: white }
+em { color: var(--accent); font-weight: bold; font-style: normal }
+.hud, .controls { display: flex; align-items: center; justify-content: space-between; gap: 6px }
+.hud { height: 54px; white-space: nowrap }
+.hud small { display: block; font: bold .66rem system-ui; color: var(--muted); margin-bottom: 1px }
+.hud strong { color: var(--accent) }
+.hud button { min-width: 44px; font-size: 1.2rem }
+.controls { padding-top: 9px }
+.controls button { flex: 1; min-height: 48px; touch-action: none; font-size: .95rem }
+#bomb { color: #ffdc92; border-color: #82603a }
+#message, #combo { position: absolute; top: 5%; pointer-events: none; padding: 4px 9px; font-size: .82rem; background: #050d20d6; border-radius: 6px }
+#message { left: 3% }
+#combo { right: 3%; color: #ffdc92 }
+#message:empty, #combo:empty { display: none }
+#dialog { position: absolute; inset: 0; background: #040b1ad9; display: grid; align-content: center; justify-content: center; gap: 14px; text-align: center }
+#dialog p { white-space: pre-line; line-height: 1.7; font-size: .9rem; min-width: min(240px,55vw) }
+#dialog h2 { font-size: clamp(1.15rem, 5vw, 1.75rem) }
+@media (max-width: 760px), (max-height: 535px) {
+    main { width: 100%; justify-content: center }
+    .title { flex-direction: column; gap: 16px; padding-block: 8px; width: min(100%, 480px) }
+    .title .console, aside { width: 100% }
+    .title .screen { aspect-ratio: 2.15/1 }
+    .title canvas { position: absolute; height: auto; top: -55%; left: 33%; width: 76% }
+    #poster { padding: 6%; background: linear-gradient(100deg, #08152b 33%, transparent 66%) }
+    h1 { font-size: clamp(1.9rem, 9vw, 2.8rem) }
+    #poster > span, #poster small { font-size: .62rem }
+    .coords { display: none }
+    aside { gap: 11px }
+    #routes { gap: 7px }
+    #routes button { font-size: .95rem; padding: 9px 10px }
+    #routes small { margin-bottom: 3px }
+    .brief { font-size: .84rem; gap: 4px }
+    .brief p { min-height: auto }
+    .guide { font-size: .76rem }
+    .guide p:last-child { margin-top: 4px }
+    .guide p:not(:last-child) { display: none }
+    main:not(.title) aside { display: none }
+    .console { width: min(100%, calc((100dvh - 126px - env(safe-area-inset-top) - env(safe-area-inset-bottom)) * .75)) }
+    .hud b, .hud strong { font-size: .95rem }
+}
+@media (max-height: 535px) and (orientation: landscape) {
+    main:not(.title) .console { display: grid; grid-template-columns: minmax(60px,1fr) calc(75dvh - 16px) minmax(80px,1fr); width: 100%; gap: 9px }
+    .hud, .controls { flex-direction: column; justify-content: space-evenly; height: auto; padding: 0 }
+    .controls button { flex: none; width: 100%; max-width: 120px; font-size: .8rem }
+    #dialog { gap: 4px }
+    #dialog p { min-width: 0; font-size: .76rem }
+    #dialog button { min-height: 38px; font-size: .82rem }
+    #message, #combo { font-size: .63rem }
+}

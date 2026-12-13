@@ -127,6 +127,41 @@ def tools(page):
         assert page.input_value('[type=search]') == keyword
 
 
+def shooting(page):
+    page.goto(origin)
+    page.check('#filters [type=checkbox]')
+    page.fill('[type=search]', 'しゅーてぃんぐ 星環')
+    card = page.locator('#repo-shoot')
+    assert card.is_visible() and card.locator('a.source').count() == 1
+    card.locator('h3 a').click()
+    page.wait_for_url(origin + 'apps/shoot/')
+    page.tap('#start')
+    page.wait_for_function('GAME_STATS.score > 0')
+    page.tap('#pause')
+    assert page.inner_text('#result') == '一時停止'
+    page.go_back()
+    page.click('#repo-shoot a[href="stg.html"]')
+    assert page.inner_text('#old-count').startswith('3発')
+    assert page.inner_text('#new-count').startswith('2発')
+    assert '305、325' in page.inner_text('#report')
+    page.click('#first')
+    assert '公開版　305' in page.inner_text('#report')
+    page.click('#next')
+    page.click('#next')
+    assert page.inner_text('#old-count').startswith('2発')
+    assert page.inner_text('#new-count').startswith('1発')
+    page.click('#prev')
+    assert page.inner_text('#old-count').startswith('1発')
+    for hp, score, power in [(2,0,0), (0,150,0), (0,1150,1)]:
+        page.click('#contact')
+        assert page.text_content('#reading') == f'耐久値　{hp}\n得点　{score}\n強化　{power}\n残機　3'
+    page.click('#reset-hit')
+    assert '耐久値　4' in page.text_content('#reading')
+    page.click('a[href="apps/shoot/?route=lab"]')
+    assert '衝突実験室' in page.inner_text('#routes [aria-pressed=true]')
+    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+
+
 def geometry(page):
     page.goto(origin+'geometry.html')
     assert page.locator('#motif circle').count()==24
@@ -195,9 +230,10 @@ with sync_playwright() as pw:
         drawing(page)
         catalog(page)
         tools(page)
+        shooting(page)
         geometry(page)
         workshops(page)
-        for name in ['index', 'addition', 'pixels', 'sudoku', 'privacy', 'geometry', 'word-sets', 'layers']:
+        for name in ['index', 'addition', 'pixels', 'sudoku', 'privacy', 'geometry', 'word-sets', 'layers', 'stg']:
             page.goto(origin + name + '.html')
             assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), (name, width)
         print('Drawing, catalog, layout OK', width)
