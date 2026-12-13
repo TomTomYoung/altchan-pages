@@ -1,0 +1,12 @@
+.compass{margin:1.4em auto;max-width:620px;border:1px solid #9ebbb1;background:#f3f8f4;color:#1a3838;border-radius:7px;overflow:hidden}
+.compass svg{display:block;background:#f7fbfe;width:100%}
+.compass text{font:600 21px system-ui,sans-serif;fill:#133849}
+.compass .range{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;padding:12px;font-size:15px}
+.compass label{display:flex;align-items:center;gap:8px;flex:1;white-space:nowrap}
+.compass input{min-width:100px;width:100%;flex:1;accent-color:#116451;min-height:36px}
+.compass output{min-width:34px;font-variant-numeric:tabular-nums}
+.compass button{font:inherit;cursor:pointer;padding:6px 10px;color:#165941;border:1px solid #89b5a7;border-radius:5px;background:white}
+.compass figcaption{margin:0;padding:0 12px 12px;font-size:15px;line-height:1.7;color:#163d3c}
+.compass.pattern{max-width:490px}
+.compass.pattern svg{background:#10203b}
+.compass button:focus-visible,.compass input:focus-visible{outline:3px solid #ec9745}
