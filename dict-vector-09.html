@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>外接矩形と多角形の判定｜vector のアルゴリズム辞典｜Altchan Pages</title>
+  <meta name="description" content="vector「外接矩形と多角形の判定」の8項目。横と縦それぞれの最小値と最大値を一度の走査で求める。単純性を確認してから、全頂点で同じ向きに曲がるかを検査する。">
+  <meta name="author" content="TomTomYoung">
+  <link rel="canonical" href="https://tomtomyoung.github.io/altchan-pages/dict-vector-09.html">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="外接矩形と多角形の判定｜vector のアルゴリズム辞典｜Altchan Pages">
+  <meta property="og:description" content="vector「外接矩形と多角形の判定」の8項目。横と縦それぞれの最小値と最大値を一度の走査で求める。単純性を確認してから、全頂点で同じ向きに曲がるかを検査する。">
+  <meta property="og:url" content="https://tomtomyoung.github.io/altchan-pages/dict-vector-09.html">
+  <meta property="og:image" content="https://tomtomyoung.github.io/altchan-pages/assets/coast.png">
+  <link rel="icon" type="image/png" href="assets/cat.png">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/retro.css">
+  <link rel="stylesheet" href="assets/dictionary.css">
+  <script defer src="assets/dictionary.js"></script>
+</head>
+<body>
+<a href="#main" class="skip">本文へ移動</a>
+<header class="mast">
+  <div class="wrap bar">
+    <a class="brand" href="./"><img src="assets/cat.png" width="40" height="40" alt="">Altchan Pages</a>
+    <nav class="nav" aria-label="メインメニュー">
+      <a href="./#works">作品一覧</a>
+      <a href="./#notes">制作ノート</a>
+      <a href="addition.html">数式で描く</a>
+      <a href="library.html#tech">技術室</a>
+      <a href="library.html#world">設定資料室</a>
+      <a href="bbs.html">掲示板</a>
+    </nav>
+    <a class="git" href="https://github.com/TomTomYoung"><svg class="icon github" aria-hidden="true"><use href="assets/icons.svg#github"></use></svg> GitHub <svg class="icon external" aria-hidden="true"><use href="assets/icons.svg#external"></use></svg></a>
+  </div>
+</header>
+<main id="main" class="read wrap narrow chapter theme-vector">
+<div class="crumb"><a href="library.html">資料室</a>　/　<a href="dictionary.html">アルゴリズム辞典</a>　/　<a href="dictionary.html#vector">vector</a></div>
+<div class="chapter-no">vector　 第 09 章　全8項目</div>
+<h1>外接矩形と多角形の判定</h1>
+<div class="byline">TomTomYoung　<time datetime="2026-12-13">2026年12月13日</time></div>
+<p class="guide">vector の作図モデル、選択処理、編集資料に沿って解説します。各項末に実装をたどるためのファイル名や関数名を添えました。</p>
+<nav class="toc" id="toc" aria-label="この章の目次"><strong>この章の目次</strong><ol>
+<li><a href="#vg-point-bounds">点群を囲む軸平行の最小矩形</a></li>
+<li><a href="#vg-box-intersection">二つの矩形の共通範囲</a></li>
+<li><a href="#vg-box-union">二つの矩形を覆う最小の箱</a></li>
+<li><a href="#vg-polygon-centroid">面積で重みを付けた多角形の重心</a></li>
+<li><a href="#vg-classify-point-in-polygon">巻き数と偶奇規則による内外判定</a></li>
+<li><a href="#vg-polygon-crossings">多角形の自己交差を列挙する</a></li>
+<li><a href="#vg-is-simple-polygon">単純多角形であるための検査</a></li>
+<li><a href="#vg-is-convex-polygon">局所的な曲がり方で凸性を判定する</a></li>
+</ol></nav>
+<section id="vg-point-bounds" class="entry">
+<div class="entry-no">09.01</div>
+<h2>点群を囲む軸平行の最小矩形</h2>
+<p class="lead">横と縦それぞれの最小値と最大値を一度の走査で求める。</p>
+<p>点を一個読むたびに四つの極値を更新し、x と y の最小値を原点、最大値との差を辺長とする。点を並べ替える必要はない。</p><p>点 (−2,4)、(1,1)、(3,5) なら原点は (−2,1)、幅 5、高さ 4。この角に実際の点があるとは限らない。空の列なら null、一点だけなら幅も高さも 0 になる。</p>
+<p class="sources">src/model/polygons.js · pointBounds</p>
+<div class="pair back"><a href="#vg-point-bounds" aria-label="点群を囲む軸平行の最小矩形の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#vector">索引へ</a></div>
+</section>
+<section id="vg-box-intersection" class="entry">
+<div class="entry-no">09.02</div>
+<h2>二つの矩形の共通範囲</h2>
+<p class="lead">重なる横区間と縦区間の直積から共通の矩形を作る。</p>
+<p>各軸で下限の大きい方から上限の小さい方までを残す。幅か高さが負になれば離れている。</p><div class="formula">幅=min(x₁+w₁,x₂+w₂)−max(x₁,x₂)</div><p>横が [0,3] と [3,5] で高さを共有していれば、幅 0 の接触部分も返る。面積を持つ重なりだけを使う場合は、戻り値の幅と高さが両方とも正か確かめる。</p>
+<p class="sources">src/model/polygons.js · boxIntersection</p>
+<div class="pair back"><a href="#vg-box-intersection" aria-label="二つの矩形の共通範囲の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#vector">索引へ</a></div>
+</section>
+<section id="vg-box-union" class="entry">
+<div class="entry-no">09.03</div>
+<h2>二つの矩形を覆う最小の箱</h2>
+<p class="lead">別々の図形の表示範囲を、一つの軸平行矩形にまとめる。</p>
+<p>下限は小さい方、上限は大きい方を取る。横区間 [0,2] と [5,6]、縦区間がともに [0,1] なら、出力は幅 6、高さ 1 の箱になる。</p><p>この例では入力の面積の和は 3、結果の面積は 6。空白部分も含むため、表示の拡大率を決める用途に向く。実際に図形が占める面積を求めるには多角形の和集合を使う。</p>
+<p class="sources">src/model/polygons.js · boxUnion</p>
+<div class="pair back"><a href="#vg-box-union" aria-label="二つの矩形を覆う最小の箱の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#vector">索引へ</a></div>
+</section>
+<section id="vg-polygon-centroid" class="entry">
+<div class="entry-no">09.04</div>
+<h2>面積で重みを付けた多角形の重心</h2>
+<p class="lead">厚さと密度が一様な板を一点で支えられる場所を求める。</p>
+<p>基準頂点 O から連続する二点への差を u,v とし、各三角形の面積の二倍 w=u×v を重みにする。負の寄与も残すので凹部の外側が打ち消される。</p><div class="formula">G=O+Σw(u+v)/(3Σw)</div><p>一辺 2 の正方形の右辺に中間点 (2,1) を足しても重心は (1,1)。頂点だけを平均すると (1.2,1) となり、点を増やした側へ偏る。符号付き面積が 0 なら重心は返らない。</p>
+<p class="sources">src/model/polygons.js · polygonCentroid</p>
+<div class="pair back"><a href="#vg-polygon-centroid" aria-label="面積で重みを付けた多角形の重心の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#vector">索引へ</a></div>
+</section>
+<section id="vg-classify-point-in-polygon" class="entry">
+<div class="entry-no">09.05</div>
+<h2>巻き数と偶奇規則による内外判定</h2>
+<p class="lead">点の右側を通る辺を数え、塗りの規則に応じて内部と外部を分ける。</p>
+<p>外積が 0 で点が辺の両端の範囲に入るときは境界扱い。ほかは水平な半直線を横切る辺について、通過方向に応じて巻き数を 1 増減する。高さの範囲は一端だけを含め、共有頂点を二重に数えない。</p><p>同じ正方形を同方向で二周すると内部の巻き数の絶対値は 2。標準の evenOdd は偶数を外、nonzero はゼロ以外を中と判定する。水平辺は境界判定には使うが巻き数に加えない。</p>
+<p class="sources">src/model/polygons.js · classifyPointInPolygon</p>
+<div class="pair back"><a href="#vg-classify-point-in-polygon" aria-label="巻き数と偶奇規則による内外判定の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#vector">索引へ</a></div>
+</section>
+<section id="vg-polygon-crossings" class="entry">
+<div class="entry-no">09.06</div>
+<h2>多角形の自己交差を列挙する</h2>
+<p class="lead">問題が起きた二本の辺の番号と、交点または重なり区間を取り出す。</p>
+<p>連続重複点と末尾に繰り返された先頭点を除き、閉路の全辺について二本ずつ比較する。隣同士が一点を共有するのは正常なので除外し、同じ線を戻る重なりは報告する。</p><p>点列 (0,0)、(2,2)、(0,2)、(2,0) なら第 0 辺と第 2 辺が (1,1) で交差する。整理後の辺が n 本なら比較は n(n−1)/2 組となる。</p>
+<p class="sources">src/model/polygons.js · polygonCrossings</p>
+<div class="pair back"><a href="#vg-polygon-crossings" aria-label="多角形の自己交差を列挙するの固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#vector">索引へ</a></div>
+</section>
+<section id="vg-is-simple-polygon" class="entry">
+<div class="entry-no">09.07</div>
+<h2>単純多角形であるための検査</h2>
+<p class="lead">閉じた輪郭が一つの面を表せるか、頂点数と面積と自己交差で確かめる。</p>
+<p>隣り合う重複点と閉じるために付けた最後の点を整理する。三点以上が残り、符号付き面積が 0 でなく、問題のある辺の組が空なら通過する。</p><p>矢じりのような凹みは輪郭同士が触れなければ許される。一方、離れた二辺が同じ頂点で一点だけ触れる輪郭は面積があっても通らない。耳切り法の前提を確認する判定でもある。</p>
+<p class="sources">src/model/polygons.js · isSimplePolygon</p>
+<div class="pair back"><a href="#vg-is-simple-polygon" aria-label="単純多角形であるための検査の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#vector">索引へ</a></div>
+</section>
+<section id="vg-is-convex-polygon" class="entry">
+<div class="entry-no">09.08</div>
+<h2>局所的な曲がり方で凸性を判定する</h2>
+<p class="lead">単純性を確認してから、全頂点で同じ向きに曲がるかを検査する。</p>
+<p>符号付き面積の符号 σ で向きを揃えると、入力を逆順にしても判定が変わらない。連続する三点 A,B,C で次の式がすべて成り立てば凸とする。</p><div class="formula">σ((B−A)×(C−A)) ≥ 0</div><p>長方形の辺の途中に点を足しても、そこで外積は 0 なので合格する。点を内側へずらすと、その一か所だけ回転方向が変わり凹みを検出できる。</p>
+<p class="sources">src/model/polygons.js · isConvexPolygon</p>
+<div class="pair back"><a href="#vg-is-convex-polygon" aria-label="局所的な曲がり方で凸性を判定するの固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#vector">索引へ</a></div>
+</section>
+<p class="guide">参照した公開ソース　<a href="https://github.com/TomTomYoung/vector/tree/55596b817b8adc74db4e3c5237beb43a46fa0a49">vector　55596b8</a></p>
+<nav class="chapter-links" aria-label="章の移動"><a href="dict-vector-08.html">← 前の章　折れ線の距離と加工</a><a href="dict-vector-10.html">次の章 →　凸包と幾何判定の精度</a><a href="dictionary.html#vector">vector の全項目</a><a href="library.html">資料室へ</a></nav>
+</main>
+<div class="stamp-line">
+  <div class="stamps">
+    <a href="./"><img src="assets/altchan.svg" alt="Altchan Pages" width="88" height="31"></a>
+    <a href="bbs.html"><img src="assets/bbs.svg" alt="おしゃべり掲示板" width="88" height="31"></a>
+  </div>
+  <span>サイト更新日　<time datetime="2026-12-13">2026年12月13日</time></span>
+</div>
+<footer class="foot">
+  <div class="wrap">
+    <div class="pair">
+      <a href="./">ホーム</a>
+      <a href="about.html">運営者情報</a>
+      <a href="about.html#contact">お問い合わせ</a>
+      <a href="privacy.html">プライバシーポリシー</a>
+      <a href="https://tomtomyoung.github.io/">ゲームガイド <svg class="icon external" aria-hidden="true"><use href="assets/icons.svg#external"></use></svg></a>
+    </div>
+    <small>© TomTomYoung</small>
+  </div>
+</footer>
+</body>
+</html>

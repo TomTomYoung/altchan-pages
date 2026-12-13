@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>寸法拘束と数値計算｜vector のアルゴリズム辞典｜Altchan Pages</title>
+  <meta name="description" content="vector「寸法拘束と数値計算」の4項目。固定点を動かさず、残りの座標を少しずつ調整して複数の幾何条件を同時に満たす。同じ条件を重ねて数えないように、独立な拘束の本数を数値的に推定する。">
+  <meta name="author" content="TomTomYoung">
+  <link rel="canonical" href="https://tomtomyoung.github.io/altchan-pages/dict-vector-14.html">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="寸法拘束と数値計算｜vector のアルゴリズム辞典｜Altchan Pages">
+  <meta property="og:description" content="vector「寸法拘束と数値計算」の4項目。固定点を動かさず、残りの座標を少しずつ調整して複数の幾何条件を同時に満たす。同じ条件を重ねて数えないように、独立な拘束の本数を数値的に推定する。">
+  <meta property="og:url" content="https://tomtomyoung.github.io/altchan-pages/dict-vector-14.html">
+  <meta property="og:image" content="https://tomtomyoung.github.io/altchan-pages/assets/coast.png">
+  <link rel="icon" type="image/png" href="assets/cat.png">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/retro.css">
+  <link rel="stylesheet" href="assets/dictionary.css">
+  <script defer src="assets/dictionary.js"></script>
+</head>
+<body>
+<a href="#main" class="skip">本文へ移動</a>
+<header class="mast">
+  <div class="wrap bar">
+    <a class="brand" href="./"><img src="assets/cat.png" width="40" height="40" alt="">Altchan Pages</a>
+    <nav class="nav" aria-label="メインメニュー">
+      <a href="./#works">作品一覧</a>
+      <a href="./#notes">制作ノート</a>
+      <a href="addition.html">数式で描く</a>
+      <a href="library.html#tech">技術室</a>
+      <a href="library.html#world">設定資料室</a>
+      <a href="bbs.html">掲示板</a>
+    </nav>
+    <a class="git" href="https://github.com/TomTomYoung"><svg class="icon github" aria-hidden="true"><use href="assets/icons.svg#github"></use></svg> GitHub <svg class="icon external" aria-hidden="true"><use href="assets/icons.svg#external"></use></svg></a>
+  </div>
+</header>
+<main id="main" class="read wrap narrow chapter theme-vector">
+<div class="crumb"><a href="library.html">資料室</a>　/　<a href="dictionary.html">アルゴリズム辞典</a>　/　<a href="dictionary.html#vector">vector</a></div>
+<div class="chapter-no">vector　 第 14 章　全4項目</div>
+<h1>寸法拘束と数値計算</h1>
+<div class="byline">TomTomYoung　<time datetime="2026-12-13">2026年12月13日</time></div>
+<p class="guide">vector の作図モデル、選択処理、編集資料に沿って解説します。各項末に実装をたどるためのファイル名や関数名を添えました。</p>
+<nav class="toc" id="toc" aria-label="この章の目次"><strong>この章の目次</strong><ol>
+<li><a href="#vg-solve-constraints">寸法拘束を減衰付き最小二乗で解く</a></li>
+<li><a href="#vg-evaluate">距離・水平・垂直・一致・直交の残差</a></li>
+<li><a href="#vg-solve-linear">部分ピボット付きガウス消去</a></li>
+<li><a href="#vg-matrix-rank">ヤコビ行列の階数と残る自由度</a></li>
+</ol></nav>
+<section id="vg-solve-constraints" class="entry">
+<div class="entry-no">14.01</div>
+<h2>寸法拘束を減衰付き最小二乗で解く</h2>
+<p class="lead">固定点を動かさず、残りの座標を少しずつ調整して複数の幾何条件を同時に満たす。</p>
+<p>例えば原点を固定し、点 (3,1) に水平と距離 5 を課す。縦のずれと長さの不足を残差 r にまとめ、自由な座標に対する偏微分をヤコビ行列 J に並べる。座標と指定距離は代表的な長さで割ってから扱う。</p><div class="formula">(JᵀJ+λD)Δ=−Jᵀr　　Dᵢᵢ=max(10⁻⁶,(JᵀJ)ᵢᵢ)</div><p>この例では (5,0) 付近へ向かう。残差二乗和が改善すれば更新し λ を 1/3 に、改善しなければ 10 倍にして再試行する。試行は一反復につき最大 16 回で、標準の反復上限は 100 回。</p><p>標準では正規化した残差の最大絶対値が 10⁻⁸ 以下で収束。初期配置次第で止まる局所解法なので、停滞したという結果だけでは条件の矛盾は証明できない。</p>
+<p class="sources">src/model/constraints.js · solveConstraints</p>
+<div class="pair back"><a href="#vg-solve-constraints" aria-label="寸法拘束を減衰付き最小二乗で解くの固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#vector">索引へ</a></div>
+</section>
+<section id="vg-evaluate" class="entry">
+<div class="entry-no">14.02</div>
+<h2>距離・水平・垂直・一致・直交の残差</h2>
+<p class="lead">それぞれの拘束が満たされたときにゼロになる量を選び、同じ反復計算に渡す。</p>
+<p>二点の差が (x,y) なら水平は y、垂直は x、一致は両方。指定距離 d が正なら √(x²+y²)−d を使い、距離ゼロは一致と同じ二成分で扱う。</p><div class="formula">直交の残差=(u·v)/(｜u｜｜v｜)</div><p>方向 (2,0) と (1,1) なら直交の残差は 1/√2。長さを変えても値は変化しない。正規化後の腕の長さが 10⁻¹⁴ 以下なら角度を決められず、退化扱いで止める。固定点の列は微分行列に作らない。</p>
+<p class="sources">src/model/constraints.js · evaluate · solveConstraints</p>
+<div class="pair back"><a href="#vg-evaluate" aria-label="距離・水平・垂直・一致・直交の残差の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#vector">索引へ</a></div>
+</section>
+<section id="vg-solve-linear" class="entry">
+<div class="entry-no">14.03</div>
+<h2>部分ピボット付きガウス消去</h2>
+<p class="lead">拘束を改善する一歩を、連立一次方程式の消去と後退代入で計算する。</p>
+<p>各列で未処理の行から係数の絶対値が最大の行を選んで上へ移す。その行の倍数を下の行から引き、対角より下をゼロにしてから末尾の未知数から順に解く。</p><p>たとえば y=2、3x+y=8 では先頭の x の係数が 0。行交換すれば除算が可能になり x=2 が得られる。有限な解が得られない場合には拘束反復側で減衰を強めてやり直す。</p>
+<p class="sources">src/model/constraints.js · solveLinear · solveConstraints</p>
+<div class="pair back"><a href="#vg-solve-linear" aria-label="部分ピボット付きガウス消去の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#vector">索引へ</a></div>
+</section>
+<section id="vg-matrix-rank" class="entry">
+<div class="entry-no">14.04</div>
+<h2>ヤコビ行列の階数と残る自由度</h2>
+<p class="lead">同じ条件を重ねて数えないように、独立な拘束の本数を数値的に推定する。</p>
+<p>固定されていない頂点は一つにつき x,y の二変数を持つ。最終配置のヤコビ行列を行消去し、最大成分の絶対値と 1 の大きい方に 10⁻¹⁰ を掛けた値を超えるピボットを数える。</p><div class="formula">自由度=自由な座標の個数−rank(J)</div><p>固定点と自由な一点の距離だけなら二変数に一条件で自由度 1。同じ条件をもう一度与えても階数は増えない。これは現在の配置の近くを一次近似した値で、離れた別解の個数は表さない。</p>
+<p class="sources">src/model/constraints.js · matrixRank · solveConstraints</p>
+<div class="pair back"><a href="#vg-matrix-rank" aria-label="ヤコビ行列の階数と残る自由度の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#vector">索引へ</a></div>
+</section>
+<p class="guide">参照した公開ソース　<a href="https://github.com/TomTomYoung/vector/tree/55596b817b8adc74db4e3c5237beb43a46fa0a49">vector　55596b8</a></p>
+<nav class="chapter-links" aria-label="章の移動"><a href="dict-vector-13.html">← 前の章　点群の統計と当てはめ</a><a href="dict-vector-15.html">次の章 →　ベジェ曲線の作図と分割</a><a href="dictionary.html#vector">vector の全項目</a><a href="library.html">資料室へ</a></nav>
+</main>
+<div class="stamp-line">
+  <div class="stamps">
+    <a href="./"><img src="assets/altchan.svg" alt="Altchan Pages" width="88" height="31"></a>
+    <a href="bbs.html"><img src="assets/bbs.svg" alt="おしゃべり掲示板" width="88" height="31"></a>
+  </div>
+  <span>サイト更新日　<time datetime="2026-12-13">2026年12月13日</time></span>
+</div>
+<footer class="foot">
+  <div class="wrap">
+    <div class="pair">
+      <a href="./">ホーム</a>
+      <a href="about.html">運営者情報</a>
+      <a href="about.html#contact">お問い合わせ</a>
+      <a href="privacy.html">プライバシーポリシー</a>
+      <a href="https://tomtomyoung.github.io/">ゲームガイド <svg class="icon external" aria-hidden="true"><use href="assets/icons.svg#external"></use></svg></a>
+    </div>
+    <small>© TomTomYoung</small>
+  </div>
+</footer>
+</body>
+</html>

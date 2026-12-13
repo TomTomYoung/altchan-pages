@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>画像の履歴と再生｜PenLab のアルゴリズム辞典｜Altchan Pages</title>
+  <meta name="description" content="PenLab「画像の履歴と再生」の9項目。線は描き方を、復元の難しい操作は実行前の状態を覚えておきます。保存したい手数と許容できる画質に合わせて、チェックポイントの画像形式を選びます。">
+  <meta name="author" content="TomTomYoung">
+  <link rel="canonical" href="https://tomtomyoung.github.io/altchan-pages/dict-penlab-07.html">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="画像の履歴と再生｜PenLab のアルゴリズム辞典｜Altchan Pages">
+  <meta property="og:description" content="PenLab「画像の履歴と再生」の9項目。線は描き方を、復元の難しい操作は実行前の状態を覚えておきます。保存したい手数と許容できる画質に合わせて、チェックポイントの画像形式を選びます。">
+  <meta property="og:url" content="https://tomtomyoung.github.io/altchan-pages/dict-penlab-07.html">
+  <meta property="og:image" content="https://tomtomyoung.github.io/altchan-pages/assets/coast.png">
+  <link rel="icon" type="image/png" href="assets/cat.png">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/retro.css">
+  <link rel="stylesheet" href="assets/dictionary.css">
+  <script defer src="assets/dictionary.js"></script>
+</head>
+<body>
+<a href="#main" class="skip">本文へ移動</a>
+<header class="mast">
+  <div class="wrap bar">
+    <a class="brand" href="./"><img src="assets/cat.png" width="40" height="40" alt="">Altchan Pages</a>
+    <nav class="nav" aria-label="メインメニュー">
+      <a href="./#works">作品一覧</a>
+      <a href="./#notes">制作ノート</a>
+      <a href="addition.html">数式で描く</a>
+      <a href="library.html#tech">技術室</a>
+      <a href="library.html#world">設定資料室</a>
+      <a href="bbs.html">掲示板</a>
+    </nav>
+    <a class="git" href="https://github.com/TomTomYoung"><svg class="icon github" aria-hidden="true"><use href="assets/icons.svg#github"></use></svg> GitHub <svg class="icon external" aria-hidden="true"><use href="assets/icons.svg#external"></use></svg></a>
+  </div>
+</header>
+<main id="main" class="read wrap narrow chapter theme-penlab">
+<div class="crumb"><a href="library.html">資料室</a>　/　<a href="dictionary.html">アルゴリズム辞典</a>　/　<a href="dictionary.html#penlab">PenLab</a></div>
+<div class="chapter-no">PenLab　 第 07 章　全9項目</div>
+<h1>画像の履歴と再生</h1>
+<div class="byline">TomTomYoung　<time datetime="2026-12-13">2026年12月13日</time></div>
+<p class="guide">PenLab の描画実験と履歴の設計をもとにした解説です。簡易デモにとどまる方式も、成立条件や実用時の注意点まで扱います。数値例は説明用です。</p>
+<nav class="toc" id="toc" aria-label="この章の目次"><strong>この章の目次</strong><ol>
+<li><a href="#undo-06">命令と状態を併用するメメント方式</a></li>
+<li><a href="#undo-07">タイル単位のコピーオンライト</a><small>実験</small></li>
+<li><a href="#undo-08">変更矩形だけを切り取って保存する</a></li>
+<li><a href="#undo-09">変更前の画素列をランレングス圧縮する</a></li>
+<li><a href="#undo-10">背景と描画の履歴を別々に持つ</a></li>
+<li><a href="#undo-16">負荷に合わせて保存間隔を変える</a></li>
+<li><a href="#undo-17">粗いプレビューを先に描く遅延再生</a></li>
+<li><a href="#undo-18">乱数の種を持つ決定的な再生</a></li>
+<li><a href="#undo-19">圧縮した中間画像から復元する</a></li>
+</ol></nav>
+<section id="undo-06" class="entry">
+<div class="entry-no">UNDO-06</div>
+<h2>命令と状態を併用するメメント方式</h2>
+<p class="lead">線は描き方を、復元の難しい操作は実行前の状態を覚えておきます。</p>
+<p>不透明な塗りつぶしを例にします。ある画素が赤から白になったときも、青から白になったときも結果は同じです。白を見て元の色を求める逆関数はありません。直前の画素を保存すれば、色を推定せずに復元できます。</p><p>黒い線を50本描き、画面を塗りつぶしてから1本足したとします。最後の1本を取り消して塗りつぶした直後へ戻り、さらに一手戻るときに保存した50本の画像を使えます。</p><p>保存枠が一つなら塗りつぶしを2回した時点で最初の画像を失います。各命令に復元用の状態を対応させるか、保存枠から外れた分は古い命令の再生で補います。</p>
+<p class="sources">編集履歴の実験・方式 06</p>
+<div class="pair back"><a href="#undo-06" aria-label="命令と状態を併用するメメント方式の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#penlab">索引へ</a></div>
+</section>
+<section id="undo-07" class="entry">
+<div class="entry-no">UNDO-07</div>
+<h2>タイル単位のコピーオンライト</h2>
+<p class="lead">小さな修正で全画面を複製せず、変更する区画だけを新しい版に分けます。</p>
+<p>一辺 T の正方形で画面を区切り、各版はどの区画にどの画像を使うかを表で持ちます。書き込みが必要になるまでは旧版と画像を共用します。共有中の画像に筆を入れる直前に複製し、新しい版の参照だけを差し替えます。</p><div class="formula">区画番号＝(floor(x/T), floor(y/T))</div><p>T＝64 で x＝62〜66、y＝20〜22 を塗ると横方向に境界をまたぎ、2区画が対象です。各画素4バイトなら区画の複製量は2×64²×4＝32 KiBです。</p><p>区画表を浅くコピーするだけでは、書き込みが過去の画像にも及びます。同じ区画に二手続けて描き、一手戻して最初の線が残るかを試すと、複製のタイミングを検査できます。</p>
+<div class="lab try" data-experiment="tiles" hidden><h3>履歴の容量を見積もる</h3><p>1024 × 1024、RGBA各8ビットの紙を64 × 64画素のタイルに分けます。毎回、同じ枚数のタイルを書き換える想定です。初期画像と管理情報、圧縮は計算から省いています。</p><svg role="img" aria-label="履歴の容量を見積もる" viewBox="0 0 360 156" width="540"></svg><label>一手で変わるタイル数 <b>16</b><input type="range" min="1" max="256" value="16"></label><label>保存する手数 <b>20</b><input type="range" min="1" max="100" value="20"></label><output aria-live="polite"></output><button class="tiny-button" type="button">初期値に戻す</button></div><p class="sources">編集履歴の実験・方式 07</p>
+<p class="See">関連項目　<a href="dict-vector-24.html#vs-tiles">vector　四分の一画素の被覆とタイル再利用</a></p>
+<div class="pair back"><a href="#undo-07" aria-label="タイル単位のコピーオンライトの固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#penlab">索引へ</a></div>
+</section>
+<section id="undo-08" class="entry">
+<div class="entry-no">UNDO-08</div>
+<h2>変更矩形だけを切り取って保存する</h2>
+<p class="lead">短い線を消すために必要な画素を、線の外接矩形に絞り込みます。</p>
+<p>点列の x と y の最小値・最大値を求め、それぞれの側に筆の半径とぼかしの余白を足します。画面からはみ出す部分を切り詰めて、描く直前の画像を位置とともに保存します。</p><div class="formula">幅＝右端−左端＋1　　高さ＝下端−上端＋1</div><p>点の範囲が x＝10〜20、y＝8〜12 で左右上下の余白がそれぞれ2画素なら、切り取るのは x＝8〜22、y＝6〜14。15×9画素で、4バイト形式なら540バイトです。</p><p>長い対角線では、ほとんど白紙でも矩形が全画面に広がります。いくつかの区間に分けて保存する方法もあります。重なった部分は後の区間から順に戻すと、元の色を上書きせずに済みます。</p>
+<p class="sources">編集履歴の実験・方式 08</p>
+<div class="pair back"><a href="#undo-08" aria-label="変更矩形だけを切り取って保存するの固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#penlab">索引へ</a></div>
+</section>
+<section id="undo-09" class="entry">
+<div class="entry-no">UNDO-09</div>
+<h2>変更前の画素列をランレングス圧縮する</h2>
+<p class="lead">同じ色が続く部分を色と個数の組に置き換え、白地の多い画像の履歴を小さくします。</p>
+<p>変更矩形を左上から行ごとに読みます。赤・緑・青・不透明度がすべて前の画素と等しければ個数を増やし、違えばそこで組を閉じます。復元時は各色をその個数だけ並べ、元の幅で改行します。</p><div class="formula">白 白 白 白 黒 黒 白 白 → (白,4) (黒,2) (白,2)</div><p>色に4バイト、個数に2バイトを使うと仮定します。8画素の元データは32バイト、圧縮後は3組で18バイトです。個数の上限を超える長い帯は複数の組に分けます。</p><p>交互に色が変われば8組で48バイトに増えます。圧縮して小さくなる場合だけ採用し、配列やオブジェクトの管理領域も含めて実際の使用量を測ります。</p>
+<p class="sources">編集履歴の実験・方式 09</p>
+<div class="pair back"><a href="#undo-09" aria-label="変更前の画素列をランレングス圧縮するの固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#penlab">索引へ</a></div>
+</section>
+<section id="undo-10" class="entry">
+<div class="entry-no">UNDO-10</div>
+<h2>背景と描画の履歴を別々に持つ</h2>
+<p class="lead">背景の版と描線の版を組み合わせて、一方を変えても他方の編集内容を保ちます。</p>
+<p>背景変更と線の追加に共通の通し番号を付け、種類別に積みます。合成時はまず背景を決め、その上に線を描きます。全体で一手戻るときは、各列の末尾のうち番号が最も大きいものを取り出します。</p><div class="formula">背景 ①白 ③青　　描線 ②円 ④星</div><p>二手戻すと④星、③青の順に外れ、白地に円が残ります。やり直しでは候補のうち番号の小さい③青から復帰させると、以前の途中経過も再現できます。</p><p>背景色を参照して線の色を計算する筆は、背景を後から変えると別の結果になることがあります。描いたときの色を固定するか、背景を変えるたびに混色し直すかが設計上の分かれ目です。</p>
+<p class="sources">編集履歴の実験・方式 10</p>
+<div class="pair back"><a href="#undo-10" aria-label="背景と描画の履歴を別々に持つの固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#penlab">索引へ</a></div>
+</section>
+<section id="undo-16" class="entry">
+<div class="entry-no">UNDO-16</div>
+<h2>負荷に合わせて保存間隔を変える</h2>
+<p class="lead">再生が重い区間でチェックポイントを増やし、軽い区間では画像の保存量を抑えます。</p>
+<p>仮に、1件の処理時間が20ミリ秒以下なら20手おき、50ミリ秒以下なら10手おき、それを超えれば5手おきに保存します。閾値を動かすときは、保存時間と再生時間の両方を測ります。</p><div class="formula">最大再生時間の目安＝(間隔−1)×1手あたりの再生時間</div><p>同程度の線が続き、1手に60ミリ秒かかるなら、20手おきで最大約1,140ミリ秒、5手おきで最大約240ミリ秒です。画像を読み込む時間は別に掛かります。</p><p>連続する入力の時刻差には考え込んだ時間も含まれます。ペンを止めただけで重い処理と誤判定しないよう、描画の開始から終了までを計測すると、負荷に応じた間隔を選びやすくなります。</p>
+<p class="sources">編集履歴の実験・方式 16</p>
+<div class="pair back"><a href="#undo-16" aria-label="負荷に合わせて保存間隔を変えるの固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#penlab">索引へ</a></div>
+</section>
+<section id="undo-17" class="entry">
+<div class="entry-no">UNDO-17</div>
+<h2>粗いプレビューを先に描く遅延再生</h2>
+<p class="lead">履歴を素早く移動している間は計算を減らし、選び終えた位置で細部を描き直します。</p>
+<p>線の点に0から番号を付け、偶数番だけで折れ線を作ると、101点が51点になります。結ぶ区間は100本から50本に減ります。100点の線では末尾の99番が落ちるので、終点を個別に追加します。</p><p>点 (0,0)、(1,4)、(2,0) に同じ規則を使えば、山頂が消えて水平線になります。角だけ残す間引きや、誤差の上限を指定した折れ線簡略化が役立つ場面です。</p><p>消しゴムや背景変更を省くと、消したはずの線まで見えます。操作の順序は維持し、点の密度を減らす範囲を選びます。保存や書き出しには必ず完全な列から再生した画像を使います。</p>
+<p class="sources">編集履歴の実験・方式 17</p>
+<div class="pair back"><a href="#undo-17" aria-label="粗いプレビューを先に描く遅延再生の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#penlab">索引へ</a></div>
+</section>
+<section id="undo-18" class="entry">
+<div class="entry-no">UNDO-18</div>
+<h2>乱数の種を持つ決定的な再生</h2>
+<p class="lead">散布ブラシをやり直しても同じ場所に粒が出るように、乱数列の出発点を記録します。</p>
+<p>小さな疑似乱数器で考えます。現在の数を5倍して1を加え、16で割った余りを次の数とします。線の開始時に種を3に決めれば、その後の列は何度計算しても同じです。</p><div class="formula">xₙ₊₁＝(5xₙ＋1) mod 16<br>3 → 0 → 1 → 6 → 15</div><p>2個ずつ座標に使うと最初の粒は (0,1)、次が (6,15) です。間に色決めの乱数を一つ使うだけで座標に使う数がずれます。この小さな式は順序を追うための例です。</p><p>種を保存したら、描く側も同じ生成器をその種から起動します。位置・色・大きさ用の列を分ければ、色の決め方を変えても粒の位置を保てます。筆の設定や描画手順の版も再現に関わります。</p>
+<p class="sources">編集履歴の実験・方式 18</p>
+<p class="See">関連項目　<a href="dict-shoot-01.html#stg-random">シューティング　乱数状態とリプレイ</a></p>
+<div class="pair back"><a href="#undo-18" aria-label="乱数の種を持つ決定的な再生の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#penlab">索引へ</a></div>
+</section>
+<section id="undo-19" class="entry">
+<div class="entry-no">UNDO-19</div>
+<h2>圧縮した中間画像から復元する</h2>
+<p class="lead">保存したい手数と許容できる画質に合わせて、チェックポイントの画像形式を選びます。</p>
+<p>12手おきに画像を保存すれば、29手目へ戻る起点は24手目です。画像を読み込んで展開し、描画が完了した後に25〜29手目の5命令を加えます。展開中に別の位置が選ばれたときは、古い要求の結果を破棄します。</p><p>非可逆の WebP では平坦に見える色もわずかに変わることがあります。同色領域をたどる塗りつぶしは、1段階の色差でも到達範囲が変わります。画素の一致が必要な履歴には可逆圧縮を選びます。</p><p>圧縮したデータを Base64 に変換すると3バイトが4文字になります。例えば90 KiBなら本文だけで122,880文字です。保存した文字数と圧縮前後のバイト数を分けて測ると、方式を公平に比較できます。</p>
+<p class="sources">編集履歴の実験・方式 19</p>
+<div class="pair back"><a href="#undo-19" aria-label="圧縮した中間画像から復元するの固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#penlab">索引へ</a></div>
+</section>
+<nav class="chapter-links" aria-label="章の移動"><a href="dict-penlab-06.html">← 前の章　履歴の基本と操作単位</a><a href="dict-penlab-08.html">次の章 →　履歴の分岐・統合と共同編集</a><a href="dictionary.html#penlab">PenLab の全項目</a><a href="library.html">資料室へ</a></nav>
+</main>
+<div class="stamp-line">
+  <div class="stamps">
+    <a href="./"><img src="assets/altchan.svg" alt="Altchan Pages" width="88" height="31"></a>
+    <a href="bbs.html"><img src="assets/bbs.svg" alt="おしゃべり掲示板" width="88" height="31"></a>
+  </div>
+  <span>サイト更新日　<time datetime="2026-12-13">2026年12月13日</time></span>
+</div>
+<footer class="foot">
+  <div class="wrap">
+    <div class="pair">
+      <a href="./">ホーム</a>
+      <a href="about.html">運営者情報</a>
+      <a href="about.html#contact">お問い合わせ</a>
+      <a href="privacy.html">プライバシーポリシー</a>
+      <a href="https://tomtomyoung.github.io/">ゲームガイド <svg class="icon external" aria-hidden="true"><use href="assets/icons.svg#external"></use></svg></a>
+    </div>
+    <small>© TomTomYoung</small>
+  </div>
+</footer>
+</body>
+</html>

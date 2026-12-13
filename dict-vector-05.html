@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>円と三角形の作図｜vector のアルゴリズム辞典｜Altchan Pages</title>
+  <meta name="description" content="vector「円と三角形の作図」の7項目。対向する二点だけで中心と半径を同時に求める。最初の頂点の方向を指定し、回転量を等間隔にして円周を分割する。">
+  <meta name="author" content="TomTomYoung">
+  <link rel="canonical" href="https://tomtomyoung.github.io/altchan-pages/dict-vector-05.html">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="円と三角形の作図｜vector のアルゴリズム辞典｜Altchan Pages">
+  <meta property="og:description" content="vector「円と三角形の作図」の7項目。対向する二点だけで中心と半径を同時に求める。最初の頂点の方向を指定し、回転量を等間隔にして円周を分割する。">
+  <meta property="og:url" content="https://tomtomyoung.github.io/altchan-pages/dict-vector-05.html">
+  <meta property="og:image" content="https://tomtomyoung.github.io/altchan-pages/assets/coast.png">
+  <link rel="icon" type="image/png" href="assets/cat.png">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/retro.css">
+  <link rel="stylesheet" href="assets/dictionary.css">
+  <script defer src="assets/dictionary.js"></script>
+</head>
+<body>
+<a href="#main" class="skip">本文へ移動</a>
+<header class="mast">
+  <div class="wrap bar">
+    <a class="brand" href="./"><img src="assets/cat.png" width="40" height="40" alt="">Altchan Pages</a>
+    <nav class="nav" aria-label="メインメニュー">
+      <a href="./#works">作品一覧</a>
+      <a href="./#notes">制作ノート</a>
+      <a href="addition.html">数式で描く</a>
+      <a href="library.html#tech">技術室</a>
+      <a href="library.html#world">設定資料室</a>
+      <a href="bbs.html">掲示板</a>
+    </nav>
+    <a class="git" href="https://github.com/TomTomYoung"><svg class="icon github" aria-hidden="true"><use href="assets/icons.svg#github"></use></svg> GitHub <svg class="icon external" aria-hidden="true"><use href="assets/icons.svg#external"></use></svg></a>
+  </div>
+</header>
+<main id="main" class="read wrap narrow chapter theme-vector">
+<div class="crumb"><a href="library.html">資料室</a>　/　<a href="dictionary.html">アルゴリズム辞典</a>　/　<a href="dictionary.html#vector">vector</a></div>
+<div class="chapter-no">vector　 第 05 章　全7項目</div>
+<h1>円と三角形の作図</h1>
+<div class="byline">TomTomYoung　<time datetime="2026-12-13">2026年12月13日</time></div>
+<p class="guide">vector の作図モデル、選択処理、編集資料に沿って解説します。各項末に実装をたどるためのファイル名や関数名を添えました。</p>
+<nav class="toc" id="toc" aria-label="この章の目次"><strong>この章の目次</strong><ol>
+<li><a href="#vg-circle-from-diameter">直径の両端から決める円</a></li>
+<li><a href="#vg-perpendicular-bisector">垂直二等分線の位置と向き</a></li>
+<li><a href="#vg-angle-bisectors">二本の半直線の内角・外角二等分線</a></li>
+<li><a href="#vg-circumcircle">三角形の外心と外接円</a></li>
+<li><a href="#vg-triangle-incircle">三角形の内心と内接円</a></li>
+<li><a href="#vg-triangle-orthocenter">外心を使った垂心の計算</a></li>
+<li><a href="#vg-regular-polygon">外接円上の等分点から正多角形を作る</a></li>
+</ol></nav>
+<section id="vg-circle-from-diameter" class="entry">
+<div class="entry-no">05.01</div>
+<h2>直径の両端から決める円</h2>
+<p class="lead">対向する二点だけで中心と半径を同時に求める。</p>
+<p>中心は両端 A,B の中点、半径は距離の半分。二点を交換しても同じ円になる。</p><div class="formula">C=(A+B)/2　　r=√((Bₓ−Aₓ)²+(Bᵧ−Aᵧ)²)/2</div><p>(1,1) と (7,9) を指定すれば中心は (4,5)、半径は 5。対角にある二頂点を使えば長方形の外接円にも使える。両端が一致すると半径 0 の点状の円を返す。</p>
+<p class="sources">src/model/conics.js · circleFromDiameter</p>
+<div class="pair back"><a href="#vg-circle-from-diameter" aria-label="直径の両端から決める円の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#vector">索引へ</a></div>
+</section>
+<section id="vg-perpendicular-bisector" class="entry">
+<div class="entry-no">05.02</div>
+<h2>垂直二等分線の位置と向き</h2>
+<p class="lead">二点からの距離が等しい点の集合を、中点と単位方向で表す。</p>
+<p>点 P から両端 A,B までの距離の二乗を等置すると、P の二次項が消え、差ベクトルに直交する条件が残る。</p><div class="formula">(P−(A+B)/2)·(B−A)=0</div><p>B−A=(3,4) なら方向は (−4/5,3/5)。この向きに中点からどれだけ離れても両端への距離は等しい。二点が一致すれば全平面が条件を満たすため直線は返せない。</p>
+<p class="sources">src/model/conics.js · perpendicularBisector</p>
+<div class="pair back"><a href="#vg-perpendicular-bisector" aria-label="垂直二等分線の位置と向きの固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#vector">索引へ</a></div>
+</section>
+<section id="vg-angle-bisectors" class="entry">
+<div class="entry-no">05.03</div>
+<h2>二本の半直線の内角・外角二等分線</h2>
+<p class="lead">腕の長さを揃えてから足し合わせ、長い腕に偏らない中間方向を出す。</p>
+<p>頂点からの単位方向を a,b とする。a+b はどちらとの内積も 1+a·b になるので、正規化すると内角の二等分方向を得る。外角の方向はこれを直角回転する。</p><p>腕が (4,0) と (0,1) でも結果は (1,1)/√2。正反対なら和が消えるため、第一方向の左法線を採用する。片方の腕自体がゼロなら方向を決められない。</p>
+<p class="sources">src/model/conics.js · angleBisectors</p>
+<div class="pair back"><a href="#vg-angle-bisectors" aria-label="二本の半直線の内角・外角二等分線の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#vector">索引へ</a></div>
+</section>
+<section id="vg-circumcircle" class="entry">
+<div class="entry-no">05.04</div>
+<h2>三角形の外心と外接円</h2>
+<p class="lead">三頂点を通る円を、二本の垂直二等分線の交点から求める。</p>
+<p>u=B−A、v=C−A として、外心 O の A からの差を (x,y) と置く。</p><div class="formula">D=2(u×v)　　x=(vᵧ｜u｜²−uᵧ｜v｜²)/D　　y=(uₓ｜v｜²−vₓ｜u｜²)/D</div><p>(0,0)、(4,0)、(0,3) では O=(2,1.5)、半径 2.5。直角三角形の斜辺の中点と一致する。共通の中心計算では ｜D｜ が 0.0001 未満の細い三角形などを除外する。</p>
+<p class="sources">src/model/conics.js · circumcircle · drawing.js · circleCenter</p>
+<div class="pair back"><a href="#vg-circumcircle" aria-label="三角形の外心と外接円の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#vector">索引へ</a></div>
+</section>
+<section id="vg-triangle-incircle" class="entry">
+<div class="entry-no">05.05</div>
+<h2>三角形の内心と内接円</h2>
+<p class="lead">三辺までの距離が共通になることを利用し、辺長を重みに変える。</p>
+<p>頂点 A,B,C の対辺の長さを a,b,c、面積を S とする。内心 I で三分した各三角形の高さはすべて半径 r なので、面積比が対辺の長さの比になる。</p><div class="formula">I=(aA+bB+cC)/(a+b+c)　　r=2S/(a+b+c)</div><p>(0,0)、(4,0)、(0,3) は a=5,b=3,c=4。内心 (1,1)、半径 1 が得られる。外積が 0 のときは内側がないため作図を中止する。</p>
+<p class="sources">src/model/conics.js · triangleIncircle</p>
+<div class="pair back"><a href="#vg-triangle-incircle" aria-label="三角形の内心と内接円の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#vector">索引へ</a></div>
+</section>
+<section id="vg-triangle-orthocenter" class="entry">
+<div class="entry-no">05.06</div>
+<h2>外心を使った垂心の計算</h2>
+<p class="lead">三本の高さの交点を、外心と頂点のベクトル和から求める。</p>
+<p>外心 O を原点とした頂点を a,b,c と置く。b+c は b−c と直交する。内積を展開した ｜b｜²−｜c｜² がゼロになるからだ。したがって a+b+c は A からの高さに乗り、他の二頂点でも同じ議論ができる。</p><div class="formula">H=A+B+C−2O</div><p>直角三角形なら O は斜辺の中点なので、斜辺の両端が打ち消し合い直角の頂点が残る。外心を取得できない三点では垂心も返さない。</p>
+<p class="sources">src/model/conics.js · triangleOrthocenter</p>
+<div class="pair back"><a href="#vg-triangle-orthocenter" aria-label="外心を使った垂心の計算の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#vector">索引へ</a></div>
+</section>
+<section id="vg-regular-polygon" class="entry">
+<div class="entry-no">05.07</div>
+<h2>外接円上の等分点から正多角形を作る</h2>
+<p class="lead">最初の頂点の方向を指定し、回転量を等間隔にして円周を分割する。</p>
+<p>n 角形の角度間隔は一周を n で割った値。直前の座標を繰り返し回さず、番号 i から直接角度を計算する。</p><div class="formula">θᵢ=θ₀+2πi/n　　Pᵢ=C+r(cos θᵢ,sin θᵢ)</div><p>四角形で初期角 0 なら頂点は各軸上、π/4 なら辺が軸と平行になる。先頭の点は末尾に複製しない。辺数は 3〜100000 の整数、半径は正の値に限る。</p>
+<p class="sources">src/model/conics.js · regularPolygon</p>
+<div class="pair back"><a href="#vg-regular-polygon" aria-label="外接円上の等分点から正多角形を作るの固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#vector">索引へ</a></div>
+</section>
+<p class="guide">参照した公開ソース　<a href="https://github.com/TomTomYoung/vector/tree/55596b817b8adc74db4e3c5237beb43a46fa0a49">vector　55596b8</a></p>
+<nav class="chapter-links" aria-label="章の移動"><a href="dict-vector-04.html">← 前の章　交点とクリッピング</a><a href="dict-vector-06.html">次の章 →　円弧と楕円の解析</a><a href="dictionary.html#vector">vector の全項目</a><a href="library.html">資料室へ</a></nav>
+</main>
+<div class="stamp-line">
+  <div class="stamps">
+    <a href="./"><img src="assets/altchan.svg" alt="Altchan Pages" width="88" height="31"></a>
+    <a href="bbs.html"><img src="assets/bbs.svg" alt="おしゃべり掲示板" width="88" height="31"></a>
+  </div>
+  <span>サイト更新日　<time datetime="2026-12-13">2026年12月13日</time></span>
+</div>
+<footer class="foot">
+  <div class="wrap">
+    <div class="pair">
+      <a href="./">ホーム</a>
+      <a href="about.html">運営者情報</a>
+      <a href="about.html#contact">お問い合わせ</a>
+      <a href="privacy.html">プライバシーポリシー</a>
+      <a href="https://tomtomyoung.github.io/">ゲームガイド <svg class="icon external" aria-hidden="true"><use href="assets/icons.svg#external"></use></svg></a>
+    </div>
+    <small>© TomTomYoung</small>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>文字の配置とスナップ｜vector のアルゴリズム辞典｜Altchan Pages</title>
+  <meta name="description" content="vector「文字の配置とスナップ」の4項目。文字列と配置点を独立に保持して、配置を決めるまで編集できるようにする。外部の一点から円へ引ける二本の接線のうち、指先に近いほうを使う。">
+  <meta name="author" content="TomTomYoung">
+  <link rel="canonical" href="https://tomtomyoung.github.io/altchan-pages/dict-vector-23.html">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="文字の配置とスナップ｜vector のアルゴリズム辞典｜Altchan Pages">
+  <meta property="og:description" content="vector「文字の配置とスナップ」の4項目。文字列と配置点を独立に保持して、配置を決めるまで編集できるようにする。外部の一点から円へ引ける二本の接線のうち、指先に近いほうを使う。">
+  <meta property="og:url" content="https://tomtomyoung.github.io/altchan-pages/dict-vector-23.html">
+  <meta property="og:image" content="https://tomtomyoung.github.io/altchan-pages/assets/coast.png">
+  <link rel="icon" type="image/png" href="assets/cat.png">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/retro.css">
+  <link rel="stylesheet" href="assets/dictionary.css">
+  <script defer src="assets/dictionary.js"></script>
+</head>
+<body>
+<a href="#main" class="skip">本文へ移動</a>
+<header class="mast">
+  <div class="wrap bar">
+    <a class="brand" href="./"><img src="assets/cat.png" width="40" height="40" alt="">Altchan Pages</a>
+    <nav class="nav" aria-label="メインメニュー">
+      <a href="./#works">作品一覧</a>
+      <a href="./#notes">制作ノート</a>
+      <a href="addition.html">数式で描く</a>
+      <a href="library.html#tech">技術室</a>
+      <a href="library.html#world">設定資料室</a>
+      <a href="bbs.html">掲示板</a>
+    </nav>
+    <a class="git" href="https://github.com/TomTomYoung"><svg class="icon github" aria-hidden="true"><use href="assets/icons.svg#github"></use></svg> GitHub <svg class="icon external" aria-hidden="true"><use href="assets/icons.svg#external"></use></svg></a>
+  </div>
+</header>
+<main id="main" class="read wrap narrow chapter theme-vector">
+<div class="crumb"><a href="library.html">資料室</a>　/　<a href="dictionary.html">アルゴリズム辞典</a>　/　<a href="dictionary.html#vector">vector</a></div>
+<div class="chapter-no">vector　 第 23 章　全4項目</div>
+<h1>文字の配置とスナップ</h1>
+<div class="byline">TomTomYoung　<time datetime="2026-12-13">2026年12月13日</time></div>
+<p class="guide">vector の作図モデル、選択処理、編集資料に沿って解説します。各項末に実装をたどるためのファイル名や関数名を添えました。</p>
+<nav class="toc" id="toc" aria-label="この章の目次"><strong>この章の目次</strong><ol>
+<li><a href="#vs-text">文字の基準点と下書きの確定</a></li>
+<li><a href="#vs-snap">端点・中点・交点・格子の最寄り候補</a></li>
+<li><a href="#vs-snap-normal">有限線分への垂線スナップ</a></li>
+<li><a href="#vs-snap-tangent">円への接線スナップと座標の逆変換</a></li>
+</ol></nav>
+<section id="vs-text" class="entry">
+<div class="entry-no">23.01</div>
+<h2>文字の基準点と下書きの確定</h2>
+<p class="lead">文字列と配置点を独立に保持して、配置を決めるまで編集できるようにする。</p>
+<p>クリックで位置を選んでから入力する経路と、文字を先に編集して点を選ぶ経路がある。どちらも最後に配置点と文字列の一組を作る。配置点は文字の描き始めを決める基準で、外接矩形の左上を指定する操作とは異なる。</p><p>例えば (20,40) に「入口」と入れてから (80,40) を選び直すと、横の変位は60、文字列は同じ。プレビューを置き換えるたびに履歴を積むと、取消時に途中の文字が残る。確定で一度だけ本体を作り、選択と履歴保存を行う。</p><p>点が未指定なら確定を保留する。文字列は前後の空白を取り除いた結果が空かどうかで検査し、通った場合は入力された内容を使う。塗りが none なら線の色を用いる。フォントによって同じ基準点でも見える範囲は変わる。</p>
+<p class="sources">src/model/drawing.js · text · src/tools/TextTool.js</p>
+<div class="pair back"><a href="#vs-text" aria-label="文字の基準点と下書きの確定の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#vector">索引へ</a></div>
+</section>
+<section id="vs-snap" class="entry">
+<div class="entry-no">23.02</div>
+<h2>端点・中点・交点・格子の最寄り候補</h2>
+<p class="lead">同じ場所に複数の吸着先がある場合に、距離と順番で一点を決める。</p>
+<p>端点と中点が初期状態で有効。長方形なら頂点と辺の中点、円なら上下左右の四点が端点候補になる。交点候補を有効にすると対象を二つずつ組にして交点を探す。対象が n 個あると組の数は n(n−1)/2 になる。</p><div class="formula">d(P,Q) = √((Pₓ−Qₓ)² + (Pᵧ−Qᵧ)²)</div><p>初期の許容距離は10。端点、中点、交点、格子の順に有効な方式を調べ、現在の距離を厳密に下回る候補だけを採る。マウスから端点まで5、中点まで3、格子まで3なら中点が残る。ちょうど距離10の候補だけでは吸着しない。</p><p>間隔20で (37,42) に近い格子は (40,40)、距離は √13。格子を有効にしても距離3の中点には勝てない。編集中の線を候補から外しておくと、自身の動く終点に引っ張られずに済む。</p>
+<p class="sources">src/core/SnapManager.js · snapToEndpoint · snapToMidpoint · snapToIntersection · snapToGrid</p>
+<div class="pair back"><a href="#vs-snap" aria-label="端点・中点・交点・格子の最寄り候補の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#vector">索引へ</a></div>
+</section>
+<section id="vs-snap-normal" class="entry">
+<div class="entry-no">23.03</div>
+<h2>有限線分への垂線スナップ</h2>
+<p class="lead">描き始めた点から垂直に下ろせる足を選び、その近くでだけ吸着する。</p>
+<p>始点 A、既存の線分 B,C、方向ベクトル D=C−B とおく。足 H=B+tD と A を結ぶ線が D に垂直になるには (A−H)·D=0。展開すれば t が求まる。</p><div class="formula">t = (A−B)·D / (D·D)　　 採用条件 0 ≤ t ≤ 1</div><p>B=(0,0)、C=(8,0)、A=(6,5) では t=0.75、足は (6,0)。A=(10,5) なら t=1.25 で対象外。端点への吸着と、延長線上にある垂足への吸着を区別できる。長さゼロでは方向が定まらない。</p><p>変換された線は両端を作図面の座標へ移してから射影する。縦横を別々に拡大すると角度が変わるためだ。垂足を作るのは始点で、複数の足から近いものを選ぶのは現在のポインターである。</p>
+<p class="sources">src/core/SnapManager.js · snapFromAnchor · projectOnLine</p>
+<p class="See">関連項目　<a href="dict-pinball-03.html#pb-contact">Pinball　円とレールの接触、めり込み補正</a></p>
+<div class="pair back"><a href="#vs-snap-normal" aria-label="有限線分への垂線スナップの固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#vector">索引へ</a></div>
+</section>
+<section id="vs-snap-tangent" class="entry">
+<div class="entry-no">23.04</div>
+<h2>円への接線スナップと座標の逆変換</h2>
+<p class="lead">外部の一点から円へ引ける二本の接線のうち、指先に近いほうを使う。</p>
+<p>円の中心 O、半径 r、始点 A、差 D=A−O、距離 d=|D| とする。接点 T では半径 OT と AT が直交する。D を90°回したベクトルを D⊥ と置けば、二つの接点は次のように並ぶ。</p><div class="formula">T = O + (r²/d²)D ± (r√(d²−r²)/d²)D⊥</div><p>原点中心で半径3、A=(5,0) なら (1.8,±2.4)。二点のうちポインターに近い側へ吸着する。始点が円の内側なら実数の解がない。円上のときの接点は始点自身なので、実装は二点が得られる場合だけを採る。</p><p>楕円に見える変換付きの円では、まず始点を逆行列で円の局所座標へ戻す。接点を求め直して作図面へ写せば、円を変形した後の接線が得られる。逆変換できないつぶれた図形は除く。</p>
+<p class="sources">src/core/SnapManager.js · snapFromAnchor · circleTangentPoints</p>
+<div class="pair back"><a href="#vs-snap-tangent" aria-label="円への接線スナップと座標の逆変換の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#vector">索引へ</a></div>
+</section>
+<p class="guide">参照した公開ソース　<a href="https://github.com/TomTomYoung/vector/tree/55596b817b8adc74db4e3c5237beb43a46fa0a49">vector　55596b8</a></p>
+<nav class="chapter-links" aria-label="章の移動"><a href="dict-vector-22.html">← 前の章　スプライン編集の許容差</a><a href="dict-vector-24.html">次の章 →　描画結果から選択する</a><a href="dictionary.html#vector">vector の全項目</a><a href="library.html">資料室へ</a></nav>
+</main>
+<div class="stamp-line">
+  <div class="stamps">
+    <a href="./"><img src="assets/altchan.svg" alt="Altchan Pages" width="88" height="31"></a>
+    <a href="bbs.html"><img src="assets/bbs.svg" alt="おしゃべり掲示板" width="88" height="31"></a>
+  </div>
+  <span>サイト更新日　<time datetime="2026-12-13">2026年12月13日</time></span>
+</div>
+<footer class="foot">
+  <div class="wrap">
+    <div class="pair">
+      <a href="./">ホーム</a>
+      <a href="about.html">運営者情報</a>
+      <a href="about.html#contact">お問い合わせ</a>
+      <a href="privacy.html">プライバシーポリシー</a>
+      <a href="https://tomtomyoung.github.io/">ゲームガイド <svg class="icon external" aria-hidden="true"><use href="assets/icons.svg#external"></use></svg></a>
+    </div>
+    <small>© TomTomYoung</small>
+  </div>
+</footer>
+</body>
+</html>

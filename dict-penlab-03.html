@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ペンの曲線と編集｜PenLab のアルゴリズム辞典｜Altchan Pages</title>
+  <meta name="description" content="PenLab「ペンの曲線と編集」の6項目。線上を通ってほしい点から、曲がり具合を決める二つの制御点を逆算します。真っすぐに近い部分は一気に線で結び、曲がった部分だけを短く切ります。">
+  <meta name="author" content="TomTomYoung">
+  <link rel="canonical" href="https://tomtomyoung.github.io/altchan-pages/dict-penlab-03.html">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="ペンの曲線と編集｜PenLab のアルゴリズム辞典｜Altchan Pages">
+  <meta property="og:description" content="PenLab「ペンの曲線と編集」の6項目。線上を通ってほしい点から、曲がり具合を決める二つの制御点を逆算します。真っすぐに近い部分は一気に線で結び、曲がった部分だけを短く切ります。">
+  <meta property="og:url" content="https://tomtomyoung.github.io/altchan-pages/dict-penlab-03.html">
+  <meta property="og:image" content="https://tomtomyoung.github.io/altchan-pages/assets/coast.png">
+  <link rel="icon" type="image/png" href="assets/cat.png">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/retro.css">
+  <link rel="stylesheet" href="assets/dictionary.css">
+  <script defer src="assets/dictionary.js"></script>
+</head>
+<body>
+<a href="#main" class="skip">本文へ移動</a>
+<header class="mast">
+  <div class="wrap bar">
+    <a class="brand" href="./"><img src="assets/cat.png" width="40" height="40" alt="">Altchan Pages</a>
+    <nav class="nav" aria-label="メインメニュー">
+      <a href="./#works">作品一覧</a>
+      <a href="./#notes">制作ノート</a>
+      <a href="addition.html">数式で描く</a>
+      <a href="library.html#tech">技術室</a>
+      <a href="library.html#world">設定資料室</a>
+      <a href="bbs.html">掲示板</a>
+    </nav>
+    <a class="git" href="https://github.com/TomTomYoung"><svg class="icon github" aria-hidden="true"><use href="assets/icons.svg#github"></use></svg> GitHub <svg class="icon external" aria-hidden="true"><use href="assets/icons.svg#external"></use></svg></a>
+  </div>
+</header>
+<main id="main" class="read wrap narrow chapter theme-penlab">
+<div class="crumb"><a href="library.html">資料室</a>　/　<a href="dictionary.html">アルゴリズム辞典</a>　/　<a href="dictionary.html#penlab">PenLab</a></div>
+<div class="chapter-no">PenLab　 第 03 章　全6項目</div>
+<h1>ペンの曲線と編集</h1>
+<div class="byline">TomTomYoung　<time datetime="2026-12-13">2026年12月13日</time></div>
+<p class="guide">PenLab の描画実験と履歴の設計をもとにした解説です。簡易デモにとどまる方式も、成立条件や実用時の注意点まで扱います。数値例は説明用です。</p>
+<nav class="toc" id="toc" aria-label="この章の目次"><strong>この章の目次</strong><ol>
+<li><a href="#pen-05">通過点の列から三次ベジェ曲線を作る</a></li>
+<li><a href="#pen-06">ベクター消しゴムで点列を分ける</a></li>
+<li><a href="#pen-11">求心パラメータで不均一な点列を結ぶ</a></li>
+<li><a href="#pen-13">Ramer–Douglas–Peucker 法で点数を減らす</a></li>
+<li><a href="#pen-15">中心線を幅のある多角形へ展開する</a></li>
+<li><a href="#pen-18">三次ベジェを必要な場所だけ細分する</a></li>
+</ol></nav>
+<section id="pen-05" class="entry">
+<div class="entry-no">PEN-05</div>
+<h2>通過点の列から三次ベジェ曲線を作る</h2>
+<p class="lead">線上を通ってほしい点から、曲がり具合を決める二つの制御点を逆算します。</p>
+<p>連続する点 A、B、C、D のうち、B から C までを描きます。等間隔の Catmull–Rom 補間では B での接線を (C−A)/2 とします。三次ベジェの始点微分は最初の制御点までの差の3倍です。これらを一致させると次の式になります。</p><div class="formula">第1制御点＝B＋(C−A)/6<br>第2制御点＝C−(D−B)/6</div><p>A＝(0,0)、B＝(6,0)、C＝(12,6)、D＝(18,6) なら、制御点は (8,1) と (10,5)。B、C を通りながら、両端で右上がりの同じ接線を持ちます。</p><p>端に隣の点がないときは端点を重複させ、2点だけなら直線で結びます。曲線の見た目を後から変えたいときは、元の通過点列を残すと、近くの区間の制御点を再計算できます。</p>
+<p class="sources">ペンの描画実験・方式 05</p>
+<p class="See">関連項目　<a href="dict-vector-15.html#vc-casteljau">vector　任意次数ベジェと de Casteljau 法</a></p>
+<div class="pair back"><a href="#pen-05" aria-label="通過点の列から三次ベジェ曲線を作るの固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#penlab">索引へ</a></div>
+</section>
+<section id="pen-06" class="entry">
+<div class="entry-no">PEN-06</div>
+<h2>ベクター消しゴムで点列を分ける</h2>
+<p class="lead">消しゴムに触れた点を境に、編集可能な線を複数の線へ分割します。</p>
+<p>線の標本点 P と、消しゴムの軌跡に記録した各点 E の距離を調べます。どれかが半径 r 以下なら、そこまで連続して残った点を一区切りとして取り出します。</p><div class="formula">消去対象の条件　minₑ ‖P−E‖² ≦ r²</div><p>横一列に x＝0、2、4、6、8 の5点があり、消しゴムの中心が4、半径が1なら、残るのは (0,2) と (6,8) の二組です。点列をつなぎ直すとき、消した箇所をまたぐ線分を作らないことが重要です。</p><p>両側の点が遠く離れていると、間の線が消しゴムを横切っても通り抜けます。線幅も含めて正確に切るには、消しゴムの通過帯と線の境界を求め、交点を端点にします。全点を消した場合と、どこにも当たらなかった場合も区別して扱います。</p>
+<p class="sources">ペンの描画実験・方式 06</p>
+<div class="pair back"><a href="#pen-06" aria-label="ベクター消しゴムで点列を分けるの固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#penlab">索引へ</a></div>
+</section>
+<section id="pen-11" class="entry">
+<div class="entry-no">PEN-11</div>
+<h2>求心パラメータで不均一な点列を結ぶ</h2>
+<p class="lead">入力の間隔が極端に違うとき、各区間を進むための仮想的な時間を変えます。</p>
+<p>隣り合う点の距離の平方根を、曲線のパラメータの増分にします。距離が1、9、4の3区間なら、増分は1、3、2です。等間隔ならすべて1、弦長をそのまま使う方式なら1、9、4となります。</p><div class="formula">Δtᵢ＝√‖Pᵢ₊₁−Pᵢ‖<br>近似接線 mᵢ＝(Pᵢ₊₁−Pᵢ₋₁) / (tᵢ₊₁−tᵢ₋₁)</div><p>一直線上に0、1、10、14と並べます。1での近似接線は10/4＝2.5。1から10へ進む区間の第1制御点は 1＋2.5×3/3＝3.5 です。距離を無視した均一方式なら 1＋10/6≒2.67 です。</p><p>これは前後二点を結ぶ割線から接線を近似する形です。非一様な Catmull–Rom の厳密な接線を使う場合とは区別します。特に短い区間と長い区間が鋭く折れ曲がる例で、はみ出しの有無を確認します。</p>
+<p class="sources">ペンの描画実験・方式 11</p>
+<div class="pair back"><a href="#pen-11" aria-label="求心パラメータで不均一な点列を結ぶの固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#penlab">索引へ</a></div>
+</section>
+<section id="pen-13" class="entry">
+<div class="entry-no">PEN-13</div>
+<h2>Ramer–Douglas–Peucker 法で点数を減らす</h2>
+<p class="lead">始点と終点を結び、最もはみ出す点から順に折れ線の特徴を残します。</p>
+<p>両端を A、B とし、中間点それぞれの距離を調べます。最大値が許容値 ε を超えたら、その点で左右に分けて同じ処理を繰り返します。左右の共通端点は一度だけ記録します。</p><div class="formula">直線からの距離 d＝｜(B−A)×(P−A)｜/‖B−A‖</div><p>A＝(0,0)、P＝(2,1)、B＝(4,0) なら d＝1。ε＝0.8 では3点が残り、ε＝1 では両端だけです。誤差と引き換えに、保存する座標数も編集の手間も減ります。</p><p>上式は無限に延ばした直線までの距離です。P＝(6,0) で折り返す例では d＝0 なのに、線分までの距離は2あります。折り返しを残すには垂線の足を線分内に制限します。両端が一致したときはその点からの距離を測ります。</p>
+<p class="sources">ペンの描画実験・方式 13</p>
+<div class="pair back"><a href="#pen-13" aria-label="Ramer–Douglas–Peucker 法で点数を減らすの固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#penlab">索引へ</a></div>
+</section>
+<section id="pen-15" class="entry">
+<div class="entry-no">PEN-15</div>
+<h2>中心線を幅のある多角形へ展開する</h2>
+<p class="lead">線幅をもつ筆跡の左右の輪郭を求め、塗りつぶせる一つの図形にします。</p>
+<p>各標本点 P で前後の点を結ぶ方向 v＝(a,b) を求めます。90度回して長さを1にしたベクトル n を使い、幅 w の半分ずつ左右へ離します。</p><div class="formula">n＝(−b,a)/√(a²＋b²)<br>左の点＝P＋wn/2　　右の点＝P−wn/2</div><p>P＝(10,10)、v＝(3,4)、幅10 なら n＝(−0.8,0.6)。左右の点は (6,13) と (14,7) です。左の列を順に、右の列を逆順に結んで閉じれば、端同士で輪郭がつながります。</p><p>急角度では内側の辺が交差しやすくなります。角を尖らせるマイター結合には隣の辺の交点と突き出し量の上限、丸い結合には円弧の補間が別途必要です。前後の点が重なる場合も法線を作り直します。</p>
+<p class="sources">ペンの描画実験・方式 15</p>
+<div class="pair back"><a href="#pen-15" aria-label="中心線を幅のある多角形へ展開するの固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#penlab">索引へ</a></div>
+</section>
+<section id="pen-18" class="entry">
+<div class="entry-no">PEN-18</div>
+<h2>三次ベジェを必要な場所だけ細分する</h2>
+<p class="lead">真っすぐに近い部分は一気に線で結び、曲がった部分だけを短く切ります。</p>
+<p>三次ベジェの4点を A、B、C、D とし、B と C から両端の直線 AD までの距離の大きいほうを測ります。値が許容幅以内なら D だけを出力し、それを超えるなら中点を繰り返し取って曲線を二分します。</p><div class="formula">中央の通過点 M＝(A＋3B＋3C＋D)/8</div><p>A＝(0,0)、B＝(0,8)、C＝(8,8)、D＝(8,0) では最初の距離は8。許容幅0.75なら分割し、M＝(4,6) の前後を独立に調べます。左右の曲線は M で切れ目なく接続します。</p><p>判定の根拠は曲線が制御点を囲む凸包内に収まることです。直線への垂直距離だけでは、両端より先まで進む折り返しを見落とします。長さや接線が重要なら射影の位置も確かめます。</p>
+<p class="sources">ペンの描画実験・方式 18</p>
+<div class="pair back"><a href="#pen-18" aria-label="三次ベジェを必要な場所だけ細分するの固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#penlab">索引へ</a></div>
+</section>
+<nav class="chapter-links" aria-label="章の移動"><a href="dict-penlab-02.html">← 前の章　ペン入力と手ぶれ補正</a><a href="dict-penlab-04.html">次の章 →　筆先とスタンプ</a><a href="dictionary.html#penlab">PenLab の全項目</a><a href="library.html">資料室へ</a></nav>
+</main>
+<div class="stamp-line">
+  <div class="stamps">
+    <a href="./"><img src="assets/altchan.svg" alt="Altchan Pages" width="88" height="31"></a>
+    <a href="bbs.html"><img src="assets/bbs.svg" alt="おしゃべり掲示板" width="88" height="31"></a>
+  </div>
+  <span>サイト更新日　<time datetime="2026-12-13">2026年12月13日</time></span>
+</div>
+<footer class="foot">
+  <div class="wrap">
+    <div class="pair">
+      <a href="./">ホーム</a>
+      <a href="about.html">運営者情報</a>
+      <a href="about.html#contact">お問い合わせ</a>
+      <a href="privacy.html">プライバシーポリシー</a>
+      <a href="https://tomtomyoung.github.io/">ゲームガイド <svg class="icon external" aria-hidden="true"><use href="assets/icons.svg#external"></use></svg></a>
+    </div>
+    <small>© TomTomYoung</small>
+  </div>
+</footer>
+</body>
+</html>

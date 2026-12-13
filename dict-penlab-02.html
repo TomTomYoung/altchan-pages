@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ペン入力と手ぶれ補正｜PenLab のアルゴリズム辞典｜Altchan Pages</title>
+  <meta name="description" content="PenLab「ペン入力と手ぶれ補正」の6項目。直前の出力を覚えておくだけで、細かい往復運動を弱められます。直前の動きを少しだけ先へ延ばし、表示が追いつくまでの距離を縮めます。">
+  <meta name="author" content="TomTomYoung">
+  <link rel="canonical" href="https://tomtomyoung.github.io/altchan-pages/dict-penlab-02.html">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="ペン入力と手ぶれ補正｜PenLab のアルゴリズム辞典｜Altchan Pages">
+  <meta property="og:description" content="PenLab「ペン入力と手ぶれ補正」の6項目。直前の出力を覚えておくだけで、細かい往復運動を弱められます。直前の動きを少しだけ先へ延ばし、表示が追いつくまでの距離を縮めます。">
+  <meta property="og:url" content="https://tomtomyoung.github.io/altchan-pages/dict-penlab-02.html">
+  <meta property="og:image" content="https://tomtomyoung.github.io/altchan-pages/assets/coast.png">
+  <link rel="icon" type="image/png" href="assets/cat.png">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/retro.css">
+  <link rel="stylesheet" href="assets/dictionary.css">
+  <script defer src="assets/dictionary.js"></script>
+</head>
+<body>
+<a href="#main" class="skip">本文へ移動</a>
+<header class="mast">
+  <div class="wrap bar">
+    <a class="brand" href="./"><img src="assets/cat.png" width="40" height="40" alt="">Altchan Pages</a>
+    <nav class="nav" aria-label="メインメニュー">
+      <a href="./#works">作品一覧</a>
+      <a href="./#notes">制作ノート</a>
+      <a href="addition.html">数式で描く</a>
+      <a href="library.html#tech">技術室</a>
+      <a href="library.html#world">設定資料室</a>
+      <a href="bbs.html">掲示板</a>
+    </nav>
+    <a class="git" href="https://github.com/TomTomYoung"><svg class="icon github" aria-hidden="true"><use href="assets/icons.svg#github"></use></svg> GitHub <svg class="icon external" aria-hidden="true"><use href="assets/icons.svg#external"></use></svg></a>
+  </div>
+</header>
+<main id="main" class="read wrap narrow chapter theme-penlab">
+<div class="crumb"><a href="library.html">資料室</a>　/　<a href="dictionary.html">アルゴリズム辞典</a>　/　<a href="dictionary.html#penlab">PenLab</a></div>
+<div class="chapter-no">PenLab　 第 02 章　全6項目</div>
+<h1>ペン入力と手ぶれ補正</h1>
+<div class="byline">TomTomYoung　<time datetime="2026-12-13">2026年12月13日</time></div>
+<p class="guide">PenLab の描画実験と履歴の設計をもとにした解説です。簡易デモにとどまる方式も、成立条件や実用時の注意点まで扱います。数値例は説明用です。</p>
+<nav class="toc" id="toc" aria-label="この章の目次"><strong>この章の目次</strong><ol>
+<li><a href="#pen-04">指数移動平均でペン先の震えを抑える</a></li>
+<li><a href="#pen-09">One Euro フィルターで速度に応じて追従を変える</a></li>
+<li><a href="#pen-10">位置と速度を推定するカルマンフィルター</a></li>
+<li><a href="#pen-12">折れ線を等距離で採り直す</a></li>
+<li><a href="#pen-14">移動量で線幅を変え、両端を細める</a></li>
+<li><a href="#pen-21">進行方向を予測して遅れを補う</a></li>
+</ol></nav>
+<section id="pen-04" class="entry">
+<div class="entry-no">PEN-04</div>
+<h2>指数移動平均でペン先の震えを抑える</h2>
+<p class="lead">直前の出力を覚えておくだけで、細かい往復運動を弱められます。</p>
+<p>最新の観測位置を p、前回までに描いた位置を q とします。二つの差のうち、何割だけ今回反映するかを α で指定します。横・縦は別々に計算します。</p><div class="formula">qₙ＝qₙ₋₁＋α(pₙ−qₙ₋₁)　　0＜α≦1</div><p>0で静止したあと急に16へ移り、その場に留まるとき、α＝0.25なら描画位置は4、7、9.25と追いつきます。前回の残りが毎回0.75倍になるため、3回後も6.75の差が残ります。</p><p>小さい α は線を滑らかにする一方で、鋭い角を丸め、ペンを離した位置まで届かない原因になります。一定の時間で追いつかせたい場合は、経過秒数 Δt と時定数 τ から α＝1−exp(−Δt/τ) を求める方法があります。入力の通知回数が違う端末を比べるときに有効です。</p>
+<p class="sources">ペンの描画実験・方式 04</p>
+<div class="pair back"><a href="#pen-04" aria-label="指数移動平均でペン先の震えを抑えるの固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#penlab">索引へ</a></div>
+</section>
+<section id="pen-09" class="entry">
+<div class="entry-no">PEN-09</div>
+<h2>One Euro フィルターで速度に応じて追従を変える</h2>
+<p class="lead">輪郭をゆっくりなぞるときは震えを抑え、長い線を速く引くときは遅れを減らします。</p>
+<p>前回の平滑位置と観測位置の差を経過秒数で割り、速度を見積もります。そのまま使うと小さな震えも高速移動と判定するため、速度を先に一次フィルターに通します。平滑化後の速さを v とします。</p><div class="formula">カットオフ周波数 f＝fₘᵢₙ＋βv<br>位置の更新率 α＝2πfΔt / (1＋2πfΔt)</div><p>毎秒60回、最低周波数1 Hz、β＝0.02 とします。静止時には α≒0.095。平滑化後の速さが毎秒200画素なら f＝5 Hz、α≒0.344 です。新しい位置への追従が約3.6倍になります。</p><p>ゆっくり描くときの震えを最低周波数で調整してから、速く払ったときに遅れる分を β で調整します。座標を2倍にすると数値上の速さも2倍になるので、解像度の異なる機器では単位を統一します。</p>
+<p class="sources">ペンの描画実験・方式 09</p>
+<div class="pair back"><a href="#pen-09" aria-label="One Euro フィルターで速度に応じて追従を変えるの固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#penlab">索引へ</a></div>
+</section>
+<section id="pen-10" class="entry">
+<div class="entry-no">PEN-10</div>
+<h2>位置と速度を推定するカルマンフィルター</h2>
+<p class="lead">観測値と予測値のどちらをどれだけ信用するかを、誤差の分散から決めます。</p>
+<p>横軸だけを考え、前回の位置 x と速度 v を保って Δt 秒進むと予想します。観測位置 z が届いたら、予測との差の一部を位置と速度に戻します。縦軸も同様です。</p><div class="formula">予測位置 x′＝x＋vΔt<br>位置ゲイン K＝P′ₓₓ / (P′ₓₓ＋R)<br>更新位置＝x′＋K(z−x′)</div><p>予測位置が20、観測が26。位置の予測誤差分散 P′ₓₓ が4、観測誤差分散 R が2なら K＝2/3、更新位置は24です。位置と速度の予測誤差の共分散が1なら、速度の補正も 1/(4＋2)×6＝1 です。</p><p>等速運動から外れる不確かさを示す過程雑音を大きくすると、急な方向転換にも追いつきやすくなります。一方、観測の雑音を大きく見積もると、折り返した瞬間にも古い速度で進もうとします。ペンを離すたびに推定状態を作り直す理由です。</p>
+<p class="sources">ペンの描画実験・方式 10</p>
+<div class="pair back"><a href="#pen-10" aria-label="位置と速度を推定するカルマンフィルターの固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#penlab">索引へ</a></div>
+</section>
+<section id="pen-12" class="entry">
+<div class="entry-no">PEN-12</div>
+<h2>折れ線を等距離で採り直す</h2>
+<p class="lead">角をまたいで前の区間の余りを引き継ぎ、筆跡を一定の歩幅で測ります。</p>
+<p>希望間隔を s、直前に出力した点からすでに歩いた距離を a とします。次の辺の長さが s−a 以上なら、辺の途中に点を一つ置きます。残りの辺でも同じ手順を繰り返します。</p><div class="formula">次の位置＝A＋((s−a)/‖B−A‖)(B−A)</div><p>右へ3、そこから上へ6進み、4ごとに点を置きます。最初の点は角から上に1、次は上に5、終点を残せば最後の間隔だけ1です。元の経路に沿った距離は4ですが、始点から最初の点への直線距離は√10しかありません。</p><p>折れ線を要約した新しい点だけで結ぶと、角の内側を通ります。角を保ちたいなら、そこで一度区切って再出発します。長さ0の辺は飛ばし、間隔は必ず正にします。</p>
+<p class="sources">ペンの描画実験・方式 12</p>
+<div class="pair back"><a href="#pen-12" aria-label="折れ線を等距離で採り直すの固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#penlab">索引へ</a></div>
+</section>
+<section id="pen-14" class="entry">
+<div class="entry-no">PEN-14</div>
+<h2>移動量で線幅を変え、両端を細める</h2>
+<p class="lead">線の中で速く動いた場所を探し、始点と終点の近くでは広がり方を抑えます。</p>
+<p>点 i と前の点の距離を dᵢ、区間全体で最も長い移動を D とします。線の最後の点番号が L、端を細める点数が T のとき、次の重みを使えます。</p><div class="formula">sᵢ＝min(1, i/T, (L−i)/T)<br>幅＝最小幅＋(最大幅−最小幅)×(dᵢ/D)×sᵢ</div><p>最小幅2、最大幅10、移動比0.75なら中央で幅8。端から1点目で T＝4 なら s＝0.25 なので、幅は3.5に留まります。T＝0 なら端の補正を外します。</p><p>この値は標本間隔が一定なら速さに比例します。入力時刻が不揃いなら各距離を経過時間で割ります。入力中の末尾はいつも s＝0 です。最終的な形を決めるときは点列全体の幅を再計算し、古い区間も描き直します。</p>
+<p class="sources">ペンの描画実験・方式 14</p>
+<div class="pair back"><a href="#pen-14" aria-label="移動量で線幅を変え、両端を細めるの固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#penlab">索引へ</a></div>
+</section>
+<section id="pen-21" class="entry">
+<div class="entry-no">PEN-21</div>
+<h2>進行方向を予測して遅れを補う</h2>
+<p class="lead">直前の動きを少しだけ先へ延ばし、表示が追いつくまでの距離を縮めます。</p>
+<p>今の座標を P、前の座標との差を v とします。一回分の移動量と先読みの上限 L のうち短いほうを選び、その一部を係数 k で加えます。</p><div class="formula">予測位置＝P＋kv min(1, L/‖v‖)　　v≠0</div><p>移動が (6,8) なら距離は10。上限5、係数0.6 で、延長分は (1.8,2.4)、長さ3です。移動が0ならその場に止めます。この方式では上限の単位は画素です。</p><p>折り返しを予想できないため、角を曲がるときにはみ出します。確定した線へ毎回焼き付けると誤った予測も残るので、次の入力で差し替えられる仮描画と、実測位置までの確定描画を分けると処理しやすくなります。</p>
+<p class="sources">ペンの描画実験・方式 21</p>
+<div class="pair back"><a href="#pen-21" aria-label="進行方向を予測して遅れを補うの固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#penlab">索引へ</a></div>
+</section>
+<nav class="chapter-links" aria-label="章の移動"><a href="dict-penlab-01.html">← 前の章　ペンの画素と輪郭</a><a href="dict-penlab-03.html">次の章 →　ペンの曲線と編集</a><a href="dictionary.html#penlab">PenLab の全項目</a><a href="library.html">資料室へ</a></nav>
+</main>
+<div class="stamp-line">
+  <div class="stamps">
+    <a href="./"><img src="assets/altchan.svg" alt="Altchan Pages" width="88" height="31"></a>
+    <a href="bbs.html"><img src="assets/bbs.svg" alt="おしゃべり掲示板" width="88" height="31"></a>
+  </div>
+  <span>サイト更新日　<time datetime="2026-12-13">2026年12月13日</time></span>
+</div>
+<footer class="foot">
+  <div class="wrap">
+    <div class="pair">
+      <a href="./">ホーム</a>
+      <a href="about.html">運営者情報</a>
+      <a href="about.html#contact">お問い合わせ</a>
+      <a href="privacy.html">プライバシーポリシー</a>
+      <a href="https://tomtomyoung.github.io/">ゲームガイド <svg class="icon external" aria-hidden="true"><use href="assets/icons.svg#external"></use></svg></a>
+    </div>
+    <small>© TomTomYoung</small>
+  </div>
+</footer>
+</body>
+</html>

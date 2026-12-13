@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>STG 2.0 の状態と時間｜シューティング のアルゴリズム辞典｜Altchan Pages</title>
+  <meta name="description" content="シューティング「STG 2.0 の状態と時間」の4項目。同じ場面を次の一手から再開するために必要な値を列挙する。ゲームオーバーを判定する不等号と、得点の集計場所に注目する。">
+  <meta name="author" content="TomTomYoung">
+  <link rel="canonical" href="https://tomtomyoung.github.io/altchan-pages/dict-shoot-01.html">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="STG 2.0 の状態と時間｜シューティング のアルゴリズム辞典｜Altchan Pages">
+  <meta property="og:description" content="シューティング「STG 2.0 の状態と時間」の4項目。同じ場面を次の一手から再開するために必要な値を列挙する。ゲームオーバーを判定する不等号と、得点の集計場所に注目する。">
+  <meta property="og:url" content="https://tomtomyoung.github.io/altchan-pages/dict-shoot-01.html">
+  <meta property="og:image" content="https://tomtomyoung.github.io/altchan-pages/assets/coast.png">
+  <link rel="icon" type="image/png" href="assets/cat.png">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/retro.css">
+  <link rel="stylesheet" href="assets/dictionary.css">
+  <script defer src="assets/dictionary.js"></script>
+</head>
+<body>
+<a href="#main" class="skip">本文へ移動</a>
+<header class="mast">
+  <div class="wrap bar">
+    <a class="brand" href="./"><img src="assets/cat.png" width="40" height="40" alt="">Altchan Pages</a>
+    <nav class="nav" aria-label="メインメニュー">
+      <a href="./#works">作品一覧</a>
+      <a href="./#notes">制作ノート</a>
+      <a href="addition.html">数式で描く</a>
+      <a href="library.html#tech">技術室</a>
+      <a href="library.html#world">設定資料室</a>
+      <a href="bbs.html">掲示板</a>
+    </nav>
+    <a class="git" href="https://github.com/TomTomYoung"><svg class="icon github" aria-hidden="true"><use href="assets/icons.svg#github"></use></svg> GitHub <svg class="icon external" aria-hidden="true"><use href="assets/icons.svg#external"></use></svg></a>
+  </div>
+</header>
+<main id="main" class="read wrap narrow chapter theme-shoot">
+<div class="crumb"><a href="library.html">資料室</a>　/　<a href="dictionary.html">アルゴリズム辞典</a>　/　<a href="dictionary.html#shoot">シューティング</a></div>
+<div class="chapter-no">シューティング　 第 01 章　全4項目</div>
+<h1>STG 2.0 の状態と時間</h1>
+<div class="byline">TomTomYoung　<time datetime="2026-12-13">2026年12月13日</time></div>
+<p class="guide">統合数理モデル STG 2.0 と shoot の実装を照らし合わせています。試験用の配置で観察した挙動は、参照した版についての記録です。</p>
+<nav class="toc" id="toc" aria-label="この章の目次"><strong>この章の目次</strong><ol>
+<li><a href="#stg-global">一画面を五つの状態に分ける</a></li>
+<li><a href="#stg-mode">離散時間とモード別の入力</a></li>
+<li><a href="#stg-random">乱数状態とリプレイ</a></li>
+<li><a href="#stg-resources">残機・ボム・得点を更新する</a></li>
+</ol></nav>
+<section id="stg-global" class="entry">
+<div class="entry-no">01.01</div>
+<h2>一画面を五つの状態に分ける</h2>
+<p class="lead">同じ場面を次の一手から再開するために必要な値を列挙する。</p>
+<p>例として、自機一機、敵一体、敵弾二つが画面にあり、次の増援まであと3刻みの瞬間を切り取る。座標だけを保存しても、残機がいくつで、次の増援がどこに現れるかは戻せない。統合モデルでは時刻 t の情報を五組に分ける。</p><div class="formula">Gₜ = (Uₜ, Mₜ, Resₜ, Stageₜ, Rₜ)</div><p>U は個体と親子関係、M は進行モード、Res は得点や残機、Stage は進行時計と出現列、R は次の抽選を決める乱数状態。これに初期値 G₀ と入力列を与え、共通の更新関数 Step を繰り返して次の場面を得る。</p><p>モデル全体には時間と座標空間、型と記号、格子・階層の規約も含む。その上に弾幕、AI、ステージ、衝突、資源更新、カメラを別々の関数として置く。例えば地形を破壊できる版では変更した地形も保存対象になる。どの組にも残さない値が次の結果を変えるなら、この五組の中身が不足している。</p>
+<p class="sources">統合数理モデル §1・5・9／model.md §10</p>
+<p class="See">関連項目　<a href="dict-shoot-04.html#stg-step">シューティング　八段階の更新とイベント列</a></p>
+<div class="pair back"><a href="#stg-global" aria-label="一画面を五つの状態に分けるの固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#shoot">索引へ</a></div>
+</section>
+<section id="stg-mode" class="entry">
+<div class="entry-no">01.02</div>
+<h2>離散時間とモード別の入力</h2>
+<p class="lead">方向入力を止める処理と、時間を止める処理を切り分ける。</p>
+<p>整数時刻 t=0,1,2,… をゲーム内の刻みとし、入力を移動・射撃・低速・ボムなどの操作と、開始・停止などのシステム入力に分ける。設計案にはタイトル、プレイ、一時停止、会話、結果、ゲームオーバーがある。停止中は復帰操作を読みながら敵の時計を進めずに済む。</p><div class="formula">例　x′ = clamp(x + s uₓ, 0, 600)　　 y′ = clamp(y + s uᵧ, 0, 800)</div><p>コードのモードは TITLE、PLAY、GAMEOVER の三つ。PLAY で通常 s=5、低速 s=2。座標 (598,799) で右下へ通常移動すれば (600,800) で止まる。端から離れた位置で両軸に1を入れると移動距離は 5√2。各軸の倍率と合成速度を区別する。</p><p>描画コールバックごとに1回進める実装なので、実時間1秒あたりの刻み数は表示環境に左右される。60刻みという設計値を常に1秒へ換算するには固定刻みの時計が別に必要になる。</p>
+<p class="sources">統合数理モデル §1／engine.js の gameLoop・updateGame</p>
+<div class="pair back"><a href="#stg-mode" aria-label="離散時間とモード別の入力の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#shoot">索引へ</a></div>
+</section>
+<section id="stg-random" class="entry">
+<div class="entry-no">01.03</div>
+<h2>乱数状態とリプレイ</h2>
+<p class="lead">同じ入力を流しても出現位置が変わる原因を、抽選の順番から特定する。</p>
+<p>抽選を (値,R′)=RandStep(R) と表し、使った後の状態を次の処理へ渡す。種が同じでも、演出のために途中で乱数を一つ余分に取れば、それ以降の出現位置はずれる。ゲーム進行と粒子の系列を分け、同時刻に処理する個体の順序も記録すると比較しやすい。</p><div class="formula">アイテム出現率 0.30 × 出現時のボム率 0.20 = ボム率 0.06</div><p>通常の抽選経路では、最初に出現の可否を引き、成功した場合だけ種類を引く。独立な一様乱数ならパワーは 0.30×0.80=0.24、何も出ないのは 0.70。失敗時にも2回抽選する版とは系列がずれる。</p><p>実装は個体 ID、地形の種、粒子、アイテムなどで Math.random() を使う。地形の種だけを揃えても全体の再現性は得られない。設計上の Rₜ を保存して完全に再生する仕組みはこの版には揃っていない。</p>
+<p class="sources">統合数理モデル §1・6／utils.js の Noise・engine.js の trySpawnItem</p>
+<p class="See">関連項目　<a href="dict-penlab-07.html#undo-18">PenLab　乱数の種を持つ決定的な再生</a></p>
+<div class="pair back"><a href="#stg-random" aria-label="乱数状態とリプレイの固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#shoot">索引へ</a></div>
+</section>
+<section id="stg-resources" class="entry">
+<div class="entry-no">01.04</div>
+<h2>残機・ボム・得点を更新する</h2>
+<p class="lead">ゲームオーバーを判定する不等号と、得点の集計場所に注目する。</p>
+<p>モデルの資源には得点、倍率、チェーン、残機、ボム、強化、難度、タイマーを置ける。実装の開始値は得点0、残機3、ボム2、強化0。最高点は別に保持する。倍率やチェーンを掛ける処理はこの基本集計にはない。</p><div class="formula">被弾後　残機′ = 残機 − 1　　 強化′ = max(0, 強化−1)</div><p>判定は残機が負になったかどうか。被弾を一回ずつ処理すると 3→2→1→0 でも復帰予約が入り、次の −1 で終了する。復帰は実時間の約1秒後、まだプレイ中なら行われる。巻き戻しを設計する場合はこの保留中の予定も扱う必要がある。</p><p>ボム取得は所持数を1増やし、パワー取得は強化を1増やして1000点を直接足す。敵の加点を担う addScore は最高点も比較するが、この直接加算はその場で比較しない。得点表示と最高点がずれる条件を検証できる。</p><p>取得関数の単独実行と、衝突を経由した結果も異なる。検証用に自機、パワーアイテムの順で重ねると、加点後に逆方向の判定で被弾も起きた。結果は得点1000、強化0、残機2。これはこの版の処理順から生じる挙動として区別しておきたい。</p>
+<p class="sources">統合数理モデル §5／engine.js の playerHit・useBomb・collectItem・addScore</p>
+<div class="pair back"><a href="#stg-resources" aria-label="残機・ボム・得点を更新するの固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#shoot">索引へ</a></div>
+</section>
+<p class="guide">参照した公開ソース　<a href="https://github.com/TomTomYoung/shoot/tree/3b7894302550718d4999043fe3dfb3a24b48f8a8">shoot　3b78943</a></p>
+<nav class="chapter-links" aria-label="章の移動"><a href="dict-shoot-02.html">次の章 →　座標変換と破壊できる格子</a><a href="dictionary.html#shoot">シューティング の全項目</a><a href="library.html">資料室へ</a></nav>
+</main>
+<div class="stamp-line">
+  <div class="stamps">
+    <a href="./"><img src="assets/altchan.svg" alt="Altchan Pages" width="88" height="31"></a>
+    <a href="bbs.html"><img src="assets/bbs.svg" alt="おしゃべり掲示板" width="88" height="31"></a>
+  </div>
+  <span>サイト更新日　<time datetime="2026-12-13">2026年12月13日</time></span>
+</div>
+<footer class="foot">
+  <div class="wrap">
+    <div class="pair">
+      <a href="./">ホーム</a>
+      <a href="about.html">運営者情報</a>
+      <a href="about.html#contact">お問い合わせ</a>
+      <a href="privacy.html">プライバシーポリシー</a>
+      <a href="https://tomtomyoung.github.io/">ゲームガイド <svg class="icon external" aria-hidden="true"><use href="assets/icons.svg#external"></use></svg></a>
+    </div>
+    <small>© TomTomYoung</small>
+  </div>
+</footer>
+</body>
+</html>

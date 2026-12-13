@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>タイミングの数理｜Pinball のアルゴリズム辞典｜Altchan Pages</title>
+  <meta name="description" content="Pinball「タイミングの数理」の4項目。どの瞬間を測るかを決め、早すぎた操作と遅すぎた操作を区別する。強く打つ操作と、狙った位相で打つ操作の役割を分ける。">
+  <meta name="author" content="TomTomYoung">
+  <link rel="canonical" href="https://tomtomyoung.github.io/altchan-pages/dict-pinball-02.html">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="タイミングの数理｜Pinball のアルゴリズム辞典｜Altchan Pages">
+  <meta property="og:description" content="Pinball「タイミングの数理」の4項目。どの瞬間を測るかを決め、早すぎた操作と遅すぎた操作を区別する。強く打つ操作と、狙った位相で打つ操作の役割を分ける。">
+  <meta property="og:url" content="https://tomtomyoung.github.io/altchan-pages/dict-pinball-02.html">
+  <meta property="og:image" content="https://tomtomyoung.github.io/altchan-pages/assets/coast.png">
+  <link rel="icon" type="image/png" href="assets/cat.png">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/retro.css">
+  <link rel="stylesheet" href="assets/dictionary.css">
+  <script defer src="assets/dictionary.js"></script>
+</head>
+<body>
+<a href="#main" class="skip">本文へ移動</a>
+<header class="mast">
+  <div class="wrap bar">
+    <a class="brand" href="./"><img src="assets/cat.png" width="40" height="40" alt="">Altchan Pages</a>
+    <nav class="nav" aria-label="メインメニュー">
+      <a href="./#works">作品一覧</a>
+      <a href="./#notes">制作ノート</a>
+      <a href="addition.html">数式で描く</a>
+      <a href="library.html#tech">技術室</a>
+      <a href="library.html#world">設定資料室</a>
+      <a href="bbs.html">掲示板</a>
+    </nav>
+    <a class="git" href="https://github.com/TomTomYoung"><svg class="icon github" aria-hidden="true"><use href="assets/icons.svg#github"></use></svg> GitHub <svg class="icon external" aria-hidden="true"><use href="assets/icons.svg#external"></use></svg></a>
+  </div>
+</header>
+<main id="main" class="read wrap narrow chapter theme-pinball">
+<div class="crumb"><a href="library.html">資料室</a>　/　<a href="dictionary.html">アルゴリズム辞典</a>　/　<a href="dictionary.html#pinball">Pinball</a></div>
+<div class="chapter-no">Pinball　 第 02 章　全4項目</div>
+<h1>タイミングの数理</h1>
+<div class="byline">TomTomYoung　<time datetime="2026-12-13">2026年12月13日</time></div>
+<p class="guide">初期の設計ノートにある計算例と、Pinball Arcade の公開版を区別しています。別作品の Pinball6 については<a href="impact.html">衝突と反発の実験</a>もどうぞ。</p>
+<nav class="toc" id="toc" aria-label="この章の目次"><strong>この章の目次</strong><ol>
+<li><a href="#pb-time-error">基準時刻と入力誤差</a></li>
+<li><a href="#pb-phase">周期のつなぎ目をまたぐ最短差</a></li>
+<li><a href="#pb-timing-window">判定窓と連続評価</a><small>実験</small></li>
+<li><a href="#pb-timing-combine">チャージと精度の合成</a></li>
+</ol></nav>
+<section id="pb-time-error" class="entry">
+<div class="entry-no">02.01</div>
+<h2>基準時刻と入力誤差</h2>
+<p class="lead">どの瞬間を測るかを決め、早すぎた操作と遅すぎた操作を区別する。</p>
+<p>ボタンを押した時刻を tₚ、離した時刻を tᵣ とする。強さを左右する保持時間は tᵣ−tₚ、動くゲートに合わせる誤差は tᵣ−t*。同じ長さだけ押しても、押し始めが80 ms違えば後者は80 msずれる。</p><div class="formula">e = t入力 − t*　　　e &lt; 0 なら早い、e &gt; 0 なら遅い</div><p>基準は曲の拍のような固定時刻でも、台の周期運動でもよい。球が目印を横切る瞬間に合わせるなら、等速区間の残り距離 24、速度 120/秒から予測する到着は 0.2 秒後。フリッパーの立ち上がりが 0.05 秒なら、今から 0.15 秒後が押し時になる。</p><p>途中で反射したら到着予測を更新する。速度がゼロや逆向きの場合は、そのまま距離を割って将来の目標を設けることはできない。</p>
+<p class="sources">設計ノート「タイミング理論」</p>
+<p class="See">関連項目　<a href="dict-pinball-01.html#pb-triangle">Pinball　往復ゲージの三角波</a></p>
+<div class="pair back"><a href="#pb-time-error" aria-label="基準時刻と入力誤差の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#pinball">索引へ</a></div>
+</section>
+<section id="pb-phase" class="entry">
+<div class="entry-no">02.02</div>
+<h2>周期のつなぎ目をまたぐ最短差</h2>
+<p class="lead">一周の直前と直後を近い時刻として評価する。</p>
+<p>周期 T、起点 t₀ からの位相を φ=小数部分((t−t₀)/T) と定める。入力位相 0.01 から目標位相 0.99 を引くと −0.98。隣の周期の目標も候補に入れると、最短の差は +0.02 になる。</p><div class="formula">d = φ入力 − φ目標　　 δ = d − floor(d + 0.5)　　 e = Tδ</div><p>この式は [−0.5, 0.5) を返す。周期が 1.2 秒なら誤差は +24 ms。ちょうど半周では早い側を採る。反対側を採る規約でも絶対値は同じになる。</p><p>負の時刻を扱うとき、言語の剰余演算で負の値が残ることがある。x−floor(x) を使えば開始時刻より前も一貫して 0 以上 1 未満に収まる。</p>
+<p class="sources">設計ノート「タイミング理論」</p>
+<div class="pair back"><a href="#pb-phase" aria-label="周期のつなぎ目をまたぐ最短差の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#pinball">索引へ</a></div>
+</section>
+<section id="pb-timing-window" class="entry">
+<div class="entry-no">02.03</div>
+<h2>判定窓と連続評価</h2>
+<p class="lead">入力の誤差を段階評価、直線、放物線、ガウス関数へ変換する。</p>
+<p>絶対誤差 30 ms 以内を最上位、80 ms 以内を次点、それより外を失敗とする。30 ms と31 msの差は1 msでも結果が一段変わる。表示は段階で伝えながら反発の強さを連続に変えることもできる。</p><div class="formula">z = |e|/w　　直線 Q = max(0, 1−z)　　放物線 Q = max(0, 1−z²)</div><p>窓幅 w=80 ms、ずれが40 msなら直線は 0.5、放物線は 0.75。中心付近の小さな誤差に寛容なのは放物線。どちらも窓の端でゼロになる。</p><div class="formula">ガウス型 Q = exp(−e² / (2σ²))</div><p>σ=40 ms なら40 msのずれに対して約 0.607 を返す。遠くでもわずかに値が残るため、完全な失敗を設ける場合は別に打ち切りを定める。60 Hz の1刻みは約16.7 ms。入力を拾う刻みの粗さも判定幅に影響する。</p>
+<div class="lab try" data-experiment="timing" hidden><h3>同じ入力を三つの関数で採点する</h3><p>早い側が負、遅い側が正。直線と放物線の幅は80 ms、ガウス型の標準偏差は40 msです。</p><svg role="img" aria-label="同じ入力を三つの関数で採点する" viewBox="0 0 360 156" width="540"></svg><label>誤差（ミリ秒） <b>40</b><input type="range" min="-120" max="120" value="40"></label><output aria-live="polite"></output><button class="tiny-button" type="button">初期値に戻す</button></div><p class="sources">設計ノート「タイミング理論」／閾値は採点例</p>
+<div class="pair back"><a href="#pb-timing-window" aria-label="判定窓と連続評価の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#pinball">索引へ</a></div>
+</section>
+<section id="pb-timing-combine" class="entry">
+<div class="entry-no">02.04</div>
+<h2>チャージと精度の合成</h2>
+<p class="lead">強く打つ操作と、狙った位相で打つ操作の役割を分ける。</p>
+<p>強さ C と精度 Q を 0～1 で用意する。積 CQ は片方が低いと伸びず、重み付き和 αC+(1−α)Q は片方で補える。C=0.8、Q=0.5 なら積は 0.4、等分の和は 0.65。ゲート式なら Q≥0.6 のときだけ C を通すので今回は 0。</p><div class="formula">速度 = v₀ + kC　　 方向 = θ₀ + βδ</div><p>二つを別の出力へ割り当ててもよい。速度は保持量、方向は符号付き位相差 δ で決めれば、早いと左、遅いと右へ散る。絶対値の精度 Q だけでは左右が区別できない。</p><p>往復ゲージの頂点だけが理想時刻なら C 自体が頂点への近さを表す。ここで Q=C を掛けると同じずれを二度反映し、出力は C² になる。動く別の標的があるか、頂点付近を意図的に厳しくしたいかを先に決める。</p>
+<p class="sources">設計ノート「タイミング理論」「チャージ理論」</p>
+<div class="pair back"><a href="#pb-timing-combine" aria-label="チャージと精度の合成の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#pinball">索引へ</a></div>
+</section>
+<p class="guide">参照した公開ソース　<a href="https://github.com/TomTomYoung/Pinball/tree/18f40a3006914a1cff8e0dc7427205dc6204d217">Pinball　18f40a3</a></p>
+<nav class="chapter-links" aria-label="章の移動"><a href="dict-pinball-01.html">← 前の章　プランジャーとチャージ曲線</a><a href="dict-pinball-03.html">次の章 →　弾理論と接触点の力学</a><a href="dictionary.html#pinball">Pinball の全項目</a><a href="library.html">資料室へ</a></nav>
+</main>
+<div class="stamp-line">
+  <div class="stamps">
+    <a href="./"><img src="assets/altchan.svg" alt="Altchan Pages" width="88" height="31"></a>
+    <a href="bbs.html"><img src="assets/bbs.svg" alt="おしゃべり掲示板" width="88" height="31"></a>
+  </div>
+  <span>サイト更新日　<time datetime="2026-12-13">2026年12月13日</time></span>
+</div>
+<footer class="foot">
+  <div class="wrap">
+    <div class="pair">
+      <a href="./">ホーム</a>
+      <a href="about.html">運営者情報</a>
+      <a href="about.html#contact">お問い合わせ</a>
+      <a href="privacy.html">プライバシーポリシー</a>
+      <a href="https://tomtomyoung.github.io/">ゲームガイド <svg class="icon external" aria-hidden="true"><use href="assets/icons.svg#external"></use></svg></a>
+    </div>
+    <small>© TomTomYoung</small>
+  </div>
+</footer>
+</body>
+</html>

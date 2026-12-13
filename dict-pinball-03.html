@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>弾理論と接触点の力学｜Pinball のアルゴリズム辞典｜Altchan Pages</title>
+  <meta name="description" content="Pinball「弾理論と接触点の力学」の5項目。重力の違う二つの台へ同じ球を移せるよう、値の置き場所を整理する。支点の近くと先端で打ち返しが変わる理由を接触点で計算する。">
+  <meta name="author" content="TomTomYoung">
+  <link rel="canonical" href="https://tomtomyoung.github.io/altchan-pages/dict-pinball-03.html">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="弾理論と接触点の力学｜Pinball のアルゴリズム辞典｜Altchan Pages">
+  <meta property="og:description" content="Pinball「弾理論と接触点の力学」の5項目。重力の違う二つの台へ同じ球を移せるよう、値の置き場所を整理する。支点の近くと先端で打ち返しが変わる理由を接触点で計算する。">
+  <meta property="og:url" content="https://tomtomyoung.github.io/altchan-pages/dict-pinball-03.html">
+  <meta property="og:image" content="https://tomtomyoung.github.io/altchan-pages/assets/coast.png">
+  <link rel="icon" type="image/png" href="assets/cat.png">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/retro.css">
+  <link rel="stylesheet" href="assets/dictionary.css">
+  <script defer src="assets/dictionary.js"></script>
+</head>
+<body>
+<a href="#main" class="skip">本文へ移動</a>
+<header class="mast">
+  <div class="wrap bar">
+    <a class="brand" href="./"><img src="assets/cat.png" width="40" height="40" alt="">Altchan Pages</a>
+    <nav class="nav" aria-label="メインメニュー">
+      <a href="./#works">作品一覧</a>
+      <a href="./#notes">制作ノート</a>
+      <a href="addition.html">数式で描く</a>
+      <a href="library.html#tech">技術室</a>
+      <a href="library.html#world">設定資料室</a>
+      <a href="bbs.html">掲示板</a>
+    </nav>
+    <a class="git" href="https://github.com/TomTomYoung"><svg class="icon github" aria-hidden="true"><use href="assets/icons.svg#github"></use></svg> GitHub <svg class="icon external" aria-hidden="true"><use href="assets/icons.svg#external"></use></svg></a>
+  </div>
+</header>
+<main id="main" class="read wrap narrow chapter theme-pinball">
+<div class="crumb"><a href="library.html">資料室</a>　/　<a href="dictionary.html">アルゴリズム辞典</a>　/　<a href="dictionary.html#pinball">Pinball</a></div>
+<div class="chapter-no">Pinball　 第 03 章　全5項目</div>
+<h1>弾理論と接触点の力学</h1>
+<div class="byline">TomTomYoung　<time datetime="2026-12-13">2026年12月13日</time></div>
+<p class="guide">初期の設計ノートにある計算例と、Pinball Arcade の公開版を区別しています。別作品の Pinball6 については<a href="impact.html">衝突と反発の実験</a>もどうぞ。</p>
+<nav class="toc" id="toc" aria-label="この章の目次"><strong>この章の目次</strong><ol>
+<li><a href="#pb-ball-state">球が持つ状態と世界が持つ法則</a></li>
+<li><a href="#pb-ball-euler">速度を先に進めるオイラー積分</a></li>
+<li><a href="#pb-contact">円とレールの接触、めり込み補正</a></li>
+<li><a href="#pb-reflect">法線反射と能動バンパー</a></li>
+<li><a href="#pb-flipper">回転するフリッパーの相対速度</a></li>
+</ol></nav>
+<section id="pb-ball-state" class="entry">
+<div class="entry-no">03.01</div>
+<h2>球が持つ状態と世界が持つ法則</h2>
+<p class="lead">重力の違う二つの台へ同じ球を移せるよう、値の置き場所を整理する。</p>
+<p>球ごとの状態を位置 p、速度 v、半径 r、質量 m、反発係数 e とする。台全体に働く重力 g、時間刻み Δt、衝突を解く順序は世界に置く。発射台が決めた初速を書き込んだら、その後の軌道は同じ更新則で進む。</p><div class="formula">速度の変化 = (g × 球ごとの重力倍率 + 外力の和 / m) Δt</div><p>同じ外力で質量を2倍にすれば外力による加速度は半分。重力由来の加速度は変わらない。水中の区画だけ浮力を足すなら、区画への出入りを世界側で調べて対象の球へ加える。</p><p>球自身が update を持つ方式でも、重力や接触を引数で受け取れば試験しやすい。全体で接触の対を一度ずつ処理する方式なら、二球の双方が同じ衝突を解いて二度押し返す誤りを避けやすい。</p>
+<p class="sources">設計ノート「弾理論」「物理法則とボール」／doc/ENTITY_MODEL.md</p>
+<div class="pair back"><a href="#pb-ball-state" aria-label="球が持つ状態と世界が持つ法則の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#pinball">索引へ</a></div>
+</section>
+<section id="pb-ball-euler" class="entry">
+<div class="entry-no">03.02</div>
+<h2>速度を先に進めるオイラー積分</h2>
+<p class="lead">同じ重力でも更新する順序で頂点と落下地点がずれる理由を追う。</p>
+<p>下向きを正とし、力を加えた直後の速度で位置を進める。これは半陰的オイラー法の一形態。初期高さ y=100、縦速度 −8、g=0.35、Δt=1 なら初回は速度 −7.65、高さの座標は 92.35。次は −7.30、85.05 となる。</p><div class="formula">v′ = v + gΔt　　 y′ = y + v′Δt</div><p>一定重力で n 回進めると変位は n v₀Δt + g n(n+1)Δt²/2。先に位置を進めた場合の n(n−1) と比較すると、差は g n Δt²。刻みを半分にして同じ時間だけ進めれば差も半分になる。</p><p>減衰を1刻みにつき 0.999 倍とするなら、2刻みの倍率は 0.998001。可変刻みでは 0.999 の Δt 乗で時間を揃える。ここでの g と倍率は試作の例で、公開版の Matter の設定値とは単位系が異なる。</p>
+<p class="sources">設計ノート「弾理論」／単純化した離散モデル</p>
+<div class="pair back"><a href="#pb-ball-euler" aria-label="速度を先に進めるオイラー積分の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#pinball">索引へ</a></div>
+</section>
+<section id="pb-contact" class="entry">
+<div class="entry-no">03.03</div>
+<h2>円とレールの接触、めり込み補正</h2>
+<p class="lead">線分の端から外れた球まで、一本の距離式で扱う。</p>
+<p>レールを端点 A,B の線分とする。球中心 p から直線へ下ろした垂線の足を区間内へ切り詰めると、端点も含めた最近点 q が求まる。A=B のときは q=A とする。</p><div class="formula">t = clamp((p−A)·(B−A) / |B−A|², 0, 1)　　 q = A+t(B−A)</div><p>距離 d=|p−q| が半径 r より小さければ重なりは r−d。A=(0,0)、B=(10,0)、p=(13,4) なら t=1、d=5。半径6の球は法線 n=(3/5,4/5) に沿って1だけ押し戻す。中心同士が一致して d=0 なら前の接触方向などで法線を補う。</p><p>位置を直しても速度は変わらない。速度の反射は近づくときだけ適用する。1刻みで細いレールの反対側に抜ける場合には、刻みの分割や移動経路上での最初の接触時刻の探索が必要になる。</p>
+<p class="sources">設計ノート「弾理論」／線分への拡張例</p>
+<div class="pair back"><a href="#pb-contact" aria-label="円とレールの接触、めり込み補正の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#pinball">索引へ</a></div>
+</section>
+<section id="pb-reflect" class="entry">
+<div class="entry-no">03.04</div>
+<h2>法線反射と能動バンパー</h2>
+<p class="lead">壁に沿う速さを保ったまま、壁へ向かう成分だけを反転する。</p>
+<p>面から球側へ向く単位法線 n を置く。s=v·n が負なら近づいているので、法線速度を −es に変える。接線方向 v−sn はそのまま残す。</p><div class="formula">v′ = v − (1+e)(v·n)n　　 ただし v·n &lt; 0</div><p>上向きの法線 (0,−1)、速度 (3,4)、反発係数 0.75 では s=−4 で、結果は (3,−3)。速度の二乗は 25 から18に下がる。既に離れている球まで反射すると次の更新で壁に吸い戻される。</p><p>能動バンパーならこの結果に b n を足す。b=2 なら (3,−5) となり、装置が球へエネルギーを渡す。接触している全刻みで足し続けると速度が膨らむ。接触開始を記録して一度だけ加える方法がある。</p>
+<p class="sources">設計ノート「弾理論」／摩擦を省いた接触例</p>
+<p class="See">関連項目　<a href="dict-shoot-03.html#stg-bounce">シューティング　軸を選ぶ反射と減衰</a></p>
+<div class="pair back"><a href="#pb-reflect" aria-label="法線反射と能動バンパーの固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#pinball">索引へ</a></div>
+</section>
+<section id="pb-flipper" class="entry">
+<div class="entry-no">03.05</div>
+<h2>回転するフリッパーの相対速度</h2>
+<p class="lead">支点の近くと先端で打ち返しが変わる理由を接触点で計算する。</p>
+<p>支点から接触点へのベクトルを r=(x,y)、角速度を ω ラジアン/秒とする。支点自体の速度を u₀ とすれば接触点の速度は u=u₀+ω(−y,x)。球の速度から u を引いて面と一緒に動く座標で考える。</p><div class="formula">w = v−u　　 v′ = u + w − (1+e)(w·n)n　　ただし w·n &lt; 0</div><p>静止した支点、r=(40,0)、ω=−5、上向き法線なら u=(0,−200)。落下速度 (0,100) の球を e=0.5 で返すと、相対速度は下向き300から上向き150へ変わり、台から見れば上向き350。半分の腕の長さなら上向き200になる。</p><p>ここでは面の回転が衝突で減速しないと仮定した。関節や慣性まで解く場合はフリッパー側にも反作用がある。第19台の長押しはこの計算の手前で振り始めの条件を変える。</p>
+<p class="sources">設計ノート「弾理論」／回転面を使った計算例</p>
+<div class="pair back"><a href="#pb-flipper" aria-label="回転するフリッパーの相対速度の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#pinball">索引へ</a></div>
+</section>
+<p class="guide">参照した公開ソース　<a href="https://github.com/TomTomYoung/Pinball/tree/18f40a3006914a1cff8e0dc7427205dc6204d217">Pinball　18f40a3</a></p>
+<nav class="chapter-links" aria-label="章の移動"><a href="dict-pinball-02.html">← 前の章　タイミングの数理</a><a href="dict-pinball-04.html">次の章 →　Pinball Arcade の装置とイベント</a><a href="dictionary.html#pinball">Pinball の全項目</a><a href="library.html">資料室へ</a></nav>
+</main>
+<div class="stamp-line">
+  <div class="stamps">
+    <a href="./"><img src="assets/altchan.svg" alt="Altchan Pages" width="88" height="31"></a>
+    <a href="bbs.html"><img src="assets/bbs.svg" alt="おしゃべり掲示板" width="88" height="31"></a>
+  </div>
+  <span>サイト更新日　<time datetime="2026-12-13">2026年12月13日</time></span>
+</div>
+<footer class="foot">
+  <div class="wrap">
+    <div class="pair">
+      <a href="./">ホーム</a>
+      <a href="about.html">運営者情報</a>
+      <a href="about.html#contact">お問い合わせ</a>
+      <a href="privacy.html">プライバシーポリシー</a>
+      <a href="https://tomtomyoung.github.io/">ゲームガイド <svg class="icon external" aria-hidden="true"><use href="assets/icons.svg#external"></use></svg></a>
+    </div>
+    <small>© TomTomYoung</small>
+  </div>
+</footer>
+</body>
+</html>

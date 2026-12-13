@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>座標系とアフィン変換｜vector のアルゴリズム辞典｜Altchan Pages</title>
+  <meta name="description" content="vector「座標系とアフィン変換」の16項目。中心と距離と角度を指定して、円周上の位置を求める。重みを保ったまま頂点を移すと、三角形の変形に追従する点を作れる。">
+  <meta name="author" content="TomTomYoung">
+  <link rel="canonical" href="https://tomtomyoung.github.io/altchan-pages/dict-vector-02.html">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="座標系とアフィン変換｜vector のアルゴリズム辞典｜Altchan Pages">
+  <meta property="og:description" content="vector「座標系とアフィン変換」の16項目。中心と距離と角度を指定して、円周上の位置を求める。重みを保ったまま頂点を移すと、三角形の変形に追従する点を作れる。">
+  <meta property="og:url" content="https://tomtomyoung.github.io/altchan-pages/dict-vector-02.html">
+  <meta property="og:image" content="https://tomtomyoung.github.io/altchan-pages/assets/coast.png">
+  <link rel="icon" type="image/png" href="assets/cat.png">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/retro.css">
+  <link rel="stylesheet" href="assets/dictionary.css">
+  <script defer src="assets/dictionary.js"></script>
+</head>
+<body>
+<a href="#main" class="skip">本文へ移動</a>
+<header class="mast">
+  <div class="wrap bar">
+    <a class="brand" href="./"><img src="assets/cat.png" width="40" height="40" alt="">Altchan Pages</a>
+    <nav class="nav" aria-label="メインメニュー">
+      <a href="./#works">作品一覧</a>
+      <a href="./#notes">制作ノート</a>
+      <a href="addition.html">数式で描く</a>
+      <a href="library.html#tech">技術室</a>
+      <a href="library.html#world">設定資料室</a>
+      <a href="bbs.html">掲示板</a>
+    </nav>
+    <a class="git" href="https://github.com/TomTomYoung"><svg class="icon github" aria-hidden="true"><use href="assets/icons.svg#github"></use></svg> GitHub <svg class="icon external" aria-hidden="true"><use href="assets/icons.svg#external"></use></svg></a>
+  </div>
+</header>
+<main id="main" class="read wrap narrow chapter theme-vector">
+<div class="crumb"><a href="library.html">資料室</a>　/　<a href="dictionary.html">アルゴリズム辞典</a>　/　<a href="dictionary.html#vector">vector</a></div>
+<div class="chapter-no">vector　 第 02 章　全16項目</div>
+<h1>座標系とアフィン変換</h1>
+<div class="byline">TomTomYoung　<time datetime="2026-12-13">2026年12月13日</time></div>
+<p class="guide">vector の作図モデル、選択処理、編集資料に沿って解説します。各項末に実装をたどるためのファイル名や関数名を添えました。</p>
+<nav class="toc" id="toc" aria-label="この章の目次"><strong>この章の目次</strong><ol>
+<li><a href="#vg-point-from-polar">極座標から点を置く</a></li>
+<li><a href="#vg-polar-coordinates">点から距離と偏角を取り出す</a></li>
+<li><a href="#vg-translation-matrix">平行移動の六係数</a></li>
+<li><a href="#vg-rotation-matrix">任意の中心のまわりの回転</a></li>
+<li><a href="#vg-scale-matrix">中心を固定した拡大縮小</a></li>
+<li><a href="#vg-shear-matrix">せん断変換と二軸の同時更新</a></li>
+<li><a href="#vg-reflect-point">垂線の足から作る対称点</a></li>
+<li><a href="#vg-reflection-matrix">鏡映を行列にまとめる</a></li>
+<li><a href="#vg-apply-to-point">六係数を点に適用する</a></li>
+<li><a href="#vg-apply-to-vector">方向ベクトルへの線形作用</a></li>
+<li><a href="#vg-transform-points">点列の一括変換</a></li>
+<li><a href="#vg-compose-affine">アフィン変換の合成順序</a></li>
+<li><a href="#vg-invert-affine">逆アフィン変換と行列式</a></li>
+<li><a href="#vg-affine-from-triangles">三点の対応から求めるアフィン変換</a></li>
+<li><a href="#vg-barycentric-coordinates">三角形の重心座標</a></li>
+<li><a href="#vg-from-barycentric">重心座標からの復元と補間</a></li>
+</ol></nav>
+<section id="vg-point-from-polar" class="entry">
+<div class="entry-no">02.01</div>
+<h2>極座標から点を置く</h2>
+<p class="lead">中心と距離と角度を指定して、円周上の位置を求める。</p>
+<p>角度 θ は正の x 軸を起点とするラジアン値。単位円の方向に半径 r を掛け、中心 C の分だけ平行移動する。</p><div class="formula">P=C+r(cos θ, sin θ)</div><p>中心 (3,2)、距離 4、角度 π/2 なら (3,6)。中心を省くと原点を使う。画面の y が下向きなら、角度を増やすほど時計回りに動く。</p>
+<p class="sources">src/model/affine.js · pointFromPolar</p>
+<div class="pair back"><a href="#vg-point-from-polar" aria-label="極座標から点を置くの固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#vector">索引へ</a></div>
+</section>
+<section id="vg-polar-coordinates" class="entry">
+<div class="entry-no">02.02</div>
+<h2>点から距離と偏角を取り出す</h2>
+<p class="lead">基準点を引いた変位を、長さと向きに分解する。</p>
+<p>差を (dx,dy) とすると長さは hypot(dx,dy)。方向は atan2(dy,dx) で求める。比 dy/dx だけでは区別できない反対側の象限や、dx が 0 の場合にも対応できる。</p><p>変位 (−1,1) なら距離 √2、角度 3π/4。中心と一致する場合は方向が一つに定まらないため半径 0 と角度 null を返す。</p>
+<p class="sources">src/model/affine.js · polarCoordinates</p>
+<div class="pair back"><a href="#vg-polar-coordinates" aria-label="点から距離と偏角を取り出すの固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#vector">索引へ</a></div>
+</section>
+<section id="vg-translation-matrix" class="entry">
+<div class="entry-no">02.03</div>
+<h2>平行移動の六係数</h2>
+<p class="lead">すべての点を同じ変位だけずらし、点同士の差を保つ。</p>
+<p>六係数の順は a,b,c,d,e,f。最初の四つに恒等変換を置き、最後の二つだけで移動を表す。</p><div class="formula">(a,b,c,d,e,f)=(1,0,0,1,dx,dy)</div><p>移動量 (4,−1) で (1,2) と (4,6) は (5,1) と (8,5) になる。差はどちらも (3,4)。続けて平行移動するだけなら移動量の加算で合成できる。</p>
+<p class="sources">src/model/affine.js · translationMatrix</p>
+<div class="pair back"><a href="#vg-translation-matrix" aria-label="平行移動の六係数の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#vector">索引へ</a></div>
+</section>
+<section id="vg-rotation-matrix" class="entry">
+<div class="entry-no">02.04</div>
+<h2>任意の中心のまわりの回転</h2>
+<p class="lead">中心をいったん原点に移し、回転してから元の位置へ戻す。</p>
+<p>u=P−C を取り、角度 θ の正弦と余弦で二軸への成分を組み直す。</p><div class="formula">P′=C+(uₓ cos θ−uᵧ sin θ, uₓ sin θ+uᵧ cos θ)</div><p>中心 (2,1) のまわりで (5,1) を π/2 回すと (2,4)。行列では回転部分を R として平行移動欄に C−RC を入れる。中心自身を代入して動かないことが検算になる。</p>
+<p class="sources">src/model/affine.js · rotationMatrix</p>
+<div class="pair back"><a href="#vg-rotation-matrix" aria-label="任意の中心のまわりの回転の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#vector">索引へ</a></div>
+</section>
+<section id="vg-scale-matrix" class="entry">
+<div class="entry-no">02.05</div>
+<h2>中心を固定した拡大縮小</h2>
+<p class="lead">基準点からの横と縦の差に別々の倍率を掛ける。</p>
+<p>P=(4,3)、C=(1,1) なら差は (3,2)。倍率 (2,0.5) で (6,1) となり、中心を足し戻すと (7,2) に移る。</p><div class="formula">P′=C+(sₓ(x−Cₓ), sᵧ(y−Cᵧ))</div><p>縦倍率を省略すると横と同じになる。面積の倍率は積の絶対値で、この例では 1。片方が 0 なら一軸がつぶれ、逆変換は作れない。</p>
+<p class="sources">src/model/affine.js · scaleMatrix</p>
+<div class="pair back"><a href="#vg-scale-matrix" aria-label="中心を固定した拡大縮小の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#vector">索引へ</a></div>
+</section>
+<section id="vg-shear-matrix" class="entry">
+<div class="entry-no">02.06</div>
+<h2>せん断変換と二軸の同時更新</h2>
+<p class="lead">一方の座標に比例して他方をずらし、格子を斜めに傾ける。</p>
+<p>中心からの変位 (u,v) に対して、二つの成分を更新前の値から同時に計算する。</p><div class="formula">(u′,v′)=(u+kₓv, v+kᵧu)</div><p>(2,3) に kₓ=1、kᵧ=2 を使うと (5,7)。更新後の 5 を縦の計算に使うと 13 になり別の変換になる。行列式は 1−kₓkᵧ なので、二係数の積が 1 になると逆変換を失う。</p>
+<p class="sources">src/model/affine.js · shearMatrix</p>
+<div class="pair back"><a href="#vg-shear-matrix" aria-label="せん断変換と二軸の同時更新の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#vector">索引へ</a></div>
+</section>
+<section id="vg-reflect-point" class="entry">
+<div class="entry-no">02.07</div>
+<h2>垂線の足から作る対称点</h2>
+<p class="lead">鏡の軸と元の点から、同じ垂線上で反対側にある点を求める。</p>
+<p>軸上の点を A、軸の方向を u とする。点 P の射影 H は P と対称点の中点になる。</p><div class="formula">H=A+u((P−A)·u)/(u·u)　　P′=2H−P</div><p>軸を (0,0) と (1,0) で指定しても (3,2) は (3,−2) に映る。足が二点の外に出ても直線を延ばして扱うからだ。軸の二点が一致すると求められない。</p>
+<p class="sources">src/model/construction.js · reflectPoint</p>
+<div class="pair back"><a href="#vg-reflect-point" aria-label="垂線の足から作る対称点の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#vector">索引へ</a></div>
+</section>
+<section id="vg-reflection-matrix" class="entry">
+<div class="entry-no">02.08</div>
+<h2>鏡映を行列にまとめる</h2>
+<p class="lead">同じ軸で多数の点を折り返すために、軸方向の射影を行列化する。</p>
+<p>軸の二点の差を長さ 1 の u=(s,t) に直す。平行成分を二倍し、元の変位を引くと垂直成分だけ符号が反転する。</p><div class="formula">L=2uuᵀ−I　　平行移動=A−LA</div><p>対角線 y=x では s=t=1/√2 で対角成分が消え、(2,5) は (5,2) に移る。同じ鏡映を二度かけると元に戻る。長さ 0 の軸は正規化できない。</p>
+<p class="sources">src/model/affine.js · reflectionMatrix</p>
+<div class="pair back"><a href="#vg-reflection-matrix" aria-label="鏡映を行列にまとめるの固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#vector">索引へ</a></div>
+</section>
+<section id="vg-apply-to-point" class="entry">
+<div class="entry-no">02.09</div>
+<h2>六係数を点に適用する</h2>
+<p class="lead">変換後の座標軸と原点から、点の移動先を組み立てる。</p>
+<p>(a,b) が x 方向の単位ベクトルの移り先、(c,d) が y 方向の移り先、(e,f) が新しい原点の位置にあたる。</p><div class="formula">x′=ax+cy+e　　y′=bx+dy+f</div><p>係数 (0,1,−1,0,4,2) に (3,1) を渡すと (3,5)。入力 (0,0) では移動量だけが残るので、係数の並べ方を確認しやすい。</p>
+<p class="sources">src/model/affine.js · applyToPoint</p>
+<p class="See">関連項目　<a href="dict-shoot-02.html#stg-hierarchy">シューティング　親子変換と回転する発生点</a></p>
+<div class="pair back"><a href="#vg-apply-to-point" aria-label="六係数を点に適用するの固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#vector">索引へ</a></div>
+</section>
+<section id="vg-apply-to-vector" class="entry">
+<div class="entry-no">02.10</div>
+<h2>方向ベクトルへの線形作用</h2>
+<p class="lead">二点の差や接線には、行列の線形部分だけを作用させる。</p>
+<p>アフィン変換 F(P)=LP+t で二点を動かしてから差を取ると、同じ t が引き算で消える。</p><div class="formula">F(B)−F(A)=L(B−A)=(aΔx+cΔy,bΔx+dΔy)</div><p>移動量が (100,50) でも、線形部分が横二倍なら方向 (3,4) は (6,4) になる。単位長が必要な接線には、変換後に改めて正規化が必要になる。</p>
+<p class="sources">src/model/affine.js · applyToVector</p>
+<div class="pair back"><a href="#vg-apply-to-vector" aria-label="方向ベクトルへの線形作用の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#vector">索引へ</a></div>
+</section>
+<section id="vg-transform-points" class="entry">
+<div class="entry-no">02.11</div>
+<h2>点列の一括変換</h2>
+<p class="lead">同じ六係数を各点へ適用し、頂点順を保った新しい配列を作る。</p>
+<p>入力が (0,0)、(2,0)、(0,1) のとき、x の符号を反転すると (0,0)、(−2,0)、(0,1) が順に並ぶ。順序は変えなくても符号付き面積は +1 から −1 に転じる。</p><p>標準では各点に applyToPoint を一度ずつ適用する。重複点の除去や閉路の補完は行わない。点数 n に対し処理時間と出力サイズはいずれも n に比例する。</p>
+<p class="sources">src/model/affine.js · transformPoints</p>
+<div class="pair back"><a href="#vg-transform-points" aria-label="点列の一括変換の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#vector">索引へ</a></div>
+</section>
+<section id="vg-compose-affine" class="entry">
+<div class="entry-no">02.12</div>
+<h2>アフィン変換の合成順序</h2>
+<p class="lead">先の移動量まで後の変換で動くことを使い、二回の処理を一組の係数に畳み込む。</p>
+<p>先に F(P)=LP+t、次に G(P)=MP+s を適用すると、式を展開して次の形になる。</p><div class="formula">G(F(P))=(ML)P+Mt+s</div><p>原点を x 方向に 3 移動してから二倍にすると x=6。順序を逆にすると x=3 になる。引数 first と then の適用順に対し、列ベクトル用の行列積では then が左に来る。</p>
+<p class="sources">src/model/affine.js · composeAffine</p>
+<div class="pair back"><a href="#vg-compose-affine" aria-label="アフィン変換の合成順序の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#vector">索引へ</a></div>
+</section>
+<section id="vg-invert-affine" class="entry">
+<div class="entry-no">02.13</div>
+<h2>逆アフィン変換と行列式</h2>
+<p class="lead">移動分を取り除いてから線形部分を逆にたどる。</p>
+<p>線形部分の行列式 D は単位正方形の符号付き面積の変化を表す。出力から (e,f) を引いた値を (u,v) とすれば復元式は次の通り。</p><div class="formula">D=ad−bc　　x=(du−cv)/D　　y=(av−bu)/D</div><p>x′=2x+3 の逆は x=x′/2−1.5。移動量にも逆倍率が掛かる。実装は D=0 で null を返すが、微小な非ゼロ値では誤差が大きくなり得る。</p>
+<p class="sources">src/model/affine.js · invertAffine</p>
+<div class="pair back"><a href="#vg-invert-affine" aria-label="逆アフィン変換と行列式の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#vector">索引へ</a></div>
+</section>
+<section id="vg-affine-from-triangles" class="entry">
+<div class="entry-no">02.14</div>
+<h2>三点の対応から求めるアフィン変換</h2>
+<p class="lead">二つの三角形を同じ局所座標で表し、平面全体の変換を決める。</p>
+<p>A を原点、B−A と C−A を基底として元の座標枠 S を作る。対応先の枠を T とすれば S の逆で局所座標を求め、T で戻せる。</p><div class="formula">F=T S⁻¹</div><p>原点と二つの単位点を (1,1)、(3,1)、(1,4) に移せば (1,1) は (3,4) に移る。元の三点が共線なら S を逆にできない。対応先が共線の場合は平面を直線につぶす変換を表せる。</p>
+<p class="sources">src/model/affine.js · affineFromTriangles</p>
+<div class="pair back"><a href="#vg-affine-from-triangles" aria-label="三点の対応から求めるアフィン変換の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#vector">索引へ</a></div>
+</section>
+<section id="vg-barycentric-coordinates" class="entry">
+<div class="entry-no">02.15</div>
+<h2>三角形の重心座標</h2>
+<p class="lead">点の位置を三頂点への重みとして表し、辺や外部との関係を読む。</p>
+<p>P−A=u(B−A)+v(C−A) を解く。A をあらかじめ引いた差に対しては、逆変換の線形部分だけを使う。</p><div class="formula">(w₁,w₂,w₃)=(1−u−v,u,v)</div><p>A=(0,0)、B=(4,0)、C=(0,2) で P=(1,1) は (1/4,1/4,1/2)。全成分が正なら内部、負の成分があれば外部になる。面積ゼロの三角形では一意に決まらない。</p>
+<p class="sources">src/model/affine.js · barycentricCoordinates</p>
+<div class="pair back"><a href="#vg-barycentric-coordinates" aria-label="三角形の重心座標の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#vector">索引へ</a></div>
+</section>
+<section id="vg-from-barycentric" class="entry">
+<div class="entry-no">02.16</div>
+<h2>重心座標からの復元と補間</h2>
+<p class="lead">重みを保ったまま頂点を移すと、三角形の変形に追従する点を作れる。</p>
+<p>三つの頂点の x と y を同じ重みで加重する。</p><div class="formula">P=uA+vB+wC</div><p>(0,1/2,1/2) は B と C の中点を表す。B を (2,0) だけ動かせば P は (1,0) 動く。実装は重みの総和を 1 に補正しないので、(0,1,1) を渡すと単に B+C が返る。</p>
+<p class="sources">src/model/affine.js · fromBarycentric</p>
+<div class="pair back"><a href="#vg-from-barycentric" aria-label="重心座標からの復元と補間の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#vector">索引へ</a></div>
+</section>
+<p class="guide">参照した公開ソース　<a href="https://github.com/TomTomYoung/vector/tree/55596b817b8adc74db4e3c5237beb43a46fa0a49">vector　55596b8</a></p>
+<nav class="chapter-links" aria-label="章の移動"><a href="dict-vector-01.html">← 前の章　作図の基本と計測</a><a href="dict-vector-03.html">次の章 →　射影変換と四点対応</a><a href="dictionary.html#vector">vector の全項目</a><a href="library.html">資料室へ</a></nav>
+</main>
+<div class="stamp-line">
+  <div class="stamps">
+    <a href="./"><img src="assets/altchan.svg" alt="Altchan Pages" width="88" height="31"></a>
+    <a href="bbs.html"><img src="assets/bbs.svg" alt="おしゃべり掲示板" width="88" height="31"></a>
+  </div>
+  <span>サイト更新日　<time datetime="2026-12-13">2026年12月13日</time></span>
+</div>
+<footer class="foot">
+  <div class="wrap">
+    <div class="pair">
+      <a href="./">ホーム</a>
+      <a href="about.html">運営者情報</a>
+      <a href="about.html#contact">お問い合わせ</a>
+      <a href="privacy.html">プライバシーポリシー</a>
+      <a href="https://tomtomyoung.github.io/">ゲームガイド <svg class="icon external" aria-hidden="true"><use href="assets/icons.svg#external"></use></svg></a>
+    </div>
+    <small>© TomTomYoung</small>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,525 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>アルゴリズム辞典｜Altchan Pages</title>
+  <meta name="description" content="PenLab、vector、Pinball、シューティングの276項目を検索。数式と例から仕組みを読み、画素、曲線、充填、当たり判定を動かして確かめられます。">
+  <meta name="author" content="TomTomYoung">
+  <link rel="canonical" href="https://tomtomyoung.github.io/altchan-pages/dictionary.html">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="アルゴリズム辞典｜Altchan Pages">
+  <meta property="og:description" content="PenLab、vector、Pinball、シューティングの276項目を検索。数式と例から仕組みを読み、画素、曲線、充填、当たり判定を動かして確かめられます。">
+  <meta property="og:url" content="https://tomtomyoung.github.io/altchan-pages/dictionary.html">
+  <meta property="og:image" content="https://tomtomyoung.github.io/altchan-pages/assets/coast.png">
+  <link rel="icon" type="image/png" href="assets/cat.png">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/retro.css">
+  <link rel="stylesheet" href="assets/dictionary.css">
+  <script defer src="assets/dictionary.js"></script>
+</head>
+<body>
+<a href="#main" class="skip">本文へ移動</a>
+<header class="mast">
+  <div class="wrap bar">
+    <a class="brand" href="./"><img src="assets/cat.png" width="40" height="40" alt="">Altchan Pages</a>
+    <nav class="nav" aria-label="メインメニュー">
+      <a href="./#works">作品一覧</a>
+      <a href="./#notes">制作ノート</a>
+      <a href="addition.html">数式で描く</a>
+      <a href="library.html#tech">技術室</a>
+      <a href="library.html#world">設定資料室</a>
+      <a href="bbs.html">掲示板</a>
+    </nav>
+    <a class="git" href="https://github.com/TomTomYoung"><svg class="icon github" aria-hidden="true"><use href="assets/icons.svg#github"></use></svg> GitHub <svg class="icon external" aria-hidden="true"><use href="assets/icons.svg#external"></use></svg></a>
+  </div>
+</header>
+<main id="main" class="wrap library dictionary">
+<div class="crumb"><a href="library.html">資料室</a>　/　総索引</div>
+<h1>アルゴリズム辞典</h1>
+<p>ペン先を少し動かすと、どの画素が塗られるのか。回転する敵のどこに当たったのか。制作中に出会った計算を、入力と結果が追える例で解説します。</p>
+<nav class="shelves" aria-label="分野別の索引"><a href="#penlab" class="theme-penlab"><strong>PenLab</strong><span>66項目</span></a><a href="#vector" class="theme-vector"><strong>vector</strong><span>169項目</span></a><a href="#pinball" class="theme-pinball"><strong>Pinball</strong><span>21項目</span></a><a href="#shoot" class="theme-shoot"><strong>シューティング</strong><span>20項目</span></a></nav>
+<div class="finder" role="search" hidden>
+<label for="lookup">辞典を検索</label>
+<div class="query"><input type="search" id="lookup" placeholder="例　筆圧、ベジェ、反射" autocomplete="off"><button class="tiny-button" type="button">クリア</button></div>
+<small>項目名・説明・関数名をスペース区切りで絞り込めます。</small>
+<div class="searchline"><output aria-live="polite" for="lookup"></output><button type="button" class="tiny-button" id="examples">実験だけを表示</button></div>
+</div>
+<noscript>全276項目を分野順に掲載しています。ブラウザーのページ内検索も使えます。</noscript>
+<div id="index-list">
+<section class="shelf theme-penlab" id="penlab" data-tags="ペンラボ イラスト ペイント"><h2><img src="assets/palm.png" width="38" height="38" alt="">PenLab<small>9章・66項目</small></h2><p>斜線の一画素から、絵の具のにじみ、描き直しの履歴まで。ペン22方式、ブラシ14方式、Undo・Redo 30方式を収録。</p>
+<nav class="groups" aria-label="PenLab の章一覧"><a href="#penlab-1">ペンの画素と輪郭</a><a href="#penlab-2">ペン入力と手ぶれ補正</a><a href="#penlab-3">ペンの曲線と編集</a><a href="#penlab-4">筆先とスタンプ</a><a href="#penlab-5">紙と絵の具の表現</a><a href="#penlab-6">履歴の基本と操作単位</a><a href="#penlab-7">画像の履歴と再生</a><a href="#penlab-8">履歴の分岐・統合と共同編集</a><a href="#penlab-9">部分編集と履歴の保存</a></nav>
+<section class="slice" id="penlab-1"><h3><a href="dict-penlab-01.html"><small>01</small> ペンの画素と輪郭</a><a href="#penlab" aria-label="PenLabの先頭へ">↑</a></h3>
+<div class="cards">
+<a class="term" data-tags="pen-01 ペンの描画実験・方式 01 pen" href="dict-penlab-01.html#pen-01"><strong>直線を整数画素に置く Bresenham 法</strong><span>拡大しても中間色が出ない、1画素幅の斜線を引きます。</span></a>
+<a class="term" data-tags="pen-02 ペンの描画実験・方式 02 実験 斜線を一列ずつ比べる pen" href="dict-penlab-01.html#pen-02"><strong>小数部を二つの画素に配る Wu の直線<small>実験</small></strong><span>線が画素の境界を越えるとき、濃さを少しずつ隣の行に渡します。</span></a>
+<a class="term" data-tags="pen-03 ペンの描画実験・方式 03 pen" href="dict-penlab-01.html#pen-03"><strong>円スタンプを並べて入力の隙間を埋める</strong><span>離れて届いた二つの座標を、同じ直径の円の列でつなぎます。</span></a>
+<a class="term" data-tags="pen-07 ペンの描画実験・方式 07 pen なめらか" href="dict-penlab-01.html#pen-07"><strong>被覆率で輪郭を滑らかにする</strong><span>画素の中に複数の見本点を置き、筆先に覆われた面積を見積もります。</span></a>
+<a class="term" data-tags="pen-08 ペンの描画実験・方式 08 pen" href="dict-penlab-01.html#pen-08"><strong>線分への距離で丸い端と硬さを作る</strong><span>有限の線分までの最短距離を使うと、太い線とその両端を同じ式で描けます。</span></a>
+<a class="term" data-tags="pen-16 ペンの描画実験・方式 16 pen" href="dict-penlab-01.html#pen-16"><strong>色を混ぜる式と不透明度を分けて考える</strong><span>同じ色を塗っても、乗算なら影に、スクリーンなら光になります。</span></a>
+<a class="term" data-tags="pen-17 ペンの描画実験・方式 17 pen" href="dict-penlab-01.html#pen-17"><strong>円の輪郭を画素未満の精度で描く</strong><span>小さな点や円の大きさが、中心のわずかな移動で急変するのを抑えます。</span></a>
+<a class="term" data-tags="pen-19 ペンの描画実験・方式 19 pen" href="dict-penlab-01.html#pen-19"><strong>描画後に階段状の境界をならす</strong><span>描き終えた画像から明るさの変化が大きい場所を探して平均します。</span></a>
+<a class="term" data-tags="pen-20 ペンの描画実験・方式 20 pen" href="dict-penlab-01.html#pen-20"><strong>進行方向に合わせて楕円の筆先を回す</strong><span>筆先の長軸をストロークに沿わせて、向きのある平筆の跡を作ります。</span></a>
+<a class="term" data-tags="pen-22 ペンの描画実験・方式 22 pen" href="dict-penlab-01.html#pen-22"><strong>画素のマスクで線の差を取る</strong><span>消しゴムの通過域を画像に描き、その重なりを使って元の線をくり抜きます。</span></a>
+</div>
+</section>
+<section class="slice" id="penlab-2"><h3><a href="dict-penlab-02.html"><small>02</small> ペン入力と手ぶれ補正</a><a href="#penlab" aria-label="PenLabの先頭へ">↑</a></h3>
+<div class="cards">
+<a class="term" data-tags="pen-04 ペンの描画実験・方式 04 手ブレ 手振れ" href="dict-penlab-02.html#pen-04"><strong>指数移動平均でペン先の震えを抑える</strong><span>直前の出力を覚えておくだけで、細かい往復運動を弱められます。</span></a>
+<a class="term" data-tags="pen-09 ペンの描画実験・方式 09 手ブレ 手振れ" href="dict-penlab-02.html#pen-09"><strong>One Euro フィルターで速度に応じて追従を変える</strong><span>輪郭をゆっくりなぞるときは震えを抑え、長い線を速く引くときは遅れを減らします。</span></a>
+<a class="term" data-tags="pen-10 ペンの描画実験・方式 10 手ブレ 手振れ" href="dict-penlab-02.html#pen-10"><strong>位置と速度を推定するカルマンフィルター</strong><span>観測値と予測値のどちらをどれだけ信用するかを、誤差の分散から決めます。</span></a>
+<a class="term" data-tags="pen-12 ペンの描画実験・方式 12 手ブレ 手振れ" href="dict-penlab-02.html#pen-12"><strong>折れ線を等距離で採り直す</strong><span>角をまたいで前の区間の余りを引き継ぎ、筆跡を一定の歩幅で測ります。</span></a>
+<a class="term" data-tags="pen-14 ペンの描画実験・方式 14 手ブレ 手振れ" href="dict-penlab-02.html#pen-14"><strong>移動量で線幅を変え、両端を細める</strong><span>線の中で速く動いた場所を探し、始点と終点の近くでは広がり方を抑えます。</span></a>
+<a class="term" data-tags="pen-21 ペンの描画実験・方式 21 手ブレ 手振れ" href="dict-penlab-02.html#pen-21"><strong>進行方向を予測して遅れを補う</strong><span>直前の動きを少しだけ先へ延ばし、表示が追いつくまでの距離を縮めます。</span></a>
+</div>
+</section>
+<section class="slice" id="penlab-3"><h3><a href="dict-penlab-03.html"><small>03</small> ペンの曲線と編集</a><a href="#penlab" aria-label="PenLabの先頭へ">↑</a></h3>
+<div class="cards">
+<a class="term" data-tags="pen-05 ペンの描画実験・方式 05 bezier bézier pen" href="dict-penlab-03.html#pen-05"><strong>通過点の列から三次ベジェ曲線を作る</strong><span>線上を通ってほしい点から、曲がり具合を決める二つの制御点を逆算します。</span></a>
+<a class="term" data-tags="pen-06 ペンの描画実験・方式 06 pen" href="dict-penlab-03.html#pen-06"><strong>ベクター消しゴムで点列を分ける</strong><span>消しゴムに触れた点を境に、編集可能な線を複数の線へ分割します。</span></a>
+<a class="term" data-tags="pen-11 ペンの描画実験・方式 11 pen" href="dict-penlab-03.html#pen-11"><strong>求心パラメータで不均一な点列を結ぶ</strong><span>入力の間隔が極端に違うとき、各区間を進むための仮想的な時間を変えます。</span></a>
+<a class="term" data-tags="pen-13 ペンの描画実験・方式 13 pen" href="dict-penlab-03.html#pen-13"><strong>Ramer–Douglas–Peucker 法で点数を減らす</strong><span>始点と終点を結び、最もはみ出す点から順に折れ線の特徴を残します。</span></a>
+<a class="term" data-tags="pen-15 ペンの描画実験・方式 15 pen" href="dict-penlab-03.html#pen-15"><strong>中心線を幅のある多角形へ展開する</strong><span>線幅をもつ筆跡の左右の輪郭を求め、塗りつぶせる一つの図形にします。</span></a>
+<a class="term" data-tags="pen-18 ペンの描画実験・方式 18 bezier bézier pen" href="dict-penlab-03.html#pen-18"><strong>三次ベジェを必要な場所だけ細分する</strong><span>真っすぐに近い部分は一気に線で結び、曲がった部分だけを短く切ります。</span></a>
+</div>
+</section>
+<section class="slice" id="penlab-4"><h3><a href="dict-penlab-04.html"><small>04</small> 筆先とスタンプ</a><a href="#penlab" aria-label="PenLabの先頭へ">↑</a></h3>
+<div class="cards">
+<a class="term" data-tags="brush-01 ブラシの描画実験・方式 01 実験 同じところを何度も塗る" href="dict-penlab-04.html#brush-01"><strong>硬い丸筆と重ね塗り<small>実験</small></strong><span>同じ筆先を何回重ねると、どの程度濃くなるのでしょう。</span></a>
+<a class="term" data-tags="brush-02 ブラシの描画実験・方式 02" href="dict-penlab-04.html#brush-02"><strong>べき乗で軟らかい筆先を作る</strong><span>筆先の中心から離れるにつれて、濃さをどの速さで落とすかを決めます。</span></a>
+<a class="term" data-tags="brush-03 ブラシの描画実験・方式 03 pen pressure" href="dict-penlab-04.html#brush-03"><strong>筆圧と移動速度を太さ・不透明度に振り分ける</strong><span>同じ太さの設定から、押し込みの深さとペンの運び方で違う線を引きます。</span></a>
+<a class="term" data-tags="brush-05 ブラシの描画実験・方式 05 radius" href="dict-penlab-04.html#brush-05"><strong>粒子の散布を極座標で設計する</strong><span>半径と角度の乱数の選び方で、中心に集中する飛沫と均一な砂目を作り分けます。</span></a>
+<a class="term" data-tags="brush-06 ブラシの描画実験・方式 06" href="dict-penlab-04.html#brush-06"><strong>刷毛の毛束を進行方向と直角に並べる</strong><span>一列の毛先を動かして、平行に続く細い筋を作ります。</span></a>
+<a class="term" data-tags="brush-07 ブラシの描画実験・方式 07 筆 brush" href="dict-penlab-04.html#brush-07"><strong>二つの筆先を重ねるデュアルブラシ</strong><span>主筆で幅を作り、少し小さな副筆をずらして輪郭にむらを加えます。</span></a>
+<a class="term" data-tags="brush-13 ブラシの描画実験・方式 13" href="dict-penlab-04.html#brush-13"><strong>破線の周期と斜線の向きを分ける</strong><span>等間隔に繰り返す濃淡と、斜めに並ぶ短い線を一つの筆で作ります。</span></a>
+<a class="term" data-tags="brush-14 ブラシの描画実験・方式 14 なめらか" href="dict-penlab-04.html#brush-14"><strong>ドット絵用の1画素ペン</strong><span>滑らかに動くポインターの軌跡を、色の混じらない格子の列に変えます。</span></a>
+</div>
+</section>
+<section class="slice" id="penlab-5"><h3><a href="dict-penlab-05.html"><small>05</small> 紙と絵の具の表現</a><a href="#penlab" aria-label="PenLabの先頭へ">↑</a></h3>
+<div class="cards">
+<a class="term" data-tags="brush-04 ブラシの描画実験・方式 04" href="dict-penlab-05.html#brush-04"><strong>紙の模様を不透明度に掛ける</strong><span>筆先が同じ場所を通るたびに同じ濃淡を拾うよう、紙の座標から模様を読みます。</span></a>
+<a class="term" data-tags="brush-08 ブラシの描画実験・方式 08" href="dict-penlab-05.html#brush-08"><strong>水彩のにじみを格子上で計算する</strong><span>濃い場所から隣へ少しずつ色を渡し、筆を止めたあとも広がるにじみを作ります。</span></a>
+<a class="term" data-tags="brush-09 ブラシの描画実験・方式 09" href="dict-penlab-05.html#brush-09"><strong>スマッジで手前の色を引き延ばす</strong><span>筆の進行方向の少し後ろから色を採り、現在位置へ移してこすった跡を作ります。</span></a>
+<a class="term" data-tags="brush-10 ブラシの描画実験・方式 10 筆 brush" href="dict-penlab-05.html#brush-10"><strong>エアブラシの濃さを経過時間で積む</strong><span>手を止めても色が乗り続け、動かすと薄い帯になる仕組みです。</span></a>
+<a class="term" data-tags="brush-11 ブラシの描画実験・方式 11" href="dict-penlab-05.html#brush-11"><strong>消しゴムの強さを透明度で扱う</strong><span>塗り直した下地が透けるよう、既存の絵の具だけを減らします。</span></a>
+<a class="term" data-tags="brush-12 ブラシの描画実験・方式 12" href="dict-penlab-05.html#brush-12"><strong>紙の凹凸で吸収量を変える</strong><span>紙の高さを表す濃淡画像を使い、同じ強さで塗った面にむらを作ります。</span></a>
+</div>
+</section>
+<section class="slice" id="penlab-6"><h3><a href="dict-penlab-06.html"><small>06</small> 履歴の基本と操作単位</a><a href="#penlab" aria-label="PenLabの先頭へ">↑</a></h3>
+<div class="cards">
+<a class="term" data-tags="undo-01 編集履歴の実験・方式 01 undo redo やり直し 取り消し" href="dict-penlab-06.html#undo-01"><strong>二つのスタックで「元に戻す」と「やり直す」を作る</strong><span>最後の操作を先に取り出す規則で、過去と未来を行き来します。</span></a>
+<a class="term" data-tags="undo-02 編集履歴の実験・方式 02 undo redo やり直し 取り消し" href="dict-penlab-06.html#undo-02"><strong>時間と距離で続きの線をひとまとめにする</strong><span>小刻みにペンを離して描いた一連の線を、一度の操作で取り消せるようにします。</span></a>
+<a class="term" data-tags="undo-03 編集履歴の実験・方式 03 undo redo やり直し 取り消し" href="dict-penlab-06.html#undo-03"><strong>画面全体を保存するスナップショット</strong><span>描く前後の画素を保存しておけば、複雑な効果をかけた絵も同じ見た目に戻せます。</span></a>
+<a class="term" data-tags="undo-04 編集履歴の実験・方式 04 undo redo やり直し 取り消し" href="dict-penlab-06.html#undo-04"><strong>チェックポイントから操作列を再生する</strong><span>一定の手数ごとに保存した画像が、長い履歴を途中から再開する起点になります。</span></a>
+<a class="term" data-tags="undo-05 編集履歴の実験・方式 05 undo redo やり直し 取り消し" href="dict-penlab-06.html#undo-05"><strong>取り消した先も残す履歴ツリー</strong><span>同じ下絵から別々の配色を試すとき、以前の案も選び直せるようにします。</span></a>
+<a class="term" data-tags="undo-11 編集履歴の実験・方式 11 undo redo やり直し 取り消し" href="dict-penlab-06.html#undo-11"><strong>複数の操作をまとめて確定するトランザクション</strong><span>図形を一つ配置する間に行った細かな描画を、まとめて取り消せるようにします。</span></a>
+<a class="term" data-tags="undo-12 編集履歴の実験・方式 12 undo redo やり直し 取り消し" href="dict-penlab-06.html#undo-12"><strong>履歴に名前を付けて戻るブックマーク</strong><span>「下描き完了」などの節目を記録し、必要な手数だけまとめて移動します。</span></a>
+<a class="term" data-tags="undo-13 編集履歴の実験・方式 13 undo redo やり直し 取り消し" href="dict-penlab-06.html#undo-13"><strong>途中の一手だけを選んで取り消す</strong><span>背景の変更を残したまま直前の線だけを消すなど、条件に合う命令を末尾から探します。</span></a>
+<a class="term" data-tags="undo-14 編集履歴の実験・方式 14 undo redo やり直し 取り消し" href="dict-penlab-06.html#undo-14"><strong>リングバッファで戻れる手数を制限する</strong><span>固定個数の履歴枠を順に再利用し、古い操作を新しい基準画像へ取り込みます。</span></a>
+<a class="term" data-tags="undo-15 編集履歴の実験・方式 15 undo redo やり直し 取り消し" href="dict-penlab-06.html#undo-15"><strong>描画マクロを記録して再生する</strong><span>よく使う一連の描き方を、同じ順番で何度でも適用できる命令列として保存します。</span></a>
+</div>
+</section>
+<section class="slice" id="penlab-7"><h3><a href="dict-penlab-07.html"><small>07</small> 画像の履歴と再生</a><a href="#penlab" aria-label="PenLabの先頭へ">↑</a></h3>
+<div class="cards">
+<a class="term" data-tags="undo-06 編集履歴の実験・方式 06 undo redo やり直し 取り消し" href="dict-penlab-07.html#undo-06"><strong>命令と状態を併用するメメント方式</strong><span>線は描き方を、復元の難しい操作は実行前の状態を覚えておきます。</span></a>
+<a class="term" data-tags="undo-07 編集履歴の実験・方式 07 実験 履歴の容量を見積もる undo redo やり直し 取り消し" href="dict-penlab-07.html#undo-07"><strong>タイル単位のコピーオンライト<small>実験</small></strong><span>小さな修正で全画面を複製せず、変更する区画だけを新しい版に分けます。</span></a>
+<a class="term" data-tags="undo-08 編集履歴の実験・方式 08 undo redo やり直し 取り消し" href="dict-penlab-07.html#undo-08"><strong>変更矩形だけを切り取って保存する</strong><span>短い線を消すために必要な画素を、線の外接矩形に絞り込みます。</span></a>
+<a class="term" data-tags="undo-09 編集履歴の実験・方式 09 undo redo やり直し 取り消し" href="dict-penlab-07.html#undo-09"><strong>変更前の画素列をランレングス圧縮する</strong><span>同じ色が続く部分を色と個数の組に置き換え、白地の多い画像の履歴を小さくします。</span></a>
+<a class="term" data-tags="undo-10 編集履歴の実験・方式 10 undo redo やり直し 取り消し" href="dict-penlab-07.html#undo-10"><strong>背景と描画の履歴を別々に持つ</strong><span>背景の版と描線の版を組み合わせて、一方を変えても他方の編集内容を保ちます。</span></a>
+<a class="term" data-tags="undo-16 編集履歴の実験・方式 16 undo redo やり直し 取り消し" href="dict-penlab-07.html#undo-16"><strong>負荷に合わせて保存間隔を変える</strong><span>再生が重い区間でチェックポイントを増やし、軽い区間では画像の保存量を抑えます。</span></a>
+<a class="term" data-tags="undo-17 編集履歴の実験・方式 17 undo redo やり直し 取り消し" href="dict-penlab-07.html#undo-17"><strong>粗いプレビューを先に描く遅延再生</strong><span>履歴を素早く移動している間は計算を減らし、選び終えた位置で細部を描き直します。</span></a>
+<a class="term" data-tags="undo-18 編集履歴の実験・方式 18 undo redo やり直し 取り消し 筆 brush" href="dict-penlab-07.html#undo-18"><strong>乱数の種を持つ決定的な再生</strong><span>散布ブラシをやり直しても同じ場所に粒が出るように、乱数列の出発点を記録します。</span></a>
+<a class="term" data-tags="undo-19 編集履歴の実験・方式 19 undo redo やり直し 取り消し" href="dict-penlab-07.html#undo-19"><strong>圧縮した中間画像から復元する</strong><span>保存したい手数と許容できる画質に合わせて、チェックポイントの画像形式を選びます。</span></a>
+</div>
+</section>
+<section class="slice" id="penlab-8"><h3><a href="dict-penlab-08.html"><small>08</small> 履歴の分岐・統合と共同編集</a><a href="#penlab" aria-label="PenLabの先頭へ">↑</a></h3>
+<div class="cards">
+<a class="term" data-tags="undo-20 編集履歴の実験・方式 20 undo redo やり直し 取り消し" href="dict-penlab-08.html#undo-20"><strong>やり直すときに分岐先を選ぶ</strong><span>何通りかの続きが残る履歴で、次の一手をどう決めるかを考えます。</span></a>
+<a class="term" data-tags="undo-21 編集履歴の実験・方式 21 undo redo やり直し 取り消し" href="dict-penlab-08.html#undo-21"><strong>永続データ構造で古い版を保つ</strong><span>一部を修正しても過去の状態がそのまま参照できるように、変化のない部分を共有します。</span></a>
+<a class="term" data-tags="undo-22 編集履歴の実験・方式 22 undo redo やり直し 取り消し" href="dict-penlab-08.html#undo-22"><strong>同時編集の位置を補正する操作変換 OT</strong><span>別々の編集者が同じ版に加えた操作を、新しい座標や位置に読み替えます。</span></a>
+<a class="term" data-tags="undo-23 編集履歴の実験・方式 23 undo redo やり直し 取り消し" href="dict-penlab-08.html#undo-23"><strong>CRDT の集合で線の追加と削除を扱う</strong><span>離れた端末が異なる順序で編集を受け取っても同じ表示を得るための、集合を使った設計です。</span></a>
+<a class="term" data-tags="undo-24 編集履歴の実験・方式 24 undo redo やり直し 取り消し" href="dict-penlab-08.html#undo-24"><strong>筆の属性が変わったところで履歴を切る</strong><span>連続した短い線をまとめるとき、描画の設定も照合して意図した区切りを守ります。</span></a>
+<a class="term" data-tags="undo-25 編集履歴の実験・方式 25 undo redo やり直し 取り消し" href="dict-penlab-08.html#undo-25"><strong>直前の描画に後処理をまとめる</strong><span>連続した線とその修正を一単位にし、まとまりごと取り消す考え方です。</span></a>
+</div>
+</section>
+<section class="slice" id="penlab-9"><h3><a href="dict-penlab-09.html"><small>09</small> 部分編集と履歴の保存</a><a href="#penlab" aria-label="PenLabの先頭へ">↑</a></h3>
+<div class="cards">
+<a class="term" data-tags="undo-26 編集履歴の実験・方式 26 undo redo やり直し 取り消し select" href="dict-penlab-09.html#undo-26"><strong>選択範囲の内側だけを巻き戻す</strong><span>一筆のうち矩形を通る部分だけを消したいとき、対象の検索と画素の復元に別々の手順を使います。</span></a>
+<a class="term" data-tags="undo-27 編集履歴の実験・方式 27 undo redo やり直し 取り消し" href="dict-penlab-09.html#undo-27"><strong>操作ログを保存する順序と WAL</strong><span>保存の途中で処理が止まっても、どの手まで確定したか分かる順序を考えます。</span></a>
+<a class="term" data-tags="undo-28 編集履歴の実験・方式 28 undo redo やり直し 取り消し" href="dict-penlab-09.html#undo-28"><strong>画像と操作ログを組み合わせて再開する</strong><span>次にページを開いたとき、中間画像に続きの操作を加えて作業を再開します。</span></a>
+<a class="term" data-tags="undo-29 編集履歴の実験・方式 29 undo redo やり直し 取り消し select" href="dict-penlab-09.html#undo-29"><strong>ベクターの移動と拡大を履歴に残す</strong><span>選択した点列を座標変換し、線そのものと位置の変更を別の操作として管理します。</span></a>
+<a class="term" data-tags="undo-30 編集履歴の実験・方式 30 undo redo やり直し 取り消し テキスト" href="dict-penlab-09.html#undo-30"><strong>文字を一つの描画命令として扱う</strong><span>文字列と配置を記録しておけば、描線と文字の重なりを同じ手順で再生できます。</span></a>
+</div>
+</section>
+<a class="totop" href="#main">↑ 辞典の先頭へ</a></section>
+<section class="shelf theme-vector" id="vector" data-tags="ベクター ベクトル SVG ベクタ"><h2><img src="assets/pc.png" width="38" height="38" alt="">vector<small>24章・169項目</small></h2><p>二点を結ぶ線から、領域演算、ドロネー分割、NURBS の編集、透明な画像の選択まで。登録された124のツールと補助計算を解説。</p>
+<nav class="groups" aria-label="vector の章一覧"><a href="#vector-1">作図の基本と計測</a><a href="#vector-2">座標系とアフィン変換</a><a href="#vector-3">射影変換と四点対応</a><a href="#vector-4">交点とクリッピング</a><a href="#vector-5">円と三角形の作図</a><a href="#vector-6">円弧と楕円の解析</a><a href="#vector-7">線分編集と角の加工</a><a href="#vector-8">折れ線の距離と加工</a><a href="#vector-9">外接矩形と多角形の判定</a><a href="#vector-10">凸包と幾何判定の精度</a><a href="#vector-11">領域演算と輪郭復元</a><a href="#vector-12">三角形分割とボロノイ図</a><a href="#vector-13">点群の統計と当てはめ</a><a href="#vector-14">寸法拘束と数値計算</a><a href="#vector-15">ベジェ曲線の作図と分割</a><a href="#vector-16">ベジェ曲線の解析と近似</a><a href="#vector-17">ベジェ曲線の交点</a><a href="#vector-18">通過点を結ぶ三次スプライン</a><a href="#vector-19">Bスプラインと NURBS の評価</a><a href="#vector-20">ノットの挿入・削除・簡約</a><a href="#vector-21">スプラインの次数変更</a><a href="#vector-22">スプライン編集の許容差</a><a href="#vector-23">文字の配置とスナップ</a><a href="#vector-24">描画結果から選択する</a></nav>
+<section class="slice" id="vector-1"><h3><a href="dict-vector-01.html"><small>01</small> 作図の基本と計測</a><a href="#vector" aria-label="vectorの先頭へ">↑</a></h3>
+<div class="cards">
+<a class="term" data-tags="vg-line src/model/drawing.js · line · src/utils/geometry.js · snapToOrtho" href="dict-vector-01.html#vg-line"><strong>線分と水平・垂直拘束</strong><span>始点を固定し、終点だけを動かして軸に沿う線分を作る。</span></a>
+<a class="term" data-tags="vg-rectangle src/model/drawing.js · rectangle" href="dict-vector-01.html#vg-rectangle"><strong>対角の二点から作る長方形</strong><span>ドラッグの向きによらず、原点と非負の幅・高さで長方形を表す。</span></a>
+<a class="term" data-tags="vg-circle src/model/drawing.js · circle radius" href="dict-vector-01.html#vg-circle"><strong>中心と半径で決める円</strong><span>円周上の点を動かす入力と、半径を数値で決める入力を同じ円の形式に揃える。</span></a>
+<a class="term" data-tags="vg-arc src/model/drawing.js · arc · circleCenter" href="dict-vector-01.html#vg-arc"><strong>三点を通る円弧と回転方向</strong><span>始点と終点が同じ組でも、通過点によって短い弧と長い弧を描き分ける。</span></a>
+<a class="term" data-tags="vg-polygon src/model/drawing.js · polygon" href="dict-vector-01.html#vg-polygon"><strong>頂点順と多角形の閉じ方</strong><span>最後の点から最初の点へ戻る辺を、図形の種類で表す。</span></a>
+<a class="term" data-tags="vg-polyline src/model/drawing.js · polyline" href="dict-vector-01.html#vg-polyline"><strong>開いた折れ線と閉じた折れ線</strong><span>点を順につなぎ、終点から始点へ戻るかどうかを別のフラグに持つ。</span></a>
+<a class="term" data-tags="vg-path src/model/drawing.js · path" href="dict-vector-01.html#vg-path"><strong>直線と三次曲線をつなぐパス</strong><span>先頭を出発点とし、残りの点を線分と三次曲線の命令に読み替える。</span></a>
+<a class="term" data-tags="vg-vertices src/model/drawing.js · vertices" href="dict-vector-01.html#vg-vertices"><strong>頂点の番号から図形を組み立てる</strong><span>点の保管順と、実際に辺をたどる順序を分離する。</span></a>
+<a class="term" data-tags="vg-dimension src/model/drawing.js · dimension" href="dict-vector-01.html#vg-dimension"><strong>長さ寸法と向きのある角度寸法</strong><span>寸法値に加えて、注記を置く中点や角度の基準を求める。</span></a>
+<a class="term" data-tags="vg-polyline-length src/model/measurements.js · polylineLength" href="dict-vector-01.html#vg-polyline-length"><strong>折れ線の全長と閉路の周長</strong><span>途中で引き返す部分も含めて実際にたどる距離を足す。</span></a>
+<a class="term" data-tags="vg-signed-area src/model/measurements.js · signedArea" href="dict-vector-01.html#vg-signed-area"><strong>符号付き面積と頂点の巻き方向</strong><span>最初の頂点を共通の基準に、三角形の向きを残して面積を足す。</span></a>
+</div>
+</section>
+<section class="slice" id="vector-2"><h3><a href="dict-vector-02.html"><small>02</small> 座標系とアフィン変換</a><a href="#vector" aria-label="vectorの先頭へ">↑</a></h3>
+<div class="cards">
+<a class="term" data-tags="vg-point-from-polar src/model/affine.js · pointFromPolar" href="dict-vector-02.html#vg-point-from-polar"><strong>極座標から点を置く</strong><span>中心と距離と角度を指定して、円周上の位置を求める。</span></a>
+<a class="term" data-tags="vg-polar-coordinates src/model/affine.js · polarCoordinates" href="dict-vector-02.html#vg-polar-coordinates"><strong>点から距離と偏角を取り出す</strong><span>基準点を引いた変位を、長さと向きに分解する。</span></a>
+<a class="term" data-tags="vg-translation-matrix src/model/affine.js · translationMatrix" href="dict-vector-02.html#vg-translation-matrix"><strong>平行移動の六係数</strong><span>すべての点を同じ変位だけずらし、点同士の差を保つ。</span></a>
+<a class="term" data-tags="vg-rotation-matrix src/model/affine.js · rotationMatrix" href="dict-vector-02.html#vg-rotation-matrix"><strong>任意の中心のまわりの回転</strong><span>中心をいったん原点に移し、回転してから元の位置へ戻す。</span></a>
+<a class="term" data-tags="vg-scale-matrix src/model/affine.js · scaleMatrix" href="dict-vector-02.html#vg-scale-matrix"><strong>中心を固定した拡大縮小</strong><span>基準点からの横と縦の差に別々の倍率を掛ける。</span></a>
+<a class="term" data-tags="vg-shear-matrix src/model/affine.js · shearMatrix" href="dict-vector-02.html#vg-shear-matrix"><strong>せん断変換と二軸の同時更新</strong><span>一方の座標に比例して他方をずらし、格子を斜めに傾ける。</span></a>
+<a class="term" data-tags="vg-reflect-point src/model/construction.js · reflectPoint" href="dict-vector-02.html#vg-reflect-point"><strong>垂線の足から作る対称点</strong><span>鏡の軸と元の点から、同じ垂線上で反対側にある点を求める。</span></a>
+<a class="term" data-tags="vg-reflection-matrix src/model/affine.js · reflectionMatrix matrix" href="dict-vector-02.html#vg-reflection-matrix"><strong>鏡映を行列にまとめる</strong><span>同じ軸で多数の点を折り返すために、軸方向の射影を行列化する。</span></a>
+<a class="term" data-tags="vg-apply-to-point src/model/affine.js · applyToPoint" href="dict-vector-02.html#vg-apply-to-point"><strong>六係数を点に適用する</strong><span>変換後の座標軸と原点から、点の移動先を組み立てる。</span></a>
+<a class="term" data-tags="vg-apply-to-vector src/model/affine.js · applyToVector matrix" href="dict-vector-02.html#vg-apply-to-vector"><strong>方向ベクトルへの線形作用</strong><span>二点の差や接線には、行列の線形部分だけを作用させる。</span></a>
+<a class="term" data-tags="vg-transform-points src/model/affine.js · transformPoints" href="dict-vector-02.html#vg-transform-points"><strong>点列の一括変換</strong><span>同じ六係数を各点へ適用し、頂点順を保った新しい配列を作る。</span></a>
+<a class="term" data-tags="vg-compose-affine src/model/affine.js · composeAffine" href="dict-vector-02.html#vg-compose-affine"><strong>アフィン変換の合成順序</strong><span>先の移動量まで後の変換で動くことを使い、二回の処理を一組の係数に畳み込む。</span></a>
+<a class="term" data-tags="vg-invert-affine src/model/affine.js · invertAffine matrix" href="dict-vector-02.html#vg-invert-affine"><strong>逆アフィン変換と行列式</strong><span>移動分を取り除いてから線形部分を逆にたどる。</span></a>
+<a class="term" data-tags="vg-affine-from-triangles src/model/affine.js · affineFromTriangles" href="dict-vector-02.html#vg-affine-from-triangles"><strong>三点の対応から求めるアフィン変換</strong><span>二つの三角形を同じ局所座標で表し、平面全体の変換を決める。</span></a>
+<a class="term" data-tags="vg-barycentric-coordinates src/model/affine.js · barycentricCoordinates" href="dict-vector-02.html#vg-barycentric-coordinates"><strong>三角形の重心座標</strong><span>点の位置を三頂点への重みとして表し、辺や外部との関係を読む。</span></a>
+<a class="term" data-tags="vg-from-barycentric src/model/affine.js · fromBarycentric" href="dict-vector-02.html#vg-from-barycentric"><strong>重心座標からの復元と補間</strong><span>重みを保ったまま頂点を移すと、三角形の変形に追従する点を作れる。</span></a>
+</div>
+</section>
+<section class="slice" id="vector-3"><h3><a href="dict-vector-03.html"><small>03</small> 射影変換と四点対応</a><a href="#vector" aria-label="vectorの先頭へ">↑</a></h3>
+<div class="cards">
+<a class="term" data-tags="vg-project-point src/model/projective.js · projectPoint matrix" href="dict-vector-03.html#vg-project-point"><strong>同次座標と射影後の除算</strong><span>奥行きによって縮尺が変わる変換を、一つの行列で扱う。</span></a>
+<a class="term" data-tags="vg-compose-projective src/model/projective.js · composeProjective matrix" href="dict-vector-03.html#vg-compose-projective"><strong>射影行列の合成</strong><span>途中の座標を平面に戻さず、同次座標を保って二つの行列を掛ける。</span></a>
+<a class="term" data-tags="vg-invert-projective src/model/projective.js · invertProjective matrix" href="dict-vector-03.html#vg-invert-projective"><strong>射影を元に戻す余因子行列</strong><span>透視変形した図から元の平面の座標を逆算する。</span></a>
+<a class="term" data-tags="vg-homography-from-quads src/model/projective.js · homographyFromQuads" href="dict-vector-03.html#vg-homography-from-quads"><strong>四点対応とホモグラフィー</strong><span>長方形を台形へ写すような変形を、四組の対応点から決める。</span></a>
+</div>
+</section>
+<section class="slice" id="vector-4"><h3><a href="dict-vector-04.html"><small>04</small> 交点とクリッピング</a><a href="#vector" aria-label="vectorの先頭へ">↑</a></h3>
+<div class="cards">
+<a class="term" data-tags="vg-segment-contact src/model/intersections.js · segmentContact intersection" href="dict-vector-04.html#vg-segment-contact"><strong>線分の交差・接触・重なり</strong><span>線分同士が共有する部分を、空集合、一点、区間の三種類に分ける。</span></a>
+<a class="term" data-tags="vg-segment-distance src/model/intersections.js · segmentDistance intersection" href="dict-vector-04.html#vg-segment-distance"><strong>二本の有限線分の最短距離</strong><span>交差するものを先に除き、離れた線分では四つの端点から最短の組を探す。</span></a>
+<a class="term" data-tags="vg-clip-segment-to-box src/model/intersections.js · clipSegmentToBox intersection" href="dict-vector-04.html#vg-clip-segment-to-box"><strong>パラメータ区間による線分の切り抜き</strong><span>横と縦の条件をそれぞれ線分上の区間へ変え、同時に満たす範囲だけを残す。</span></a>
+<a class="term" data-tags="vg-cohen-sutherland src/model/alternatives.js · cohenSutherland intersection" href="dict-vector-04.html#vg-cohen-sutherland"><strong>Cohen–Sutherland 法の領域コード</strong><span>線分の両端が箱のどの側にはみ出すかを四ビットで表す。</span></a>
+<a class="term" data-tags="vg-line-circle-intersections src/model/intersections.js · lineCircleIntersections intersection" href="dict-vector-04.html#vg-line-circle-intersections"><strong>直線・半直線・線分と円の交点</strong><span>円の中心を直線へ下ろし、垂線の足から左右にどれだけ進めるかを求める。</span></a>
+<a class="term" data-tags="vg-circle-intersections src/model/intersections.js · circleIntersections intersection" href="dict-vector-04.html#vg-circle-intersections"><strong>二円の交点と同心円の判定</strong><span>中心を結ぶ軸に沿った距離と、軸から離れる高さに分けて交点を作る。</span></a>
+<a class="term" data-tags="vg-common-circle-tangents src/model/intersections.js · commonCircleTangents intersection" href="dict-vector-04.html#vg-common-circle-tangents"><strong>二円の共通内接線と外接線</strong><span>接点を結ぶ直線の法線を先に決め、接点同士が重なる場合にも対応する。</span></a>
+</div>
+</section>
+<section class="slice" id="vector-5"><h3><a href="dict-vector-05.html"><small>05</small> 円と三角形の作図</a><a href="#vector" aria-label="vectorの先頭へ">↑</a></h3>
+<div class="cards">
+<a class="term" data-tags="vg-circle-from-diameter src/model/conics.js · circleFromDiameter radius" href="dict-vector-05.html#vg-circle-from-diameter"><strong>直径の両端から決める円</strong><span>対向する二点だけで中心と半径を同時に求める。</span></a>
+<a class="term" data-tags="vg-perpendicular-bisector src/model/conics.js · perpendicularBisector" href="dict-vector-05.html#vg-perpendicular-bisector"><strong>垂直二等分線の位置と向き</strong><span>二点からの距離が等しい点の集合を、中点と単位方向で表す。</span></a>
+<a class="term" data-tags="vg-angle-bisectors src/model/conics.js · angleBisectors" href="dict-vector-05.html#vg-angle-bisectors"><strong>二本の半直線の内角・外角二等分線</strong><span>腕の長さを揃えてから足し合わせ、長い腕に偏らない中間方向を出す。</span></a>
+<a class="term" data-tags="vg-circumcircle src/model/conics.js · circumcircle · drawing.js · circleCenter intersection" href="dict-vector-05.html#vg-circumcircle"><strong>三角形の外心と外接円</strong><span>三頂点を通る円を、二本の垂直二等分線の交点から求める。</span></a>
+<a class="term" data-tags="vg-triangle-incircle src/model/conics.js · triangleIncircle" href="dict-vector-05.html#vg-triangle-incircle"><strong>三角形の内心と内接円</strong><span>三辺までの距離が共通になることを利用し、辺長を重みに変える。</span></a>
+<a class="term" data-tags="vg-triangle-orthocenter src/model/conics.js · triangleOrthocenter intersection" href="dict-vector-05.html#vg-triangle-orthocenter"><strong>外心を使った垂心の計算</strong><span>三本の高さの交点を、外心と頂点のベクトル和から求める。</span></a>
+<a class="term" data-tags="vg-regular-polygon src/model/conics.js · regularPolygon" href="dict-vector-05.html#vg-regular-polygon"><strong>外接円上の等分点から正多角形を作る</strong><span>最初の頂点の方向を指定し、回転量を等間隔にして円周を分割する。</span></a>
+</div>
+</section>
+<section class="slice" id="vector-6"><h3><a href="dict-vector-06.html"><small>06</small> 円弧と楕円の解析</a><a href="#vector" aria-label="vectorの先頭へ">↑</a></h3>
+<div class="cards">
+<a class="term" data-tags="vg-arc-point src/model/conics.js · arcPoint" href="dict-vector-06.html#vg-arc-point"><strong>円弧の途中の座標</strong><span>弧を進んだ割合を、始点からの回転量に換算する。</span></a>
+<a class="term" data-tags="vg-arc-length src/model/conics.js · arcLength radius" href="dict-vector-06.html#vg-arc-length"><strong>半径と回転量から弧長を得る</strong><span>単位円で測った角度を、円周に沿って進む距離に変換する。</span></a>
+<a class="term" data-tags="vg-chord-length src/model/conics.js · chordLength" href="dict-vector-06.html#vg-chord-length"><strong>円弧の両端を結ぶ弦長</strong><span>曲線に沿わずに両端を直線で結んだ長さを求める。</span></a>
+<a class="term" data-tags="vg-sector-area src/model/conics.js · sectorArea radius" href="dict-vector-06.html#vg-sector-area"><strong>扇形の符号付き面積</strong><span>二本の半径とその間の弧で囲まれた面積を、回転方向を残して求める。</span></a>
+<a class="term" data-tags="vg-circular-segment-area src/model/conics.js · circularSegmentArea radius" href="dict-vector-06.html#vg-circular-segment-area"><strong>円弧と弦の間にある弓形の面積</strong><span>扇形から二本の半径と弦の三角形を取り除き、弧のふくらみを測る。</span></a>
+<a class="term" data-tags="vg-arc-bounds src/model/conics.js · arcBounds" href="dict-vector-06.html#vg-arc-bounds"><strong>円弧の極値と外接矩形</strong><span>両端と、弧が実際に通過する上下左右の極値から外接矩形を求める。</span></a>
+<a class="term" data-tags="vg-ellipse-point src/model/conics.js · ellipsePoint" href="dict-vector-06.html#vg-ellipse-point"><strong>回転楕円の媒介変数表示</strong><span>楕円の向きと、楕円上をどこまで進んだかを別々の角度で指定する。</span></a>
+<a class="term" data-tags="vg-ellipse-tangent src/model/conics.js · ellipseTangent" href="dict-vector-06.html#vg-ellipse-tangent"><strong>楕円の接線方向と移動速度</strong><span>回転した半軸ベクトルを使って楕円上の点を微分する。</span></a>
+<a class="term" data-tags="vg-ellipse-area src/model/conics.js · ellipseArea" href="dict-vector-06.html#vg-ellipse-area"><strong>楕円の面積と半軸長</strong><span>単位円を二方向に伸ばしたときの面積倍率を使う。</span></a>
+<a class="term" data-tags="vg-ellipse-bounds src/model/conics.js · ellipseBounds" href="dict-vector-06.html#vg-ellipse-bounds"><strong>回転楕円の外接矩形</strong><span>回転後の横幅と高さを、曲線上に点を並べずに正確な式で求める。</span></a>
+<a class="term" data-tags="vg-line-ellipse-intersections src/model/conics.js · lineEllipseIntersections intersection" href="dict-vector-06.html#vg-line-ellipse-intersections"><strong>楕円と直線の交点を単位円に帰着する</strong><span>直線の両端を楕円の局所座標へ移し、円の交点計算を再利用する。</span></a>
+</div>
+</section>
+<section class="slice" id="vector-7"><h3><a href="dict-vector-07.html"><small>07</small> 線分編集と角の加工</a><a href="#vector" aria-label="vectorの先頭へ">↑</a></h3>
+<div class="cards">
+<a class="term" data-tags="vg-nearest-position src/model/linear.js · nearestPosition" href="dict-vector-07.html#vg-nearest-position"><strong>折れ線への射影と辺番号</strong><span>折れ線上の場所を、辺番号とその辺を進んだ割合の和で記録する。</span></a>
+<a class="term" data-tags="vg-split src/model/linear.js · split" href="dict-vector-07.html#vg-split"><strong>指定点に最も近い位置で折れ線を分ける</strong><span>クリックした点を辺上に引き寄せ、同じ切断点を両側の端に入れる。</span></a>
+<a class="term" data-tags="vg-trim src/model/linear.js · trim intersection" href="dict-vector-07.html#vg-trim"><strong>前後の境界で挟まれた部分を切り取る</strong><span>選んだ位置から折れ線を前後にたどり、最も近い交点を切断端にする。</span></a>
+<a class="term" data-tags="vg-extend src/model/linear.js · extend" href="dict-vector-07.html#vg-extend"><strong>両端を最初の境界まで延長する</strong><span>折れ線の始点と終点から、それぞれ隣の頂点と反対の方向に半直線を伸ばす。</span></a>
+<a class="term" data-tags="vg-join src/model/linear.js · join" href="dict-vector-07.html#vg-join"><strong>端点の近さで複数の折れ線を連結する</strong><span>向きが揃っていない点列を必要に応じて反転し、一本の列にする。</span></a>
+<a class="term" data-tags="vg-chamfer src/model/construction.js · chamfer" href="dict-vector-07.html#vg-chamfer"><strong>二距離で指定する面取り</strong><span>二本の延長線が交わる仮想の角を基準に、別々の距離で端を切り戻す。</span></a>
+<a class="term" data-tags="vg-fillet src/model/construction.js · fillet radius" href="dict-vector-07.html#vg-fillet"><strong>二直線に接する円弧で角を丸める</strong><span>半径と角の開きから、二つの接点と円弧の中心を同時に決める。</span></a>
+<a class="term" data-tags="vg-offset src/model/construction.js · offset" href="dict-vector-07.html#vg-offset"><strong>クリックした側へのオフセット</strong><span>円・長方形・折れ線ごとに異なる規則で、元の形から離れた座標を作る。</span></a>
+</div>
+</section>
+<section class="slice" id="vector-8"><h3><a href="dict-vector-08.html"><small>08</small> 折れ線の距離と加工</a><a href="#vector" aria-label="vectorの先頭へ">↑</a></h3>
+<div class="cards">
+<a class="term" data-tags="vg-cumulative-lengths src/model/polyline.js · cumulativeLengths" href="dict-vector-08.html#vg-cumulative-lengths"><strong>各頂点までの累積距離</strong><span>距離から位置を検索するため、折れ線の各頂点に始点からの道のりを記録する。</span></a>
+<a class="term" data-tags="vg-point-at-length src/model/polyline.js · pointAtLength" href="dict-vector-08.html#vg-point-at-length"><strong>指定距離の点を二分探索で求める</strong><span>累積距離が指定値以上になる最初の頂点を見つけ、その直前の辺を補間する。</span></a>
+<a class="term" data-tags="vg-resample-polyline src/model/polyline.js · resamplePolyline" href="dict-vector-08.html#vg-resample-polyline"><strong>道のりが等間隔になる再標本化</strong><span>曲がり角と頂点の密度に左右されず、折れ線の上に点を配置する。</span></a>
+<a class="term" data-tags="vg-slice-polyline src/model/polyline.js · slicePolyline" href="dict-vector-08.html#vg-slice-polyline"><strong>二つの距離で折れ線の一部を取り出す</strong><span>切断端だけを補間し、間にある元の頂点を保つ。</span></a>
+<a class="term" data-tags="vg-simplify-polyline src/model/polyline.js · simplifyPolyline" href="dict-vector-08.html#vg-simplify-polyline"><strong>Ramer–Douglas–Peucker 法で頂点を減らす</strong><span>区間の両端を結んでみて、許容距離を超えて離れる点だけを残す。</span></a>
+<a class="term" data-tags="vg-dash-polyline src/model/polyline.js · dashPolyline" href="dict-vector-08.html#vg-dash-polyline"><strong>破線を実際の点列に切り分ける</strong><span>描く区間と空白を距離で交互に割り当て、折れ曲がりを含む小さな折れ線へ分ける。</span></a>
+<a class="term" data-tags="vg-offset-miter src/model/polyline.js · offsetMiter" href="dict-vector-08.html#vg-offset-miter"><strong>マイター接合による等距離の平行線</strong><span>角の前後で二本の平行線を交差させ、両方の辺から距離 d になる頂点を求める。</span></a>
+<a class="term" data-tags="vg-miter-offset src/model/alternatives.js · miterOffset" href="dict-vector-08.html#vg-miter-offset"><strong>クリック位置からマイターの左右を選ぶ</strong><span>折れ線で角の接続を保ったまま、指定した側へ一定距離ずらす。</span></a>
+</div>
+</section>
+<section class="slice" id="vector-9"><h3><a href="dict-vector-09.html"><small>09</small> 外接矩形と多角形の判定</a><a href="#vector" aria-label="vectorの先頭へ">↑</a></h3>
+<div class="cards">
+<a class="term" data-tags="vg-point-bounds src/model/polygons.js · pointBounds" href="dict-vector-09.html#vg-point-bounds"><strong>点群を囲む軸平行の最小矩形</strong><span>横と縦それぞれの最小値と最大値を一度の走査で求める。</span></a>
+<a class="term" data-tags="vg-box-intersection src/model/polygons.js · boxIntersection" href="dict-vector-09.html#vg-box-intersection"><strong>二つの矩形の共通範囲</strong><span>重なる横区間と縦区間の直積から共通の矩形を作る。</span></a>
+<a class="term" data-tags="vg-box-union src/model/polygons.js · boxUnion" href="dict-vector-09.html#vg-box-union"><strong>二つの矩形を覆う最小の箱</strong><span>別々の図形の表示範囲を、一つの軸平行矩形にまとめる。</span></a>
+<a class="term" data-tags="vg-polygon-centroid src/model/polygons.js · polygonCentroid" href="dict-vector-09.html#vg-polygon-centroid"><strong>面積で重みを付けた多角形の重心</strong><span>厚さと密度が一様な板を一点で支えられる場所を求める。</span></a>
+<a class="term" data-tags="vg-classify-point-in-polygon src/model/polygons.js · classifyPointInPolygon" href="dict-vector-09.html#vg-classify-point-in-polygon"><strong>巻き数と偶奇規則による内外判定</strong><span>点の右側を通る辺を数え、塗りの規則に応じて内部と外部を分ける。</span></a>
+<a class="term" data-tags="vg-polygon-crossings src/model/polygons.js · polygonCrossings intersection" href="dict-vector-09.html#vg-polygon-crossings"><strong>多角形の自己交差を列挙する</strong><span>問題が起きた二本の辺の番号と、交点または重なり区間を取り出す。</span></a>
+<a class="term" data-tags="vg-is-simple-polygon src/model/polygons.js · isSimplePolygon" href="dict-vector-09.html#vg-is-simple-polygon"><strong>単純多角形であるための検査</strong><span>閉じた輪郭が一つの面を表せるか、頂点数と面積と自己交差で確かめる。</span></a>
+<a class="term" data-tags="vg-is-convex-polygon src/model/polygons.js · isConvexPolygon" href="dict-vector-09.html#vg-is-convex-polygon"><strong>局所的な曲がり方で凸性を判定する</strong><span>単純性を確認してから、全頂点で同じ向きに曲がるかを検査する。</span></a>
+</div>
+</section>
+<section class="slice" id="vector-10"><h3><a href="dict-vector-10.html"><small>10</small> 凸包と幾何判定の精度</a><a href="#vector" aria-label="vectorの先頭へ">↑</a></h3>
+<div class="cards">
+<a class="term" data-tags="vg-orientation src/model/predicates.js · orientation matrix" href="dict-vector-10.html#vg-orientation"><strong>三点の向きを決める外積</strong><span>点 C が有向直線 AB の左右どちらにあるかを、一つの行列式で判断する。</span></a>
+<a class="term" data-tags="vg-inside-circle src/model/predicates.js · insideCircle matrix radius" href="dict-vector-10.html#vg-inside-circle"><strong>外接円の内側を行列式で判定する</strong><span>三角形の中心や半径を組み立てず、辺を反転すべきか調べる。</span></a>
+<a class="term" data-tags="vg-orientation-sign src/model/exactPredicates.js · orientationSign" href="dict-vector-10.html#vg-orientation-sign"><strong>二進浮動小数点を整数化した厳密な向き判定</strong><span>保存済みの座標を二のべき乗の共通単位で表し、整数演算で外積の符号を求める。</span></a>
+<a class="term" data-tags="vg-exact-inside-circle src/model/exactPredicates.js · exactInsideCircle matrix" href="dict-vector-10.html#vg-exact-inside-circle"><strong>共円の判定と厳密な辺反転</strong><span>外接円のすぐ内側にある点と、円周上にある点を整数の行列式で区別する。</span></a>
+<a class="term" data-tags="vg-convex-hull src/model/polygons.js · convexHull · doc/convex-hull-editing.md" href="dict-vector-10.html#vg-convex-hull"><strong>Andrew 法で上下の凸包を作る</strong><span>点群を辞書順に並べ、外周に不要な点を戻りながら取り除く。</span></a>
+<a class="term" data-tags="vg-jarvis-hull src/model/alternatives.js · jarvisHull" href="dict-vector-10.html#vg-jarvis-hull"><strong>Jarvis 法で外周を一辺ずつたどる</strong><span>現在の頂点から全点を見渡し、すべての点が片側に乗る次の辺を探す。</span></a>
+</div>
+</section>
+<section class="slice" id="vector-11"><h3><a href="dict-vector-11.html"><small>11</small> 領域演算と輪郭復元</a><a href="#vector" aria-label="vectorの先頭へ">↑</a></h3>
+<div class="cards">
+<a class="term" data-tags="vg-clip-cell src/model/clipCell.js · clipCell voronoi" href="dict-vector-11.html#vg-clip-cell"><strong>凸多角形を一つの半平面で切る</strong><span>直線の片側を残す基本操作を、領域演算とボロノイ分割で共有する。</span></a>
+<a class="term" data-tags="vg-intersect-convex-polygons src/model/polygons.js · intersectConvexPolygons" href="dict-vector-11.html#vg-intersect-convex-polygons"><strong>Sutherland–Hodgman 型の凸多角形交差</strong><span>相手の各辺が作る内側の半平面で、手元の多角形を順に切り詰める。</span></a>
+<a class="term" data-tags="vg-polygon-boolean src/model/regions.js · polygonBoolean" href="dict-vector-11.html#vg-polygon-boolean"><strong>多角形の積・差・和・対称差</strong><span>凹みを持つ単純多角形を三角形に分け、凸な小領域の組み合わせで演算する。</span></a>
+<a class="term" data-tags="vg-region-boundary src/model/regionBoundary.js · regionBoundary" href="dict-vector-11.html#vg-region-boundary"><strong>共有辺を消し外周・穴・島を復元する</strong><span>分割された凸セルから、外側と穴の関係を持つ閉じた輪郭を取り戻す。</span></a>
+</div>
+</section>
+<section class="slice" id="vector-12"><h3><a href="dict-vector-12.html"><small>12</small> 三角形分割とボロノイ図</a><a href="#vector" aria-label="vectorの先頭へ">↑</a></h3>
+<div class="cards">
+<a class="term" data-tags="vg-triangulate-polygon src/model/polygons.js · triangulatePolygon · doc/polygon-triangulation-editing.md triangulation voronoi" href="dict-vector-12.html#vg-triangulate-polygon"><strong>耳切り法で凹多角形を三角形に分ける</strong><span>境界を壊さずに切り離せる三角形を、一つずつ探していく。</span></a>
+<a class="term" data-tags="vg-delaunay-triangles src/model/mesh.js · delaunayTriangles · doc/delaunay-editing.md delaunay triangulation voronoi" href="dict-vector-12.html#vg-delaunay-triangles"><strong>Lawson 型の辺反転によるドロネー分割</strong><span>点群を三角形で覆い、隣り合う二枚の対角線を外接円の条件で選び直す。</span></a>
+<a class="term" data-tags="vg-constrained-delaunay src/model/constrainedMesh.js · constrainedDelaunay delaunay triangulation voronoi" href="dict-vector-12.html#vg-constrained-delaunay"><strong>制約辺を残すドロネー分割と穴の指定</strong><span>図形の輪郭や内部の仕切りを必ず辺として残しながら三角形を張る。</span></a>
+<a class="term" data-tags="vg-voronoi-cells src/model/regions.js · voronoiCells · doc/voronoi-editing.md triangulation voronoi" href="dict-vector-12.html#vg-voronoi-cells"><strong>垂直二等分線で作るボロノイ図</strong><span>各母点について、他のどの点よりも近い範囲を指定矩形の中で求める。</span></a>
+</div>
+</section>
+<section class="slice" id="vector-13"><h3><a href="dict-vector-13.html"><small>13</small> 点群の統計と当てはめ</a><a href="#vector" aria-label="vectorの先頭へ">↑</a></h3>
+<div class="cards">
+<a class="term" data-tags="vg-mean-point src/model/pointSets.js · meanPoint" href="dict-vector-13.html#vg-mean-point"><strong>基準点からの差で求める平均点</strong><span>各点を等しい重さとして、座標の算術平均を取る。</span></a>
+<a class="term" data-tags="vg-principal-axes src/model/pointSets.js · principalAxes" href="dict-vector-13.html#vg-principal-axes"><strong>二次元の主成分分析で点群の軸を取る</strong><span>点が最も広がっている方向と、それに直交する方向の分散を分ける。</span></a>
+<a class="term" data-tags="vg-fit-line src/model/pointSets.js · fitLine · doc/point-set-editing.md" href="dict-vector-13.html#vg-fit-line"><strong>直交距離を最小にする直線当てはめ</strong><span>点から直線へ下ろした垂線の長さの二乗和が最小になる方向を探す。</span></a>
+<a class="term" data-tags="vg-fit-circle src/model/pointSets.js · fitCircle · doc/point-set-editing.md" href="dict-vector-13.html#vg-fit-circle"><strong>Kåsa 型の代数的最小二乗による円当てはめ</strong><span>観測点の近くを通る円を、中心化した座標の連立一次方程式から求める。</span></a>
+<a class="term" data-tags="vg-closest-pair src/model/pointSets.js · closestPair" href="dict-vector-13.html#vg-closest-pair"><strong>全点対を比較する最近点探索</strong><span>点群の中で最も接近している二点の番号と距離を求める。</span></a>
+<a class="term" data-tags="vg-minimum-enclosing-circle src/model/pointSets.js · minimumEnclosingCircle · doc/point-set-editing.md" href="dict-vector-13.html#vg-minimum-enclosing-circle"><strong>全点を包む最小円の逐次更新</strong><span>円からはみ出した点を新たな支点とし、必要なときだけ円を作り直す。</span></a>
+</div>
+</section>
+<section class="slice" id="vector-14"><h3><a href="dict-vector-14.html"><small>14</small> 寸法拘束と数値計算</a><a href="#vector" aria-label="vectorの先頭へ">↑</a></h3>
+<div class="cards">
+<a class="term" data-tags="vg-solve-constraints src/model/constraints.js · solveConstraints solver" href="dict-vector-14.html#vg-solve-constraints"><strong>寸法拘束を減衰付き最小二乗で解く</strong><span>固定点を動かさず、残りの座標を少しずつ調整して複数の幾何条件を同時に満たす。</span></a>
+<a class="term" data-tags="vg-evaluate src/model/constraints.js · evaluate · solveConstraints solver" href="dict-vector-14.html#vg-evaluate"><strong>距離・水平・垂直・一致・直交の残差</strong><span>それぞれの拘束が満たされたときにゼロになる量を選び、同じ反復計算に渡す。</span></a>
+<a class="term" data-tags="vg-solve-linear src/model/constraints.js · solveLinear · solveConstraints solver" href="dict-vector-14.html#vg-solve-linear"><strong>部分ピボット付きガウス消去</strong><span>拘束を改善する一歩を、連立一次方程式の消去と後退代入で計算する。</span></a>
+<a class="term" data-tags="vg-matrix-rank src/model/constraints.js · matrixRank · solveConstraints solver matrix" href="dict-vector-14.html#vg-matrix-rank"><strong>ヤコビ行列の階数と残る自由度</strong><span>同じ条件を重ねて数えないように、独立な拘束の本数を数値的に推定する。</span></a>
+</div>
+</section>
+<section class="slice" id="vector-15"><h3><a href="dict-vector-15.html"><small>15</small> ベジェ曲線の作図と分割</a><a href="#vector" aria-label="vectorの先頭へ">↑</a></h3>
+<div class="cards">
+<a class="term" data-tags="vc-quadratic src/model/drawing.js · quadraticBezier 実験 二次ベジェの作図を追う bezier bézier" href="dict-vector-15.html#vc-quadratic"><strong>二次ベジェと制御点の効き方<small>実験</small></strong><span>三つの点を決めると、両端を通り、中央の点に引かれる放物線の一部が描ける。</span></a>
+<a class="term" data-tags="vc-cubic src/model/drawing.js · cubicBezier bezier bézier" href="dict-vector-15.html#vc-cubic"><strong>三次ベジェの両端ハンドル</strong><span>二つのハンドルで、出発するときと到着するときの向きと速さを個別に指定する。</span></a>
+<a class="term" data-tags="vc-casteljau src/model/bezier.js · deCasteljau · src/model/drawing.js · nthBezier bezier bézier" href="dict-vector-15.html#vc-casteljau"><strong>任意次数ベジェと de Casteljau 法</strong><span>隣り合う点を同じ比で内分し、行の長さを一つずつ減らして曲線上の一点を得る。</span></a>
+<a class="term" data-tags="vc-sampling src/model/bezier.js · sampleBezierPoints ／ src/utils/bezier.js · bezierNPath bezier bézier" href="dict-vector-15.html#vc-sampling"><strong>任意次数ベジェの等分サンプリング</strong><span>曲線を折れ線で描くとき、同じ長さに区切られるのはパラメータの範囲だ。</span></a>
+<a class="term" data-tags="vc-split src/model/curveAnalysis.js · splitBezier bezier bézier" href="dict-vector-15.html#vc-split"><strong>補間三角形を読むベジェ分割</strong><span>一点の評価でできた各行の左右端を集めると、両側を元と同じ次数の曲線として取り出せる。</span></a>
+<a class="term" data-tags="vc-sub src/model/curveAnalysis.js · subBezier bezier bézier" href="dict-vector-15.html#vc-sub"><strong>ベジェの部分曲線と逆方向の切り出し</strong><span>二度の分割で、指定されたパラメータ区間だけを独立した制御点列にする。</span></a>
+<a class="term" data-tags="vc-raise src/model/curveAnalysis.js · elevateBezier bezier bézier" href="dict-vector-15.html#vc-raise"><strong>ベジェの次数上げと形の保存</strong><span>曲線のすべての位置を保ちながらハンドルを一つ増やす。</span></a>
+</div>
+</section>
+<section class="slice" id="vector-16"><h3><a href="dict-vector-16.html"><small>16</small> ベジェ曲線の解析と近似</a><a href="#vector" aria-label="vectorの先頭へ">↑</a></h3>
+<div class="cards">
+<a class="term" data-tags="vc-derivative src/model/curveAnalysis.js · bezierDerivative bezier bézier" href="dict-vector-16.html#vc-derivative"><strong>ベジェの高階導関数と前進差分</strong><span>制御点の隣接差から一つ低い次数の曲線を作り、速度や加速度を評価する。</span></a>
+<a class="term" data-tags="vc-tangent src/model/curveAnalysis.js · bezierTangent bezier bézier" href="dict-vector-16.html#vc-tangent"><strong>ベジェの単位接線と停止点</strong><span>進行方向だけを使うには、微分ベクトルの長さが正かどうかを先に調べる。</span></a>
+<a class="term" data-tags="vc-curvature src/model/curveAnalysis.js · bezierCurvature bezier bézier" href="dict-vector-16.html#vc-curvature"><strong>ベジェの符号付き曲率</strong><span>速度と加速度の外積から、進行方向に対する曲がりの向きと強さを読む。</span></a>
+<a class="term" data-tags="vc-bounds src/model/curveAnalysis.js · bezierBounds bezier bézier" href="dict-vector-16.html#vc-bounds"><strong>ベジェの極値から求める境界箱</strong><span>座標ごとに微分が 0 になる候補を調べ、ハンドルまで含めた箱よりも小さく囲う。</span></a>
+<a class="term" data-tags="vc-flat src/model/curveAnalysis.js · flattenBezier bezier bézier" href="dict-vector-16.html#vc-flat"><strong>弦からの距離で決める適応折れ線化</strong><span>細かく曲がる部分だけを再分割し、許容距離を満たす部分から弦に置き換える。</span></a>
+<a class="term" data-tags="vc-length src/model/curveAnalysis.js · bezierLengthBounds bezier bézier" href="dict-vector-16.html#vc-length"><strong>ベジェ弧長の下限と上限</strong><span>弦長と制御多角形長で弧長を挟み、二分のたびにその幅を縮める。</span></a>
+<a class="term" data-tags="vc-rational src/model/curveAnalysis.js · rationalBezierPoint bezier bézier" href="dict-vector-16.html#vc-rational"><strong>有理ベジェと正確な四分円</strong><span>平面上の制御点に重みを加え、三成分で補間してから平面に戻す。</span></a>
+<a class="term" data-tags="vc-arc-cubic src/model/curveAnalysis.js · arcToCubics bezier bézier" href="dict-vector-16.html#vc-arc-cubic"><strong>円弧を三次ベジェで近似する</strong><span>円弧を 90 度以下に区切り、両端の接線に沿ってハンドルを伸ばす。</span></a>
+</div>
+</section>
+<section class="slice" id="vector-17"><h3><a href="dict-vector-17.html"><small>17</small> ベジェ曲線の交点</a><a href="#vector" aria-label="vectorの先頭へ">↑</a></h3>
+<div class="cards">
+<a class="term" data-tags="vc-line-cross src/model/bezierIntersections.js · roots bezier bézier intersection" href="dict-vector-17.html#vc-line-cross"><strong>ベジェと直線の交点・接点</strong><span>各制御点から直線への符号付き距離を係数にすれば、二次元の交点を一変数で探せる。</span></a>
+<a class="term" data-tags="vc-curve-cross src/model/bezierIntersections.js · separated ／ candidate bezier bézier intersection" href="dict-vector-17.html#vc-curve-cross"><strong>ベジェ同士の細分化と Newton 補正</strong><span>二つの曲線のどこが交わり得るかを絞り、二つのパラメータを同時に補正する。</span></a>
+<a class="term" data-tags="vc-overlap src/model/bezierIntersections.js · bezierIntersections bezier bézier intersection" href="dict-vector-17.html#vc-overlap"><strong>ベジェの重複区間と交点探索の限界</strong><span>同じ弧が重なる場合は、連続する交点を両曲線の区間の組で表す。</span></a>
+</div>
+</section>
+<section class="slice" id="vector-18"><h3><a href="dict-vector-18.html"><small>18</small> 通過点を結ぶ三次スプライン</a><a href="#vector" aria-label="vectorの先頭へ">↑</a></h3>
+<div class="cards">
+<a class="term" data-tags="vc-hermite src/model/curveAnalysis.js · hermiteToBezier ／ bezierToHermite bezier bézier spline" href="dict-vector-18.html#vc-hermite"><strong>三次 Hermite 曲線とベジェの相互変換</strong><span>両端の位置と速度を、そのまま SVG の三次ベジェのハンドルに変換できる。</span></a>
+<a class="term" data-tags="vc-cardinal src/model/drawing.js · spline bezier bézier spline" href="dict-vector-18.html#vc-cardinal"><strong>Cardinal スプラインの接線倍率</strong><span>前後の通過点から接線を推定し、その長さを一括で変えて三次ベジェ列を作る。</span></a>
+<a class="term" data-tags="vc-uniform src/model/alternatives.js · uniformCatmullRom spline" href="dict-vector-18.html#vc-uniform"><strong>一様 Catmull–Rom 補間</strong><span>通過点の間をすべて同じ時間で進むと仮定し、左右の差分の平均で接線を決める。</span></a>
+<a class="term" data-tags="vc-centripetal src/model/alternatives.js · parameterizedCatmullRom (α=0.5) spline" href="dict-vector-18.html#vc-centripetal"><strong>求心 Catmull–Rom 補間</strong><span>点間距離の平方根を時間間隔に使い、長短の差が大きな点列で接線を調整する。</span></a>
+<a class="term" data-tags="vc-chordal src/model/alternatives.js · parameterizedCatmullRom (α=1) spline" href="dict-vector-18.html#vc-chordal"><strong>弦長 Catmull–Rom 補間</strong><span>通過点間の直線距離を時間間隔に採り、折れ線の各辺を単位速度で進むように差分を作る。</span></a>
+</div>
+</section>
+<section class="slice" id="vector-19"><h3><a href="dict-vector-19.html"><small>19</small> Bスプラインと NURBS の評価</a><a href="#vector" aria-label="vectorの先頭へ">↑</a></h3>
+<div class="cards">
+<a class="term" data-tags="vc-knots src/model/splines.js · clampedKnots spline knot" href="dict-vector-19.html#vc-knots"><strong>端点を固定する一様ノット列</strong><span>次数 p と制御点数 N から、最初と最後の制御点を通る区間の並びを作る。</span></a>
+<a class="term" data-tags="vc-boor src/model/splines.js · bSplinePoint spline" href="dict-vector-19.html#vc-boor"><strong>de Boor 法による Bスプライン評価</strong><span>求める位置の近くにある p+1 個の制御点だけを使い、段ごとに異なる比率で内分する。</span></a>
+<a class="term" data-tags="vc-nurbs src/model/splines.js · nurbsPoint spline" href="dict-vector-19.html#vc-nurbs"><strong>NURBS の重みと同次 de Boor 法</strong><span>局所的に点を引き寄せる強さを調節し、円弧を含む曲線を同じ手順で評価する。</span></a>
+<a class="term" data-tags="vc-bs-derivative src/model/splines.js · bSplineDerivative spline knot" href="dict-vector-19.html#vc-bs-derivative"><strong>Bスプラインの導関数とノット幅</strong><span>制御点の差を対応するノット幅で割ると、異なる区間の長さを反映した速度が得られる。</span></a>
+<a class="term" data-tags="vc-source src/model/splineCurves.js · bSplineCurve ／ nurbsCurve · doc/spline-editing.md spline knot" href="dict-vector-19.html#vc-source"><strong>スプラインの元データとノット重複度</strong><span>作図後も制御点を編集できるように、表示用の折れ線と計算に使う点列を分けて持つ。</span></a>
+<a class="term" data-tags="vc-blossom src/model/splineCurves.js · homogeneousSplineBezierSpan bezier bézier spline knot" href="dict-vector-19.html#vc-blossom"><strong>極形式 de Boor 法で区間ベジェを取り出す</strong><span>一本のスプラインから、一つのノット区間またはその一部を正確なベジェ制御点列に変換する。</span></a>
+<a class="term" data-tags="vc-poles src/model/splineCurves.js · sampleSplineBranches ／ sampleSplineCurve spline" href="dict-vector-19.html#vc-poles"><strong>NURBS の極と枝ごとの描画</strong><span>両端が有限でも途中の分母が 0 になり得るので、区間全体で分母の符号を確かめる。</span></a>
+<a class="term" data-tags="vc-period src/model/splineCurves.js · periodicKnots ／ doc/nonuniform-periodic-knots.md spline" href="dict-vector-19.html#vc-period"><strong>非一様周期スプラインの延長</strong><span>一周分の間隔を両側に写し、継ぎ目の前後でも通常の de Boor 法を使えるようにする。</span></a>
+<a class="term" data-tags="vc-seam src/model/splineCurves.js · periodic ／ doc/nonuniform-periodic-knots.md spline knot" href="dict-vector-19.html#vc-seam"><strong>周期の継ぎ目に集まる重複ノット</strong><span>末尾と先頭が同じ場所を表すため、重複度も一周を通して数える。</span></a>
+</div>
+</section>
+<section class="slice" id="vector-20"><h3><a href="dict-vector-20.html"><small>20</small> ノットの挿入・削除・簡約</a><a href="#vector" aria-label="vectorの先頭へ">↑</a></h3>
+<div class="cards">
+<a class="term" data-tags="vc-insert src/model/splines.js · insertSplineKnot knot" href="dict-vector-20.html#vc-insert"><strong>Boehm 法でノットを一つ挿入する</strong><span>形を保ったまま編集できる点を増やすには、挿入位置の周囲だけ制御点を内分し直す。</span></a>
+<a class="term" data-tags="vc-insert-rational src/model/splines.js · insertSplineKnot ／ doc/spline-knot-insertion.md knot" href="dict-vector-20.html#vc-insert-rational"><strong>NURBS の重みを含むノット挿入</strong><span>新しい制御点の位置と重みを一緒に計算し、挿入前と同じ分子と分母を保つ。</span></a>
+<a class="term" data-tags="vc-insert-period src/adapters/periodicSplineRefinement.js · refinePeriodicSpline spline knot" href="dict-vector-20.html#vc-insert-period"><strong>周期スプラインへのノット挿入</strong><span>一周の前後にも同じ値の写しを挿入し、継ぎ目をまたいで影響する制御点を同時に更新する。</span></a>
+<a class="term" data-tags="vc-remove src/model/splineKnotRemoval.js · removeSplineKnot knot" href="dict-vector-20.html#vc-remove"><strong>Boehm の式を逆に解くノット削除</strong><span>ノットを一つ減らした候補を両側から復元し、再び挿入した結果で変化の大きさを確かめる。</span></a>
+<a class="term" data-tags="vc-remove-period src/adapters/periodicSplineRemoval.js · removePeriodicSplineKnot knot" href="dict-vector-20.html#vc-remove-period"><strong>周期ノット削除と始端の移動</strong><span>継ぎ目に残るノットの数に応じて、一周の始まりを保つか次の目盛りへ移すかを決める。</span></a>
+<a class="term" data-tags="vc-local-remove src/model/splineBranchRemoval.js · branchRemovalDeviation knot" href="dict-vector-20.html#vc-local-remove"><strong>極を持つ NURBS の局所ノット削除</strong><span>削除対象から離れた極をそのまま残すため、変更の影響を受けない区間では入力値の一致を検査する。</span></a>
+<a class="term" data-tags="vc-ascending src/adapters/splineSimplification.js · simplifySplineKnots knot" href="dict-vector-20.html#vc-ascending"><strong>始端順のノット一括簡約</strong><span>小さいノットから順に削除を試み、使った許容差を差し引きながら進める。</span></a>
+<a class="term" data-tags="vc-descending src/adapters/splineSimplification.js · simplifySplineKnotsReverse knot" href="dict-vector-20.html#vc-descending"><strong>終端順のノット一括簡約</strong><span>大きいノットから試すと、同じ許容差でも先に残される曲線の部分が変わる。</span></a>
+<a class="term" data-tags="vc-least src/adapters/splineSimplification.js · simplifySplineKnotsLeastError knot" href="dict-vector-20.html#vc-least"><strong>偏差の小さな候補を選ぶノット簡約</strong><span>一回ごとに全候補の偏差上限を比べ、いま最も小さく変更できる位置を選ぶ。</span></a>
+<a class="term" data-tags="vc-branch-list src/adapters/splineSimplificationBranches.js · listSimplificationBranches ／ branchContains knot" href="dict-vector-20.html#vc-branch-list"><strong>一つの枝に限定する NURBS 簡約</strong><span>分母が安全な範囲から一つの枝を選び、影響がその中に収まる削除だけを許す。</span></a>
+</div>
+</section>
+<section class="slice" id="vector-21"><h3><a href="dict-vector-21.html"><small>21</small> スプラインの次数変更</a><a href="#vector" aria-label="vectorの先頭へ">↑</a></h3>
+<div class="cards">
+<a class="term" data-tags="vc-elevate src/model/splineDegreeElevation.js · elevateSplineDegree bezier bézier spline knot" href="dict-vector-21.html#vc-elevate"><strong>区間ベジェをつなぎ直す次数上げ</strong><span>各ノット区間を別々に一段上げ、端点を共有することで全体を元の形へ戻す。</span></a>
+<a class="term" data-tags="vc-continuity-up src/model/compactSplineElevation.js · elevateSplineDegreeContinuity spline knot" href="dict-vector-21.html#vc-continuity-up"><strong>連続性を保つコンパクトな次数上げ</strong><span>ノットごとの重複度を一つずつ増やすと、後で点を動かしても元と同じ階数まで微分がつながる。</span></a>
+<a class="term" data-tags="vc-qr src/model/sparseQr.js · addSparseQrRow ／ solveSparseQr spline" href="dict-vector-21.html#vc-qr"><strong>Givens 回転を使う疎 QR 分解</strong><span>局所的な係数しか持たないスプラインの連立方程式を、一行ずつ三角形に整える。</span></a>
+<a class="term" data-tags="vc-reduce src/model/splineDegreeReduction.js · reduceSplineDegree spline" href="dict-vector-21.html#vc-reduce"><strong>端点を固定した区間ごとの次数下げ</strong><span>一段低い曲線を元の次数に上げ直したとき、元の係数に最も近くなる内部制御点を求める。</span></a>
+<a class="term" data-tags="vc-adaptive-reduce src/model/adaptiveSplineReduction.js · reduceSplineDegreeAdaptive spline" href="dict-vector-21.html#vc-adaptive-reduce"><strong>許容差を満たすまで二分する次数下げ</strong><span>低次で再現しにくい区間だけ細かく分け、元の曲線から各部分を取り出し直す。</span></a>
+<a class="term" data-tags="vc-continuity-down src/model/compactSplineReduction.js · reduceSplineDegreeContinuity spline knot" href="dict-vector-21.html#vc-continuity-down"><strong>連続性を保つ全体の次数下げ</strong><span>ノットの重複度を一つ減らした基底を先に決め、区間をまたいで一度に近似する。</span></a>
+<a class="term" data-tags="vc-period-down src/model/periodicReductionDomain.js · periodicReductionDomain spline knot" href="dict-vector-21.html#vc-period-down"><strong>周期の始端を移す連続性保持の次数下げ</strong><span>単純な継ぎ目が次数下げと同時に消えたら、残る最初のノットから新しい一周を組む。</span></a>
+<a class="term" data-tags="vc-plan src/model/splineReductionPlan.js · reduceSplineToDegree spline" href="dict-vector-21.html#vc-plan"><strong>目標次数までの一括次数下げ</strong><span>複数回の近似を通して許せる変化量を決め、各段階に残りの許容差を配分する。</span></a>
+</div>
+</section>
+<section class="slice" id="vector-22"><h3><a href="dict-vector-22.html"><small>22</small> スプライン編集の許容差</a><a href="#vector" aria-label="vectorの先頭へ">↑</a></h3>
+<div class="cards">
+<a class="term" data-tags="vc-bound src/model/splineDeviation.js · homogeneousSplineDeviation spline" href="dict-vector-22.html#vc-bound"><strong>共通の基底で測る制御点偏差</strong><span>同じ基底に並べ直すと、全パラメータを走査せずに位置の差の上限を見積もれる。</span></a>
+<a class="term" data-tags="vc-signed src/model/splineDeviation.js · rationalBezierDeviation spline" href="dict-vector-22.html#vc-signed"><strong>符号が混じる NURBS の分母下限</strong><span>負の制御重みがあっても、分母関数が全域で 0 から離れていることを細分化で確認できる場合がある。</span></a>
+<a class="term" data-tags="vc-reference src/model/splineReferenceBudget.js · splineReferenceDeviation spline knot" href="dict-vector-22.html#vc-reference"><strong>異なる次数・ノットを持つ基準曲線との比較</strong><span>曲線を編集し直しても、固定した基準の同じパラメータ位置と比較できるようにする。</span></a>
+<a class="term" data-tags="vc-history src/model/splineReferenceBudget.js · checkSplineReferenceBudget spline" href="dict-vector-22.html#vc-history"><strong>基準からの偏差と適用ごとの累積上限</strong><span>元の位置へ戻す操作も含めて変化量を制限したいときは、適用した曲線を順に比較する。</span></a>
+</div>
+</section>
+<section class="slice" id="vector-23"><h3><a href="dict-vector-23.html"><small>23</small> 文字の配置とスナップ</a><a href="#vector" aria-label="vectorの先頭へ">↑</a></h3>
+<div class="cards">
+<a class="term" data-tags="vs-text src/model/drawing.js · text · src/tools/TextTool.js テキスト" href="dict-vector-23.html#vs-text"><strong>文字の基準点と下書きの確定</strong><span>文字列と配置点を独立に保持して、配置を決めるまで編集できるようにする。</span></a>
+<a class="term" data-tags="vs-snap src/core/SnapManager.js · snapToEndpoint · snapToMidpoint · snapToIntersection · snapToGrid intersection テキスト" href="dict-vector-23.html#vs-snap"><strong>端点・中点・交点・格子の最寄り候補</strong><span>同じ場所に複数の吸着先がある場合に、距離と順番で一点を決める。</span></a>
+<a class="term" data-tags="vs-snap-normal src/core/SnapManager.js · snapFromAnchor · projectOnLine テキスト" href="dict-vector-23.html#vs-snap-normal"><strong>有限線分への垂線スナップ</strong><span>描き始めた点から垂直に下ろせる足を選び、その近くでだけ吸着する。</span></a>
+<a class="term" data-tags="vs-snap-tangent src/core/SnapManager.js · snapFromAnchor · circleTangentPoints テキスト" href="dict-vector-23.html#vs-snap-tangent"><strong>円への接線スナップと座標の逆変換</strong><span>外部の一点から円へ引ける二本の接線のうち、指先に近いほうを使う。</span></a>
+</div>
+</section>
+<section class="slice" id="vector-24"><h3><a href="dict-vector-24.html"><small>24</small> 描画結果から選択する</a><a href="#vector" aria-label="vectorの先頭へ">↑</a></h3>
+<div class="cards">
+<a class="term" data-tags="vs-select src/model/drawing.js · select · src/tools/SelectTool.js select" href="dict-vector-24.html#vs-select"><strong>選択集合の置換と反転</strong><span>範囲に入った図形と、既に選択していた図形を合わせる規則を決める。</span></a>
+<a class="term" data-tags="vs-click doc/selection.md · src/adapters/selectionGeometry.js select radius" href="dict-vector-24.html#vs-click"><strong>クリック半径と重なった図形の順位</strong><span>線のすぐ横を押しても選択できるようにしながら、直接触れた細線を優先する。</span></a>
+<a class="term" data-tags="vs-region src/model/selectionRegion.js · makeSelectionRegion · doc/selection.md 実験 中空の円にどこまで届くか select" href="dict-vector-24.html#vs-region"><strong>矩形・円と完全包含・接触<small>実験</small></strong><span>選択範囲の形と、どこまで入ったら選ぶかの条件を独立にする。</span></a>
+<a class="term" data-tags="vs-lasso src/model/selectionRegion.js · regionContains · segmentDistance lasso 投げ縄 select" href="dict-vector-24.html#vs-lasso"><strong>横切る線分となげなわの偶奇規則</strong><span>線をかすめる選択と、自己交差する囲みの内側を決める。</span></a>
+<a class="term" data-tags="vs-tiles src/adapters/selectionGeometry.js・doc/selection.md select" href="dict-vector-24.html#vs-tiles"><strong>四分の一画素の被覆とタイル再利用</strong><span>拡大した図形の全画素を毎回描き直さずに選択範囲を動かす。</span></a>
+<a class="term" data-tags="vs-alpha src/adapters/renderedSelectionGeometry.js・doc/selection.md select" href="dict-vector-24.html#vs-alpha"><strong>画像と参照図形の透明部分</strong><span>画像枠の内側でも、透明な余白なら背後の図形を選べるようにする。</span></a>
+<a class="term" data-tags="vs-pending src/adapters/renderedSelectionGeometry.js・src/tools/SelectTool.js select" href="dict-vector-24.html#vs-pending"><strong>読み込み待ちの選択と取消</strong><span>古い画像の読み込み結果が後の操作を上書きするのを防ぐ。</span></a>
+</div>
+</section>
+<a class="totop" href="#main">↑ 辞典の先頭へ</a></section>
+<section class="shelf theme-pinball" id="pinball" data-tags="ピンボール ピンボールアーケード"><h2><img src="assets/electric.png" width="38" height="38" alt="">Pinball<small>4章・21項目</small></h2><p>長押しの長さと、離す瞬間の精度をどう分けるか。プランジャーの試案から、Pinball Arcade の捕獲・転送・分裂まで。</p>
+<nav class="groups" aria-label="Pinball の章一覧"><a href="#pinball-1">プランジャーとチャージ曲線</a><a href="#pinball-2">タイミングの数理</a><a href="#pinball-3">弾理論と接触点の力学</a><a href="#pinball-4">Pinball Arcade の装置とイベント</a></nav>
+<section class="slice" id="pinball-1"><h3><a href="dict-pinball-01.html"><small>01</small> プランジャーとチャージ曲線</a><a href="#pinball" aria-label="Pinballの先頭へ">↑</a></h3>
+<div class="cards">
+<a class="term" data-tags="pb-plunger 設計ノート「プランジャー」／公開版 src/index.template.html の launchBall plunger launcher" href="dict-pinball-01.html#pb-plunger"><strong>押す・保つ・離すを分ける</strong><span>発射操作を三つの状態と二つの入力の変化で記録する。</span></a>
+<a class="term" data-tags="pb-triangle 設計ノート「チャージ」「プランジャー」 実験 解放する時刻を動かす plunger launcher" href="dict-pinball-01.html#pb-triangle"><strong>往復ゲージの三角波<small>実験</small></strong><span>同じ強さを行きと帰りで二度通り、待ちすぎると弱くなる仕組みを作る。</span></a>
+<a class="term" data-tags="pb-launch 設計ノート「プランジャー」「弾理論」 plunger launcher" href="dict-pinball-01.html#pb-launch"><strong>強さを二方向の速度へ写す</strong><span>上向きの速さと横への流れを別々に変えると、狙える入口が変わる。</span></a>
+<a class="term" data-tags="pb-charge-flow 設計ノート「チャージ理論」 plunger launcher" href="dict-pinball-01.html#pb-charge-flow"><strong>一定・漸近・加速・放電の四つの蓄積則</strong><span>ゲージの増え方を、いまの蓄積量と押下状態から決める。</span></a>
+<a class="term" data-tags="pb-charge-map 設計ノート「チャージ理論」／数値は比較例 plunger launcher バネ" href="dict-pinball-01.html#pb-charge-map"><strong>表示・出力・ばねのエネルギー</strong><span>ゲージの半分が初速の半分になる条件を調べる。</span></a>
+</div>
+</section>
+<section class="slice" id="pinball-2"><h3><a href="dict-pinball-02.html"><small>02</small> タイミングの数理</a><a href="#pinball" aria-label="Pinballの先頭へ">↑</a></h3>
+<div class="cards">
+<a class="term" data-tags="pb-time-error 設計ノート「タイミング理論」" href="dict-pinball-02.html#pb-time-error"><strong>基準時刻と入力誤差</strong><span>どの瞬間を測るかを決め、早すぎた操作と遅すぎた操作を区別する。</span></a>
+<a class="term" data-tags="pb-phase 設計ノート「タイミング理論」" href="dict-pinball-02.html#pb-phase"><strong>周期のつなぎ目をまたぐ最短差</strong><span>一周の直前と直後を近い時刻として評価する。</span></a>
+<a class="term" data-tags="pb-timing-window 設計ノート「タイミング理論」／閾値は採点例 実験 同じ入力を三つの関数で採点する" href="dict-pinball-02.html#pb-timing-window"><strong>判定窓と連続評価<small>実験</small></strong><span>入力の誤差を段階評価、直線、放物線、ガウス関数へ変換する。</span></a>
+<a class="term" data-tags="pb-timing-combine 設計ノート「タイミング理論」「チャージ理論」" href="dict-pinball-02.html#pb-timing-combine"><strong>チャージと精度の合成</strong><span>強く打つ操作と、狙った位相で打つ操作の役割を分ける。</span></a>
+</div>
+</section>
+<section class="slice" id="pinball-3"><h3><a href="dict-pinball-03.html"><small>03</small> 弾理論と接触点の力学</a><a href="#pinball" aria-label="Pinballの先頭へ">↑</a></h3>
+<div class="cards">
+<a class="term" data-tags="pb-ball-state 設計ノート「弾理論」「物理法則とボール」／doc/ENTITY_MODEL.md" href="dict-pinball-03.html#pb-ball-state"><strong>球が持つ状態と世界が持つ法則</strong><span>重力の違う二つの台へ同じ球を移せるよう、値の置き場所を整理する。</span></a>
+<a class="term" data-tags="pb-ball-euler 設計ノート「弾理論」／単純化した離散モデル" href="dict-pinball-03.html#pb-ball-euler"><strong>速度を先に進めるオイラー積分</strong><span>同じ重力でも更新する順序で頂点と落下地点がずれる理由を追う。</span></a>
+<a class="term" data-tags="pb-contact 設計ノート「弾理論」／線分への拡張例" href="dict-pinball-03.html#pb-contact"><strong>円とレールの接触、めり込み補正</strong><span>線分の端から外れた球まで、一本の距離式で扱う。</span></a>
+<a class="term" data-tags="pb-reflect 設計ノート「弾理論」／摩擦を省いた接触例" href="dict-pinball-03.html#pb-reflect"><strong>法線反射と能動バンパー</strong><span>壁に沿う速さを保ったまま、壁へ向かう成分だけを反転する。</span></a>
+<a class="term" data-tags="pb-flipper 設計ノート「弾理論」／回転面を使った計算例" href="dict-pinball-03.html#pb-flipper"><strong>回転するフリッパーの相対速度</strong><span>支点の近くと先端で打ち返しが変わる理由を接触点で計算する。</span></a>
+</div>
+</section>
+<section class="slice" id="pinball-4"><h3><a href="dict-pinball-04.html"><small>04</small> Pinball Arcade の装置とイベント</a><a href="#pinball" aria-label="Pinballの先頭へ">↑</a></h3>
+<div class="cards">
+<a class="term" data-tags="pb-launcher18 src/lab-tables.js・src/entity-model.js・src/entity-runtime.js の release" href="dict-pinball-04.html#pb-launcher18"><strong>第18台の捕獲と充填率</strong><span>公開版で長押し1秒と満充填の解放速度を求める。</span></a>
+<a class="term" data-tags="pb-entity doc/ENTITY_MODEL.md・src/entity-runtime.js" href="dict-pinball-04.html#pb-entity"><strong>個体の定義と実行状態</strong><span>同じ部品から耐久の違う二枚の壁を作り、片方だけを壊す。</span></a>
+<a class="term" data-tags="pb-rules doc/ENTITY_MODEL.md §9–10・src/entity-runtime.js" href="dict-pinball-04.html#pb-rules"><strong>条件の評価、優先順位と作用キュー</strong><span>一球が同時に二つの装置へ触れたときの処理順を追う。</span></a>
+<a class="term" data-tags="pb-fields src/entity-runtime.js の field・doc/TABLES.md" href="dict-pinball-04.html#pb-fields"><strong>加速域・制動域・旋回・渦</strong><span>第11台と第13台で、速さを変える力と向きを変える力を分けて考える。</span></a>
+<a class="term" data-tags="pb-motion doc/ENTITY_MODEL.md の motion・attachment・regions バネ" href="dict-pinball-04.html#pb-motion"><strong>往復運動・経路補間・ばね追従</strong><span>反射板が端で折り返す瞬間や、曲がり角での速さを設計する。</span></a>
+<a class="term" data-tags="pb-split doc/ENTITY_MODEL.md・doc/TABLES.md・src/entity-runtime.js" href="dict-pinball-04.html#pb-split"><strong>転送・分裂・吸収と球数の保存</strong><span>第14・16・17台の違いを、消える球と予約中の球から読み解く。</span></a>
+<a class="term" data-tags="pb-special doc/ACTION_MODEL.md §6・src/action-runtime.js radius" href="dict-pinball-04.html#pb-special"><strong>半径・質量・連鎖対象の選び方</strong><span>第21～24台の特殊球を、変わる物性と対象の集合で分類する。</span></a>
+</div>
+</section>
+<a class="totop" href="#main">↑ 辞典の先頭へ</a></section>
+<section class="shelf theme-shoot" id="shoot" data-tags="STG シューティングゲーム STG2.0"><h2><img src="assets/cat.png" width="38" height="38" alt="">シューティング<small>4章・20項目</small></h2><p>STG 2.0 の数理モデルを、回転するボス、弾幕、地形、ウェーブの例で読む。設計時の更新順と実際のコードを比較。</p>
+<nav class="groups" aria-label="シューティング の章一覧"><a href="#shoot-1">STG 2.0 の状態と時間</a><a href="#shoot-2">座標変換と破壊できる格子</a><a href="#shoot-3">衝突の組合せと応答</a><a href="#shoot-4">弾幕・地形と更新の順序</a></nav>
+<section class="slice" id="shoot-1"><h3><a href="dict-shoot-01.html"><small>01</small> STG 2.0 の状態と時間</a><a href="#shoot" aria-label="シューティングの先頭へ">↑</a></h3>
+<div class="cards">
+<a class="term" data-tags="stg-global 統合数理モデル §1・5・9／model.md §10" href="dict-shoot-01.html#stg-global"><strong>一画面を五つの状態に分ける</strong><span>同じ場面を次の一手から再開するために必要な値を列挙する。</span></a>
+<a class="term" data-tags="stg-mode 統合数理モデル §1／engine.js の gameLoop・updateGame" href="dict-shoot-01.html#stg-mode"><strong>離散時間とモード別の入力</strong><span>方向入力を止める処理と、時間を止める処理を切り分ける。</span></a>
+<a class="term" data-tags="stg-random 統合数理モデル §1・6／utils.js の Noise・engine.js の trySpawnItem 乱数 再現 再生 決定性 replay" href="dict-shoot-01.html#stg-random"><strong>乱数状態とリプレイ</strong><span>同じ入力を流しても出現位置が変わる原因を、抽選の順番から特定する。</span></a>
+<a class="term" data-tags="stg-resources 統合数理モデル §5／engine.js の playerHit・useBomb・collectItem・addScore" href="dict-shoot-01.html#stg-resources"><strong>残機・ボム・得点を更新する</strong><span>ゲームオーバーを判定する不等号と、得点の集計場所に注目する。</span></a>
+</div>
+</section>
+<section class="slice" id="shoot-2"><h3><a href="dict-shoot-02.html"><small>02</small> 座標変換と破壊できる格子</a><a href="#shoot" aria-label="シューティングの先頭へ">↑</a></h3>
+<div class="cards">
+<a class="term" data-tags="stg-camera 統合数理モデル §2／engine.js の checkCollision・renderTerrain" href="dict-shoot-02.html#stg-camera"><strong>世界・画面・局所座標</strong><span>スクロールしても同じ場所にある地形を問い合わせる。</span></a>
+<a class="term" data-tags="stg-hierarchy 統合数理モデル §2／engine.js の updateMatrix・utils.js の Mat3" href="dict-shoot-02.html#stg-hierarchy"><strong>親子変換と回転する発生点</strong><span>親機を回すだけで、取り付けた子の発生位置を連動させる。</span></a>
+<a class="term" data-tags="stg-grid 統合数理モデル §3／engine.js の drawEntity・engine.js の resolveBossHit" href="dict-shoot-02.html#stg-grid"><strong>記号・耐久・有効セルの集合</strong><span>中央に穴のあるボスの当たり領域を、格子に残った部品から組み立てる。</span></a>
+<a class="term" data-tags="stg-inverse utils.js の Mat3.invert・engine.js の resolveBossHit 実験 回転する格子を調べる matrix" href="dict-shoot-02.html#stg-inverse"><strong>逆行列で着弾セルを一つに絞る<small>実験</small></strong><span>回転した全マスを調べずに、弾の中心だけをボスの座標へ戻す。</span></a>
+<a class="term" data-tags="stg-core engine.js の resolveBossHit・updateGame" href="dict-shoot-02.html#stg-core"><strong>耐久がゼロになる瞬間と核の加点</strong><span>通常の敵と格子ボスで、どの数値が減るかを追う。</span></a>
+</div>
+</section>
+<section class="slice" id="shoot-3"><h3><a href="dict-shoot-03.html"><small>03</small> 衝突の組合せと応答</a><a href="#shoot" aria-label="シューティングの先頭へ">↑</a></h3>
+<div class="cards">
+<a class="term" data-tags="stg-mask 統合数理モデル §4／engine.js の updateGame 当たり判定 collision" href="dict-shoot-03.html#stg-mask"><strong>方向を持つ衝突マスク</strong><span>二つの図形が重なっても、どちらが何に反応するかは別々に決まる。</span></a>
+<a class="term" data-tags="stg-overlap engine.js の checkOverlap 当たり判定 collision radius" href="dict-shoot-03.html#stg-overlap"><strong>円・矩形とちょうど接する境界</strong><span>半径と幅から、三種類の重なり判定を手計算する。</span></a>
+<a class="term" data-tags="stg-pierce engine.js の resolveCollision・resolveTerrainCollision／data/library/bullets.js 当たり判定 collision" href="dict-shoot-03.html#stg-pierce"><strong>消滅・貫通と命中効果</strong><span>貫通回数4のテスト弾が何回目の判定で消えるかを数える。</span></a>
+<a class="term" data-tags="stg-bounce engine.js の reflectEntity 当たり判定 collision" href="dict-shoot-03.html#stg-bounce"><strong>軸を選ぶ反射と減衰</strong><span>反射するたびに速さを落とし、回数が上限を超えたら消す。</span></a>
+<a class="term" data-tags="stg-shield engine.js の handleDirectionalShield 当たり判定 collision" href="dict-shoot-03.html#stg-shield"><strong>方向盾と角度差の折り返し</strong><span>盾の前方に位置しているかを、角度の境目でも一貫して判定する。</span></a>
+</div>
+</section>
+<section class="slice" id="shoot-4"><h3><a href="dict-shoot-04.html"><small>04</small> 弾幕・地形と更新の順序</a><a href="#shoot" aria-label="シューティングの先頭へ">↑</a></h3>
+<div class="cards">
+<a class="term" data-tags="stg-pattern 統合数理モデル §6／engine.js の splitEntity" href="dict-shoot-04.html#stg-pattern"><strong>弾幕関数と等角度の分裂</strong><span>一つの発生点から、同じ開き角の中へ任意の数を配置する。</span></a>
+<a class="term" data-tags="stg-homing 統合数理モデル §6 の AI／engine.js の updateGame" href="dict-shoot-04.html#stg-homing"><strong>追尾と速度の記憶</strong><span>目標へ向きを変えながら、直前までの運動を残す。</span></a>
+<a class="term" data-tags="stg-wave 統合数理モデル §6／model.md §8・engine.js の updateStage・data/library/scripts.js" href="dict-shoot-04.html#stg-wave"><strong>ウェーブ、スポナーと切替時のゼロ</strong><span>次の出現列が始まる刻みに、前の出現処理が走る条件を追う。</span></a>
+<a class="term" data-tags="stg-terrain model.md の地形モデル／utils.js の Noise.get・Noise.set／engine.js の checkCollision" href="dict-shoot-04.html#stg-terrain"><strong>座標ハッシュと変更可能な地形</strong><span>縦に流れる地形を保存せずに作り、変えた場所だけを記録する。</span></a>
+<a class="term" data-tags="stg-step 統合数理モデル §7–9／model.md §9・engine.js の updateGame" href="dict-shoot-04.html#stg-step"><strong>八段階の更新とイベント列</strong><span>同じ刻みに生まれた個体がいつ動き、いつ当たるかを決める。</span></a>
+<a class="term" data-tags="stg-tick engine.js の spawnPlayer・updateGame・GAME_CONTEXT.spawnBullet" href="dict-shoot-04.html#stg-tick"><strong>一刻みを追跡する連射テスト</strong><span>4で割った余りを調べる実装で、なぜ2刻みごとに出るのか。</span></a>
+</div>
+</section>
+<a class="totop" href="#main">↑ 辞典の先頭へ</a></section>
+</div><p><a href="library.html#tech">技術室の読み物へ</a>　/　<a href="library.html#world">設定資料室へ</a></p>
+</main>
+<div class="stamp-line">
+  <div class="stamps">
+    <a href="./"><img src="assets/altchan.svg" alt="Altchan Pages" width="88" height="31"></a>
+    <a href="bbs.html"><img src="assets/bbs.svg" alt="おしゃべり掲示板" width="88" height="31"></a>
+  </div>
+  <span>サイト更新日　<time datetime="2026-12-13">2026年12月13日</time></span>
+</div>
+<footer class="foot">
+  <div class="wrap">
+    <div class="pair">
+      <a href="./">ホーム</a>
+      <a href="about.html">運営者情報</a>
+      <a href="about.html#contact">お問い合わせ</a>
+      <a href="privacy.html">プライバシーポリシー</a>
+      <a href="https://tomtomyoung.github.io/">ゲームガイド <svg class="icon external" aria-hidden="true"><use href="assets/icons.svg#external"></use></svg></a>
+    </div>
+    <small>© TomTomYoung</small>
+  </div>
+</footer>
+</body>
+</html>
