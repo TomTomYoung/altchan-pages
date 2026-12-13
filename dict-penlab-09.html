@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>部分編集と履歴の保存｜PenLab のアルゴリズム辞典｜Altchan Pages</title>
+  <title>部分編集と履歴の保存｜PenLab のアルゴリズム辞典｜Altchan</title>
   <meta name="description" content="PenLab「部分編集と履歴の保存」の5項目。一筆のうち矩形を通る部分だけを消したいとき、対象の検索と画素の復元に別々の手順を使います。文字列と配置を記録しておけば、描線と文字の重なりを同じ手順で再生できます。">
-  <meta name="author" content="TomTomYoung">
+  <meta name="author" content="Altchan">
   <link rel="canonical" href="https://tomtomyoung.github.io/altchan-pages/dict-penlab-09.html">
   <meta property="og:locale" content="ja_JP">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="部分編集と履歴の保存｜PenLab のアルゴリズム辞典｜Altchan Pages">
+  <meta property="og:title" content="部分編集と履歴の保存｜PenLab のアルゴリズム辞典｜Altchan">
   <meta property="og:description" content="PenLab「部分編集と履歴の保存」の5項目。一筆のうち矩形を通る部分だけを消したいとき、対象の検索と画素の復元に別々の手順を使います。文字列と配置を記録しておけば、描線と文字の重なりを同じ手順で再生できます。">
   <meta property="og:url" content="https://tomtomyoung.github.io/altchan-pages/dict-penlab-09.html">
   <meta property="og:image" content="https://tomtomyoung.github.io/altchan-pages/assets/coast.png">
@@ -23,23 +23,23 @@
 <a href="#main" class="skip">本文へ移動</a>
 <header class="mast">
   <div class="wrap bar">
-    <a class="brand" href="./"><img src="assets/cat.png" width="40" height="40" alt="">Altchan Pages</a>
+    <a class="brand" href="/"><img src="/altchan-pages/assets/cat.png" width="40" height="40" alt="">Altchan</a>
     <nav class="nav" aria-label="メインメニュー">
-      <a href="./#works">作品一覧</a>
-      <a href="./#notes">制作ノート</a>
-      <a href="addition.html">数式で描く</a>
-      <a href="library.html#tech">技術室</a>
-      <a href="library.html#world">設定資料室</a>
-      <a href="bbs.html">掲示板</a>
+      <a href="/games/">ゲーム</a>
+      <a href="/tools/">ツール</a>
+      <a href="/library/">資料室</a>
+      <a href="/notes/">制作ノート</a>
+      <a href="/experiments/">実験室</a>
+      <a href="/bbs/">掲示板</a>
     </nav>
-    <a class="git" href="https://github.com/TomTomYoung"><svg class="icon github" aria-hidden="true"><use href="assets/icons.svg#github"></use></svg> GitHub <svg class="icon external" aria-hidden="true"><use href="assets/icons.svg#external"></use></svg></a>
+    <a class="git" href="https://github.com/TomTomYoung"><svg class="icon github" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#github"></use></svg> GitHub <svg class="icon external" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#external"></use></svg></a>
   </div>
 </header>
 <main id="main" class="read wrap narrow chapter theme-penlab">
-<div class="crumb"><a href="library.html">資料室</a>　/　<a href="dictionary.html">アルゴリズム辞典</a>　/　<a href="dictionary.html#penlab">PenLab</a></div>
+<div class="crumb"><a href="/library/">資料室</a>　/　<a href="/dictionary/">アルゴリズム辞典</a>　/　<a href="/dictionary/#penlab">PenLab</a></div>
 <div class="chapter-no">PenLab　 第 09 章　全5項目</div>
 <h1>部分編集と履歴の保存</h1>
-<div class="byline">TomTomYoung　<time datetime="2026-12-13">2026年12月13日</time></div>
+<div class="byline">Altchan　<time datetime="2026-12-13">2026年12月13日</time></div>
 <p class="guide">PenLab の描画実験と履歴の設計をもとにした解説です。簡易デモにとどまる方式も、成立条件や実用時の注意点まで扱います。数値例は説明用です。</p>
 <nav class="toc" id="toc" aria-label="この章の目次"><strong>この章の目次</strong><ol>
 <li><a href="#undo-26">選択範囲の内側だけを巻き戻す</a></li>
@@ -54,7 +54,7 @@
 <p class="lead">一筆のうち矩形を通る部分だけを消したいとき、対象の検索と画素の復元に別々の手順を使います。</p>
 <p>点 (0,5) から (20,5) に線を引き、x＝8〜12、y＝4〜6 を選びます。両端の点は範囲外でも、その間の線は範囲を横切ります。記録点が一つでも中にあるかという検査だけでは見逃します。</p><p>線分を (20t,5) と置くと、0.4≦t≦0.6 の区間が選択内です。太い筆では中心線が外にあっても輪郭がかかるため、実際の画素の被覆も調べます。</p><p>対象の線を除いた画像を別に再生し、選択内の画素だけを現画像へ移すと、外側は元のまま残ります。後の線が重なった場所を守るため、対象の線の直前に撮った画像を貼るだけで済むかも確認します。</p>
 <p class="sources">編集履歴の実験・方式 26</p>
-<div class="pair back"><a href="#undo-26" aria-label="選択範囲の内側だけを巻き戻すの固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#penlab">索引へ</a></div>
+<div class="pair back"><a href="#undo-26" aria-label="選択範囲の内側だけを巻き戻すの固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="/dictionary/#penlab">索引へ</a></div>
 </section>
 <section id="undo-27" class="entry">
 <div class="entry-no">UNDO-27</div>
@@ -62,7 +62,7 @@
 <p class="lead">保存の途中で処理が止まっても、どの手まで確定したか分かる順序を考えます。</p>
 <p>画面で10手目を描いた直後に終了し、保存済みの操作列が9手目までなら、再起動後の絵は一手前に戻ります。操作後に現在の履歴を丸ごと保存する方式では、表示と記録の間にこうした時間差が生じます。</p><p>先行書き込みログ（WAL）では、本体の変更を永続化する前に復旧に必要な記録を保存します。例えば記録10が確定し本体が9までなら、復旧時に10を反映します。本体も10なら二度適用しません。</p><p>記録の順序と確定範囲を識別できる番号を使い、途中で切れた記録を読み飛ばせるようにします。ブラウザの保存領域には上限があります。書き込み失敗の通知も、見た目だけで保存済みと判断しないために必要です。</p>
 <p class="sources">編集履歴の実験・方式 27</p>
-<div class="pair back"><a href="#undo-27" aria-label="操作ログを保存する順序と WALの固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#penlab">索引へ</a></div>
+<div class="pair back"><a href="#undo-27" aria-label="操作ログを保存する順序と WALの固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="/dictionary/#penlab">索引へ</a></div>
 </section>
 <section id="undo-28" class="entry">
 <div class="entry-no">UNDO-28</div>
@@ -70,7 +70,7 @@
 <p class="lead">次にページを開いたとき、中間画像に続きの操作を加えて作業を再開します。</p>
 <p>12手単位で画像を保存し、操作は毎回記録するとします。28手目で終了すれば、24手目の画像と25〜28手目の4命令が復旧に必要です。画像に手数が記録されていないと、どこから再生すべきかを判断できません。</p><p>同じ半透明の線を2回描けば、不透明度0.5は0.75になります。画像の上に初手からログを重ねて、すでに含まれた線を二重に描いた例です。</p><p>画像の保存が途中で失敗したら、一つ前の12手目と残り16命令からでも再開できます。新しい画像と対応する手数の保存に成功してから古いログを整理し、別の枝の画像は混ぜないようにします。</p>
 <p class="sources">編集履歴の実験・方式 28</p>
-<div class="pair back"><a href="#undo-28" aria-label="画像と操作ログを組み合わせて再開するの固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#penlab">索引へ</a></div>
+<div class="pair back"><a href="#undo-28" aria-label="画像と操作ログを組み合わせて再開するの固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="/dictionary/#penlab">索引へ</a></div>
 </section>
 <section id="undo-29" class="entry">
 <div class="entry-no">UNDO-29</div>
@@ -78,7 +78,7 @@
 <p class="lead">選択した点列を座標変換し、線そのものと位置の変更を別の操作として管理します。</p>
 <p>点 P を移動量 d だけ動かすには P＋d とします。点 C を中心に倍率 s で拡大するには、一度 C を原点へ移し、差を拡大してから元の場所へ戻します。</p><div class="formula">P′＝C＋s(P−C)</div><p>画面中心 C＝(50,50)、P＝(60,40) なら2倍で (70,30) です。右へ5動かしてから拡大すれば (80,30)、拡大後に動かすと (75,30) になります。命令の順番も形の一部です。</p><p>元の点列を直接書き換えると、取り消したときに線自体が消えてしまいます。移動や拡大も一件ずつ記録すれば、位置だけを戻せます。倍率0は逆算できないので元の座標も残しておきます。</p>
 <p class="sources">編集履歴の実験・方式 29</p>
-<div class="pair back"><a href="#undo-29" aria-label="ベクターの移動と拡大を履歴に残すの固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#penlab">索引へ</a></div>
+<div class="pair back"><a href="#undo-29" aria-label="ベクターの移動と拡大を履歴に残すの固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="/dictionary/#penlab">索引へ</a></div>
 </section>
 <section id="undo-30" class="entry">
 <div class="entry-no">UNDO-30</div>
@@ -86,27 +86,30 @@
 <p class="lead">文字列と配置を記録しておけば、描線と文字の重なりを同じ手順で再生できます。</p>
 <p>注釈を入れるとき、文字列、基準点、色を一件にまとめます。例えば (20,40) に「入口」を置き、矢印を描き、(120,40) に「出口」を置きます。一度戻すと「出口」が消え、二度戻すと「入口」だけが残ります。</p><p>文字の入力位置と描画位置は別に管理できます。挿入前後のカーソル位置や選択範囲も記録すると、取り消した直後に同じ場所で打ち直せます。日本語入力では変換確定を一件の境界にすると、候補を選んだ過程まで何度も戻る手間が省けます。</p><p>再生時に字体、サイズ、揃え方、ベースラインが違えば同じ座標でも文字は移動します。見た目を固定したい場合は輪郭や画像を併せて持ち、再編集に使う元の文字列を保持します。</p>
 <p class="sources">編集履歴の実験・方式 30</p>
-<div class="pair back"><a href="#undo-30" aria-label="文字を一つの描画命令として扱うの固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#penlab">索引へ</a></div>
+<div class="pair back"><a href="#undo-30" aria-label="文字を一つの描画命令として扱うの固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="/dictionary/#penlab">索引へ</a></div>
 </section>
-<nav class="chapter-links" aria-label="章の移動"><a href="dict-penlab-08.html">← 前の章　履歴の分岐・統合と共同編集</a><a href="dictionary.html#penlab">PenLab の全項目</a><a href="library.html">資料室へ</a></nav>
+<nav class="chapter-links" aria-label="章の移動"><a href="dict-penlab-08.html">← 前の章　履歴の分岐・統合と共同編集</a><a href="/dictionary/#penlab">PenLab の全項目</a><a href="/library/">資料室へ</a></nav>
 </main>
 <div class="stamp-line">
   <div class="stamps">
-    <a href="./"><img src="assets/altchan.svg" alt="Altchan Pages" width="88" height="31"></a>
-    <a href="bbs.html"><img src="assets/bbs.svg" alt="おしゃべり掲示板" width="88" height="31"></a>
+    <a href="/"><img src="/altchan-pages/assets/altchan.svg" alt="Altchan" width="88" height="31"></a>
+    <a href="/bbs/"><img src="/altchan-pages/assets/bbs.svg" alt="おしゃべり掲示板" width="88" height="31"></a>
   </div>
-  <span>サイト更新日　<time datetime="2026-12-13">2026年12月13日</time></span>
+  <a href="/about/#links">X（Twitter）・YouTube・note ほか</a>
+  <span>サイト更新日　<time datetime="2026-12-14">2026年12月14日</time></span>
 </div>
 <footer class="foot">
   <div class="wrap">
     <div class="pair">
-      <a href="./">ホーム</a>
-      <a href="about.html">運営者情報</a>
-      <a href="about.html#contact">お問い合わせ</a>
-      <a href="privacy.html">プライバシーポリシー</a>
-      <a href="https://tomtomyoung.github.io/">ゲームガイド <svg class="icon external" aria-hidden="true"><use href="assets/icons.svg#external"></use></svg></a>
+      <a href="/">ホーム</a>
+      <a href="/#works">作品一覧</a>
+      <a href="/dictionary/">辞典</a>
+      <a href="/world/">設定資料室</a>
+      <a href="/about/">運営者情報</a>
+      <a href="/about/#contact">お問い合わせ</a>
+      <a href="/privacy.html">プライバシーポリシー</a>
     </div>
-    <small>© TomTomYoung</small>
+    <small>© Altchan</small>
   </div>
 </footer>
 </body>

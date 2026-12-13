@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>履歴の分岐・統合と共同編集｜PenLab のアルゴリズム辞典｜Altchan Pages</title>
+  <title>履歴の分岐・統合と共同編集｜PenLab のアルゴリズム辞典｜Altchan</title>
   <meta name="description" content="PenLab「履歴の分岐・統合と共同編集」の6項目。何通りかの続きが残る履歴で、次の一手をどう決めるかを考えます。連続した線とその修正を一単位にし、まとまりごと取り消す考え方です。">
-  <meta name="author" content="TomTomYoung">
+  <meta name="author" content="Altchan">
   <link rel="canonical" href="https://tomtomyoung.github.io/altchan-pages/dict-penlab-08.html">
   <meta property="og:locale" content="ja_JP">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="履歴の分岐・統合と共同編集｜PenLab のアルゴリズム辞典｜Altchan Pages">
+  <meta property="og:title" content="履歴の分岐・統合と共同編集｜PenLab のアルゴリズム辞典｜Altchan">
   <meta property="og:description" content="PenLab「履歴の分岐・統合と共同編集」の6項目。何通りかの続きが残る履歴で、次の一手をどう決めるかを考えます。連続した線とその修正を一単位にし、まとまりごと取り消す考え方です。">
   <meta property="og:url" content="https://tomtomyoung.github.io/altchan-pages/dict-penlab-08.html">
   <meta property="og:image" content="https://tomtomyoung.github.io/altchan-pages/assets/coast.png">
@@ -23,23 +23,23 @@
 <a href="#main" class="skip">本文へ移動</a>
 <header class="mast">
   <div class="wrap bar">
-    <a class="brand" href="./"><img src="assets/cat.png" width="40" height="40" alt="">Altchan Pages</a>
+    <a class="brand" href="/"><img src="/altchan-pages/assets/cat.png" width="40" height="40" alt="">Altchan</a>
     <nav class="nav" aria-label="メインメニュー">
-      <a href="./#works">作品一覧</a>
-      <a href="./#notes">制作ノート</a>
-      <a href="addition.html">数式で描く</a>
-      <a href="library.html#tech">技術室</a>
-      <a href="library.html#world">設定資料室</a>
-      <a href="bbs.html">掲示板</a>
+      <a href="/games/">ゲーム</a>
+      <a href="/tools/">ツール</a>
+      <a href="/library/">資料室</a>
+      <a href="/notes/">制作ノート</a>
+      <a href="/experiments/">実験室</a>
+      <a href="/bbs/">掲示板</a>
     </nav>
-    <a class="git" href="https://github.com/TomTomYoung"><svg class="icon github" aria-hidden="true"><use href="assets/icons.svg#github"></use></svg> GitHub <svg class="icon external" aria-hidden="true"><use href="assets/icons.svg#external"></use></svg></a>
+    <a class="git" href="https://github.com/TomTomYoung"><svg class="icon github" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#github"></use></svg> GitHub <svg class="icon external" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#external"></use></svg></a>
   </div>
 </header>
 <main id="main" class="read wrap narrow chapter theme-penlab">
-<div class="crumb"><a href="library.html">資料室</a>　/　<a href="dictionary.html">アルゴリズム辞典</a>　/　<a href="dictionary.html#penlab">PenLab</a></div>
+<div class="crumb"><a href="/library/">資料室</a>　/　<a href="/dictionary/">アルゴリズム辞典</a>　/　<a href="/dictionary/#penlab">PenLab</a></div>
 <div class="chapter-no">PenLab　 第 08 章　全6項目</div>
 <h1>履歴の分岐・統合と共同編集</h1>
-<div class="byline">TomTomYoung　<time datetime="2026-12-13">2026年12月13日</time></div>
+<div class="byline">Altchan　<time datetime="2026-12-13">2026年12月13日</time></div>
 <p class="guide">PenLab の描画実験と履歴の設計をもとにした解説です。簡易デモにとどまる方式も、成立条件や実用時の注意点まで扱います。数値例は説明用です。</p>
 <nav class="toc" id="toc" aria-label="この章の目次"><strong>この章の目次</strong><ol>
 <li><a href="#undo-20">やり直すときに分岐先を選ぶ</a></li>
@@ -55,7 +55,7 @@
 <p class="lead">何通りかの続きが残る履歴で、次の一手をどう決めるかを考えます。</p>
 <p>下絵から「昼の空」「夕焼け」「夜空」の順に案を作り、下絵へ戻ったところを想像してください。最も新しく作った子に進む規則なら夜空が開きます。直前に昼の案を見ていた人には、昼へ戻るほうが自然かもしれません。</p><p>子が0個ならやり直しを無効にし、1個ならそのまま進み、2個以上なら候補を示します。各分岐に最後に選んだ子を覚えておくと、同じ道を往復するときの操作が減ります。</p><p>候補を古い順に並べた場合と、最近見た順に並べた場合では、同じ「2番目」でも別の案になります。選択の記録は並び順から独立させ、選んだ節までの経路だけを再生します。</p>
 <p class="sources">編集履歴の実験・方式 20</p>
-<div class="pair back"><a href="#undo-20" aria-label="やり直すときに分岐先を選ぶの固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#penlab">索引へ</a></div>
+<div class="pair back"><a href="#undo-20" aria-label="やり直すときに分岐先を選ぶの固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="/dictionary/#penlab">索引へ</a></div>
 </section>
 <section id="undo-21" class="entry">
 <div class="entry-no">UNDO-21</div>
@@ -63,7 +63,7 @@
 <p class="lead">一部を修正しても過去の状態がそのまま参照できるように、変化のない部分を共有します。</p>
 <p>ここでの永続性は、変更後も古い版が使える性質です。4区画 A、B、C、D の画像を二分木に格納し、根の左に A と B、右に C と D を置きます。C を塗り替えると、葉 C、右の親、根の3個だけを新しく作れます。</p><div class="formula">完全二分木で葉が 2ʰ 個のとき<br>1葉の更新に必要な新しい節は h＋1 個</div><p>元の7節をすべてコピーすると2版で14節ですが、経路だけを複製すれば10節です。新旧の根を切り替えるだけで、どちらの絵も参照できます。</p><p>履歴を枝分かれさせても、共有した画素配列を直接書き換えれば以前の版まで変わります。古い根を保持したまま同じ区画を繰り返し変更し、各版の値を検査します。</p>
 <p class="sources">編集履歴の実験・方式 21</p>
-<div class="pair back"><a href="#undo-21" aria-label="永続データ構造で古い版を保つの固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#penlab">索引へ</a></div>
+<div class="pair back"><a href="#undo-21" aria-label="永続データ構造で古い版を保つの固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="/dictionary/#penlab">索引へ</a></div>
 </section>
 <section id="undo-22" class="entry">
 <div class="entry-no">UNDO-22</div>
@@ -71,7 +71,7 @@
 <p class="lead">別々の編集者が同じ版に加えた操作を、新しい座標や位置に読み替えます。</p>
 <p>文字列「青空」の先頭を位置0とします。甲は位置0に「春の」を入れ、乙は位置1に「い」を入れます。甲の結果「春の青空」に位置1のまま挿入すると、「春いの青空」になってしまいます。</p><div class="formula">乙の新しい位置＝元の位置1＋先に入った文字数2＝3</div><p>甲の後に位置3へ挿入すれば「春の青い空」になります。乙が先に「青い空」を作り、甲が先頭へ追加したときと同じです。これが変換を両順序で試す理由です。</p><p>同じ位置への挿入には一貫した優先順位が必要です。描画では線を削除する操作と、その線を動かす操作についても規則を決めます。単独での操作再生だけでは競合の解決を検証できません。</p>
 <p class="sources">編集履歴の実験・方式 22</p>
-<div class="pair back"><a href="#undo-22" aria-label="同時編集の位置を補正する操作変換 OTの固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#penlab">索引へ</a></div>
+<div class="pair back"><a href="#undo-22" aria-label="同時編集の位置を補正する操作変換 OTの固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="/dictionary/#penlab">索引へ</a></div>
 </section>
 <section id="undo-23" class="entry">
 <div class="entry-no">UNDO-23</div>
@@ -79,7 +79,7 @@
 <p class="lead">離れた端末が異なる順序で編集を受け取っても同じ表示を得るための、集合を使った設計です。</p>
 <p>追加した線の集合 A と削除済みの識別子の集合 D をそれぞれ持ち、端末間で両方を和集合にして合流させます。識別子は線を追加するたびに新しくします。</p><div class="formula">表示対象＝A から D にある識別子の線を除いたもの</div><p>甲の追加が {赤,青}、乙の追加が {赤,緑}、乙が赤を削除していれば、合流後は青と緑が残ります。古い赤の追加が届き直しても削除記録が効きます。やり直すには新しい識別子で赤を追加できます。</p><p>半透明の線は重ねる順でも色が変わります。論理時計の値が同じ線には端末ごとの順序を併用し、どの端末でも同じ順で描きます。背景色は最新の値を一つ選ぶ方式で別に管理できます。</p>
 <p class="sources">編集履歴の実験・方式 23</p>
-<div class="pair back"><a href="#undo-23" aria-label="CRDT の集合で線の追加と削除を扱うの固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#penlab">索引へ</a></div>
+<div class="pair back"><a href="#undo-23" aria-label="CRDT の集合で線の追加と削除を扱うの固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="/dictionary/#penlab">索引へ</a></div>
 </section>
 <section id="undo-24" class="entry">
 <div class="entry-no">UNDO-24</div>
@@ -87,7 +87,7 @@
 <p class="lead">連続した短い線をまとめるとき、描画の設定も照合して意図した区切りを守ります。</p>
 <p>同じ位置に短時間で幅4の黒線、幅4の黒線、幅8の黒線、幅8の赤線を続けて描きます。色と幅を一組の条件にすると最初の二本だけがまとまり、取り消しは計3回です。色だけを見れば2回になり、太さの切り替えまで一緒に戻ります。</p><p>色は赤・緑・青の各成分を比較します。透明度や合成方法も変えられる筆なら、見た目を決めるそれらの値も照合します。位置と時間の条件を併用すれば、離れた場所の作業が混ざりません。</p><p>筆圧の微小な変動まで区切りにすると履歴が細切れになります。道具として選んだ基本の幅は全体に、筆圧で変わる幅は各点に保持すると、一筆の中で太さが変わる表現を残せます。</p>
 <p class="sources">編集履歴の実験・方式 24</p>
-<div class="pair back"><a href="#undo-24" aria-label="筆の属性が変わったところで履歴を切るの固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#penlab">索引へ</a></div>
+<div class="pair back"><a href="#undo-24" aria-label="筆の属性が変わったところで履歴を切るの固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="/dictionary/#penlab">索引へ</a></div>
 </section>
 <section id="undo-25" class="entry">
 <div class="entry-no">UNDO-25</div>
@@ -95,27 +95,30 @@
 <p class="lead">連続した線とその修正を一単位にし、まとまりごと取り消す考え方です。</p>
 <p>輪郭 A、模様 B、はみ出しを消す操作 C が並んだとき、C からさかのぼって描線が途切れるまでを一組にします。後ろから取り出す順は B、A でも、再生する順は A、B、C です。</p><p>続いて線 D を描いて背景 E を変え、この変更も直前の線と組にすると、履歴は (A,B,C) と (D,E) の2件になります。最初の取り消しでは、背景と D が同時に戻ります。</p><p>時間的に隣り合う操作が実際に関係するとは限りません。C がずっと前の線だけに触れた場合、A と B まで消えると不便です。消しゴムの範囲と各線の重なりを調べたり、明示的にグループを指定したりして補えます。</p>
 <p class="sources">編集履歴の実験・方式 25</p>
-<div class="pair back"><a href="#undo-25" aria-label="直前の描画に後処理をまとめるの固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#penlab">索引へ</a></div>
+<div class="pair back"><a href="#undo-25" aria-label="直前の描画に後処理をまとめるの固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="/dictionary/#penlab">索引へ</a></div>
 </section>
-<nav class="chapter-links" aria-label="章の移動"><a href="dict-penlab-07.html">← 前の章　画像の履歴と再生</a><a href="dict-penlab-09.html">次の章 →　部分編集と履歴の保存</a><a href="dictionary.html#penlab">PenLab の全項目</a><a href="library.html">資料室へ</a></nav>
+<nav class="chapter-links" aria-label="章の移動"><a href="dict-penlab-07.html">← 前の章　画像の履歴と再生</a><a href="dict-penlab-09.html">次の章 →　部分編集と履歴の保存</a><a href="/dictionary/#penlab">PenLab の全項目</a><a href="/library/">資料室へ</a></nav>
 </main>
 <div class="stamp-line">
   <div class="stamps">
-    <a href="./"><img src="assets/altchan.svg" alt="Altchan Pages" width="88" height="31"></a>
-    <a href="bbs.html"><img src="assets/bbs.svg" alt="おしゃべり掲示板" width="88" height="31"></a>
+    <a href="/"><img src="/altchan-pages/assets/altchan.svg" alt="Altchan" width="88" height="31"></a>
+    <a href="/bbs/"><img src="/altchan-pages/assets/bbs.svg" alt="おしゃべり掲示板" width="88" height="31"></a>
   </div>
-  <span>サイト更新日　<time datetime="2026-12-13">2026年12月13日</time></span>
+  <a href="/about/#links">X（Twitter）・YouTube・note ほか</a>
+  <span>サイト更新日　<time datetime="2026-12-14">2026年12月14日</time></span>
 </div>
 <footer class="foot">
   <div class="wrap">
     <div class="pair">
-      <a href="./">ホーム</a>
-      <a href="about.html">運営者情報</a>
-      <a href="about.html#contact">お問い合わせ</a>
-      <a href="privacy.html">プライバシーポリシー</a>
-      <a href="https://tomtomyoung.github.io/">ゲームガイド <svg class="icon external" aria-hidden="true"><use href="assets/icons.svg#external"></use></svg></a>
+      <a href="/">ホーム</a>
+      <a href="/#works">作品一覧</a>
+      <a href="/dictionary/">辞典</a>
+      <a href="/world/">設定資料室</a>
+      <a href="/about/">運営者情報</a>
+      <a href="/about/#contact">お問い合わせ</a>
+      <a href="/privacy.html">プライバシーポリシー</a>
     </div>
-    <small>© TomTomYoung</small>
+    <small>© Altchan</small>
   </div>
 </footer>
 </body>

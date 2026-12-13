@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>スプラインの次数変更｜vector のアルゴリズム辞典｜Altchan Pages</title>
+  <title>スプラインの次数変更｜vector のアルゴリズム辞典｜Altchan</title>
   <meta name="description" content="vector「スプラインの次数変更」の8項目。各ノット区間を別々に一段上げ、端点を共有することで全体を元の形へ戻す。複数回の近似を通して許せる変化量を決め、各段階に残りの許容差を配分する。">
-  <meta name="author" content="TomTomYoung">
+  <meta name="author" content="Altchan">
   <link rel="canonical" href="https://tomtomyoung.github.io/altchan-pages/dict-vector-21.html">
   <meta property="og:locale" content="ja_JP">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="スプラインの次数変更｜vector のアルゴリズム辞典｜Altchan Pages">
+  <meta property="og:title" content="スプラインの次数変更｜vector のアルゴリズム辞典｜Altchan">
   <meta property="og:description" content="vector「スプラインの次数変更」の8項目。各ノット区間を別々に一段上げ、端点を共有することで全体を元の形へ戻す。複数回の近似を通して許せる変化量を決め、各段階に残りの許容差を配分する。">
   <meta property="og:url" content="https://tomtomyoung.github.io/altchan-pages/dict-vector-21.html">
   <meta property="og:image" content="https://tomtomyoung.github.io/altchan-pages/assets/coast.png">
@@ -23,23 +23,23 @@
 <a href="#main" class="skip">本文へ移動</a>
 <header class="mast">
   <div class="wrap bar">
-    <a class="brand" href="./"><img src="assets/cat.png" width="40" height="40" alt="">Altchan Pages</a>
+    <a class="brand" href="/"><img src="/altchan-pages/assets/cat.png" width="40" height="40" alt="">Altchan</a>
     <nav class="nav" aria-label="メインメニュー">
-      <a href="./#works">作品一覧</a>
-      <a href="./#notes">制作ノート</a>
-      <a href="addition.html">数式で描く</a>
-      <a href="library.html#tech">技術室</a>
-      <a href="library.html#world">設定資料室</a>
-      <a href="bbs.html">掲示板</a>
+      <a href="/games/">ゲーム</a>
+      <a href="/tools/">ツール</a>
+      <a href="/library/">資料室</a>
+      <a href="/notes/">制作ノート</a>
+      <a href="/experiments/">実験室</a>
+      <a href="/bbs/">掲示板</a>
     </nav>
-    <a class="git" href="https://github.com/TomTomYoung"><svg class="icon github" aria-hidden="true"><use href="assets/icons.svg#github"></use></svg> GitHub <svg class="icon external" aria-hidden="true"><use href="assets/icons.svg#external"></use></svg></a>
+    <a class="git" href="https://github.com/TomTomYoung"><svg class="icon github" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#github"></use></svg> GitHub <svg class="icon external" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#external"></use></svg></a>
   </div>
 </header>
 <main id="main" class="read wrap narrow chapter theme-vector">
-<div class="crumb"><a href="library.html">資料室</a>　/　<a href="dictionary.html">アルゴリズム辞典</a>　/　<a href="dictionary.html#vector">vector</a></div>
+<div class="crumb"><a href="/library/">資料室</a>　/　<a href="/dictionary/">アルゴリズム辞典</a>　/　<a href="/dictionary/#vector">vector</a></div>
 <div class="chapter-no">vector　 第 21 章　全8項目</div>
 <h1>スプラインの次数変更</h1>
-<div class="byline">TomTomYoung　<time datetime="2026-12-13">2026年12月13日</time></div>
+<div class="byline">Altchan　<time datetime="2026-12-13">2026年12月13日</time></div>
 <p class="guide">vector の作図モデル、選択処理、編集資料に沿って解説します。各項末に実装をたどるためのファイル名や関数名を添えました。</p>
 <nav class="toc" id="toc" aria-label="この章の目次"><strong>この章の目次</strong><ol>
 <li><a href="#vc-elevate">区間ベジェをつなぎ直す次数上げ</a></li>
@@ -57,7 +57,7 @@
 <p class="lead">各ノット区間を別々に一段上げ、端点を共有することで全体を元の形へ戻す。</p>
 <p>次数 p を q=p+1 にする。各区間を同次ベジェに取り出し、両端を固定して内部の係数 H を内分する。通常の Bスプラインは重みを 1 として同じ計算を使える。</p><div class="formula">Qᵢ = (i/q)Hᵢ₋₁ + (1−i/q)Hᵢ　　1 ≤ i ≤ p</div><p>二次の 2 区間を三次に上げると、4 点ずつのうち継ぎ目を共有するので 7 点。内部ノットを 3 重にして位置をつなぐ。もともと左右が切れた場所なら 4 重にして 8 点を使う。周期では終端と始端を共有する。変換後の次数は最大 12 で、元の各区間と再比較して丸めによる偏差も検査する。</p>
 <p class="sources">src/model/splineDegreeElevation.js · elevateSplineDegree</p>
-<div class="pair back"><a href="#vc-elevate" aria-label="区間ベジェをつなぎ直す次数上げの固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#vector">索引へ</a></div>
+<div class="pair back"><a href="#vc-elevate" aria-label="区間ベジェをつなぎ直す次数上げの固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="/dictionary/#vector">索引へ</a></div>
 </section>
 <section id="vc-continuity-up" class="entry">
 <div class="entry-no">21.02</div>
@@ -65,7 +65,7 @@
 <p class="lead">ノットごとの重複度を一つずつ増やすと、後で点を動かしても元と同じ階数まで微分がつながる。</p>
 <p>いったん区間ベジェの係数を次数上げし、その係数を再現する制御点を疎 QR 分解で解く。元の内部ノットの重複度 m に対して新しい重複度を m+1 とする理由は、基底が保証する連続性の式にある。</p><div class="formula">(p+1)−(m+1) = p−m</div><p>二次の 4 制御点で内部ノットが一つなら、三次では両端が各 4 重、内部が 2 重。ノットが 10 個なので制御点は 10−3−1=6 個になる。7 点で区間を接続する方式より 1 点少なく、継ぎ目の 1 階微分も保たれる。偶然さらに滑らかな場所のノットを探して消す操作は含まない。</p>
 <p class="sources">src/model/compactSplineElevation.js · elevateSplineDegreeContinuity</p>
-<div class="pair back"><a href="#vc-continuity-up" aria-label="連続性を保つコンパクトな次数上げの固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#vector">索引へ</a></div>
+<div class="pair back"><a href="#vc-continuity-up" aria-label="連続性を保つコンパクトな次数上げの固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="/dictionary/#vector">索引へ</a></div>
 </section>
 <section id="vc-qr" class="entry">
 <div class="entry-no">21.03</div>
@@ -73,7 +73,7 @@
 <p class="lead">局所的な係数しか持たないスプラインの連立方程式を、一行ずつ三角形に整える。</p>
 <p>既存の行の先頭を a、追加する行の同じ列を b とする。r=√(a²+b²)、c=a/r、s=b/r を作る。残りの各列の上下の値 x,y と、同次座標の三成分の右辺にも同じ回転をかける。</p><div class="formula">上の値 = cx+sy　　下の値 = cy−sx</div><p>a=3、b=4 なら c=0.6、s=0.8。先頭の二つは 5 と 0 に変わり、下の行から一列消せる。回転は残差の二乗和を保つ。非零成分だけを保持し、周期の継ぎ目に関わる列を後ろへ寄せる。最後は後退代入で解き、必要な対角成分が消えたときは候補を作らない。</p>
 <p class="sources">src/model/sparseQr.js · addSparseQrRow ／ solveSparseQr</p>
-<div class="pair back"><a href="#vc-qr" aria-label="Givens 回転を使う疎 QR 分解の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#vector">索引へ</a></div>
+<div class="pair back"><a href="#vc-qr" aria-label="Givens 回転を使う疎 QR 分解の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="/dictionary/#vector">索引へ</a></div>
 </section>
 <section id="vc-reduce" class="entry">
 <div class="entry-no">21.04</div>
@@ -81,7 +81,7 @@
 <p class="lead">一段低い曲線を元の次数に上げ直したとき、元の係数に最も近くなる内部制御点を求める。</p>
 <p>元の同次ベジェ係数を H、低次の候補を G、次数上げの線形変換を E とする。左右端は固定し、残りの係数に対する最小二乗問題を QR 分解で解く。</p><div class="formula">最小化する量　Σᵢ ‖Hᵢ−(EG)ᵢ‖²</div><p>二次の (0,0)、(2,4)、(4,0) を一次にすると両端だけで直線が決まり、二次に戻した中央係数は (2,0)。係数差から得る上限は 4 で、実際の最大の高さの差は 2。許容差 3 でもこの上限で判定すると通らない。係数の近さと曲線上での距離を分けて読む必要がある。</p>
 <p class="sources">src/model/splineDegreeReduction.js · reduceSplineDegree</p>
-<div class="pair back"><a href="#vc-reduce" aria-label="端点を固定した区間ごとの次数下げの固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#vector">索引へ</a></div>
+<div class="pair back"><a href="#vc-reduce" aria-label="端点を固定した区間ごとの次数下げの固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="/dictionary/#vector">索引へ</a></div>
 </section>
 <section id="vc-adaptive-reduce" class="entry">
 <div class="entry-no">21.05</div>
@@ -89,7 +89,7 @@
 <p class="lead">低次で再現しにくい区間だけ細かく分け、元の曲線から各部分を取り出し直す。</p>
 <p>端点固定の近似を試し、上限が大きい区間を二分する。子区間は元のノットと制御点から極形式 de Boor 法で再抽出する。失敗した近似をさらに切っても、その時点ですでに失った形は復元できないためだ。</p><div class="formula">B(t)=(4t,8t(1−t)) を一次へ<br>区間幅 h ごとの中央係数の差 = 4h²</div><p>許容差 0.25 なら幅 1 で上限 4、幅 1/2 で 1、幅 1/4 で 0.25 となる。結果は 4 区間、点列は (0,0)、(1,1.5)、(2,2)、(3,1.5)、(4,0)。次数を下げても点数は増え得る。分割は深さ 12、探索は 2,048 節点までで打ち切る。</p>
 <p class="sources">src/model/adaptiveSplineReduction.js · reduceSplineDegreeAdaptive</p>
-<div class="pair back"><a href="#vc-adaptive-reduce" aria-label="許容差を満たすまで二分する次数下げの固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#vector">索引へ</a></div>
+<div class="pair back"><a href="#vc-adaptive-reduce" aria-label="許容差を満たすまで二分する次数下げの固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="/dictionary/#vector">索引へ</a></div>
 </section>
 <section id="vc-continuity-down" class="entry">
 <div class="entry-no">21.06</div>
@@ -97,7 +97,7 @@
 <p class="lead">ノットの重複度を一つ減らした基底を先に決め、区間をまたいで一度に近似する。</p>
 <p>次数 p、重複度 m を一つずつ減らすと、m が 2 以上の場所では微分のつながりを維持できる。1 回だけ現れる内部ノットは消え、左右が同じ多項式に入る。その地点も検査区間の境界として残して係数の差を調べる。</p><div class="formula">(p−1)−(m−1) = p−m</div><p>三次の 2 重ノットは二次の単純ノットになり、どちらも 1 階微分までつながる。非周期の始終点と不連続点の両側は固定する。普通の継ぎ目は許容差内で動かせるので、変換後に通過位置や接線の数値まで同じになるとは限らない。</p>
 <p class="sources">src/model/compactSplineReduction.js · reduceSplineDegreeContinuity</p>
-<div class="pair back"><a href="#vc-continuity-down" aria-label="連続性を保つ全体の次数下げの固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#vector">索引へ</a></div>
+<div class="pair back"><a href="#vc-continuity-down" aria-label="連続性を保つ全体の次数下げの固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="/dictionary/#vector">索引へ</a></div>
 </section>
 <section id="vc-period-down" class="entry">
 <div class="entry-no">21.07</div>
@@ -105,7 +105,7 @@
 <p class="lead">単純な継ぎ目が次数下げと同時に消えたら、残る最初のノットから新しい一周を組む。</p>
 <p>周期を T、重複度を減らした後に最初に残る値を s とする。新しい定義域は [s,s+T]。旧始端から s までの区間は T を足して新しい終端側に写し、元の全区間を一周分ずつ比較する。</p><div class="formula">四次 [0.5,1,1,3,3,4,4,6,6,8,8,8.5]<br>→ 三次 [1,3,4,6,8,9]</div><p>この例で T=8。単純な 0.5 は消え、二つあった 1 が一つ残るので s=1 になる。旧 [0.5,1] は新 [8.5,9] に対応する。これはノットの構成例で、実際に採用できるのは偏差が許容範囲に収まり、NURBS の分母も確認できた場合に限る。</p>
 <p class="sources">src/model/periodicReductionDomain.js · periodicReductionDomain</p>
-<div class="pair back"><a href="#vc-period-down" aria-label="周期の始端を移す連続性保持の次数下げの固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#vector">索引へ</a></div>
+<div class="pair back"><a href="#vc-period-down" aria-label="周期の始端を移す連続性保持の次数下げの固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="/dictionary/#vector">索引へ</a></div>
 </section>
 <section id="vc-plan" class="entry">
 <div class="entry-no">21.08</div>
@@ -113,28 +113,31 @@
 <p class="lead">複数回の近似を通して許せる変化量を決め、各段階に残りの許容差を配分する。</p>
 <p>現在の次数 p から目標 q まで一段ずつ下げる。既定の適応分割、区間固定の <code>bezier</code>、重複度を減らす <code>continuity</code> が選べる。どの方式も現在の累積上限 S と全体の許容差 E を使って次の検査幅を決める。</p><div class="formula">一段分の許容差 = (E−S)/(p−q)</div><p>五次から二次へ E=0.09 で進むと、最初は 0.03。第一段の上限が 0.01 なら次は 0.08/2=0.04 まで使える。正の上限同士を足したときは丸めた和からさらに一つ上の浮動小数点数を採る。既定の E は 0.001。全段の検査が完了してからまとめて反映する。</p>
 <p class="sources">src/model/splineReductionPlan.js · reduceSplineToDegree</p>
-<div class="pair back"><a href="#vc-plan" aria-label="目標次数までの一括次数下げの固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#vector">索引へ</a></div>
+<div class="pair back"><a href="#vc-plan" aria-label="目標次数までの一括次数下げの固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="/dictionary/#vector">索引へ</a></div>
 </section>
 <p class="guide">参照した公開ソース　<a href="https://github.com/TomTomYoung/vector/tree/55596b817b8adc74db4e3c5237beb43a46fa0a49">vector　55596b8</a></p>
-<nav class="chapter-links" aria-label="章の移動"><a href="dict-vector-20.html">← 前の章　ノットの挿入・削除・簡約</a><a href="dict-vector-22.html">次の章 →　スプライン編集の許容差</a><a href="dictionary.html#vector">vector の全項目</a><a href="library.html">資料室へ</a></nav>
+<nav class="chapter-links" aria-label="章の移動"><a href="dict-vector-20.html">← 前の章　ノットの挿入・削除・簡約</a><a href="dict-vector-22.html">次の章 →　スプライン編集の許容差</a><a href="/dictionary/#vector">vector の全項目</a><a href="/library/">資料室へ</a></nav>
 </main>
 <div class="stamp-line">
   <div class="stamps">
-    <a href="./"><img src="assets/altchan.svg" alt="Altchan Pages" width="88" height="31"></a>
-    <a href="bbs.html"><img src="assets/bbs.svg" alt="おしゃべり掲示板" width="88" height="31"></a>
+    <a href="/"><img src="/altchan-pages/assets/altchan.svg" alt="Altchan" width="88" height="31"></a>
+    <a href="/bbs/"><img src="/altchan-pages/assets/bbs.svg" alt="おしゃべり掲示板" width="88" height="31"></a>
   </div>
-  <span>サイト更新日　<time datetime="2026-12-13">2026年12月13日</time></span>
+  <a href="/about/#links">X（Twitter）・YouTube・note ほか</a>
+  <span>サイト更新日　<time datetime="2026-12-14">2026年12月14日</time></span>
 </div>
 <footer class="foot">
   <div class="wrap">
     <div class="pair">
-      <a href="./">ホーム</a>
-      <a href="about.html">運営者情報</a>
-      <a href="about.html#contact">お問い合わせ</a>
-      <a href="privacy.html">プライバシーポリシー</a>
-      <a href="https://tomtomyoung.github.io/">ゲームガイド <svg class="icon external" aria-hidden="true"><use href="assets/icons.svg#external"></use></svg></a>
+      <a href="/">ホーム</a>
+      <a href="/#works">作品一覧</a>
+      <a href="/dictionary/">辞典</a>
+      <a href="/world/">設定資料室</a>
+      <a href="/about/">運営者情報</a>
+      <a href="/about/#contact">お問い合わせ</a>
+      <a href="/privacy.html">プライバシーポリシー</a>
     </div>
-    <small>© TomTomYoung</small>
+    <small>© Altchan</small>
   </div>
 </footer>
 </body>

@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ベジェ曲線の作図と分割｜vector のアルゴリズム辞典｜Altchan Pages</title>
+  <title>ベジェ曲線の作図と分割｜vector のアルゴリズム辞典｜Altchan</title>
   <meta name="description" content="vector「ベジェ曲線の作図と分割」の7項目。三つの点を決めると、両端を通り、中央の点に引かれる放物線の一部が描ける。曲線のすべての位置を保ちながらハンドルを一つ増やす。">
-  <meta name="author" content="TomTomYoung">
+  <meta name="author" content="Altchan">
   <link rel="canonical" href="https://tomtomyoung.github.io/altchan-pages/dict-vector-15.html">
   <meta property="og:locale" content="ja_JP">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="ベジェ曲線の作図と分割｜vector のアルゴリズム辞典｜Altchan Pages">
+  <meta property="og:title" content="ベジェ曲線の作図と分割｜vector のアルゴリズム辞典｜Altchan">
   <meta property="og:description" content="vector「ベジェ曲線の作図と分割」の7項目。三つの点を決めると、両端を通り、中央の点に引かれる放物線の一部が描ける。曲線のすべての位置を保ちながらハンドルを一つ増やす。">
   <meta property="og:url" content="https://tomtomyoung.github.io/altchan-pages/dict-vector-15.html">
   <meta property="og:image" content="https://tomtomyoung.github.io/altchan-pages/assets/coast.png">
@@ -23,23 +23,23 @@
 <a href="#main" class="skip">本文へ移動</a>
 <header class="mast">
   <div class="wrap bar">
-    <a class="brand" href="./"><img src="assets/cat.png" width="40" height="40" alt="">Altchan Pages</a>
+    <a class="brand" href="/"><img src="/altchan-pages/assets/cat.png" width="40" height="40" alt="">Altchan</a>
     <nav class="nav" aria-label="メインメニュー">
-      <a href="./#works">作品一覧</a>
-      <a href="./#notes">制作ノート</a>
-      <a href="addition.html">数式で描く</a>
-      <a href="library.html#tech">技術室</a>
-      <a href="library.html#world">設定資料室</a>
-      <a href="bbs.html">掲示板</a>
+      <a href="/games/">ゲーム</a>
+      <a href="/tools/">ツール</a>
+      <a href="/library/">資料室</a>
+      <a href="/notes/">制作ノート</a>
+      <a href="/experiments/">実験室</a>
+      <a href="/bbs/">掲示板</a>
     </nav>
-    <a class="git" href="https://github.com/TomTomYoung"><svg class="icon github" aria-hidden="true"><use href="assets/icons.svg#github"></use></svg> GitHub <svg class="icon external" aria-hidden="true"><use href="assets/icons.svg#external"></use></svg></a>
+    <a class="git" href="https://github.com/TomTomYoung"><svg class="icon github" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#github"></use></svg> GitHub <svg class="icon external" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#external"></use></svg></a>
   </div>
 </header>
 <main id="main" class="read wrap narrow chapter theme-vector">
-<div class="crumb"><a href="library.html">資料室</a>　/　<a href="dictionary.html">アルゴリズム辞典</a>　/　<a href="dictionary.html#vector">vector</a></div>
+<div class="crumb"><a href="/library/">資料室</a>　/　<a href="/dictionary/">アルゴリズム辞典</a>　/　<a href="/dictionary/#vector">vector</a></div>
 <div class="chapter-no">vector　 第 15 章　全7項目</div>
 <h1>ベジェ曲線の作図と分割</h1>
-<div class="byline">TomTomYoung　<time datetime="2026-12-13">2026年12月13日</time></div>
+<div class="byline">Altchan　<time datetime="2026-12-13">2026年12月13日</time></div>
 <p class="guide">vector の作図モデル、選択処理、編集資料に沿って解説します。各項末に実装をたどるためのファイル名や関数名を添えました。</p>
 <nav class="toc" id="toc" aria-label="この章の目次"><strong>この章の目次</strong><ol>
 <li><a href="#vc-quadratic">二次ベジェと制御点の効き方</a><small>実験</small></li>
@@ -57,7 +57,7 @@
 <p>始点 P₀、ハンドル P₁、終点 P₂ を置く。パラメータ t は 0 から 1 まで変わる。三つの係数は非負で和が 1 になるので、曲線全体がこの三角形の中に入る。3 点が一直線上なら曲線もその直線上に収まる。</p><div class="formula">B(t) = (1−t)²P₀ + 2t(1−t)P₁ + t²P₂</div><p>P₀=(0,0)、P₁=(2,4)、P₂=(4,0) を代入すると B(t)=(4t, 8t(1−t))。中点では重みが 1/4、1/2、1/4 だから、頂点の高さは 2 になる。ハンドルを縦に 1 動かしても頂点は 0.5 しか動かない。通常の SVG 出力では <code>M 0 0 Q 2 4 4 0</code> と表せる。</p>
 <div class="lab try" data-experiment="curve" hidden><h3>二次ベジェの作図を追う</h3><p>両側の辺を同じ割合で分けた二点を結び、さらに同じ割合で分けます。縦軸は上向きです。</p><svg role="img" aria-label="二次ベジェの作図を追う" viewBox="0 0 360 156" width="540"></svg><label>曲線上の位置 t（%） <b>50</b><input type="range" min="0" max="100" value="50"></label><label>制御点の高さ <b>4</b><input type="range" min="0" max="6" value="4"></label><output aria-live="polite"></output><button class="tiny-button" type="button">初期値に戻す</button></div><p class="sources">src/model/drawing.js · quadraticBezier</p>
 <p class="See">関連項目　<a href="dict-penlab-03.html#pen-05">PenLab　通過点の列から三次ベジェ曲線を作る</a></p>
-<div class="pair back"><a href="#vc-quadratic" aria-label="二次ベジェと制御点の効き方の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#vector">索引へ</a></div>
+<div class="pair back"><a href="#vc-quadratic" aria-label="二次ベジェと制御点の効き方の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="/dictionary/#vector">索引へ</a></div>
 </section>
 <section id="vc-cubic" class="entry">
 <div class="entry-no">15.02</div>
@@ -65,7 +65,7 @@
 <p class="lead">二つのハンドルで、出発するときと到着するときの向きと速さを個別に指定する。</p>
 <p>点列を P₀、P₁、P₂、P₃ とし、s=1−t と置く。最初のハンドルは始点から見た向き、二つ目は終点へ向かう向きに読む。</p><div class="formula">B(t) = s³P₀ + 3s²tP₁ + 3st²P₂ + t³P₃</div><p>SVG の <code>M 0 0 C 0 3 4 3 4 0</code> を考える。両端の微分はそれぞれ 3(P₁−P₀)=(0,9)、3(P₃−P₂)=(0,−9)。t=1/2 での重みは 1,3,3,1 を 8 で割った値だから、中央の点は (2,2.25) になる。ハンドルを両方とも高さ 4 へ動かせば中央は高さ 3 に上がる。</p>
 <p class="sources">src/model/drawing.js · cubicBezier</p>
-<div class="pair back"><a href="#vc-cubic" aria-label="三次ベジェの両端ハンドルの固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#vector">索引へ</a></div>
+<div class="pair back"><a href="#vc-cubic" aria-label="三次ベジェの両端ハンドルの固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="/dictionary/#vector">索引へ</a></div>
 </section>
 <section id="vc-casteljau" class="entry">
 <div class="entry-no">15.03</div>
@@ -73,7 +73,7 @@
 <p class="lead">隣り合う点を同じ比で内分し、行の長さを一つずつ減らして曲線上の一点を得る。</p>
 <p>n 次では n+1 個の制御点が最初の行になる。行 r の i 番目を D(r,i) と書けば、すべての次数で次の一操作を繰り返せばよい。</p><div class="formula">D(0,i) = Pᵢ<br>D(r,i) = (1−t)D(r−1,i) + tD(r−1,i+1)</div><p>二次の (0,0)、(2,4)、(4,0) に t=1/4 を使うと、次の行は (0.5,1)、(2.5,3)。さらに内分すると (1,1.5) になる。作業配列には入力を複製し、手前から順に書き戻せる。評価一回に内分は n(n+1)/2 回、必要な点の記憶領域は次数に比例する。</p><p>作図入口の nthBezier は次数を省くと点数から1を引く。指定する場合は正の整数 n と少なくとも n+1 個の点が必要で、余分な点は使わない。例えば5点を渡して次数3を指定すると先頭4点の三次曲線になる。</p>
 <p class="sources">src/model/bezier.js · deCasteljau · src/model/drawing.js · nthBezier</p>
-<div class="pair back"><a href="#vc-casteljau" aria-label="任意次数ベジェと de Casteljau 法の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#vector">索引へ</a></div>
+<div class="pair back"><a href="#vc-casteljau" aria-label="任意次数ベジェと de Casteljau 法の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="/dictionary/#vector">索引へ</a></div>
 </section>
 <section id="vc-sampling" class="entry">
 <div class="entry-no">15.04</div>
@@ -81,7 +81,7 @@
 <p class="lead">曲線を折れ線で描くとき、同じ長さに区切られるのはパラメータの範囲だ。</p>
 <p>分割数を m とし、各 t で de Casteljau 法を適用する。最初の点に SVG の M で移動し、以降は L でつなぐ。終端を含めるので点数は区間数より一つ多い。</p><div class="formula">tⱼ = j/m　(j = 0,…,m)</div><p>B(t)=(4t,8t(1−t)) を 4 分割すると (0,0)、(1,1.5)、(2,2)、(3,1.5)、(4,0)。最初の線分は約 1.80、次は約 1.12 で、同じ刻みでも画面上の長さは変わる。単体関数の既定は 60 区間。作図ツールの既定は 80 区間、81 点で、二次・三次の点数をこのツールに渡しても折れ線として描く。</p>
 <p class="sources">src/model/bezier.js · sampleBezierPoints ／ src/utils/bezier.js · bezierNPath</p>
-<div class="pair back"><a href="#vc-sampling" aria-label="任意次数ベジェの等分サンプリングの固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#vector">索引へ</a></div>
+<div class="pair back"><a href="#vc-sampling" aria-label="任意次数ベジェの等分サンプリングの固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="/dictionary/#vector">索引へ</a></div>
 </section>
 <section id="vc-split" class="entry">
 <div class="entry-no">15.05</div>
@@ -89,7 +89,7 @@
 <p class="lead">一点の評価でできた各行の左右端を集めると、両側を元と同じ次数の曲線として取り出せる。</p>
 <p>制御点 P₀=(0,0)、P₁=(2,4)、P₂=(4,0) を t=1/2 で切る。隣接する辺の中点を L、R とし、さらに LR の中点を Q とする。図では座標の上向きを正とした。</p><figure style="margin:1em auto;max-width:28rem"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 318" role="img" aria-label="元の制御三角形と上下の中点。左半分の制御点は始点、L、Q。右半分はQ、R、終点。" style="width:100%;height:auto;display:block;background:#fffdf5;border:1px solid #826e5a"><g fill="none" stroke-linejoin="round"><path d="M60 290 L200 10 340 290" stroke="#887568" stroke-width="2" stroke-dasharray="5 5"/><path d="M60 290 L130 150 H270 L340 290" stroke="#525b65" stroke-width="2"/><path d="M60 290 Q130 150 200 150" stroke="#12629b" stroke-width="5"/><path d="M200 150 Q270 150 340 290" stroke="#b24712" stroke-width="5"/></g><g fill="#242436"><circle cx="60" cy="290" r="4"/><circle cx="200" cy="10" r="4"/><circle cx="340" cy="290" r="4"/><circle cx="130" cy="150" r="4"/><circle cx="270" cy="150" r="4"/><circle cx="200" cy="150" r="5"/></g><g fill="#242436" font-size="16" font-family="sans-serif"><text x="16" y="311">P₀ (0,0)</text><text x="218" y="23">P₁ (2,4)</text><text x="306" y="311">P₂ (4,0)</text><text x="64" y="141">L (1,2)</text><text x="279" y="141">R (3,2)</text><text x="173" y="130">Q (2,2)</text></g></svg><figcaption>元の制御辺を破線、分割後の制御辺を細い実線で示した。両側が Q で同じ接線を持つ。</figcaption></figure><p>左から読むと P₀、L、Q。右端を拾った列は順序を反転して Q、R、P₂ とする。次数が増えても拾い方は同じ。分割点を u とすると、左側を新しい t でたどる式は B(ut)、右側は B(u+(1−u)t)。この対応で元の曲線を漏れなくたどれる。</p>
 <p class="sources">src/model/curveAnalysis.js · splitBezier</p>
-<div class="pair back"><a href="#vc-split" aria-label="補間三角形を読むベジェ分割の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#vector">索引へ</a></div>
+<div class="pair back"><a href="#vc-split" aria-label="補間三角形を読むベジェ分割の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="/dictionary/#vector">索引へ</a></div>
 </section>
 <section id="vc-sub" class="entry">
 <div class="entry-no">15.06</div>
@@ -97,7 +97,7 @@
 <p class="lead">二度の分割で、指定されたパラメータ区間だけを独立した制御点列にする。</p>
 <p>小さい方の値を a、大きい方を b とする。まず b で分けて左を残す。残った全体が元の [0,b] に対応するため、二回目は a/b で切って右を採る。</p><div class="formula">C(t) = B(a+(b−a)t)　(0 ≤ t ≤ 1)</div><p>B(t)=(4t,8t(1−t)) の中央半分なら、最初の分割は 3/4、二回目は 1/3。制御点は (1,1.5)、(2,2.5)、(3,1.5) になる。開始が終了より大きければ制御点列を逆順にする。同じ値なら全制御点をその位置で埋め、長さゼロでも次数を保つ。</p>
 <p class="sources">src/model/curveAnalysis.js · subBezier</p>
-<div class="pair back"><a href="#vc-sub" aria-label="ベジェの部分曲線と逆方向の切り出しの固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#vector">索引へ</a></div>
+<div class="pair back"><a href="#vc-sub" aria-label="ベジェの部分曲線と逆方向の切り出しの固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="/dictionary/#vector">索引へ</a></div>
 </section>
 <section id="vc-raise" class="entry">
 <div class="entry-no">15.07</div>
@@ -105,28 +105,31 @@
 <p class="lead">曲線のすべての位置を保ちながらハンドルを一つ増やす。</p>
 <p>n 次の Bernstein 展開に 1=(1−t)+t を掛けて同じべきの項を集める。両端はコピーし、内部の新しい i 番目を隣接する元の二点の内分で作る。</p><div class="formula">Qᵢ = [iPᵢ₋₁ + (n+1−i)Pᵢ] / (n+1)　(1 ≤ i ≤ n)</div><p>二次の (0,0)、(2,4)、(4,0) を三次に上げると中央の二点は (4/3,8/3)、(8/3,8/3)。始点での微分は 3(4/3,8/3)=(4,8) と元の二次の 2(2,4) に一致する。新しくできた点を動かせば、元の次数では表せない形にも編集できる。</p>
 <p class="sources">src/model/curveAnalysis.js · elevateBezier</p>
-<div class="pair back"><a href="#vc-raise" aria-label="ベジェの次数上げと形の保存の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#vector">索引へ</a></div>
+<div class="pair back"><a href="#vc-raise" aria-label="ベジェの次数上げと形の保存の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="/dictionary/#vector">索引へ</a></div>
 </section>
 <p class="guide">参照した公開ソース　<a href="https://github.com/TomTomYoung/vector/tree/55596b817b8adc74db4e3c5237beb43a46fa0a49">vector　55596b8</a></p>
-<nav class="chapter-links" aria-label="章の移動"><a href="dict-vector-14.html">← 前の章　寸法拘束と数値計算</a><a href="dict-vector-16.html">次の章 →　ベジェ曲線の解析と近似</a><a href="dictionary.html#vector">vector の全項目</a><a href="library.html">資料室へ</a></nav>
+<nav class="chapter-links" aria-label="章の移動"><a href="dict-vector-14.html">← 前の章　寸法拘束と数値計算</a><a href="dict-vector-16.html">次の章 →　ベジェ曲線の解析と近似</a><a href="/dictionary/#vector">vector の全項目</a><a href="/library/">資料室へ</a></nav>
 </main>
 <div class="stamp-line">
   <div class="stamps">
-    <a href="./"><img src="assets/altchan.svg" alt="Altchan Pages" width="88" height="31"></a>
-    <a href="bbs.html"><img src="assets/bbs.svg" alt="おしゃべり掲示板" width="88" height="31"></a>
+    <a href="/"><img src="/altchan-pages/assets/altchan.svg" alt="Altchan" width="88" height="31"></a>
+    <a href="/bbs/"><img src="/altchan-pages/assets/bbs.svg" alt="おしゃべり掲示板" width="88" height="31"></a>
   </div>
-  <span>サイト更新日　<time datetime="2026-12-13">2026年12月13日</time></span>
+  <a href="/about/#links">X（Twitter）・YouTube・note ほか</a>
+  <span>サイト更新日　<time datetime="2026-12-14">2026年12月14日</time></span>
 </div>
 <footer class="foot">
   <div class="wrap">
     <div class="pair">
-      <a href="./">ホーム</a>
-      <a href="about.html">運営者情報</a>
-      <a href="about.html#contact">お問い合わせ</a>
-      <a href="privacy.html">プライバシーポリシー</a>
-      <a href="https://tomtomyoung.github.io/">ゲームガイド <svg class="icon external" aria-hidden="true"><use href="assets/icons.svg#external"></use></svg></a>
+      <a href="/">ホーム</a>
+      <a href="/#works">作品一覧</a>
+      <a href="/dictionary/">辞典</a>
+      <a href="/world/">設定資料室</a>
+      <a href="/about/">運営者情報</a>
+      <a href="/about/#contact">お問い合わせ</a>
+      <a href="/privacy.html">プライバシーポリシー</a>
     </div>
-    <small>© TomTomYoung</small>
+    <small>© Altchan</small>
   </div>
 </footer>
 </body>

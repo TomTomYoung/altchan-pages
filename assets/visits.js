@@ -6,7 +6,7 @@
   if (!meter || !line || !message) return;
   line.hidden = false;
 
-  // Both homepages belong to one origin. Save only the last visit time.
+  // Reuse the original counter and the last-visit timestamp after the move.
   const key = 'altchan.home.lastSeen.v1';
   const endpoint = 'https://abacus.jasoncameron.dev/';
   const path = '/tomtomyoung.github.io/altchan-pages-942339185';

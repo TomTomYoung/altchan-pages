@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>交点とクリッピング｜vector のアルゴリズム辞典｜Altchan Pages</title>
+  <title>交点とクリッピング｜vector のアルゴリズム辞典｜Altchan</title>
   <meta name="description" content="vector「交点とクリッピング」の7項目。線分同士が共有する部分を、空集合、一点、区間の三種類に分ける。接点を結ぶ直線の法線を先に決め、接点同士が重なる場合にも対応する。">
-  <meta name="author" content="TomTomYoung">
+  <meta name="author" content="Altchan">
   <link rel="canonical" href="https://tomtomyoung.github.io/altchan-pages/dict-vector-04.html">
   <meta property="og:locale" content="ja_JP">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="交点とクリッピング｜vector のアルゴリズム辞典｜Altchan Pages">
+  <meta property="og:title" content="交点とクリッピング｜vector のアルゴリズム辞典｜Altchan">
   <meta property="og:description" content="vector「交点とクリッピング」の7項目。線分同士が共有する部分を、空集合、一点、区間の三種類に分ける。接点を結ぶ直線の法線を先に決め、接点同士が重なる場合にも対応する。">
   <meta property="og:url" content="https://tomtomyoung.github.io/altchan-pages/dict-vector-04.html">
   <meta property="og:image" content="https://tomtomyoung.github.io/altchan-pages/assets/coast.png">
@@ -23,23 +23,23 @@
 <a href="#main" class="skip">本文へ移動</a>
 <header class="mast">
   <div class="wrap bar">
-    <a class="brand" href="./"><img src="assets/cat.png" width="40" height="40" alt="">Altchan Pages</a>
+    <a class="brand" href="/"><img src="/altchan-pages/assets/cat.png" width="40" height="40" alt="">Altchan</a>
     <nav class="nav" aria-label="メインメニュー">
-      <a href="./#works">作品一覧</a>
-      <a href="./#notes">制作ノート</a>
-      <a href="addition.html">数式で描く</a>
-      <a href="library.html#tech">技術室</a>
-      <a href="library.html#world">設定資料室</a>
-      <a href="bbs.html">掲示板</a>
+      <a href="/games/">ゲーム</a>
+      <a href="/tools/">ツール</a>
+      <a href="/library/">資料室</a>
+      <a href="/notes/">制作ノート</a>
+      <a href="/experiments/">実験室</a>
+      <a href="/bbs/">掲示板</a>
     </nav>
-    <a class="git" href="https://github.com/TomTomYoung"><svg class="icon github" aria-hidden="true"><use href="assets/icons.svg#github"></use></svg> GitHub <svg class="icon external" aria-hidden="true"><use href="assets/icons.svg#external"></use></svg></a>
+    <a class="git" href="https://github.com/TomTomYoung"><svg class="icon github" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#github"></use></svg> GitHub <svg class="icon external" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#external"></use></svg></a>
   </div>
 </header>
 <main id="main" class="read wrap narrow chapter theme-vector">
-<div class="crumb"><a href="library.html">資料室</a>　/　<a href="dictionary.html">アルゴリズム辞典</a>　/　<a href="dictionary.html#vector">vector</a></div>
+<div class="crumb"><a href="/library/">資料室</a>　/　<a href="/dictionary/">アルゴリズム辞典</a>　/　<a href="/dictionary/#vector">vector</a></div>
 <div class="chapter-no">vector　 第 04 章　全7項目</div>
 <h1>交点とクリッピング</h1>
-<div class="byline">TomTomYoung　<time datetime="2026-12-13">2026年12月13日</time></div>
+<div class="byline">Altchan　<time datetime="2026-12-13">2026年12月13日</time></div>
 <p class="guide">vector の作図モデル、選択処理、編集資料に沿って解説します。各項末に実装をたどるためのファイル名や関数名を添えました。</p>
 <nav class="toc" id="toc" aria-label="この章の目次"><strong>この章の目次</strong><ol>
 <li><a href="#vg-segment-contact">線分の交差・接触・重なり</a></li>
@@ -56,7 +56,7 @@
 <p class="lead">線分同士が共有する部分を、空集合、一点、区間の三種類に分ける。</p>
 <p>二本を A+tu と C+sv で表し、w=C−A と置く。差の式に v や u を外積すると、一方の未知数を消去できる。</p><div class="formula">t=(w×v)/(u×v)　　s=(w×u)/(u×v)</div><p>両方が 0 から 1 の範囲なら、端点を含めて交点がある。分母が 0 なら共線かを調べ、u の絶対値が大きい方の成分に沿って重なりを求める。</p><p>同じ水平線の [0,4] と [2,6] は区間 [2,4]、[0,4] と [4,6] は一点。第一線分が一点のときは相手の直線上かつ両座標の範囲内かを検査する。</p>
 <p class="sources">src/model/intersections.js · segmentContact</p>
-<div class="pair back"><a href="#vg-segment-contact" aria-label="線分の交差・接触・重なりの固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#vector">索引へ</a></div>
+<div class="pair back"><a href="#vg-segment-contact" aria-label="線分の交差・接触・重なりの固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="/dictionary/#vector">索引へ</a></div>
 </section>
 <section id="vg-segment-distance" class="entry">
 <div class="entry-no">04.02</div>
@@ -64,7 +64,7 @@
 <p class="lead">交差するものを先に除き、離れた線分では四つの端点から最短の組を探す。</p>
 <p>接触または重なりがあれば距離は 0。それ以外は端点 P から相手の線分 A+tu に垂線を下ろし、足が外なら近い端へ寄せる。</p><div class="formula">t=min(1,max(0,(P−A)·u/(u·u)))</div><p>水平な (0,0)〜(4,0) と縦の (2,3)〜(2,5) なら最短距離は 3。端点同士だけの比較では √13 と過大評価する。どちら側の端点が最短か分からないため、両方向で試す。</p>
 <p class="sources">src/model/intersections.js · segmentDistance</p>
-<div class="pair back"><a href="#vg-segment-distance" aria-label="二本の有限線分の最短距離の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#vector">索引へ</a></div>
+<div class="pair back"><a href="#vg-segment-distance" aria-label="二本の有限線分の最短距離の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="/dictionary/#vector">索引へ</a></div>
 </section>
 <section id="vg-clip-segment-to-box" class="entry">
 <div class="entry-no">04.03</div>
@@ -72,7 +72,7 @@
 <p class="lead">横と縦の条件をそれぞれ線分上の区間へ変え、同時に満たす範囲だけを残す。</p>
 <p>P(t)=A+t(B−A) で 0≤t≤1 から始める。各軸の最小値、最大値に達する t を求め、小さい方で入口を引き上げ、大きい方で出口を引き下げる。</p><p>x が −2 から 6 へ進み、箱の範囲が 0〜4 なら残る区間は [1/4,3/4]。高さが一定なら y は範囲内かだけ調べてゼロ除算を避ける。入口と出口が等しければ点状の線分が残る。</p>
 <p class="sources">src/model/intersections.js · clipSegmentToBox</p>
-<div class="pair back"><a href="#vg-clip-segment-to-box" aria-label="パラメータ区間による線分の切り抜きの固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#vector">索引へ</a></div>
+<div class="pair back"><a href="#vg-clip-segment-to-box" aria-label="パラメータ区間による線分の切り抜きの固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="/dictionary/#vector">索引へ</a></div>
 </section>
 <section id="vg-cohen-sutherland" class="entry">
 <div class="entry-no">04.04</div>
@@ -80,7 +80,7 @@
 <p class="lead">線分の両端が箱のどの側にはみ出すかを四ビットで表す。</p>
 <p>左、右、上、下を順に 1、2、4、8 とし、該当する値をビット和でまとめる。両端の OR が 0 なら全体を採用し、AND が非ゼロなら共通する外側があるため棄却する。</p><p>左上の 5 と右上の 6 は AND が 4 なので上にはみ出したままだと分かる。判定がつかなければ外側の端を境界との交点に差し替え、再判定する。実装は反復を 16 回に制限する。</p>
 <p class="sources">src/model/alternatives.js · cohenSutherland</p>
-<div class="pair back"><a href="#vg-cohen-sutherland" aria-label="Cohen–Sutherland 法の領域コードの固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#vector">索引へ</a></div>
+<div class="pair back"><a href="#vg-cohen-sutherland" aria-label="Cohen–Sutherland 法の領域コードの固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="/dictionary/#vector">索引へ</a></div>
 </section>
 <section id="vg-line-circle-intersections" class="entry">
 <div class="entry-no">04.05</div>
@@ -88,7 +88,7 @@
 <p class="lead">円の中心を直線へ下ろし、垂線の足から左右にどれだけ進めるかを求める。</p>
 <p>始点 A、単位方向 u、中心差 v=C−A とする。足までの位置は内積、高さは外積で求まる。</p><div class="formula">t=u·v ± √(r²−(u×v)²)　　P=A+tu</div><p>原点中心で半径 5 の円と y=3 の交点は (±4,3)。始点 (0,3) から右向きの半直線なら正側だけが残り、長さ 2 の線分なら交点はない。</p><p>根号内が丸め誤差の範囲なら接点を一つにまとめる。許容幅は半径と高さの二乗の大きい方に 16 倍の機械イプシロンを掛けて決める。</p>
 <p class="sources">src/model/intersections.js · lineCircleIntersections</p>
-<div class="pair back"><a href="#vg-line-circle-intersections" aria-label="直線・半直線・線分と円の交点の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#vector">索引へ</a></div>
+<div class="pair back"><a href="#vg-line-circle-intersections" aria-label="直線・半直線・線分と円の交点の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="/dictionary/#vector">索引へ</a></div>
 </section>
 <section id="vg-circle-intersections" class="entry">
 <div class="entry-no">04.06</div>
@@ -96,7 +96,7 @@
 <p class="lead">中心を結ぶ軸に沿った距離と、軸から離れる高さに分けて交点を作る。</p>
 <p>半径を r,s、中心間距離を d とする。d が半径の和より大きいか差の絶対値より小さければ交わらない。d&gt;0 なら二つの円の式を引き、第一中心から共通弦までの位置 x を解く。</p><div class="formula">x=(d+(r−s)(r+s)/d)/2　　h=√((r−x)(r+x))</div><p>半径がともに 5、中心が (0,0) と (6,0) なら x=3、交点は (3,±4)。接するときは一点。同心同半径では正半径なら円の一致、半径ゼロなら一点として区別する。</p>
 <p class="sources">src/model/intersections.js · circleIntersections</p>
-<div class="pair back"><a href="#vg-circle-intersections" aria-label="二円の交点と同心円の判定の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#vector">索引へ</a></div>
+<div class="pair back"><a href="#vg-circle-intersections" aria-label="二円の交点と同心円の判定の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="/dictionary/#vector">索引へ</a></div>
 </section>
 <section id="vg-common-circle-tangents" class="entry">
 <div class="entry-no">04.07</div>
@@ -104,28 +104,31 @@
 <p class="lead">接点を結ぶ直線の法線を先に決め、接点同士が重なる場合にも対応する。</p>
 <p>中心 A から B への単位方向を u、距離を d、半径を r,s とする。外接線は σ=1、内接線は σ=−1。法線 n の u 方向の成分 k は、接点間の差と n が直交する条件から決まる。</p><div class="formula">k=(r−σs)/d　　n=ku ± √(1−k²)u⊥</div><p>接点は A+rn と B+σsn。｜k｜が 1 を超えた組は解なし、ちょうど 1 なら一本。半径 1 同士で d=2 なら外側二本、接触点を通る内側一本が得られる。半径は双方とも正であることが条件。</p>
 <p class="sources">src/model/intersections.js · commonCircleTangents</p>
-<div class="pair back"><a href="#vg-common-circle-tangents" aria-label="二円の共通内接線と外接線の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#vector">索引へ</a></div>
+<div class="pair back"><a href="#vg-common-circle-tangents" aria-label="二円の共通内接線と外接線の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="/dictionary/#vector">索引へ</a></div>
 </section>
 <p class="guide">参照した公開ソース　<a href="https://github.com/TomTomYoung/vector/tree/55596b817b8adc74db4e3c5237beb43a46fa0a49">vector　55596b8</a></p>
-<nav class="chapter-links" aria-label="章の移動"><a href="dict-vector-03.html">← 前の章　射影変換と四点対応</a><a href="dict-vector-05.html">次の章 →　円と三角形の作図</a><a href="dictionary.html#vector">vector の全項目</a><a href="library.html">資料室へ</a></nav>
+<nav class="chapter-links" aria-label="章の移動"><a href="dict-vector-03.html">← 前の章　射影変換と四点対応</a><a href="dict-vector-05.html">次の章 →　円と三角形の作図</a><a href="/dictionary/#vector">vector の全項目</a><a href="/library/">資料室へ</a></nav>
 </main>
 <div class="stamp-line">
   <div class="stamps">
-    <a href="./"><img src="assets/altchan.svg" alt="Altchan Pages" width="88" height="31"></a>
-    <a href="bbs.html"><img src="assets/bbs.svg" alt="おしゃべり掲示板" width="88" height="31"></a>
+    <a href="/"><img src="/altchan-pages/assets/altchan.svg" alt="Altchan" width="88" height="31"></a>
+    <a href="/bbs/"><img src="/altchan-pages/assets/bbs.svg" alt="おしゃべり掲示板" width="88" height="31"></a>
   </div>
-  <span>サイト更新日　<time datetime="2026-12-13">2026年12月13日</time></span>
+  <a href="/about/#links">X（Twitter）・YouTube・note ほか</a>
+  <span>サイト更新日　<time datetime="2026-12-14">2026年12月14日</time></span>
 </div>
 <footer class="foot">
   <div class="wrap">
     <div class="pair">
-      <a href="./">ホーム</a>
-      <a href="about.html">運営者情報</a>
-      <a href="about.html#contact">お問い合わせ</a>
-      <a href="privacy.html">プライバシーポリシー</a>
-      <a href="https://tomtomyoung.github.io/">ゲームガイド <svg class="icon external" aria-hidden="true"><use href="assets/icons.svg#external"></use></svg></a>
+      <a href="/">ホーム</a>
+      <a href="/#works">作品一覧</a>
+      <a href="/dictionary/">辞典</a>
+      <a href="/world/">設定資料室</a>
+      <a href="/about/">運営者情報</a>
+      <a href="/about/#contact">お問い合わせ</a>
+      <a href="/privacy.html">プライバシーポリシー</a>
     </div>
-    <small>© TomTomYoung</small>
+    <small>© Altchan</small>
   </div>
 </footer>
 </body>

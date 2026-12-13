@@ -3,81 +3,20 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>プライバシーポリシー｜Altchan Pages</title>
-  <meta name="description" content="Game Portal と Altchan Pages でのブラウザ保存、広告配信、Cookie、外部サービス、投稿内容の取り扱いと広告設定について。">
-  <meta name="author" content="TomTomYoung">
+  <title>プライバシーポリシーの移転先｜Altchan</title>
   <link rel="canonical" href="https://tomtomyoung.github.io/privacy.html">
-  <meta property="og:locale" content="ja_JP">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="プライバシーポリシー｜Altchan Pages">
-  <meta property="og:description" content="Game Portal と Altchan Pages でのブラウザ保存、広告配信、Cookie、外部サービス、投稿内容の取り扱いと広告設定について。">
-  <meta property="og:url" content="https://tomtomyoung.github.io/altchan-pages/privacy.html">
-  <meta property="og:image" content="https://tomtomyoung.github.io/altchan-pages/assets/coast.png">
-  <link rel="icon" type="image/png" href="assets/cat.png">
-  <link rel="stylesheet" href="assets/site.css">
-  <link rel="stylesheet" href="assets/retro.css">
+  <link rel="stylesheet" href="/altchan-pages/assets/site.css">
+  <script>
+    let dest = "/privacy.html";
+    location.replace(dest + location.search + location.hash);
+  </script>
+  <noscript><meta http-equiv="refresh" content="0; url=/privacy.html"></noscript>
 </head>
 <body>
-<a href="#main" class="skip">本文へ移動</a>
-<header class="mast">
-  <div class="wrap bar">
-    <a class="brand" href="./"><img src="assets/cat.png" width="40" height="40" alt="">Altchan Pages</a>
-    <nav class="nav" aria-label="メインメニュー">
-      <a href="./#works">作品一覧</a>
-      <a href="./#notes">制作ノート</a>
-      <a href="addition.html">数式で描く</a>
-      <a href="library.html#tech">技術室</a>
-      <a href="library.html#world">設定資料室</a>
-      <a href="bbs.html">掲示板</a>
-    </nav>
-    <a class="git" href="https://github.com/TomTomYoung"><svg class="icon github" aria-hidden="true"><use href="assets/icons.svg#github"></use></svg> GitHub <svg class="icon external" aria-hidden="true"><use href="assets/icons.svg#external"></use></svg></a>
-  </div>
-</header>
 <main id="main" class="read wrap narrow">
-<h1>プライバシーポリシー</h1>
-<p>TomTomYoung が運営する Game Portal と Altchan Pages で、ページを閲覧したときや、作品を利用したときに取り扱う情報について説明します。</p>
-<h2>ページの配信とアクセス記録</h2>
-<p>このサイトは GitHub Pages で配信しています。GitHub はセキュリティのため、閲覧者のIPアドレスを記録し、保存します。詳しくは<a href="https://docs.github.com/ja/pages/getting-started-with-github-pages/what-is-github-pages#data-collection">GitHub Pages のデータ収集</a>および<a href="https://docs.github.com/ja/site-policy/privacy-policies/github-general-privacy-statement">GitHub のプライバシーに関する声明</a>をご覧ください。</p>
-<h2>作品の入力内容と保存データ</h2>
-<p>作品一覧の検索、数独記事の盤面切り替え、「数式で描く」の計算と描画は、ブラウザ内で行います。一覧の絞り込み条件は、戻る操作で復元できるようにブラウザの閲覧履歴の項目に記録します。数式の編集履歴は作図ページを開いている間だけ保持します。これらの検索語や数式、描画内容を運営者のサーバーに送信する機能はありません。ドット絵の作例で「JSONをコピー」を押すと、選んだ作例を読み込み、端末のクリップボードに書き込みます。</p>
-<p>「GeoMaster」「幾何模様を描く」「万年カレンダー」「シーン設計室」の計算や描画はブラウザ内で行います。これらのツールで読み込んだファイルや編集内容はサーバーに送信しません。「コピー」を押すと、作図のJSON、日付データ、生成した文章を端末のクリップボードに書き込みます。作図やシーンの編集内容を後で使う場合は、ページを閉じる前にJSONを保存してください。</p>
-<p>「Pinball Arcade」はゲーム終了時に台ごとの最高得点を、エディターで「保存」を押したときに自作の台をブラウザに保存します。制作ノートの軌道比較にはあらかじめ計算したサンプルを使います。</p>
-<p>「マインスイーパー」のタッチ対応版はモードと難易度ごとに途中の盤面、経過時間、得点、持ち物や記録をブラウザに保存します。途中の盤面は「最初から」でやり直すと消去されます。旗の練習はページを閉じるとリセットされます。</p>
-<p>「星環航路」は航路ごとの自己ベストをこのブラウザのローカルストレージに記録します。得点はサーバーに送信しません。保存を制限している場合はページを開いている間だけ保持します。</p>
-<p>リンク先のゲームやツールの一部は、進行状況、スコア、設定などをブラウザのローカルストレージ等に保存します。同じブラウザで再開するためのデータです。ブラウザの設定でサイトデータを削除すると、同じドメインのほかの作品も含めて記録が消えることがあります。</p>
-<h2>来訪カウンター</h2>
-<p>二つのトップページで来訪数を共有しています。ページを開くとブラウザから外部の集計サービス Abacus（abacus.jasoncameron.dev）へ接続し、共通の公開カウンター名で加算または照会します。通信先にはIPアドレスなどの接続情報が伝わります。このリクエストに Cookie や参照元ページのURLは付けていません。</p>
-<p>最後に数値を取得した時刻をブラウザのローカルストレージに保存し、同じブラウザで30分以内にトップを再び開いた場合は照会だけを行います。時刻の送信や個人別の集計は行いません。保存を制限した場合や記録を削除した場合は重複することがあります。数字は延べ来訪回数の目安です。</p>
-<h2>おしゃべり掲示板</h2>
-<p>掲示板では GitHub の公開APIに接続し、GitHub Issues の話題や返信を取得します。入力した題名・本文は確認画面までブラウザ内で処理し、「GitHub へ進む」を押すとURLに含めて GitHub へ渡します。このURLはブラウザの履歴に残る場合があります。投稿は GitHub で確定します。</p>
-<p>アカウント名、日時、題名、本文、返信は公開されます。話題を閉じて掲示板の一覧から外れた後も、GitHub に記録が残ります。公開して差し支えのない内容だけを書き込んでください。</p>
-<h2>広告配信と Cookie</h2>
-<p>Game Portal のトップページには Google AdSense のコードを設置しています。広告を配信するページでは、Google などの第三者配信事業者や広告ネットワークが Cookie やウェブビーコンを利用したり、閲覧ページのURLやIPアドレス等を受け取ったりすることがあります。これらの情報は広告の表示、効果の測定、不正利用の防止などに使われます。</p>
-<p>Google とそのパートナーは広告 Cookie を利用し、このサイトやほかのサイトへの過去のアクセスに基づき、閲覧者の関心に合わせた広告を表示することがあります。詳細は<a href="https://policies.google.com/technologies/partner-sites?hl=ja">Google による情報の利用方法</a>と、Google が公開している<a href="https://support.google.com/adsense/answer/9012903?hl=ja">広告技術パートナーの一覧と各社のポリシー</a>をご確認ください。</p>
-<p><a href="https://myadcenter.google.com/">マイ アド センター</a>で Google のパーソナライズド広告を無効にできます。ほかの配信事業者については、各事業者が提供する設定や<a href="https://optout.aboutads.info/">YourAdChoices</a>から、対応する事業者の広告のパーソナライズを停止できます。Cookie の削除や制限はブラウザからも設定できます。</p>
-<h2>お問い合わせと外部リンク</h2>
-<p>GitHub Issues に投稿されたアカウント名や本文は公開され、運営者は問い合わせへの対応や不具合の確認に利用します。個人情報を含めないでください。GitHub、SNSなどの外部サービスの利用には各サービスのプライバシーポリシーが適用されます。</p>
-<p>この方針に関するご質問は<a href="about.html#contact">お問い合わせ窓口</a>にお寄せください。</p>
-<p><small>運営者　TomTomYoung<br>更新日　2026年12月13日</small></p>
+  <h1>Altchan の新しいページへ</h1>
+  <p>自動で移動しない場合は、<a href="/privacy.html">プライバシーポリシー</a>を開いてください。</p>
+  <p><a href="/#works">作品一覧</a>　<a href="/library/">資料室</a>　<a href="/world/">設定資料室</a>　<a href="/notes/">制作ノート</a></p>
 </main>
-<div class="stamp-line">
-  <div class="stamps">
-    <a href="./"><img src="assets/altchan.svg" alt="Altchan Pages" width="88" height="31"></a>
-    <a href="bbs.html"><img src="assets/bbs.svg" alt="おしゃべり掲示板" width="88" height="31"></a>
-  </div>
-  <span>サイト更新日　<time datetime="2026-12-13">2026年12月13日</time></span>
-</div>
-<footer class="foot">
-  <div class="wrap">
-    <div class="pair">
-      <a href="./">ホーム</a>
-      <a href="about.html">運営者情報</a>
-      <a href="about.html#contact">お問い合わせ</a>
-      <a href="privacy.html">プライバシーポリシー</a>
-      <a href="https://tomtomyoung.github.io/">ゲームガイド <svg class="icon external" aria-hidden="true"><use href="assets/icons.svg#external"></use></svg></a>
-    </div>
-    <small>© TomTomYoung</small>
-  </div>
-</footer>
 </body>
 </html>

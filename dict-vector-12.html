@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>三角形分割とボロノイ図｜vector のアルゴリズム辞典｜Altchan Pages</title>
+  <title>三角形分割とボロノイ図｜vector のアルゴリズム辞典｜Altchan</title>
   <meta name="description" content="vector「三角形分割とボロノイ図」の4項目。境界を壊さずに切り離せる三角形を、一つずつ探していく。各母点について、他のどの点よりも近い範囲を指定矩形の中で求める。">
-  <meta name="author" content="TomTomYoung">
+  <meta name="author" content="Altchan">
   <link rel="canonical" href="https://tomtomyoung.github.io/altchan-pages/dict-vector-12.html">
   <meta property="og:locale" content="ja_JP">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="三角形分割とボロノイ図｜vector のアルゴリズム辞典｜Altchan Pages">
+  <meta property="og:title" content="三角形分割とボロノイ図｜vector のアルゴリズム辞典｜Altchan">
   <meta property="og:description" content="vector「三角形分割とボロノイ図」の4項目。境界を壊さずに切り離せる三角形を、一つずつ探していく。各母点について、他のどの点よりも近い範囲を指定矩形の中で求める。">
   <meta property="og:url" content="https://tomtomyoung.github.io/altchan-pages/dict-vector-12.html">
   <meta property="og:image" content="https://tomtomyoung.github.io/altchan-pages/assets/coast.png">
@@ -23,23 +23,23 @@
 <a href="#main" class="skip">本文へ移動</a>
 <header class="mast">
   <div class="wrap bar">
-    <a class="brand" href="./"><img src="assets/cat.png" width="40" height="40" alt="">Altchan Pages</a>
+    <a class="brand" href="/"><img src="/altchan-pages/assets/cat.png" width="40" height="40" alt="">Altchan</a>
     <nav class="nav" aria-label="メインメニュー">
-      <a href="./#works">作品一覧</a>
-      <a href="./#notes">制作ノート</a>
-      <a href="addition.html">数式で描く</a>
-      <a href="library.html#tech">技術室</a>
-      <a href="library.html#world">設定資料室</a>
-      <a href="bbs.html">掲示板</a>
+      <a href="/games/">ゲーム</a>
+      <a href="/tools/">ツール</a>
+      <a href="/library/">資料室</a>
+      <a href="/notes/">制作ノート</a>
+      <a href="/experiments/">実験室</a>
+      <a href="/bbs/">掲示板</a>
     </nav>
-    <a class="git" href="https://github.com/TomTomYoung"><svg class="icon github" aria-hidden="true"><use href="assets/icons.svg#github"></use></svg> GitHub <svg class="icon external" aria-hidden="true"><use href="assets/icons.svg#external"></use></svg></a>
+    <a class="git" href="https://github.com/TomTomYoung"><svg class="icon github" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#github"></use></svg> GitHub <svg class="icon external" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#external"></use></svg></a>
   </div>
 </header>
 <main id="main" class="read wrap narrow chapter theme-vector">
-<div class="crumb"><a href="library.html">資料室</a>　/　<a href="dictionary.html">アルゴリズム辞典</a>　/　<a href="dictionary.html#vector">vector</a></div>
+<div class="crumb"><a href="/library/">資料室</a>　/　<a href="/dictionary/">アルゴリズム辞典</a>　/　<a href="/dictionary/#vector">vector</a></div>
 <div class="chapter-no">vector　 第 12 章　全4項目</div>
 <h1>三角形分割とボロノイ図</h1>
-<div class="byline">TomTomYoung　<time datetime="2026-12-13">2026年12月13日</time></div>
+<div class="byline">Altchan　<time datetime="2026-12-13">2026年12月13日</time></div>
 <p class="guide">vector の作図モデル、選択処理、編集資料に沿って解説します。各項末に実装をたどるためのファイル名や関数名を添えました。</p>
 <nav class="toc" id="toc" aria-label="この章の目次"><strong>この章の目次</strong><ol>
 <li><a href="#vg-triangulate-polygon">耳切り法で凹多角形を三角形に分ける</a></li>
@@ -53,7 +53,7 @@
 <p class="lead">境界を壊さずに切り離せる三角形を、一つずつ探していく。</p>
 <p>連続する三頂点 A,B,C が輪郭と同じ向きに曲がり、三角形の内部にも辺上にも他の頂点がなければ、ここを耳と呼ぶ。三角形を出力し、B を輪郭から除くと次の候補が生まれる。</p><p>共線点のない単純な五角形は三枚に分かれる。一直線に並ぶ頂点を除いた場合はその分だけ枚数が減り得る。自己交差のある入力、または候補が見つからず進めない場合は null。各候補で残りの点を走査する。</p>
 <p class="sources">src/model/polygons.js · triangulatePolygon · doc/polygon-triangulation-editing.md</p>
-<div class="pair back"><a href="#vg-triangulate-polygon" aria-label="耳切り法で凹多角形を三角形に分けるの固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#vector">索引へ</a></div>
+<div class="pair back"><a href="#vg-triangulate-polygon" aria-label="耳切り法で凹多角形を三角形に分けるの固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="/dictionary/#vector">索引へ</a></div>
 </section>
 <section id="vg-delaunay-triangles" class="entry">
 <div class="entry-no">12.02</div>
@@ -61,7 +61,7 @@
 <p class="lead">点群を三角形で覆い、隣り合う二枚の対角線を外接円の条件で選び直す。</p>
 <p>同じ座標の最初の番号を採用し、凸包を一つの頂点から扇状に分ける。残る点を含む三角形を細分し、辺上にある点では両側を処理して面積ゼロの三角形を除く。</p><p>隣り合う二枚が凸四角形を作り、片方の外接円の内側に相手の対頂点があれば共有辺を反対側の対角線に置き換える。正方形の四隅のように共円なら現状の対角線を残す。</p><p>戻り値は元の点番号の三つ組。凸包が三点未満なら空、反転が規定回数で落ち着かなければ null。座標の近い入力では向きと外接円に厳密符号を使う実装も選べる。</p>
 <p class="sources">src/model/mesh.js · delaunayTriangles · doc/delaunay-editing.md</p>
-<div class="pair back"><a href="#vg-delaunay-triangles" aria-label="Lawson 型の辺反転によるドロネー分割の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#vector">索引へ</a></div>
+<div class="pair back"><a href="#vg-delaunay-triangles" aria-label="Lawson 型の辺反転によるドロネー分割の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="/dictionary/#vector">索引へ</a></div>
 </section>
 <section id="vg-constrained-delaunay" class="entry">
 <div class="entry-no">12.03</div>
@@ -69,7 +69,7 @@
 <p class="lead">図形の輪郭や内部の仕切りを必ず辺として残しながら三角形を張る。</p>
 <p>制約上にある入力点で辺を分け、通常の分割に制約辺がなければ、その線分が横切る三角形の帯を外す。両側の輪郭を耳切り法で張り直し、消えた内部点を再挿入する。確定した制約辺は以後の反転から外す。</p><p>正方形で二本の対角線を両方残すには中心も頂点として渡す。交点を自動追加しないため、四隅だけではこの交差を受け付けない。</p><p>穴は内側の一点を指定し、そこから固定辺を越えずに到達できる三角形を削る。外部を切り落とす指定でも同じ探索を使う。閉じ忘れた境界があれば、意図した外まで削除が広がる。</p>
 <p class="sources">src/model/constrainedMesh.js · constrainedDelaunay</p>
-<div class="pair back"><a href="#vg-constrained-delaunay" aria-label="制約辺を残すドロネー分割と穴の指定の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#vector">索引へ</a></div>
+<div class="pair back"><a href="#vg-constrained-delaunay" aria-label="制約辺を残すドロネー分割と穴の指定の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="/dictionary/#vector">索引へ</a></div>
 </section>
 <section id="vg-voronoi-cells" class="entry">
 <div class="entry-no">12.04</div>
@@ -77,28 +77,31 @@
 <p class="lead">各母点について、他のどの点よりも近い範囲を指定矩形の中で求める。</p>
 <p>母点 A と相手 B の中点を M とする。検査点 P から二点への距離の二乗を引くと、A 側を表す一次式が残る。</p><div class="formula">｜P−A｜²≤｜P−B｜²　⇔　(M−P)·(B−A)≥0</div><p>A=(2,3)、B=(6,3) なら x≤4 が A の側。最初は枠全体を持ち、他の母点ごとにこの半平面で切る。枠があるので外側の領域も有限の多角形になる。</p><p>同じ位置の母点は先に現れた番号にまとめ、枠内に領域のない点には空の頂点列が対応する。枠の幅と高さはともに正である必要がある。</p>
 <p class="sources">src/model/regions.js · voronoiCells · doc/voronoi-editing.md</p>
-<div class="pair back"><a href="#vg-voronoi-cells" aria-label="垂直二等分線で作るボロノイ図の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#vector">索引へ</a></div>
+<div class="pair back"><a href="#vg-voronoi-cells" aria-label="垂直二等分線で作るボロノイ図の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="/dictionary/#vector">索引へ</a></div>
 </section>
 <p class="guide">参照した公開ソース　<a href="https://github.com/TomTomYoung/vector/tree/55596b817b8adc74db4e3c5237beb43a46fa0a49">vector　55596b8</a></p>
-<nav class="chapter-links" aria-label="章の移動"><a href="dict-vector-11.html">← 前の章　領域演算と輪郭復元</a><a href="dict-vector-13.html">次の章 →　点群の統計と当てはめ</a><a href="dictionary.html#vector">vector の全項目</a><a href="library.html">資料室へ</a></nav>
+<nav class="chapter-links" aria-label="章の移動"><a href="dict-vector-11.html">← 前の章　領域演算と輪郭復元</a><a href="dict-vector-13.html">次の章 →　点群の統計と当てはめ</a><a href="/dictionary/#vector">vector の全項目</a><a href="/library/">資料室へ</a></nav>
 </main>
 <div class="stamp-line">
   <div class="stamps">
-    <a href="./"><img src="assets/altchan.svg" alt="Altchan Pages" width="88" height="31"></a>
-    <a href="bbs.html"><img src="assets/bbs.svg" alt="おしゃべり掲示板" width="88" height="31"></a>
+    <a href="/"><img src="/altchan-pages/assets/altchan.svg" alt="Altchan" width="88" height="31"></a>
+    <a href="/bbs/"><img src="/altchan-pages/assets/bbs.svg" alt="おしゃべり掲示板" width="88" height="31"></a>
   </div>
-  <span>サイト更新日　<time datetime="2026-12-13">2026年12月13日</time></span>
+  <a href="/about/#links">X（Twitter）・YouTube・note ほか</a>
+  <span>サイト更新日　<time datetime="2026-12-14">2026年12月14日</time></span>
 </div>
 <footer class="foot">
   <div class="wrap">
     <div class="pair">
-      <a href="./">ホーム</a>
-      <a href="about.html">運営者情報</a>
-      <a href="about.html#contact">お問い合わせ</a>
-      <a href="privacy.html">プライバシーポリシー</a>
-      <a href="https://tomtomyoung.github.io/">ゲームガイド <svg class="icon external" aria-hidden="true"><use href="assets/icons.svg#external"></use></svg></a>
+      <a href="/">ホーム</a>
+      <a href="/#works">作品一覧</a>
+      <a href="/dictionary/">辞典</a>
+      <a href="/world/">設定資料室</a>
+      <a href="/about/">運営者情報</a>
+      <a href="/about/#contact">お問い合わせ</a>
+      <a href="/privacy.html">プライバシーポリシー</a>
     </div>
-    <small>© TomTomYoung</small>
+    <small>© Altchan</small>
   </div>
 </footer>
 </body>

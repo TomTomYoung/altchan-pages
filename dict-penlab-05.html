@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>紙と絵の具の表現｜PenLab のアルゴリズム辞典｜Altchan Pages</title>
+  <title>紙と絵の具の表現｜PenLab のアルゴリズム辞典｜Altchan</title>
   <meta name="description" content="PenLab「紙と絵の具の表現」の6項目。筆先が同じ場所を通るたびに同じ濃淡を拾うよう、紙の座標から模様を読みます。紙の高さを表す濃淡画像を使い、同じ強さで塗った面にむらを作ります。">
-  <meta name="author" content="TomTomYoung">
+  <meta name="author" content="Altchan">
   <link rel="canonical" href="https://tomtomyoung.github.io/altchan-pages/dict-penlab-05.html">
   <meta property="og:locale" content="ja_JP">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="紙と絵の具の表現｜PenLab のアルゴリズム辞典｜Altchan Pages">
+  <meta property="og:title" content="紙と絵の具の表現｜PenLab のアルゴリズム辞典｜Altchan">
   <meta property="og:description" content="PenLab「紙と絵の具の表現」の6項目。筆先が同じ場所を通るたびに同じ濃淡を拾うよう、紙の座標から模様を読みます。紙の高さを表す濃淡画像を使い、同じ強さで塗った面にむらを作ります。">
   <meta property="og:url" content="https://tomtomyoung.github.io/altchan-pages/dict-penlab-05.html">
   <meta property="og:image" content="https://tomtomyoung.github.io/altchan-pages/assets/coast.png">
@@ -23,23 +23,23 @@
 <a href="#main" class="skip">本文へ移動</a>
 <header class="mast">
   <div class="wrap bar">
-    <a class="brand" href="./"><img src="assets/cat.png" width="40" height="40" alt="">Altchan Pages</a>
+    <a class="brand" href="/"><img src="/altchan-pages/assets/cat.png" width="40" height="40" alt="">Altchan</a>
     <nav class="nav" aria-label="メインメニュー">
-      <a href="./#works">作品一覧</a>
-      <a href="./#notes">制作ノート</a>
-      <a href="addition.html">数式で描く</a>
-      <a href="library.html#tech">技術室</a>
-      <a href="library.html#world">設定資料室</a>
-      <a href="bbs.html">掲示板</a>
+      <a href="/games/">ゲーム</a>
+      <a href="/tools/">ツール</a>
+      <a href="/library/">資料室</a>
+      <a href="/notes/">制作ノート</a>
+      <a href="/experiments/">実験室</a>
+      <a href="/bbs/">掲示板</a>
     </nav>
-    <a class="git" href="https://github.com/TomTomYoung"><svg class="icon github" aria-hidden="true"><use href="assets/icons.svg#github"></use></svg> GitHub <svg class="icon external" aria-hidden="true"><use href="assets/icons.svg#external"></use></svg></a>
+    <a class="git" href="https://github.com/TomTomYoung"><svg class="icon github" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#github"></use></svg> GitHub <svg class="icon external" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#external"></use></svg></a>
   </div>
 </header>
 <main id="main" class="read wrap narrow chapter theme-penlab">
-<div class="crumb"><a href="library.html">資料室</a>　/　<a href="dictionary.html">アルゴリズム辞典</a>　/　<a href="dictionary.html#penlab">PenLab</a></div>
+<div class="crumb"><a href="/library/">資料室</a>　/　<a href="/dictionary/">アルゴリズム辞典</a>　/　<a href="/dictionary/#penlab">PenLab</a></div>
 <div class="chapter-no">PenLab　 第 05 章　全6項目</div>
 <h1>紙と絵の具の表現</h1>
-<div class="byline">TomTomYoung　<time datetime="2026-12-13">2026年12月13日</time></div>
+<div class="byline">Altchan　<time datetime="2026-12-13">2026年12月13日</time></div>
 <p class="guide">PenLab の描画実験と履歴の設計をもとにした解説です。簡易デモにとどまる方式も、成立条件や実用時の注意点まで扱います。数値例は説明用です。</p>
 <nav class="toc" id="toc" aria-label="この章の目次"><strong>この章の目次</strong><ol>
 <li><a href="#brush-04">紙の模様を不透明度に掛ける</a></li>
@@ -55,7 +55,7 @@
 <p class="lead">筆先が同じ場所を通るたびに同じ濃淡を拾うよう、紙の座標から模様を読みます。</p>
 <p>一辺256の濃淡画像を繰り返して敷きます。表示倍率を s とすると、横位置 x を s で割って整数にし、256で割った余りを画像の列に使います。縦も同じです。</p><div class="formula">濃さの係数＝模様の画素値 / 255<br>塗る不透明度＝基準不透明度×濃さの係数</div><p>倍率2なら x＝20 も532も列10に当たります。値が204なら係数は0.8で、基準値0.6のスタンプを0.48に弱めます。模様を筆先に固定すると、手と一緒に紙目まで移動して見えます。</p><p>中心で一度だけ係数を読むとスタンプ全体の強弱が変わります。太い筆の内側にも繊維の筋を残したいときは、描画先の画素ごとに模様を読みます。</p>
 <p class="sources">ブラシの描画実験・方式 04</p>
-<div class="pair back"><a href="#brush-04" aria-label="紙の模様を不透明度に掛けるの固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#penlab">索引へ</a></div>
+<div class="pair back"><a href="#brush-04" aria-label="紙の模様を不透明度に掛けるの固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="/dictionary/#penlab">索引へ</a></div>
 </section>
 <section id="brush-08" class="entry">
 <div class="entry-no">BRUSH-08</div>
@@ -63,7 +63,7 @@
 <p class="lead">濃い場所から隣へ少しずつ色を渡し、筆を止めたあとも広がるにじみを作ります。</p>
 <p>四角い格子の各点に色の量と濃さを持たせます。各成分 u について、上下左右との濃度差に比例した量を足し引きします。全点を一斉に進めるため、読み取り元と書き込み先の配列を分けます。</p><div class="formula">次の値＝(1−4k)u＋k(上＋下＋左＋右)</div><p>中心だけ1、隣が0で k＝0.1 なら、1回後の中心は0.6、隣は各0.1です。合計は1。紙の吸収を別に計算し、紙目の値が0.8なら濃さから 0.02×(1−0.8)＝0.004 を引く、という順序にします。</p><p>単純な陽解法では 0≦k≦0.25 にすると、更新前の非負の量が負になりません。格子幅を半分にし、同じ拡散係数を保つときは時間刻みを1/4にする必要があります。これは色の平滑化モデルであり、水の流速や顔料の沈殿は別に扱います。</p>
 <p class="sources">ブラシの描画実験・方式 08</p>
-<div class="pair back"><a href="#brush-08" aria-label="水彩のにじみを格子上で計算するの固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#penlab">索引へ</a></div>
+<div class="pair back"><a href="#brush-08" aria-label="水彩のにじみを格子上で計算するの固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="/dictionary/#penlab">索引へ</a></div>
 </section>
 <section id="brush-09" class="entry">
 <div class="entry-no">BRUSH-09</div>
@@ -71,7 +71,7 @@
 <p class="lead">筆の進行方向の少し後ろから色を採り、現在位置へ移してこすった跡を作ります。</p>
 <p>描画面から色を小さな別の面に写し、強さ s で重ねます。両方とも不透明なら、色成分ごとの変化は単純な内分で求められます。</p><div class="formula">新しい色＝(1−s)×現在の色＋s×採取した色</div><p>濃い青を表す成分値200を、値40の場所へ強さ0.25で運ぶと80になります。この80をさらに次の40へ運ぶと50。離れるにつれて元の色が薄れます。</p><p>区間の長さの1％だけ後ろを読む方式では、20画素の移動なら0.2画素しかずれません。整数への丸めで同じ場所を読む場合があります。色を運ぶ距離と、貼り付ける頻度は別々に決めると調整できます。</p>
 <p class="sources">ブラシの描画実験・方式 09</p>
-<div class="pair back"><a href="#brush-09" aria-label="スマッジで手前の色を引き延ばすの固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#penlab">索引へ</a></div>
+<div class="pair back"><a href="#brush-09" aria-label="スマッジで手前の色を引き延ばすの固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="/dictionary/#penlab">索引へ</a></div>
 </section>
 <section id="brush-10" class="entry">
 <div class="entry-no">BRUSH-10</div>
@@ -79,7 +79,7 @@
 <p class="lead">手を止めても色が乗り続け、動かすと薄い帯になる仕組みです。</p>
 <p>流量 F を0〜1で表し、毎秒の噴霧回数を 20＋140F とします。1画面ごとに実時間を掛けて回数を加算し、整数部分だけ実行して小数部分を次に残します。</p><div class="formula">F＝0.5 なら毎秒90回<br>毎秒60画面では1画面平均1.5回</div><p>1回と2回を交互に実行すれば、端数を毎回切り捨てる場合の毎秒60回より30回多く塗れます。1回の中心の不透明度が0.1で0.1秒静止すると、9回分の合成で 1−0.9⁹≒0.613 になります。</p><p>筆が動く間には経路の穴を埋める補間もあります。経過時間と移動距離の両方で重ねる場合、同じ長さをゆっくり引いた線のほうが濃くなります。</p>
 <p class="sources">ブラシの描画実験・方式 10</p>
-<div class="pair back"><a href="#brush-10" aria-label="エアブラシの濃さを経過時間で積むの固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#penlab">索引へ</a></div>
+<div class="pair back"><a href="#brush-10" aria-label="エアブラシの濃さを経過時間で積むの固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="/dictionary/#penlab">索引へ</a></div>
 </section>
 <section id="brush-11" class="entry">
 <div class="entry-no">BRUSH-11</div>
@@ -87,7 +87,7 @@
 <p class="lead">塗り直した下地が透けるよう、既存の絵の具だけを減らします。</p>
 <p>強さ s と、筆先の中心からの距離によって決まる重み f を掛け、消す割合 m を求めます。元の不透明度を a とすると、残る割合は次の通りです。</p><div class="formula">m＝sf　　a′＝a(1−m)</div><p>a＝0.8、s＝0.5、縁の重み f＝0.4 なら、残る不透明度は0.64。中心で f＝1 なら0.4です。透明なレイヤーの下に市松模様を置くと、中心のほうがはっきり透けます。</p><p>白を重ね塗りした場合は、下地を青に変えても白が残ります。直接画素を更新する場合はアルファの減算処理が必要です。色がすでにアルファ倍されている形式なら、色成分にも同じ残存率を掛けます。</p>
 <p class="sources">ブラシの描画実験・方式 11</p>
-<div class="pair back"><a href="#brush-11" aria-label="消しゴムの強さを透明度で扱うの固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#penlab">索引へ</a></div>
+<div class="pair back"><a href="#brush-11" aria-label="消しゴムの強さを透明度で扱うの固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="/dictionary/#penlab">索引へ</a></div>
 </section>
 <section id="brush-12" class="entry">
 <div class="entry-no">BRUSH-12</div>
@@ -95,27 +95,30 @@
 <p class="lead">紙の高さを表す濃淡画像を使い、同じ強さで塗った面にむらを作ります。</p>
 <p>高さ h を0〜1とし、凸部ほど絵の具が残りにくい紙を仮定します。高さによる減少の大きさを c とすれば、吸収後に見える不透明度を次の式で近似できます。</p><div class="formula">不透明度＝基準値×clamp(1−ch, 0, 1)</div><p>基準値0.75、c＝0.4 なら高さ0.5で0.60、高さ1で0.45です。濃淡を直接掛ける方式では白い部分ほど濃く残るため、同じ模様でも結果の明暗が逆転します。</p><p>高さを中心だけで読むと筆跡全体が一度に薄くなります。隆起にだけ色の付く乾いた画材を表現する場合は、凸部と凹部のどちらが濃くなるべきかを先に決めて係数を設計します。</p>
 <p class="sources">ブラシの描画実験・方式 12</p>
-<div class="pair back"><a href="#brush-12" aria-label="紙の凹凸で吸収量を変えるの固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#penlab">索引へ</a></div>
+<div class="pair back"><a href="#brush-12" aria-label="紙の凹凸で吸収量を変えるの固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="/dictionary/#penlab">索引へ</a></div>
 </section>
-<nav class="chapter-links" aria-label="章の移動"><a href="dict-penlab-04.html">← 前の章　筆先とスタンプ</a><a href="dict-penlab-06.html">次の章 →　履歴の基本と操作単位</a><a href="dictionary.html#penlab">PenLab の全項目</a><a href="library.html">資料室へ</a></nav>
+<nav class="chapter-links" aria-label="章の移動"><a href="dict-penlab-04.html">← 前の章　筆先とスタンプ</a><a href="dict-penlab-06.html">次の章 →　履歴の基本と操作単位</a><a href="/dictionary/#penlab">PenLab の全項目</a><a href="/library/">資料室へ</a></nav>
 </main>
 <div class="stamp-line">
   <div class="stamps">
-    <a href="./"><img src="assets/altchan.svg" alt="Altchan Pages" width="88" height="31"></a>
-    <a href="bbs.html"><img src="assets/bbs.svg" alt="おしゃべり掲示板" width="88" height="31"></a>
+    <a href="/"><img src="/altchan-pages/assets/altchan.svg" alt="Altchan" width="88" height="31"></a>
+    <a href="/bbs/"><img src="/altchan-pages/assets/bbs.svg" alt="おしゃべり掲示板" width="88" height="31"></a>
   </div>
-  <span>サイト更新日　<time datetime="2026-12-13">2026年12月13日</time></span>
+  <a href="/about/#links">X（Twitter）・YouTube・note ほか</a>
+  <span>サイト更新日　<time datetime="2026-12-14">2026年12月14日</time></span>
 </div>
 <footer class="foot">
   <div class="wrap">
     <div class="pair">
-      <a href="./">ホーム</a>
-      <a href="about.html">運営者情報</a>
-      <a href="about.html#contact">お問い合わせ</a>
-      <a href="privacy.html">プライバシーポリシー</a>
-      <a href="https://tomtomyoung.github.io/">ゲームガイド <svg class="icon external" aria-hidden="true"><use href="assets/icons.svg#external"></use></svg></a>
+      <a href="/">ホーム</a>
+      <a href="/#works">作品一覧</a>
+      <a href="/dictionary/">辞典</a>
+      <a href="/world/">設定資料室</a>
+      <a href="/about/">運営者情報</a>
+      <a href="/about/#contact">お問い合わせ</a>
+      <a href="/privacy.html">プライバシーポリシー</a>
     </div>
-    <small>© TomTomYoung</small>
+    <small>© Altchan</small>
   </div>
 </footer>
 </body>

@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>領域演算と輪郭復元｜vector のアルゴリズム辞典｜Altchan Pages</title>
+  <title>領域演算と輪郭復元｜vector のアルゴリズム辞典｜Altchan</title>
   <meta name="description" content="vector「領域演算と輪郭復元」の4項目。直線の片側を残す基本操作を、領域演算とボロノイ分割で共有する。分割された凸セルから、外側と穴の関係を持つ閉じた輪郭を取り戻す。">
-  <meta name="author" content="TomTomYoung">
+  <meta name="author" content="Altchan">
   <link rel="canonical" href="https://tomtomyoung.github.io/altchan-pages/dict-vector-11.html">
   <meta property="og:locale" content="ja_JP">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="領域演算と輪郭復元｜vector のアルゴリズム辞典｜Altchan Pages">
+  <meta property="og:title" content="領域演算と輪郭復元｜vector のアルゴリズム辞典｜Altchan">
   <meta property="og:description" content="vector「領域演算と輪郭復元」の4項目。直線の片側を残す基本操作を、領域演算とボロノイ分割で共有する。分割された凸セルから、外側と穴の関係を持つ閉じた輪郭を取り戻す。">
   <meta property="og:url" content="https://tomtomyoung.github.io/altchan-pages/dict-vector-11.html">
   <meta property="og:image" content="https://tomtomyoung.github.io/altchan-pages/assets/coast.png">
@@ -23,23 +23,23 @@
 <a href="#main" class="skip">本文へ移動</a>
 <header class="mast">
   <div class="wrap bar">
-    <a class="brand" href="./"><img src="assets/cat.png" width="40" height="40" alt="">Altchan Pages</a>
+    <a class="brand" href="/"><img src="/altchan-pages/assets/cat.png" width="40" height="40" alt="">Altchan</a>
     <nav class="nav" aria-label="メインメニュー">
-      <a href="./#works">作品一覧</a>
-      <a href="./#notes">制作ノート</a>
-      <a href="addition.html">数式で描く</a>
-      <a href="library.html#tech">技術室</a>
-      <a href="library.html#world">設定資料室</a>
-      <a href="bbs.html">掲示板</a>
+      <a href="/games/">ゲーム</a>
+      <a href="/tools/">ツール</a>
+      <a href="/library/">資料室</a>
+      <a href="/notes/">制作ノート</a>
+      <a href="/experiments/">実験室</a>
+      <a href="/bbs/">掲示板</a>
     </nav>
-    <a class="git" href="https://github.com/TomTomYoung"><svg class="icon github" aria-hidden="true"><use href="assets/icons.svg#github"></use></svg> GitHub <svg class="icon external" aria-hidden="true"><use href="assets/icons.svg#external"></use></svg></a>
+    <a class="git" href="https://github.com/TomTomYoung"><svg class="icon github" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#github"></use></svg> GitHub <svg class="icon external" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#external"></use></svg></a>
   </div>
 </header>
 <main id="main" class="read wrap narrow chapter theme-vector">
-<div class="crumb"><a href="library.html">資料室</a>　/　<a href="dictionary.html">アルゴリズム辞典</a>　/　<a href="dictionary.html#vector">vector</a></div>
+<div class="crumb"><a href="/library/">資料室</a>　/　<a href="/dictionary/">アルゴリズム辞典</a>　/　<a href="/dictionary/#vector">vector</a></div>
 <div class="chapter-no">vector　 第 11 章　全4項目</div>
 <h1>領域演算と輪郭復元</h1>
-<div class="byline">TomTomYoung　<time datetime="2026-12-13">2026年12月13日</time></div>
+<div class="byline">Altchan　<time datetime="2026-12-13">2026年12月13日</time></div>
 <p class="guide">vector の作図モデル、選択処理、編集資料に沿って解説します。各項末に実装をたどるためのファイル名や関数名を添えました。</p>
 <nav class="toc" id="toc" aria-label="この章の目次"><strong>この章の目次</strong><ol>
 <li><a href="#vg-clip-cell">凸多角形を一つの半平面で切る</a></li>
@@ -53,7 +53,7 @@
 <p class="lead">直線の片側を残す基本操作を、領域演算とボロノイ分割で共有する。</p>
 <p>残す側を f(P)≥0 で表す。辺 AB の両端の符号が逆なら交点を挿入し、終点 B が内側か境界なら B も追加する。</p><div class="formula">t=f(A)/(f(A)−f(B))　　交点=A+t(B−A)</div><p>x≤2 を保つ場合 f=2−x。x=0 から 5 への辺では t=2/5 となる。三点未満の結果や、座標の広がりの二乗に機械イプシロンの 16 倍を掛けた値以下の面積は空にする。</p>
 <p class="sources">src/model/clipCell.js · clipCell</p>
-<div class="pair back"><a href="#vg-clip-cell" aria-label="凸多角形を一つの半平面で切るの固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#vector">索引へ</a></div>
+<div class="pair back"><a href="#vg-clip-cell" aria-label="凸多角形を一つの半平面で切るの固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="/dictionary/#vector">索引へ</a></div>
 </section>
 <section id="vg-intersect-convex-polygons" class="entry">
 <div class="entry-no">11.02</div>
@@ -61,7 +61,7 @@
 <p class="lead">相手の各辺が作る内側の半平面で、手元の多角形を順に切り詰める。</p>
 <p>凸多角形の内部はすべての辺の内側を同時に満たす。相手の符号付き面積で向きを補正し、各辺を基準にした外積で内外を分ける。途中で空になれば残りの辺を調べずに終わる。</p><p>一辺 2 の正方形を横に 1 ずらして重ねると、幅 1、高さ 2 の長方形になる。横に 2 なら共有辺だけなので空配列。入力自体が凸でない場合は null で区別する。</p>
 <p class="sources">src/model/polygons.js · intersectConvexPolygons</p>
-<div class="pair back"><a href="#vg-intersect-convex-polygons" aria-label="Sutherland–Hodgman 型の凸多角形交差の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#vector">索引へ</a></div>
+<div class="pair back"><a href="#vg-intersect-convex-polygons" aria-label="Sutherland–Hodgman 型の凸多角形交差の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="/dictionary/#vector">索引へ</a></div>
 </section>
 <section id="vg-polygon-boolean" class="entry">
 <div class="entry-no">11.03</div>
@@ -69,7 +69,7 @@
 <p class="lead">凹みを持つ単純多角形を三角形に分け、凸な小領域の組み合わせで演算する。</p>
 <p>共通部分は三角形の各組について三本の辺で切る。差 A−B では B の一つの三角形を順に処理し、各辺の外に出た部分を確定して残し、内側だけを次の辺で調べる。</p><div class="formula">和集合=A と (B−A)　　対称差=(A−B) と (B−A)</div><p>面積 4 の正方形二つが面積 1 だけ重なれば、積は 1、片方からの差は 3、和は 7、対称差は 6。結果は内部の重ならない凸セル群なので、面積は足せる。輪郭線を引くときは内部の共有辺を消す工程が続く。</p>
 <p class="sources">src/model/regions.js · polygonBoolean</p>
-<div class="pair back"><a href="#vg-polygon-boolean" aria-label="多角形の積・差・和・対称差の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#vector">索引へ</a></div>
+<div class="pair back"><a href="#vg-polygon-boolean" aria-label="多角形の積・差・和・対称差の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="/dictionary/#vector">索引へ</a></div>
 </section>
 <section id="vg-region-boundary" class="entry">
 <div class="entry-no">11.04</div>
@@ -77,28 +77,31 @@
 <p class="lead">分割された凸セルから、外側と穴の関係を持つ閉じた輪郭を取り戻す。</p>
 <p>まず許容距離内の頂点を一つにまとめる。長さ 4 の辺に長さ 2 の辺二本が接していたら、長い側も中間点で二分する。これで向きが逆の共有辺を一対ずつ消せる。</p><p>残った辺をつなぐ際は、来た方向へ引き返す向きから時計回りの角度が最小の辺を選ぶ。閉路を面積の大きい順に並べ、直接の親を探し、包含の深さが奇数なら穴、偶数なら外周とする。</p><p>一辺 4 の枠の中央に一辺 2 の穴があれば符号付き面積は 16−4=12。標準許容距離は 10⁻⁸。極薄のセルは省き、内部が明らかに重なる入力や接続数が合わない辺はエラー扱いにする。</p>
 <p class="sources">src/model/regionBoundary.js · regionBoundary</p>
-<div class="pair back"><a href="#vg-region-boundary" aria-label="共有辺を消し外周・穴・島を復元するの固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#vector">索引へ</a></div>
+<div class="pair back"><a href="#vg-region-boundary" aria-label="共有辺を消し外周・穴・島を復元するの固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="/dictionary/#vector">索引へ</a></div>
 </section>
 <p class="guide">参照した公開ソース　<a href="https://github.com/TomTomYoung/vector/tree/55596b817b8adc74db4e3c5237beb43a46fa0a49">vector　55596b8</a></p>
-<nav class="chapter-links" aria-label="章の移動"><a href="dict-vector-10.html">← 前の章　凸包と幾何判定の精度</a><a href="dict-vector-12.html">次の章 →　三角形分割とボロノイ図</a><a href="dictionary.html#vector">vector の全項目</a><a href="library.html">資料室へ</a></nav>
+<nav class="chapter-links" aria-label="章の移動"><a href="dict-vector-10.html">← 前の章　凸包と幾何判定の精度</a><a href="dict-vector-12.html">次の章 →　三角形分割とボロノイ図</a><a href="/dictionary/#vector">vector の全項目</a><a href="/library/">資料室へ</a></nav>
 </main>
 <div class="stamp-line">
   <div class="stamps">
-    <a href="./"><img src="assets/altchan.svg" alt="Altchan Pages" width="88" height="31"></a>
-    <a href="bbs.html"><img src="assets/bbs.svg" alt="おしゃべり掲示板" width="88" height="31"></a>
+    <a href="/"><img src="/altchan-pages/assets/altchan.svg" alt="Altchan" width="88" height="31"></a>
+    <a href="/bbs/"><img src="/altchan-pages/assets/bbs.svg" alt="おしゃべり掲示板" width="88" height="31"></a>
   </div>
-  <span>サイト更新日　<time datetime="2026-12-13">2026年12月13日</time></span>
+  <a href="/about/#links">X（Twitter）・YouTube・note ほか</a>
+  <span>サイト更新日　<time datetime="2026-12-14">2026年12月14日</time></span>
 </div>
 <footer class="foot">
   <div class="wrap">
     <div class="pair">
-      <a href="./">ホーム</a>
-      <a href="about.html">運営者情報</a>
-      <a href="about.html#contact">お問い合わせ</a>
-      <a href="privacy.html">プライバシーポリシー</a>
-      <a href="https://tomtomyoung.github.io/">ゲームガイド <svg class="icon external" aria-hidden="true"><use href="assets/icons.svg#external"></use></svg></a>
+      <a href="/">ホーム</a>
+      <a href="/#works">作品一覧</a>
+      <a href="/dictionary/">辞典</a>
+      <a href="/world/">設定資料室</a>
+      <a href="/about/">運営者情報</a>
+      <a href="/about/#contact">お問い合わせ</a>
+      <a href="/privacy.html">プライバシーポリシー</a>
     </div>
-    <small>© TomTomYoung</small>
+    <small>© Altchan</small>
   </div>
 </footer>
 </body>
