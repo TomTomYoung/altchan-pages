@@ -1,0 +1,20 @@
+#lesson { border-radius: 0 12px 12px 0; text-align: center }
+#lesson button { color: #114432; background: white; border: 1px solid #639280; border-radius: 8px; padding: 6px 12px; min-height: 44px; font-weight: bold; touch-action: manipulation }
+#lesson button[aria-pressed=true] { background: #145339; color: white }
+.examples, .checks { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; font-size: .92rem }
+#mini-board { max-width: 380px; margin: 22px auto }
+#flags, #numbers { display:grid; grid-template-columns:repeat(var(--cols),minmax(0,1fr)); gap:6px }
+#flags button { background:#245954; border:1px solid #123d34; box-shadow: inset 1px 3px #589486,inset -1px -4px #103532; color:#fff; height:76px; padding:2px; font: bold 1.35rem ui-monospace, monospace }
+#flags button[aria-pressed=true] { background:#7d3720; box-shadow: inset 1px 3px #bd6a3b, inset -1px -4px #502416 }
+#numbers div { margin-top:6px; background: #fff; border:2px solid #bdcfc9; border-radius: 7px; line-height:1.4; padding: 5px 0 }
+#numbers b { display:block; font-size: 1.5rem; color:#114d91 }
+#numbers .match { background:#d9f2dd; border-color:#528c66 }
+#numbers .excess { background:#ffdbcd; border-color:#c46c52 }
+#lesson output, #lesson p { text-align:left }
+#lesson #reason { padding: 8px 10px; margin: 10px 0 0; line-height: 1.75 }
+@media(max-width:480px) {
+    #lesson button { padding-inline:7px; font-size: .82rem }
+    .examples { gap: 4px }
+    #flags button { height: 57px; font-size: 1.05rem }
+    #numbers small { font-size: .72rem }
+}

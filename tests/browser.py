@@ -127,6 +127,32 @@ def tools(page):
         assert page.input_value('[type=search]') == keyword
 
 
+def mines(page):
+    page.goto(origin)
+    page.check('#filters [type=checkbox]')
+    page.fill('[type=search]', '旗 長押し')
+    card = page.locator('#repo-Minesweeper')
+    assert card.is_visible()
+    root = 'https://tomtomyoung.github.io/Minesweeper/?mode='
+    for mode in ['classic','simple','layered']:
+        assert card.locator('a[href="'+root+mode+'"]').count()==1
+    card.locator('a[href="mines.html"]').click()
+    for pattern, solutions in [('111', [1]), ('121',[0,2]), ('1221',[1,2])]:
+        page.tap('[data-pattern="'+pattern+'"]')
+        assert page.locator('#flags button').count()==len(pattern)
+        assert '正解' not in page.inner_text('#feedback')
+        for index in solutions:
+            page.locator('#flags button').nth(index).tap()
+        assert page.locator('#numbers .match').count()==len(pattern)
+        assert '正解' in page.inner_text('#feedback')
+        page.tap('#explain')
+        assert page.is_visible('#reason')
+        page.tap('#clear')
+        assert not page.is_visible('#reason')
+        assert page.locator('#numbers .match').count()==0
+        assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+
+
 def shooting(page):
     page.goto(origin)
     page.check('#filters [type=checkbox]')
@@ -230,10 +256,11 @@ with sync_playwright() as pw:
         drawing(page)
         catalog(page)
         tools(page)
+        mines(page)
         shooting(page)
         geometry(page)
         workshops(page)
-        for name in ['index', 'addition', 'pixels', 'sudoku', 'privacy', 'geometry', 'word-sets', 'layers', 'stg']:
+        for name in ['index', 'addition', 'pixels', 'sudoku', 'privacy', 'geometry', 'word-sets', 'layers', 'stg', 'mines']:
             page.goto(origin + name + '.html')
             assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), (name, width)
         print('Drawing, catalog, layout OK', width)
