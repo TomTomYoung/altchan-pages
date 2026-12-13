@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>幾何模様を描く ｜ p5geometry</title>
+<link rel="stylesheet" href="studio.css">
+<script type="module" src="src/studio.js"></script>
+</head>
+<body>
+<header>
+  <h1><svg viewBox="0 0 36 36" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="18" r="10"/><circle cx="24" cy="18" r="10"/><circle cx="18" cy="12" r="10"/><circle cx="18" cy="24" r="10"/></g></svg>幾何模様を描く</h1>
+  <div class="row"><button id="undo" disabled>戻す</button><button id="redo" disabled>進む</button></div>
+  <div class="row">
+    <button id="open">開く</button><button id="save">JSON保存</button>
+    <button id="png" class="primary">PNG保存</button>
+    <input type="file" id="file" accept=".json,application/json" hidden>
+  </div>
+</header>
+<main>
+  <section id="view">
+    <div class="row toolbar">
+      <label>作例<select id="sample"></select></label>
+      <label>背景<input type="color" id="bg"></label>
+    </div>
+    <div id="stage">
+      <canvas id="preview" width="1600" height="1600" aria-label="文様のプレビュー"></canvas>
+    </div>
+    <div class="row play">
+      <button id="play" class="primary">再生</button><button id="reset">先頭</button>
+      <input type="range" id="time" min="0" max="8" step=".01" value="0" aria-label="再生位置">
+      <output id="clock">0.00 秒</output>
+    </div>
+    <div class="row tools">
+      <small id="total"></small>
+      <button id="sheet" title="8秒分を0.5秒間隔で4列×4行のPNGに保存">16コマ保存</button>
+      <label>速度<select id="speed"><option value="0.25">¼ 倍</option><option value="0.5">½ 倍</option><option value="1" selected>1 倍</option><option value="2">2 倍</option></select></label>
+    </div>
+    <p id="status" role="status"></p>
+  </section>
+  <section id="list">
+    <h2>レイヤー</h2>
+    <div id="layers"></div>
+    <div class="row tools">
+      <button id="add" class="primary">＋ 追加</button><button id="copy">複製</button><button id="remove">削除</button>
+    </div>
+    <div class="row tools">
+      <button id="front">前面へ</button><button id="back">背面へ</button>
+    </div>
+    <p class="tip">図形をドラッグすると、そのレイヤー全体が動きます。上のレイヤーほど手前に描きます。</p>
+    <details><summary>作り方と保存</summary>
+      <p>作例を選んで、「模様の設定」で図形の数や間隔、角度を変えてみてください。「白紙」を選んで「追加」から始めることもできます。</p>
+      <p>「動き」の回転数は8秒間に回る回数です。変化させる項目を選ぶと、正弦波に合わせて値が増減します。再生位置を動かすと途中の形を確認できます。</p>
+      <p>作例の切り替えや削除は「戻す」で取り消せます。編集を続けるにはJSONを、現在の絵を残すにはPNGを保存してください。</p>
+      <p>「16コマ保存」は0秒から0.5秒ごとに16枚を描き、左上から右へ4列×4行に並べたPNGを保存します。各コマは400×400ピクセルです。</p>
+    </details>
+  </section>
+  <section id="properties">
+    <h2>模様の設定</h2>
+    <p id="empty">「追加」で最初の図形を置きます。</p>
+    <div id="editor">
+      <div class="row"><input data-key="name" maxlength="80" aria-label="レイヤー名"><label><input type="checkbox" data-key="visible">表示</label></div>
+      <div class="row split">
+        <label>図形<select data-key="shape"></select></label><label>配置<select data-key="layout"></select></label>
+      </div>
+      <label id="textLine">文字<input data-key="text" maxlength="80"></label>
+      <div id="shape"></div>
+      <div id="layout"></div>
+      <label id="orientLine"><input type="checkbox" data-key="orient">円周に沿って向きを変える</label>
+      <details open><summary>線と塗り</summary>
+        <div class="row paints">
+          <label id="strokeLabel">線色<input type="color" data-key="stroke"></label>
+          <label id="fillLine"><input type="checkbox" data-key="fill">塗り<input type="color" data-key="ink" aria-label="塗りの色"></label>
+        </div>
+        <div id="style"></div>
+      </details>
+      <details open><summary>動き</summary>
+        <div id="spin"></div>
+        <label>変化させる項目<select data-key="wave"></select></label>
+        <div id="motion"></div>
+      </details>
+      <details open><summary>位置と角度</summary><div id="pose"></div></details>
+    </div>
+  </section>
+</main>
+</body>
+</html>

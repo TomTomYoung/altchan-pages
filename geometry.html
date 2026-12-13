@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2つの円で正三角形、24個の円で花を描く｜Altchan Pages</title>
+  <meta name="description" content="円の半径と個数をスライダーで変えながら、交点の位置と回転の規則を調べます。">
+  <meta name="author" content="TomTomYoung">
+  <link rel="canonical" href="https://tomtomyoung.github.io/altchan-pages/geometry.html">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="2つの円で正三角形、24個の円で花を描く｜Altchan Pages">
+  <meta property="og:description" content="円の半径と個数をスライダーで変えながら、交点の位置と回転の規則を調べます。">
+  <meta property="og:url" content="https://tomtomyoung.github.io/altchan-pages/geometry.html">
+  <meta property="og:image" content="https://tomtomyoung.github.io/altchan-pages/assets/coast.png">
+  <link rel="icon" type="image/png" href="assets/cat.png">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/geometry.css">
+  <script type="module" src="assets/geometry.js"></script>
+  <link rel="stylesheet" href="assets/retro.css">
+</head>
+<body>
+<a href="#main" class="skip">本文へ移動</a>
+<header class="mast">
+  <div class="wrap bar">
+    <a class="brand" href="./"><img src="assets/cat.png" width="40" height="40" alt="">Altchan Pages</a>
+    <nav class="nav" aria-label="メインメニュー">
+      <a href="./#works">作品一覧</a>
+      <a href="./#notes">制作ノート</a>
+      <a href="addition.html">数式で描く</a>
+      <a href="library.html#tech">技術室</a>
+      <a href="library.html#world">設定資料室</a>
+      <a href="bbs.html">掲示板</a>
+    </nav>
+    <a class="git" href="https://github.com/TomTomYoung"><svg class="icon github" aria-hidden="true"><use href="assets/icons.svg#github"></use></svg> GitHub <svg class="icon external" aria-hidden="true"><use href="assets/icons.svg#external"></use></svg></a>
+  </div>
+</header>
+<main id="main" class="read wrap narrow">
+<article>
+<a class="crumb" href="./#notes">制作ノート</a>　/　幾何
+<h1>2つの円で正三角形、24個の円で花を描く</h1>
+<div class="byline">TomTomYoung　·　2026年12月13日</div>
+<p>定規で長さ150の線分を引き、両端をAとBとします。コンパスがあれば、分度器を使わずに、残りの2辺もぴったり150になる場所を見つけられます。</p>
+<h2 id="triangle">コンパスを開いたまま、針だけ移す</h2>
+<p>Aに針を置き、鉛筆の先がBに届くまでコンパスを開いて円を描きます。開きはそのままで、今度は針をBに移してもう一つ。2つの円が交わったところに印を付けてください。</p>
+<figure class="compass">
+  <svg viewBox="-270 -202 540 404" role="img" aria-label="中心AとBの距離を150に固定し、2円の交点まで線を引いた図">
+    <circle cx="-75" cy="0" id="leftCircle" r="150" fill="#2289bb0c" stroke="#206d91" stroke-width="2"/>
+    <circle cx="75" cy="0" id="rightCircle" r="150" fill="#2289bb0c" stroke="#206d91" stroke-width="2"/>
+    <path d="M-75 0H75" stroke="#193845" stroke-width="3"/>
+    <polyline id="edges" points="-75 0 0 -129.904 75 0" stroke="#ca4924" fill="none" stroke-width="3"/>
+    <g fill="#183645"><circle cx="-75" r="5"/><circle cx="75" r="5"/></g>
+    <text x="-101" y="23">A</text><text x="87" y="23">B</text>
+    <g id="topPoint" transform="translate(0 -129.904)"><circle r="6" fill="#ca4924"/><text x="11" y="-6">C</text></g>
+    <circle id="lowerPoint" cx="0" cy="129.904" r="5" fill="#ca4924"/>
+  </svg>
+  <div class="range"><label>半径<input type="range" id="radius" value="150" min="40" max="180"><output id="length" for="radius">150</output></label>
+  <button type="button" id="radiusReset">150に戻す</button></div>
+  <figcaption id="result" aria-live="polite">交点は2個。3辺とも150なので正三角形です。</figcaption>
+</figure>
+<p>上の交点Cは、Aを中心とする円の上にあるので、ACは半径の150です。CはBを中心とする円にも乗っているので、BCも150です。下の交点を使えば、底辺を共有するもう一つの正三角形ができます。</p>
+<p>半径を75まで縮めるとどうでしょう。AからもBからもちょうど75離れた点は、ABの中点だけです。さらに縮めると、2本の半径の合計が中心間の距離より短くなり、交点が消えます。</p>
+<p>高さも計算できます。CからABに垂線を下ろすと底辺が75ずつに分かれるので、半径を <var>r</var> とすると高さの2乗は <var>r</var>² − 75² です。半径を125にすれば、高さは100になります。スライダーの表示と比べてみてください。</p>
+<p><a href="apps/GeoMaster/?sample=triangle">GeoMasterで同じ正三角形を開く</a>と、線分を選んで長さや方向を調べられます。「図形一覧」で最初の円を選び、もう一方の円と「交点」を押すと、作例にまだ置かれていない下の交点にも点が付きます。</p>
+
+<h2 id="pattern">円の中心を別の円の上に並べる</h2>
+<p>次はコンパスの針を置く場所を増やします。半径146の円を下書きし、その円周を24等分します。等分した点に針を置き、半径166で一つずつ円を描きます。最初に描いた円だけを橙色にしました。</p>
+<figure class="compass pattern">
+  <svg viewBox="-334 -334 668 668" role="img" aria-label="同じ大きさの円を等角度で並べた模様">
+    <g id="motif" fill="none" stroke="#7be3de" stroke-width="2.4"></g>
+  </svg>
+  <div class="range"><label>円の数<input type="range" id="copies" min="3" max="48" value="24"><output id="quantity" for="copies">24</output></label>
+  <button type="button" id="copiesReset">24個に戻す</button></div>
+  <figcaption id="turn" aria-live="polite"></figcaption>
+</figure>
+<p>24個なら、針を移すたびに360° ÷ 24 ＝ 15°ずつ進みます。最初が0°、次が15°、24個目が345°です。もう一度15°進むと、最初に描いた橙色の円とぴったり重なります。</p>
+<p>ここで、0°と360°を両方含めて24個にすると、間隔は360° ÷ 23となります。描いた回数は24回でも、見える円は23個です。一方、半円の端から端までを飾る場合は、両端を含めて並べれば左右の端にきちんと図形が来ます。</p>
+<p><a href="apps/p5geometry/">「幾何模様を描く」で完成例を開く</a>と、最初に「青磁の花弁」が選択されています。「個数」を12まで下げてから再生し、金色の内輪と重なる位置を探してみてください。</p>
+</article>
+</main>
+<div class="stamp-line">
+  <div class="stamps">
+    <a href="./"><img src="assets/altchan.svg" alt="Altchan Pages" width="88" height="31"></a>
+    <a href="bbs.html"><img src="assets/bbs.svg" alt="おしゃべり掲示板" width="88" height="31"></a>
+  </div>
+  <span>サイト更新日　<time datetime="2026-12-13">2026年12月13日</time></span>
+</div>
+<footer class="foot">
+  <div class="wrap">
+    <div class="pair">
+      <a href="./">ホーム</a>
+      <a href="about.html">運営者情報</a>
+      <a href="about.html#contact">お問い合わせ</a>
+      <a href="privacy.html">プライバシーポリシー</a>
+      <a href="https://tomtomyoung.github.io/">ゲームガイド <svg class="icon external" aria-hidden="true"><use href="assets/icons.svg#external"></use></svg></a>
+    </div>
+    <small>© TomTomYoung</small>
+  </div>
+</footer>
+</body>
+</html>

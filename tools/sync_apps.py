@@ -1,6 +1,6 @@
 """Reproduce the published tools from sibling TomTomYoung Git checkouts.
 
-Fetch the desired commits in ../calendar and ../multimodal. After testing each
+Fetch the desired commits in sibling checkouts named in SOURCES. After testing each
 upstream change, update the pinned SHA and files below, run python tools/sync_apps.py,
 and commit the generated apps/ diff with this script. --check only compares bytes.
 The website needs neither Git nor Python at runtime.
@@ -11,6 +11,13 @@ from subprocess import check_output
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCES = {
+    "GeoMaster": ("b30b957e8f65441eef97ad60f548abe505a520de", (
+        "index.html", "src/app.js", "src/interaction.js", "src/geometry.js", "src/renderer.js",
+    )),
+    "p5geometry": ("3f757b94f0679e2bb3bbcdca56fbcf2d44ec772b", (
+        "index.html", "studio.css", "src/studio.js", "src/patterns.js", "src/system/evaluator.js",
+        "src/core/geometry.js", "src/core/math.js", "src/core/params.js", "src/core/transform.js",
+    )),
     "calendar": ("34155b82612b5bb99916b23436a1045cd6958bb7", (
         "index.html", "calendar.css", "calendar-algorithms.js", "calendar-core.js",
         "calendar-extensions.js", "calendar-views.js", "data-export.js", "calendar-ui.js",

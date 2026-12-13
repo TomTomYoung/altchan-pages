@@ -98,24 +98,54 @@ def catalog(page):
 
 
 def tools(page):
-    for keyword, app in [('うるう年', 'calendar'), ('絵コンテ', 'multimodal')]:
+    for keyword, app in [('うるう年', 'calendar'), ('絵コンテ', 'multimodal'),
+                         ('平行線','GeoMaster'), ('万華鏡','p5geometry')]:
         page.goto(origin)
         page.check('#filters [type=checkbox]')
         page.fill('[type=search]', keyword)
         card = page.locator('#repo-' + app)
         assert card.is_visible() and card.locator('a.source').count() == 1
-        card.locator('.pair a.go:not(.source)').click()
+        card.locator('.pair a.go[href^="apps/"]').click()
         page.wait_for_url(origin + 'apps/' + app + '/')
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
         if app == 'calendar':
             page.fill('#yearInput', '2024')
             page.click('#export')
             assert '366日' in page.inner_text('#exportTitle')
+        elif app == 'GeoMaster':
+            page.click('#sample')
+            assert page.inner_text('#object-count') == '8個'
+        elif app == 'p5geometry':
+            page.wait_for_selector('#total:text("114 図形")')
+            page.select_option('#sample', '万華鏡')
+            assert '55 図形' in page.inner_text('#total')
         else:
             page.click('[data-camera=reverse]')
             assert 'Hero on the right' in page.input_value('#promptRaw')
         page.go_back()
         assert page.input_value('[type=search]') == keyword
+
+
+def geometry(page):
+    page.goto(origin+'geometry.html')
+    assert page.locator('#motif circle').count()==24
+    for radius,text in [('125','高さは 100'),('75','交点は1個'),('74','交点はありません')]:
+        page.fill('#radius',radius)
+        assert text in page.inner_text('#result')
+    page.click('#radiusReset')
+    assert '正三角形' in page.inner_text('#result')
+    page.fill('#copies','12')
+    assert page.locator('#motif circle').count()==12
+    assert '330°' in page.inner_text('#turn')
+    page.click('a[href*="sample=triangle"]')
+    page.wait_for_selector('#object-count:text("8個")')
+    page.select_option('#objects','0')
+    page.click('#cross')
+    assert page.inner_text('#object-count')=='9個'
+    assert '-129.904' in page.inner_text('#info')
+    page.go_back()
+    page.click('article a[href="apps/p5geometry/"]')
+    assert page.locator('#layers button[aria-pressed=true]').inner_text().startswith('青磁の花弁')
 
 
 with sync_playwright() as pw:
@@ -130,7 +160,8 @@ with sync_playwright() as pw:
         drawing(page)
         catalog(page)
         tools(page)
-        for name in ['index', 'addition', 'pixels', 'sudoku', 'privacy']:
+        geometry(page)
+        for name in ['index', 'addition', 'pixels', 'sudoku', 'privacy', 'geometry']:
             page.goto(origin + name + '.html')
             assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), (name, width)
         print('Drawing, catalog, layout OK', width)
