@@ -1,0 +1,118 @@
+"""Run with python tests/browser.py and Playwright for Python + Chromium."""
+from functools import partial
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from threading import Thread
+import os
+from playwright.sync_api import sync_playwright
+
+
+class QuietHandler(SimpleHTTPRequestHandler):
+    def log_message(self, *args):
+        pass
+
+
+root = Path(__file__).resolve().parents[1]
+http = ThreadingHTTPServer(('127.0.0.1', 0), partial(QuietHandler, directory=str(root)))
+origin = 'http://127.0.0.1:' + str(http.server_port) + '/'
+Thread(target=http.serve_forever, daemon=True).start()
+
+
+def drawing(page):
+    page.goto(origin + 'addition.html')
+    source = page.locator('#commandInput')
+    for index, knobs in enumerate([2, 1, 2, 1, 2, 4, 2, 2]):
+        page.select_option('#example', str(index))
+        page.click('#load')
+        assert not page.locator('#status.error').count(), page.inner_text('#status')
+        assert page.locator('#knobs input').count() == knobs, (index, page.inner_text('#knobs'))
+        old = source.input_value()
+        page.locator('#knobs input').first.press('ArrowRight')
+        assert old != source.input_value()
+        assert not page.locator('#status.error').count()
+        page.click('#back')
+        assert old == source.input_value()
+        page.click('#forward')
+        assert old != source.input_value()
+    page.click('#play')
+    page.wait_for_function("document.getElementById('time').textContent!=='0.0 秒'")
+    page.locator('#knobs input').last.press('ArrowLeft')
+    assert page.inner_text('#play') == '一時停止'
+    page.click('#resetTime')
+    assert page.inner_text('#time') == '0.0 秒'
+    custom = 'r = 50 // [20,100,5]\ncircle(0, 0, r)'
+    source.fill(custom)
+    page.click('#run')
+    assert page.locator('#knobs input').count() == 1
+    with page.expect_download() as download:
+        page.click('#exportSource')
+    assert download.value.path().read_text() == custom
+    page.click('#load')
+    page.click('#back')
+    assert source.input_value() == custom
+    page.click('#forward')
+    page.set_input_files('#sourceFile', download.value.path())
+    page.wait_for_function("s=>document.querySelector('#commandInput').value===s", arg=custom)
+    # Syntax and runtime failures must leave the last successful image intact.
+    canvas = page.locator('#canvas')
+    previous = canvas.evaluate('c=>c.toDataURL()')
+    for invalid in ['circle(', 'circle(0, 0, -1)', 'plot("x", -1,1,"red",1,5100)']:
+        source.fill(invalid)
+        page.click('#run')
+        assert page.locator('#status.error').count() == 1
+        assert previous == canvas.evaluate('c=>c.toDataURL()')
+    source.fill(custom)
+    page.click('#run')
+    page.set_input_files('#sourceFile', {'name':'bad.txt','mimeType':'text/plain','buffer':b'invalid()'})
+    page.wait_for_selector('#status.error')
+    assert source.input_value() == custom
+    page.click('#zoomIn')
+    assert page.inner_text('#scale') == '125%'
+    page.click('#center')
+    assert page.inner_text('#scale') == '100%'
+    with page.expect_download() as png:
+        page.click('#save')
+    assert png.value.path().read_bytes()[:8] == b'\x89PNG\r\n\x1a\n'
+
+
+def catalog(page):
+    page.goto(origin)
+    search = page.locator('[type=search]')
+    for text, expected in [('さいころ', 'dice'), ('ｻｲｺﾛ', 'dice'), ('ナンプレ', 'suudoku'),
+                           ('ｄ３ 素体', 'D3'), ('ドットエ', 'SimpleDotEditor')]:
+        search.fill(text)
+        assert page.locator('#repo-' + expected).is_visible()
+    page.click('[data-filter="探索・物語"]')
+    assert page.locator('.work:visible').count() == 0
+    page.click('.clear')
+    assert page.locator('.work:visible').count() == page.locator('.work').count()
+    page.click('[data-filter="パズル・卓上"]')
+    page.check('#filters [type=checkbox]')
+    search.fill('数独')
+    page.click('#repo-suudoku a[href="sudoku.html"]')
+    page.go_back()
+    assert search.input_value() == '数独'
+    assert page.locator('.work:visible').count() == 1
+    page.evaluate("location.hash='repo-SimpleDotEditor'")
+    page.wait_for_selector('#repo-SimpleDotEditor')
+
+
+with sync_playwright() as pw:
+    browser = pw.chromium.launch(executable_path=os.getenv('CHROMIUM'))
+    errors = []
+    for width in (375, 1280):
+        page = browser.new_page(viewport={'width': width, 'height':800}, has_touch=True, locale='ja-JP')
+        page.set_default_timeout(4000)
+        page.on('pageerror', lambda e: errors.append(str(e)))
+        # Keep this check local. No visitor counter or message board requests.
+        page.route('**/*', lambda r: r.continue_() if r.request.url.startswith(origin) else r.abort())
+        drawing(page)
+        catalog(page)
+        for name in ['index', 'addition', 'pixels', 'sudoku', 'privacy']:
+            page.goto(origin + name + '.html')
+            assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), (name, width)
+        print('Drawing, catalog, layout OK', width)
+        page.close()
+    browser.close()
+    assert not errors, errors
+http.shutdown()

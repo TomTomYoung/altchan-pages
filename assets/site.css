@@ -211,3 +211,5 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible {
   .result { flex-wrap: wrap; gap: .35rem .6rem }
   .nav { font-size: .69rem }
 }
+.read .samples a.edit-sample { display:block; color:var(--green); padding:8px 0; font-weight:700 }
+.work:target { background:#edf6ee; box-shadow:0 0 0 8px #edf6ee }

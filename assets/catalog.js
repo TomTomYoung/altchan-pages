@@ -7,10 +7,15 @@
   const live = form.querySelector('input[type=checkbox]');
   const count = form.querySelector('output');
   const reset = form.querySelector('.clear');
-  const normalize = s => s.normalize('NFKC').toLowerCase();
-  const names = cards.map(card => normalize(card.textContent + ' ' + card.dataset.group));
+  const normalize = s => s.normalize('NFKC').toLowerCase()
+    .replace(/[ァ-ヶ]/g, c => String.fromCharCode(c.charCodeAt(0) - 96));
+  const names = cards.map(card => normalize([card.textContent, card.id.slice(5), card.dataset.keywords].join(' ')));
   let group = '';
   function filter() {
+    // Keep the search on this history entry, without putting typed text in URLs.
+    try {
+      history.replaceState({ ...history.state, catalog: { group, live: live.checked, q: query.value } }, '');
+    } catch { /* History access can be limited by browser settings. */ }
     const words = normalize(query.value).trim().split(/\s+/);
     let found = 0;
     cards.forEach((card,i) => {
@@ -20,7 +25,7 @@
       if (!card.hidden) found++;
     });
     count.textContent = found ? found + ' 件を表示' : '該当する作品がありません';
-    reset.hidden = found === cards.length;
+    reset.hidden = !group && !live.checked && !query.value;
     tabs.forEach(tab => tab.setAttribute('aria-pressed', String(tab.dataset.filter === group)));
   }
   form.addEventListener('submit', event => event.preventDefault());
@@ -36,6 +41,23 @@
     filter();
     query.focus();
   });
+  const saved = history.state?.catalog;
+  if (saved && tabs.some(tab => tab.dataset.filter === saved.group)) {
+    group = saved.group;
+    live.checked = saved.live;
+    query.value = saved.q;
+  }
+  function revealTarget() {
+    const target = document.getElementById(location.hash.slice(1));
+    if (target?.matches('.work[hidden]')) {
+      group = '';
+      form.reset();
+      filter();
+      target.scrollIntoView();
+    }
+  }
   filter();
+  revealTarget();
+  window.addEventListener('hashchange', revealTarget);
   form.hidden = false;
 })();

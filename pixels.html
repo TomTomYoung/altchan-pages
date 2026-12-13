@@ -44,22 +44,25 @@
   <div>
     <figure><img class="pixel" src="assets/cat-face.png" width="22" height="18" alt="縦長の目でほほ笑む猫"><figcaption>もとの顔</figcaption></figure>
     <button type="button" data-copy="もとの顔" hidden>JSONをコピー</button><a href="assets/cat.json" download>JSONを保存</a>
+    <a class="edit-sample" href="https://tomtomyoung.github.io/SimpleDotEditor/?sample=cat" target="_blank" rel="noopener" aria-label="笑顔を別タブで編集">この顔を編集</a>
   </div>
   <div>
     <figure><img class="pixel" src="assets/blink-face.png" width="22" height="18" alt="両目を横線にした猫"><figcaption>目を閉じる</figcaption></figure>
     <button type="button" data-copy="目を閉じた顔" hidden>JSONをコピー</button><a href="assets/blink.json" download>JSONを保存</a>
+    <a class="edit-sample" href="https://tomtomyoung.github.io/SimpleDotEditor/?sample=blink" target="_blank" rel="noopener" aria-label="目を閉じた顔を別タブで編集">この顔を編集</a>
   </div>
   <div>
     <figure><img class="pixel" src="assets/surprise-face.png" width="22" height="18" alt="小さく口を開けた猫"><figcaption>驚く</figcaption></figure>
     <button type="button" data-copy="驚いた顔" hidden>JSONをコピー</button><a href="assets/surprise.json" download>JSONを保存</a>
+    <a class="edit-sample" href="https://tomtomyoung.github.io/SimpleDotEditor/?sample=surprise" target="_blank" rel="noopener" aria-label="驚いた顔を別タブで編集">この顔を編集</a>
   </div>
 </div>
 <p id="sample-status" role="status"></p>
 <textarea id="sample-json" aria-label="コピー用のJSON" hidden readonly></textarea>
 <h2>もとの顔をエディタに移す</h2>
-<p>「もとの顔」のデータをコピーします。保存した場合は、ファイルをテキストエディタで開き、最初の <code>{</code> から最後の <code>}</code> までをすべてコピーしてください。JSONには縦横のマスの数と、各マスの色や透明度が入っています。</p>
-<p>パソコンで<a href="https://tomtomyoung.github.io/SimpleDotEditor/" target="_blank" rel="noopener">ドット絵エディタを別のタブで開きます</a>。すでに絵を描いている場合は「新規グリッド」を押して別の作業面を用意してください。ドット絵のウィンドウの「パネル」から「JSON入出力」を選び、「JSONを入力」に貼り付け、「JSONからグリッドを作成」を押すと猫が現れます。</p>
-<p>使う色は次の5色です。目や口を消すときは、顔の地色と同じクリーム色で塗り直してください。エディタの「消しゴム」で塗ると真っ白になるため、わずかに色の差が残ります。</p>
+<p>上の「もとの顔」の下にある<strong>「この顔を編集」</strong>を押すと、別のタブで猫の絵が開きます。「複製」で作業用の絵を作りましょう。元の絵と描きかけの絵を切り替えて、表情を比較できます。</p>
+<p>自分で保存したJSONを使うときは、ドット絵エディタの「開く」でファイルを選びます。「JSONをコピー」した場合は同じ画面に貼り付けて「JSONを開く」を押します。</p>
+<p>使う色は次の5色です。目や口を消すときは「色を取る」で猫の頬を押し、そのクリーム色で塗り直します。「消す」を使うと透明になり、絵の下の背景が透けてしまいます。</p>
 <div class="swatches" aria-label="使用色">
   <span><i style="background:#182e45"></i>#182E45</span><span><i style="background:#fffdf1"></i>#FFFDF1</span>
   <span><i style="background:#ffab46"></i>#FFAB46</span><span><i style="background:#f58679"></i>#F58679</span>
@@ -72,9 +75,8 @@
 <p>「もとの顔」をもう一つ開いて、14行目の9列と14列、15行目の10〜13列にある笑い口を消します。次に鼻の真下に1行の隙間を残して、14〜15行目の11〜12列を紺色で塗ります。小さな四角い口ができます。</p>
 <p>鼻と口の間の1行も紺色にしてみると、鼻の線が下に伸びたように見えます。小さい絵では、このわずかな隙間が、二つのパーツを別々に見せてくれます。</p>
 <h2>編集用と表示用を残す</h2>
-<p>「JSON入出力」の「グリッドをJSONに変換」で表示される文字列を、次に続きを描くときのために保存しておきます。画像にするときは「パネル」から「レンダリング」を開き、「セルを1pixelとしてレンダリング」を選びます。</p>
-<p>倍率を8にすると、横は22×8で176ピクセル、縦は18×8で144ピクセルです。グリッド線の表示をオフにし、「背景を透明に」をオンにしてから「レンダリング実行」を押します。プレビューを確認し、「画像をダウンロード」で透過PNGを保存できます。</p>
-
+<p>「書き出す」から「JSONを保存」を選ぶと、マスの配置と透明度を残せます。公開用の画像は、PNGの倍率を8にして「透過PNGを保存」を押します。横は22×8で176ピクセル、縦は18×8で144ピクセルです。作業中に見える網目と市松模様は画像に入りません。</p>
+<p>画像の減色や複数のウィンドウを並べる作業には<a href="https://tomtomyoung.github.io/SimpleDotEditor/classic.html">旧版</a>も使えます。旧版の「パネル」から「JSON入出力」を開き、コピーした作例を「JSONを入力」に貼り付けて「JSONからグリッドを作成」を押します。旧版の消しゴムは白で塗る動作です。</p>
 <div class="actions pair">
   <a class="button" href="https://tomtomyoung.github.io/SimpleDotEditor/">ドット絵エディタを開く <svg class="icon external" aria-hidden="true"><use href="assets/icons.svg#external"></use></svg></a>
   <a class="go" href="https://github.com/TomTomYoung/SimpleDotEditor">GitHub <svg class="icon external" aria-hidden="true"><use href="assets/icons.svg#external"></use></svg></a>
