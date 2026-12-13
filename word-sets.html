@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>改稿で増えた地名、消えた地名を探す｜Altchan Pages</title>
+  <meta name="description" content="改稿前後の地名を比べ、差集合と対称差の違いを試します。入力したリストはWord Serial Labで使えます。">
+  <meta name="author" content="TomTomYoung">
+  <link rel="canonical" href="https://tomtomyoung.github.io/altchan-pages/word-sets.html">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="改稿で増えた地名、消えた地名を探す｜Altchan Pages">
+  <meta property="og:description" content="改稿前後の地名を比べ、差集合と対称差の違いを試します。入力したリストはWord Serial Labで使えます。">
+  <meta property="og:url" content="https://tomtomyoung.github.io/altchan-pages/word-sets.html">
+  <meta property="og:image" content="https://tomtomyoung.github.io/altchan-pages/assets/coast.png">
+  <link rel="icon" type="image/png" href="assets/cat.png">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/workshops.css">
+  <script type="module" src="assets/word-sets.js"></script>
+  <link rel="stylesheet" href="assets/retro.css">
+</head>
+<body>
+<a href="#main" class="skip">本文へ移動</a>
+<header class="mast">
+  <div class="wrap bar">
+    <a class="brand" href="./"><img src="assets/cat.png" width="40" height="40" alt="">Altchan Pages</a>
+    <nav class="nav" aria-label="メインメニュー">
+      <a href="./#works">作品一覧</a>
+      <a href="./#notes">制作ノート</a>
+      <a href="addition.html">数式で描く</a>
+      <a href="library.html#tech">技術室</a>
+      <a href="library.html#world">設定資料室</a>
+      <a href="bbs.html">掲示板</a>
+    </nav>
+    <a class="git" href="https://github.com/TomTomYoung"><svg class="icon github" aria-hidden="true"><use href="assets/icons.svg#github"></use></svg> GitHub <svg class="icon external" aria-hidden="true"><use href="assets/icons.svg#external"></use></svg></a>
+  </div>
+</header>
+<main id="main" class="read wrap narrow">
+<article>
+<a class="crumb" href="./#notes">制作ノート</a>　/　単語と集合
+<h1>改稿で増えた地名、消えた地名を探す</h1>
+<div class="byline">TomTomYoung　·　2026年12月13日</div>
+<p>物語の第2稿に合わせて地図を描き直すとします。どこに新しい地名を書き足し、どの名前を消せばよいでしょう。両方の原稿から拾った地名を、1行ずつ並べてみます。</p>
+<figure class="workshop controls">
+  <div class="wordInputs">
+    <label>Ａ　初稿<textarea id="draftA" rows="6" spellcheck="false">白波港
+月見坂
+灯台岬
+汐見橋
+白波港</textarea></label>
+    <label>Ｂ　第2稿<textarea id="draftB" rows="6" spellcheck="false">白波港
+月見坂
+灯台岬
+潮見橋
+風待ち駅</textarea></label>
+  </div>
+  <p id="totals"></p>
+  <label for="compare">地図に必要な作業</label>
+  <select id="compare">
+    <option value="added">書き足す　B − A</option>
+    <option value="lost">消す　A − B</option>
+    <option value="common">残す　A ∩ B</option>
+    <option value="changed">変更箇所を洗い出す　A △ B</option>
+    <option value="all">地名索引に載せる　A ∪ B</option>
+  </select>
+  <output id="matches" aria-live="polite"></output>
+  <div class="buttons"><button id="reset">例に戻す</button><button id="saveA">Aを保存</button>
+  <button id="saveB">Bを保存</button><button id="saveResult" class="download">結果を保存</button></div>
+  <figcaption>各リストをJSON形式で保存します。入力はこのページ内で処理します。</figcaption>
+</figure>
+<h2>差を取る向きで答えが変わる</h2>
+<p>「書き足す」を選ぶと、第2稿の側から初稿にもある語を除きます。残るのは「潮見橋」と「風待ち駅」です。逆に初稿から第2稿にある語を除くと「汐見橋」だけが残ります。これが差集合です。</p>
+<p>「変更箇所を洗い出す」は、2つの差集合を合わせた対称差です。ここで「汐見橋」と「潮見橋」が両方出てきます。同じ橋の表記を改めたのか、別の橋ができたのかは、リストだけでは決められません。原稿を確かめる場所が、この2行まで絞れます。</p>
+<h2>登場回数と地名の数を分ける</h2>
+<p>初稿の「白波港」は2行あります。同じ港を地図に2回描く必要はないので、集合では1件です。試しに片方の行だけを消してください。共通する地名は3件のままです。両方消すと、今度は「書き足す」に白波港が現れます。</p>
+<p>入力時には空行と前後の空白を除き、UnicodeのNFKCで表記をそろえます。「Ａ港」と「A港」は同じ語になり、「あお」と「アオ」は区別されます。変換前の表記も必要なら元の原稿を残してください。</p>
+<h2>同じ条件でもう一度調べる</h2>
+<p>「例に戻す」を押し、「Aを保存」と「Bを保存」で2つのファイルを取得します。<a href="https://tomtomyoung.github.io/wordSerial/">Word Serial Lab</a>で「JSON・TXT ファイルを開く」から順に読み込み、「加工・比較」の「集合演算」で「対称差」を選びます。</p>
+<p>初稿の「全件編集」で「汐見橋」を「潮見橋」に直して「編集を適用」を押し、「すべて再計算」を実行します。結果が「風待ち駅」だけになったら、橋の表記が統一できています。ページを閉じる前に、残したいリストを個別に保存してください。</p>
+</article>
+</main>
+<div class="stamp-line">
+  <div class="stamps">
+    <a href="./"><img src="assets/altchan.svg" alt="Altchan Pages" width="88" height="31"></a>
+    <a href="bbs.html"><img src="assets/bbs.svg" alt="おしゃべり掲示板" width="88" height="31"></a>
+  </div>
+  <span>サイト更新日　<time datetime="2026-12-13">2026年12月13日</time></span>
+</div>
+<footer class="foot">
+  <div class="wrap">
+    <div class="pair">
+      <a href="./">ホーム</a>
+      <a href="about.html">運営者情報</a>
+      <a href="about.html#contact">お問い合わせ</a>
+      <a href="privacy.html">プライバシーポリシー</a>
+      <a href="https://tomtomyoung.github.io/">ゲームガイド <svg class="icon external" aria-hidden="true"><use href="assets/icons.svg#external"></use></svg></a>
+    </div>
+    <small>© TomTomYoung</small>
+  </div>
+</footer>
+</body>
+</html>

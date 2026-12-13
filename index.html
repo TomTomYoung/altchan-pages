@@ -262,12 +262,13 @@
             <a class="go source" href="https://github.com/TomTomYoung/SimpleDotEditor" aria-label="SimpleDotEditor の GitHub リポジトリ"><svg class="icon github" aria-hidden="true"><use href="assets/icons.svg#github"></use></svg> GitHub <svg class="icon external" aria-hidden="true"><use href="assets/icons.svg#external"></use></svg></a>
           </div>
         </article>
-        <article class="work" id="repo-SimplePaint" data-keywords="お絵描き" data-group="創作ツール" data-live>
+        <article class="work" id="repo-SimplePaint" data-keywords="お絵描き ペイント 透明度 レイヤー クリッピング 乗算 PNG 画像編集" data-group="創作ツール" data-live>
           <h3><a href="https://tomtomyoung.github.io/SimplePaint/">SimplePaint</a></h3>
           <div class="slug">創作ツール / SimplePaint</div>
-          <p>水彩やチョーク、網点などのブラシで描くペイントツール。選んだ範囲だけの反転や切り抜きにも対応します。</p>
+          <p>水彩やチョーク、網点で描いた絵をレイヤーごと保存できます。下描きを隠して、仕上げた絵だけをPNGに書き出せます。</p>
           <div class="pair">
             <a class="go" href="https://tomtomyoung.github.io/SimplePaint/" aria-label="SimplePaintを開く">ツールを開く <svg class="icon external" aria-hidden="true"><use href="assets/icons.svg#external"></use></svg></a>
+            <a class="go" href="layers.html">灯台の絵を編集する</a>
             <a class="go source" href="https://github.com/TomTomYoung/SimplePaint" aria-label="SimplePaint の GitHub リポジトリ"><svg class="icon github" aria-hidden="true"><use href="assets/icons.svg#github"></use></svg> GitHub <svg class="icon external" aria-hidden="true"><use href="assets/icons.svg#external"></use></svg></a>
           </div>
         </article>
@@ -318,12 +319,13 @@
             <a class="go source" href="https://github.com/TomTomYoung/multimodal" aria-label="multimodal の GitHub リポジトリ"><svg class="icon github" aria-hidden="true"><use href="assets/icons.svg#github"></use></svg> GitHub <svg class="icon external" aria-hidden="true"><use href="assets/icons.svg#external"></use></svg></a>
           </div>
         </article>
-        <article class="work" id="repo-wordSerial" data-group="言葉・実験" data-live>
+        <article class="work" id="repo-wordSerial" data-keywords="単語帳 語彙 集合演算 和集合 積集合 差集合 対称差 辞書 重複削除 ひらがな カタカナ" data-group="言葉・実験" data-live>
           <h3><a href="https://tomtomyoung.github.io/wordSerial/">Word Serial Lab</a></h3>
           <div class="slug">言葉・実験 / wordSerial</div>
-          <p>ひらがなとカタカナの表記をそろえたり、複数の単語に同じ接頭辞を付けたりできる文字列加工ツールです。</p>
+          <p>単語の重複を除き、2つのリストから共通の語や片方だけの語を抽出します。加工条件を残したまま再計算できます。</p>
           <div class="pair">
             <a class="go" href="https://tomtomyoung.github.io/wordSerial/" aria-label="Word Serial Labを開く">ツールを開く <svg class="icon external" aria-hidden="true"><use href="assets/icons.svg#external"></use></svg></a>
+            <a class="go" href="word-sets.html">地名リストを比べる</a>
             <a class="go source" href="https://github.com/TomTomYoung/wordSerial" aria-label="wordSerial の GitHub リポジトリ"><svg class="icon github" aria-hidden="true"><use href="assets/icons.svg#github"></use></svg> GitHub <svg class="icon external" aria-hidden="true"><use href="assets/icons.svg#external"></use></svg></a>
           </div>
         </article>
@@ -405,6 +407,16 @@
       <a class="note" href="sudoku.html">
         <span class="topic">数独</span>
         <span class="desc"><strong>数独の最初の3手を解く</strong>同じ問題を再現して、右端の列に数字が一つずつ決まっていく過程を追います。</span>
+        <svg class="icon right" aria-hidden="true"><use href="assets/icons.svg#right"></use></svg>
+      </a>
+      <a class="note" href="layers.html">
+        <span class="topic">ペイント</span>
+        <span class="desc"><strong>灯台の光だけを弱めるには？</strong>夕暮れの岬を4枚のレイヤーに分けました。光の強さを調整して、続きはSimplePaintで描けます。</span>
+        <svg class="icon right" aria-hidden="true"><use href="assets/icons.svg#right"></use></svg>
+      </a>
+      <a class="note" href="word-sets.html">
+        <span class="topic">単語と集合</span>
+        <span class="desc"><strong>改稿で増えた地名、消えた地名を探す</strong>改稿前後の地名を比べ、差集合と対称差の違いを試します。入力したリストはWord Serial Labで使えます。</span>
         <svg class="icon right" aria-hidden="true"><use href="assets/icons.svg#right"></use></svg>
       </a>
       <a class="note" href="geometry.html">

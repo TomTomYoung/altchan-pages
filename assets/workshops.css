@@ -1,0 +1,25 @@
+.read .workshop { margin: 1.5em auto; border: 1px solid #8cac9e; border-radius: 9px; background: #edf5ef; color: #153c31; overflow: hidden; }
+.workshop canvas { width: 100%; height: auto; display: block; background: repeating-conic-gradient(#fff 0 25%,#dae1de 0 50%) 0 0/18px 18px; }
+.workshop .controls,.workshop.controls { padding: clamp(12px, 3vw, 23px); }
+.workshop :is(button,select,textarea) { font: inherit; color: inherit; padding: 7px 10px; border: 1px solid #739685; border-radius: 5px; background: white; min-width: 0; max-width: 100%; }
+.workshop button, .workshop select { cursor: pointer; min-height: 44px; font-size: .94em; }
+.workshop button:hover { box-shadow: inset 0 0 0 2px #619d86; }
+.workshop .download { background: #146044; color: white; }
+.workshop label { font-weight: 600; }
+.workshop input { accent-color: #146044; }
+.workshop input[type=range] { display: block; width: 100%; height: 34px; margin: 0; }
+.workshop fieldset { border: none; padding: 0; margin: 8px 0; min-width: 0; }
+.workshop fieldset label { display: inline-flex; gap: 4px; margin-right: 15px; align-items: center; min-height: 38px; cursor: pointer; }
+.workshop figcaption { margin: 10px 0 0; text-align: left; }
+.workshop .buttons { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 14px; }
+.wordInputs { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+.wordInputs textarea { width: 100%; margin-top: 5px; resize: vertical; font-size: 16px; line-height: 1.7; display: block; }
+#matches { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; background: white; border-radius: 5px; padding: 16px; margin-top: 14px; overflow-wrap: anywhere; max-height: 320px; overflow-y: auto; }
+#matches span { padding: 3px 8px; border-radius: 3px; background: #fdf0cb; color: #553c10; min-width: 0; }
+#totals { font-size: .92em; }
+#compare { width: 100%; display: block; margin: 6px 0; }
+@media(max-width: 440px) {
+  .wordInputs { gap: 6px; }
+  .wordInputs textarea { padding: 6px; }
+  .workshop select { font-size: 14px; padding-inline: 3px; }
+}
