@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>灯台の光だけを弱めるには？｜Altchan Pages</title>
+  <meta name="description" content="夕暮れの岬を4枚のレイヤーに分けました。光の強さを調整して、続きはSimplePaintで描けます。">
+  <meta name="author" content="TomTomYoung">
+  <link rel="canonical" href="https://tomtomyoung.github.io/altchan-pages/layers.html">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="灯台の光だけを弱めるには？｜Altchan Pages">
+  <meta property="og:description" content="夕暮れの岬を4枚のレイヤーに分けました。光の強さを調整して、続きはSimplePaintで描けます。">
+  <meta property="og:url" content="https://tomtomyoung.github.io/altchan-pages/layers.html">
+  <meta property="og:image" content="https://tomtomyoung.github.io/altchan-pages/assets/coast.png">
+  <link rel="icon" type="image/png" href="assets/cat.png">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/workshops.css">
+  <script type="module" src="assets/layers.js"></script>
+  <link rel="stylesheet" href="assets/retro.css">
+</head>
+<body>
+<a href="#main" class="skip">本文へ移動</a>
+<header class="mast">
+  <div class="wrap bar">
+    <a class="brand" href="./"><img src="assets/cat.png" width="40" height="40" alt="">Altchan Pages</a>
+    <nav class="nav" aria-label="メインメニュー">
+      <a href="./#works">作品一覧</a>
+      <a href="./#notes">制作ノート</a>
+      <a href="addition.html">数式で描く</a>
+      <a href="library.html#tech">技術室</a>
+      <a href="library.html#world">設定資料室</a>
+      <a href="bbs.html">掲示板</a>
+    </nav>
+    <a class="git" href="https://github.com/TomTomYoung"><svg class="icon github" aria-hidden="true"><use href="assets/icons.svg#github"></use></svg> GitHub <svg class="icon external" aria-hidden="true"><use href="assets/icons.svg#external"></use></svg></a>
+  </div>
+</header>
+<main id="main" class="read wrap narrow">
+<article>
+<a class="crumb" href="./#notes">制作ノート</a>　/　ペイント
+<h1>灯台の光だけを弱めるには？</h1>
+<div class="byline">TomTomYoung　·　2026年12月13日</div>
+<p>灯台の光をもう少し暗くしたい。でも、空の色や、海に映った夕日の明るさはそのままにしたい。そんなときのために、光の帯を独立した透明な紙に描いておきます。この紙の1枚分がレイヤーです。</p>
+<figure class="workshop">
+  <canvas id="coast" width="960" height="540" aria-label="夕暮れの海。右手の岬に立つ灯台から左へ光が伸びる風景"></canvas>
+  <div class="controls">
+    <label class="strength" for="alpha">光の不透明度　<output id="percent">55%</output></label>
+    <input type="range" min="0" max="100" value="55" id="alpha">
+    <fieldset id="visible"><legend>表示するレイヤー</legend></fieldset>
+    <div class="buttons"><button id="restore">最初の絵に戻す</button>
+    <button id="art" class="download">作品を保存</button><button id="flat">PNGを保存</button></div>
+    <figcaption id="artMessage" role="status">作品には非表示のレイヤーも入ります。市松模様は透明な部分です。</figcaption>
+  </div>
+</figure>
+<h2>光を消して、重ねる順番を確かめる</h2>
+<p>「光の帯」を外すと、灯台のランプは残ります。ランプは「岬と灯台」に描いたからです。続けて「岬と灯台」を外すと、下に隠れていた海が現れます。「光の帯」だけを戻すと、光が空中に浮いて見えるはずです。</p>
+<h2>不透明度50%で何が起こるか</h2>
+<p>「最初の絵に戻す」を押し、つまみを50%に合わせます。通常の合成で、不透明な背景の上に単色を重ねたとき、赤、緑、青の各成分は次のように混ざります。α は上の色の不透明度を0から1で表した値です。</p>
+<p class="equation">合成後の値 ＝ 上の値 × α ＋ 下の値 × (1 − α)</p>
+<p>たとえば、光の赤が250、空の赤が90の場所なら、50%で 250 × 0.5 ＋ 90 × 0.5 ＝ 170 です。作例の光は左へ行くほど薄く描いてあります。絵の具そのものが半透明な場所では、その不透明度にスライダーの値を掛けたものが α になります。</p>
+<h2>灯台の位置を変えてみる</h2>
+<p>「作品を保存」で <code>cape.simplepaint</code> をダウンロードします。<a href="https://tomtomyoung.github.io/SimplePaint/">SimplePaintの「開く」</a>で読み込み、「レイヤー」で「岬と灯台」を選びます。スマホでは画面下の「レイヤー」を押すと一覧が開きます。</p>
+<p>光の帯を隠し、「選択」で灯台の上部を囲んで横へずらしてみてください。向こうの空が見えます。位置を元に戻したら、光の帯を選んで不透明度を調整できます。編集用の作品を残してから、見せたい絵をPNGでも保存しておくと、後で明るさを変えるときに便利です。</p>
+</article>
+</main>
+<div class="stamp-line">
+  <div class="stamps">
+    <a href="./"><img src="assets/altchan.svg" alt="Altchan Pages" width="88" height="31"></a>
+    <a href="bbs.html"><img src="assets/bbs.svg" alt="おしゃべり掲示板" width="88" height="31"></a>
+  </div>
+  <span>サイト更新日　<time datetime="2026-12-13">2026年12月13日</time></span>
+</div>
+<footer class="foot">
+  <div class="wrap">
+    <div class="pair">
+      <a href="./">ホーム</a>
+      <a href="about.html">運営者情報</a>
+      <a href="about.html#contact">お問い合わせ</a>
+      <a href="privacy.html">プライバシーポリシー</a>
+      <a href="https://tomtomyoung.github.io/">ゲームガイド <svg class="icon external" aria-hidden="true"><use href="assets/icons.svg#external"></use></svg></a>
+    </div>
+    <small>© TomTomYoung</small>
+  </div>
+</footer>
+</body>
+</html>

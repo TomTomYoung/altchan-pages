@@ -4,6 +4,7 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from threading import Thread
 import os
+import json
 from playwright.sync_api import sync_playwright
 
 
@@ -148,6 +149,40 @@ def geometry(page):
     assert page.locator('#layers button[aria-pressed=true]').inner_text().startswith('青磁の花弁')
 
 
+def workshops(page):
+    for keyword,app,note in [('透明度','SimplePaint','layers'), ('対称差','wordSerial','word-sets')]:
+        page.goto(origin)
+        page.fill('[type=search]',keyword)
+        page.click('#repo-' + app + ' a[href="' + note + '.html"]')
+        assert page.locator('.workshop').is_visible()
+    for op, expected in [('common',['白波港','月見坂','灯台岬']), ('added',['潮見橋','風待ち駅']),
+                         ('lost',['汐見橋']), ('changed',['汐見橋','潮見橋','風待ち駅'])]:
+        page.select_option('#compare',op)
+        assert page.locator('#matches span').all_text_contents()==expected
+    page.select_option('#compare','all')
+    assert page.locator('#matches span').count()==6
+    page.fill('#draftA','Ａ港\nA港\n白波港')
+    with page.expect_download() as data:
+        page.click('#saveA')
+    assert json.loads(data.value.path().read_text())['items']==['A港','白波港']
+    page.click('#reset')
+    assert page.input_value('#compare')=='added'
+    page.goto(origin+'layers.html')
+    original=page.locator('#coast').evaluate('c=>c.toDataURL()')
+    page.fill('#alpha','25')
+    assert original!=page.locator('#coast').evaluate('c=>c.toDataURL()')
+    page.locator('#visible input').first.uncheck()
+    with page.expect_download() as data:
+        page.click('#art')
+    project=json.loads(data.value.path().read_text())
+    assert data.value.suggested_filename=='cape.simplepaint'
+    assert project['format']=='SimplePaint' and project['version']==2
+    assert len(project['layers'])==4 and not project['layers'][0]['visible']
+    assert project['layers'][3]['opacity']==.25
+    page.click('#restore')
+    assert original==page.locator('#coast').evaluate('c=>c.toDataURL()')
+
+
 with sync_playwright() as pw:
     browser = pw.chromium.launch(executable_path=os.getenv('CHROMIUM'))
     errors = []
@@ -161,7 +196,8 @@ with sync_playwright() as pw:
         catalog(page)
         tools(page)
         geometry(page)
-        for name in ['index', 'addition', 'pixels', 'sudoku', 'privacy', 'geometry']:
+        workshops(page)
+        for name in ['index', 'addition', 'pixels', 'sudoku', 'privacy', 'geometry', 'word-sets', 'layers']:
             page.goto(origin + name + '.html')
             assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), (name, width)
         print('Drawing, catalog, layout OK', width)
