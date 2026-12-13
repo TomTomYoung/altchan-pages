@@ -1,0 +1,89 @@
+.drawing {
+  width: min(1160px, 92%);
+  margin: clamp(1.5rem, 5vw, 4rem) auto;
+  color: #1c2226;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+.drawing *, .drawing *::before, .drawing *::after { box-sizing: border-box; }
+.drawing h1 { font-size: clamp(2rem, 5vw, 3rem); margin: 0 0 .5rem; line-height: 1.35; }
+.drawing p { margin: 0 0 1rem; }
+.drawing p a { color: #146847; text-decoration: underline; text-underline-offset: .2em; }
+.drawing-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(355px, 1fr);
+  gap: clamp(16px, 2vw, 30px);
+  align-items: start;
+  margin-top: 1.5rem;
+}
+.drawing-layout > section { min-width: 0; margin: 0; }
+.drawing-canvas, .drawing-editor {
+  background: white;
+  border: 1px solid #dcded6;
+  border-radius: 12px;
+}
+.drawing-canvas { overflow: hidden; }
+.drawing-canvas canvas { width: 100%; height: auto; display: block; cursor: grab; touch-action: none; }
+.drawing-canvas canvas:active { cursor: grabbing; }
+.drawing-editor { padding: clamp(14px, 1.6vw, 22px); }
+.drawing-layout .drawing-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .45rem .55rem;
+  margin: .7rem 0;
+}
+.drawing-editor > .drawing-row:first-child { margin-top: 0; }
+.drawing-layout, .drawing-layout input, .drawing-layout button, .drawing-layout select { font: inherit; font-size: .92rem; }
+.drawing-layout input, .drawing-layout textarea, .drawing-layout select, .drawing-layout button {
+  color: #1c2226;
+  border: 1px solid #c3c9c3;
+  border-radius: 6px;
+  background: #fff;
+  padding: 5px 10px;
+  min-height: 40px;
+  accent-color: #146847;
+  max-width: 100%;
+}
+.drawing-layout label { display: inline-flex; align-items: center; gap: 5px; }
+.drawing-layout input[type="range"] { width: 100px; padding: 0; }
+.drawing-layout input[type="checkbox"] { width: 17px; height: 17px; }
+.drawing-layout input[type="number"] { width: 5.2rem; }
+.drawing-layout input[type="color"] { padding: 3px; width: 46px; }
+.drawing-layout input { margin: 0; }
+.drawing-layout select { flex: 1; min-width: 100px; }
+.drawing-layout button, .drawing-layout select, .drawing-layout input:not([type="number"]), .drawing summary { cursor: pointer; }
+.drawing-layout button:hover { background: #eef5ef; border-color: #146847; }
+.drawing-layout button:disabled { color: #626d67; opacity: .7; cursor: default; }
+.drawing-layout button:is(#run,#play) { color: white; background: #146847; border-color: #146847; padding-inline: 1.2rem; }
+.drawing-layout button:is(#run,#play):hover { background: #0d4e34; }
+.drawing-layout button:is(#zoomIn,#zoomOut) { min-width: 40px; font-size: 1.05rem; }
+.drawing-layout #scale { min-width: 3.3rem; text-align: center; }
+.drawing-layout #time, .drawing-layout output { font-variant-numeric: tabular-nums; }
+.drawing-layout textarea {
+  width: 100%;
+  resize: vertical;
+  min-height: 150px;
+  display: block;
+  margin-top: .4rem;
+  background: #fafaf7;
+  font: 1rem/1.55 ui-monospace, Consolas, monospace;
+  padding: .75rem;
+}
+.drawing-layout #status { color: #146847; font-size: .9rem; margin: .5rem 0; min-height: 1.8em; }
+.drawing-layout #status.error { color: #a42a14; }
+.drawing-layout .drawing-note, .drawing-layout #variables { font-size: .86rem; color: #4b5953; margin: .5rem 0 0; }
+.drawing-guide { margin: 3rem auto; max-width: 740px; }
+.drawing-guide h2 { font-size: clamp(1.3rem, 3vw, 1.6rem); margin: 2rem 0 1rem; }
+.drawing-guide pre, .drawing-guide details { padding: 1rem; background: #edf1eb; border-radius: 8px; }
+.drawing-guide code, .drawing-guide pre { white-space: pre-wrap; font-family: ui-monospace, Consolas, monospace; overflow-wrap: anywhere; }
+.drawing-guide dt { color: #146847; font-weight: 600; }
+.drawing-guide dd { margin: .25rem 0 1rem; }
+.drawing-guide summary { font-weight: 600; }
+.drawing-guide details p { margin-top: 1rem; }
+.drawing :focus-visible { outline: 3px solid #146847; outline-offset: 3px; }
+@media (max-width: 875px) {
+  .drawing-layout { display: block; }
+  .drawing-layout .drawing-editor { margin-top: 1rem; }
+  .drawing-layout input, .drawing-layout select { font-size: 1rem; }
+}
