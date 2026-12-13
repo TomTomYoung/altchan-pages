@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ベルの余韻から高い音が先に消える仕組み｜Altchan Pages</title>
+  <meta name="description" content="基音だけの音、三つの波を重ねた音、時間とともに成分の比率が変わるベル。三つの音源を聴き比べ、余韻を決める式を読み解きます。">
+  <meta name="author" content="TomTomYoung">
+  <link rel="canonical" href="https://tomtomyoung.github.io/altchan-pages/synthesis.html">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="ベルの余韻から高い音が先に消える仕組み｜Altchan Pages">
+  <meta property="og:description" content="基音だけの音、三つの波を重ねた音、時間とともに成分の比率が変わるベル。三つの音源を聴き比べ、余韻を決める式を読み解きます。">
+  <meta property="og:url" content="https://tomtomyoung.github.io/altchan-pages/synthesis.html">
+  <meta property="og:image" content="https://tomtomyoung.github.io/altchan-pages/assets/coast.png">
+  <link rel="icon" type="image/png" href="assets/cat.png">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/retro.css">
+</head>
+<body>
+<a href="#main" class="skip">本文へ移動</a>
+<header class="mast">
+  <div class="wrap bar">
+    <a class="brand" href="./"><img src="assets/cat.png" width="40" height="40" alt="">Altchan Pages</a>
+    <nav class="nav" aria-label="メインメニュー">
+      <a href="./#works">作品一覧</a>
+      <a href="./#notes">制作ノート</a>
+      <a href="addition.html">数式で描く</a>
+      <a href="library.html#tech">技術室</a>
+      <a href="library.html#world">設定資料室</a>
+      <a href="bbs.html">掲示板</a>
+    </nav>
+    <a class="git" href="https://github.com/TomTomYoung"><svg class="icon github" aria-hidden="true"><use href="assets/icons.svg#github"></use></svg> GitHub <svg class="icon external" aria-hidden="true"><use href="assets/icons.svg#external"></use></svg></a>
+  </div>
+</header>
+<main id="main" class="read wrap narrow">
+<div class="crumb"><a href="library.html#tech">技術室</a>　/　AIMusic　/　正弦波と音色</div>
+<h1>ベルの余韻から高い音が先に消える仕組み</h1>
+<div class="byline">TomTomYoung　<time datetime="2026-12-13">2026年12月13日</time></div>
+<p>音を鳴らした瞬間には金属らしいきらめきがあり、少し待つと丸い音だけが残る。AIMusic の内蔵音色「ベル」は、この変化を三つの正弦波で作っています。一つずつ条件を変えて、どこでベルらしい響きになるのか聴いてみましょう。</p>
+<h2>同じ「ラ」を3通りに鳴らす</h2>
+<p>どれも長さは1秒です。音量を小さめにして、最初は順番に、次は2番と3番を続けて再生してみてください。音が消える直前に、どんな響きが残るでしょうか。</p>
+<div style="margin:1.4em 0;padding:1.2em;background:#edf3ef;border-radius:12px">
+  <div style="margin:0 0 .6em"><strong>1　440 Hzの音だけ</strong></div>
+  <audio controls="controls" preload="none" aria-label="440ヘルツの基音だけ" src="assets/bell-base.wav" style="display:block;width:100%;max-width:100%"></audio>
+  <div style="margin:1.2em 0 .6em"><strong>2　高い音を二つ足し、比率を固定</strong></div>
+  <audio controls="controls" preload="none" aria-label="三つの音の割合を最後まで固定" src="assets/bell-steady.wav" style="display:block;width:100%;max-width:100%"></audio>
+  <div style="margin:1.2em 0 .6em"><strong>3　高い音を先に弱める</strong>　AIMusic のベル</div>
+  <audio controls="controls" preload="none" aria-label="AIMusicのベル" src="assets/bell-mix.wav" style="display:block;width:100%;max-width:100%"></audio>
+</div>
+<p>3番は実際の合成音です。1番と2番は比較用に式の一部を変えました。三つとも440 Hzの成分の強さと消え方は同じです。聴き比べで耳に残る差は、追加した二つの成分に由来します。</p>
+<h2>なぜ 880 Hz や 1,320 Hz を足さないのか</h2>
+<p>正弦波は、同じ形の山と谷を繰り返す波です。440 Hzなら1秒間に440回振動します。880 Hzの波を重ねると、元の波が1周する間にちょうど2周します。1,320 Hzなら3周です。どちらを足しても、1周ごとに同じところで山と谷が重なります。</p>
+<p>ベルでは元の周波数に<strong>2.76と4.07</strong>を掛けます。440 × 2.76 ＝ 1,214.4 Hz、440 × 4.07 ＝ 1,790.8 Hz。元の音が1周したとき、追加した波はそれぞれ2.76周と4.07周です。重なる位置が少しずつずれ、音の出だしに複雑な響きが生まれます。</p>
+<h2>高い成分が半秒後にどれだけ残るか</h2>
+<p>音を鳴らし始めてからの秒数を t とし、周波数 f の波を S(f, t) ＝ sin(2πft) と書きます。三つの波に、それぞれの強さを掛けて足します。次の式では、全体に共通する音量の変化をいったん省きます。</p>
+<div style="padding:1em 1.1em;border-left:4px solid #146847;background:#edf3ef;line-height:2.1" aria-label="三つの正弦波を重ねる式">
+  <span style="display:block">S(440, t)</span>
+  <span style="display:block">＋ 0.4 e<sup>−4t</sup> S(1214.4, t)</span>
+  <span style="display:block">＋ 0.2 e<sup>−8t</sup> S(1790.8, t)</span>
+</div>
+<p>e は約2.718です。指数がマイナスなので、時間がたつほど係数は小さくなります。たとえば t ＝ 0.5 のとき、1,214.4 Hzの係数は 0.4 e<sup>−2</sup> ≈ 0.054、1,790.8 Hzの係数は 0.2 e<sup>−4</sup> ≈ 0.0037。基音の振幅を100とすると、二つの音は当初の40と20から、<strong>約5.4と0.37</strong>に変わります。</p>
+<figure style="margin:1.5em 0">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 362" role="img" aria-labelledby="bell-title bell-desc" style="display:block;width:100%;height:auto">
+    <title id="bell-title">高い二つの成分の相対振幅</title>
+    <desc id="bell-desc">基音を100とした場合、半秒経つと1214.4ヘルツは40から約5.4に、1790.8ヘルツは20から約0.37になる。</desc>
+    <rect width="640" height="362" fill="#edf3ef" rx="15"/>
+    <g fill="#182e45" font-size="23">
+      <text x="30" y="39">相対振幅（基音を100とする）</text>
+      <g text-anchor="end"><text x="61" y="86">40</text><text x="61" y="186">20</text><text x="61" y="286">0</text></g>
+      <g text-anchor="middle"><text x="80" y="324">0</text><text x="330" y="324">0.25 秒</text><text x="580" y="324">0.5 秒</text></g>
+    </g>
+    <path d="M80 78H580M80 178H580M330 78V205M330 243V278M580 78V278" fill="none" stroke="#acbdb4" stroke-width="2" stroke-dasharray="6 6"/>
+    <path d="M80 68V278H596" stroke="#465e54" stroke-width="2" fill="none"/>
+    <path d="M80 78.00 90 85.84 100 93.38 110 100.62 120 107.57 130 114.25 140 120.67 150 126.84 160 132.77 170 138.46 180 143.94 190 149.19 200 154.24 210 159.10 220 163.76 230 168.24 240 172.54 250 176.68 260 180.65 270 184.47 280 188.13 290 191.66 300 195.04 310 198.30 320 201.42 330 204.42 340 207.31 350 210.08 360 212.74 370 215.30 380 217.76 390 220.12 400 222.39 410 224.57 420 226.67 430 228.68 440 230.61 450 232.47 460 234.26 470 235.97 480 237.62 490 239.20 500 240.73 510 242.19 520 243.59 530 244.94 540 246.24 550 247.48 560 248.68 570 249.83 580 250.93" fill="none" stroke="#146847" stroke-width="5"/>
+    <path d="M80 178.00 90 185.69 100 192.79 110 199.34 120 205.39 130 210.97 140 216.12 150 220.88 160 225.27 170 229.32 180 233.07 190 236.52 200 239.71 210 242.65 220 245.37 230 247.88 240 250.20 250 252.33 260 254.31 270 256.13 280 257.81 290 259.36 300 260.80 310 262.12 320 263.34 330 264.47 340 265.51 350 266.47 360 267.35 370 268.17 380 268.93 390 269.63 400 270.27 410 270.86 420 271.41 430 271.92 440 272.39 450 272.82 460 273.22 470 273.58 480 273.92 490 274.24 500 274.53 510 274.79 520 275.04 530 275.27 540 275.48 550 275.67 560 275.85 570 276.02 580 276.17" fill="none" stroke="#943812" stroke-width="5" stroke-dasharray="10 6"/>
+    <g font-size="25" font-weight="700">
+      <text x="355" y="152" fill="#146847">1,214.4 Hz</text>
+      <text x="207" y="234" fill="#943812">1,790.8 Hz</text>
+    </g>
+  </svg>
+  <figcaption>実線が1,214.4 Hz、破線が1,790.8 Hzです。縦軸は基音に対する振幅の割合です。振動する波そのものは、これよりずっと短い間隔で上下しています。</figcaption>
+</figure>
+<h2>鍵盤を離した後の処理</h2>
+<p>2番の試聴音では、高い二つの係数を0.4と0.2に固定しています。それでも音全体は小さくなっていきます。三つの成分を足したあと、どの試聴音にも共通して e<sup>−2.4t</sup> を掛けているためです。0.5秒後には、基音そのものの振幅も約30％に下がっています。</p>
+<p>今回の音符はテンポ120の四分音符で、長さは 60 ÷ 120 ＝ 0.5 秒です。最初の4ミリ秒をかけて音を立ち上げ、鍵盤を離す0.5秒後からさらに0.45秒かけて全体をゼロにします。ここで2番と3番を聴き直すと、音の大きさが変わることと、余韻の音色が変わることを聴き分けやすくなります。</p>
+<p><small>試聴音はモノラル、22,050 Hz、16ビットのWAVです。音符番号69、強さ127、トラック音量と全体音量は1、左右の位置は中央です。3番は内蔵音源の出力の片チャンネルと、最初の1秒間の全サンプルが一致します。</small></p>
+<div class="refs"><strong>この記事の資料</strong><br>AIMusic の版 <code>6f8b069</code> を参照しました。<br>doc/SPEC.md、doc/USER-GUIDE.md、src/audio.mjs、src/core.mjs</div>
+<nav class="actions" aria-label="次に読む">
+  <a class="go" href="camera.html">同じ構図でカメラを近づけると、手は何倍に見える？ <svg class="icon right" aria-hidden="true"><use href="assets/icons.svg#right"></use></svg></a>
+  <p class="pair"><a href="library.html#tech">技術室の目次</a><a href="./#repo-AIMusic">作品紹介</a><a href="bbs.html">掲示板に感想を書く</a></p>
+</nav>
+</main>
+<div class="stamp-line">
+  <div class="stamps">
+    <a href="./"><img src="assets/altchan.svg" alt="Altchan Pages" width="88" height="31"></a>
+    <a href="bbs.html"><img src="assets/bbs.svg" alt="おしゃべり掲示板" width="88" height="31"></a>
+  </div>
+  <span>サイト更新日　<time datetime="2026-12-13">2026年12月13日</time></span>
+</div>
+<footer class="foot">
+  <div class="wrap">
+    <div class="pair">
+      <a href="./">ホーム</a>
+      <a href="about.html">運営者情報</a>
+      <a href="about.html#contact">お問い合わせ</a>
+      <a href="privacy.html">プライバシーポリシー</a>
+      <a href="https://tomtomyoung.github.io/">ゲームガイド <svg class="icon external" aria-hidden="true"><use href="assets/icons.svg#external"></use></svg></a>
+    </div>
+    <small>© TomTomYoung</small>
+  </div>
+</footer>
+</body>
+</html>

@@ -15,6 +15,7 @@
   <meta property="og:image" content="https://tomtomyoung.github.io/altchan-pages/assets/coast.png">
   <link rel="icon" type="image/png" href="assets/cat.png">
   <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/retro.css">
 </head>
 <body>
 <a href="#main" class="skip">本文へ移動</a>
@@ -25,7 +26,9 @@
       <a href="./#works">作品一覧</a>
       <a href="./#notes">制作ノート</a>
       <a href="addition.html">数式で描く</a>
-      <a href="about.html">運営者情報</a>
+      <a href="library.html#tech">技術室</a>
+      <a href="library.html#world">設定資料室</a>
+      <a href="bbs.html">掲示板</a>
     </nav>
     <a class="git" href="https://github.com/TomTomYoung"><svg class="icon github" aria-hidden="true"><use href="assets/icons.svg#github"></use></svg> GitHub <svg class="icon external" aria-hidden="true"><use href="assets/icons.svg#external"></use></svg></a>
   </div>
@@ -38,6 +41,12 @@
 <h2>作品の入力内容と保存データ</h2>
 <p>作品一覧の検索、数独記事の盤面切り替え、「数式で描く」の計算と描画は、ブラウザ内で行います。これらの検索語や数式、描画内容を運営者のサーバーに送信する機能はありません。ドット絵の作例で「JSONをコピー」を押すと、選んだ作例を読み込み、端末のクリップボードに書き込みます。</p>
 <p>リンク先のゲームやツールの一部は、進行状況、スコア、設定などをブラウザのローカルストレージ等に保存します。同じブラウザで再開するためのデータです。ブラウザの設定でサイトデータを削除すると、同じドメインのほかの作品も含めて記録が消えることがあります。</p>
+<h2>来訪カウンター</h2>
+<p>二つのトップページで来訪数を共有しています。ページを開くとブラウザから外部の集計サービス Abacus（abacus.jasoncameron.dev）へ接続し、共通の公開カウンター名で加算または照会します。通信先にはIPアドレスなどの接続情報が伝わります。このリクエストに Cookie や参照元ページのURLは付けていません。</p>
+<p>最後に数値を取得した時刻をブラウザのローカルストレージに保存し、同じブラウザで30分以内にトップを再び開いた場合は照会だけを行います。時刻の送信や個人別の集計は行いません。保存を制限した場合や記録を削除した場合は重複することがあります。数字は延べ来訪回数の目安です。</p>
+<h2>おしゃべり掲示板</h2>
+<p>掲示板では GitHub の公開APIに接続し、GitHub Issues の話題や返信を取得します。入力した題名・本文は確認画面までブラウザ内で処理し、「GitHub へ進む」を押すとURLに含めて GitHub へ渡します。このURLはブラウザの履歴に残る場合があります。投稿は GitHub で確定します。</p>
+<p>アカウント名、日時、題名、本文、返信は公開されます。話題を閉じて掲示板の一覧から外れた後も、GitHub に記録が残ります。公開して差し支えのない内容だけを書き込んでください。</p>
 <h2>広告配信と Cookie</h2>
 <p>Game Portal のトップページには Google AdSense のコードを設置しています。広告を配信するページでは、Google などの第三者配信事業者や広告ネットワークが Cookie やウェブビーコンを利用したり、閲覧ページのURLやIPアドレス等を受け取ったりすることがあります。これらの情報は広告の表示、効果の測定、不正利用の防止などに使われます。</p>
 <p>Google とそのパートナーは広告 Cookie を利用し、このサイトやほかのサイトへの過去のアクセスに基づき、閲覧者の関心に合わせた広告を表示することがあります。詳細は<a href="https://policies.google.com/technologies/partner-sites?hl=ja">Google による情報の利用方法</a>と、Google が公開している<a href="https://support.google.com/adsense/answer/9012903?hl=ja">広告技術パートナーの一覧と各社のポリシー</a>をご確認ください。</p>
@@ -47,6 +56,13 @@
 <p>この方針に関するご質問は<a href="about.html#contact">お問い合わせ窓口</a>にお寄せください。</p>
 <p><small>運営者　TomTomYoung<br>更新日　2026年12月13日</small></p>
 </main>
+<div class="stamp-line">
+  <div class="stamps">
+    <a href="./"><img src="assets/altchan.svg" alt="Altchan Pages" width="88" height="31"></a>
+    <a href="bbs.html"><img src="assets/bbs.svg" alt="おしゃべり掲示板" width="88" height="31"></a>
+  </div>
+  <span>サイト更新日　<time datetime="2026-12-13">2026年12月13日</time></span>
+</div>
 <footer class="foot">
   <div class="wrap">
     <div class="pair">

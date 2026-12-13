@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>なぜ壁すれすれの球は失速しにくいのか｜Altchan Pages</title>
+  <meta name="description" content="『雷鳴発電所』の銀球を同じ速さで壁に当てます。角度を変えながら、跳ね返る方向と速さ、やがて壁に沿って転がり始める条件を確かめます。">
+  <meta name="author" content="TomTomYoung">
+  <link rel="canonical" href="https://tomtomyoung.github.io/altchan-pages/impact.html">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="なぜ壁すれすれの球は失速しにくいのか｜Altchan Pages">
+  <meta property="og:description" content="『雷鳴発電所』の銀球を同じ速さで壁に当てます。角度を変えながら、跳ね返る方向と速さ、やがて壁に沿って転がり始める条件を確かめます。">
+  <meta property="og:url" content="https://tomtomyoung.github.io/altchan-pages/impact.html">
+  <meta property="og:image" content="https://tomtomyoung.github.io/altchan-pages/assets/coast.png">
+  <link rel="icon" type="image/png" href="assets/cat.png">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/retro.css">
+  <script src="assets/lab.js" defer></script>
+</head>
+<body>
+<a href="#main" class="skip">本文へ移動</a>
+<header class="mast">
+  <div class="wrap bar">
+    <a class="brand" href="./"><img src="assets/cat.png" width="40" height="40" alt="">Altchan Pages</a>
+    <nav class="nav" aria-label="メインメニュー">
+      <a href="./#works">作品一覧</a>
+      <a href="./#notes">制作ノート</a>
+      <a href="addition.html">数式で描く</a>
+      <a href="library.html#tech">技術室</a>
+      <a href="library.html#world">設定資料室</a>
+      <a href="bbs.html">掲示板</a>
+    </nav>
+    <a class="git" href="https://github.com/TomTomYoung"><svg class="icon github" aria-hidden="true"><use href="assets/icons.svg#github"></use></svg> GitHub <svg class="icon external" aria-hidden="true"><use href="assets/icons.svg#external"></use></svg></a>
+  </div>
+</header>
+<main id="main" class="read wrap narrow">
+<div class="crumb"><a href="library.html#tech">技術室</a>　/　Pinball6　/　衝突と反射</div>
+<h1>なぜ壁すれすれの球は失速しにくいのか</h1>
+<div class="byline">TomTomYoung　<time datetime="2026-12-13">2026年12月13日</time></div>
+<p>『雷鳴発電所』で、同じ速さの銀球が斜めに壁へ向かってきます。ほとんど壁に沿って進む球は、ぶつかっても勢いを保ちます。一方、まっすぐ壁に向かった球は、跳ね返るとずいぶん遅くなります。同じ壁なのに、失う速さが違うのはなぜでしょうか。</p>
+<h2>斜めの速度を二つに分ける</h2>
+<p>盤面の右と下を正とします。水平な壁へ向かう球が、1秒に右へ300、下へ400進む速さを持つとき、速さの合計はピタゴラスの定理から √(300² ＋ 400²) ＝ 500 です。ここでは衝突の瞬間だけを取り出し、重力による変化やほかの装置との接触を除きます。</p>
+<p>通常の固定壁の反発係数は0.62です。壁に沿う横の300はそのままで、壁に向かう縦の400だけが、上向きの 400 × 0.62 ＝ 248 に変わります。</p>
+<div class="equation">衝突後の速さ ＝ √(300² ＋ 248²) ≈ 389.2</div>
+<p>速さ全体に0.62を掛けて310とすると、壁に沿って滑っていく成分まで減らしてしまいます。310になるのは、速さ500の球が壁に垂直に入ったときです。</p>
+<div class="lab" id="impact-lab" hidden>
+  <label for="impact-angle">壁に垂直な向きからの角度　<span id="angle-label"></span></label>
+  <input type="range" id="impact-angle" min="0" max="88" value="36.87" step="0.01">
+  <svg viewBox="0 0 534 234" role="img" aria-label="水平な壁に向かう入射速度と、壁から離れる反射速度。">
+    <g stroke="#78968b" stroke-width="2"><path d="M10 180H524" stroke-width="8"/><path d="M267 18V180" stroke-dasharray="5 5"/></g>
+    <g stroke-width="5"><path id="in-ray" stroke="#a04b27"/><path id="out-ray" stroke="#146847"/></g>
+    <g fill="#193247" text-anchor="middle" font-size="17"><text x="128" y="216">橙　入射 500</text><text x="406" y="216" id="out-speed"></text></g>
+    <circle cx="267" cy="172" r="7" fill="#182e45"/>
+  </svg>
+  <output aria-live="polite" id="impact-out"></output>
+</div>
+<h2>真横の壁でも斜めの壁でも、同じ式で計算する</h2>
+<p>壁から球の中心へ垂直に伸びる、長さ1の矢印を <b>n</b>、球の速度を <b>v</b> とします。二つの矢印の内積 <b>v</b> · <b>n</b> は、壁から離れる向きの速度です。今の水平な壁なら <b>n</b> ＝ (0, −1) ですから、内積は 300 × 0 ＋ 400 × (−1) ＝ −400。負の値なので球が壁に近づいています。</p>
+<div class="equation"><b>v</b>′ ＝ <b>v</b> − (1 ＋ 0.62)(<b>v</b> · <b>n</b>) <b>n</b></div>
+<p>縦の速度を400から0まで戻すのに400、そのあと上へ248返すのに248、合わせて648だけ変えます。これが式の中に1 ＋ 0.62が現れる理由です。斜めの壁なら <b>n</b> の向きを変えるだけで、同じ計算ができます。</p>
+<h2>角度を85度まで寝かせると、跳ねなくなる</h2>
+<p>実装には小さな例外があります。壁に近づく速さが45未満のときは、この成分を0まで戻すところで止めます。速さ500で垂直から85度傾くと、壁に向かう速さは 500 × cos 85° ≈ 43.6。球は上へ跳ねず、横向きの速さ約498.1だけが残ります。</p>
+<p>本体では1秒を120回に分け、さらに各回を4分割して球と壁が動く途中の接触を探します。次の小さな時間にはまた重力が働きます。コイルには追加の反発、動くフリッパーには接触地点の速度とゴムの摩擦があるため、この実験では普通の壁だけを扱いました。</p>
+<div class="refs"><strong>この記事の資料</strong><br>Pinball6 の版 <code>3b18c9f</code> を参照しました。<br>doc/SPECIFICATION.md、src/physics.js、src/game.js</div>
+<nav class="actions" aria-label="次に読む">
+  <a class="go" href="mahjong.html">同じ3,900点で、なぜ順位が変わる？ <svg class="icon right" aria-hidden="true"><use href="assets/icons.svg#right"></use></svg></a>
+  <p class="pair"><a href="library.html#tech">技術室の目次</a><a href="./#repo-Pinball6">作品紹介</a><a href="bbs.html">掲示板に感想を書く</a></p>
+</nav>
+</main>
+<div class="stamp-line">
+  <div class="stamps">
+    <a href="./"><img src="assets/altchan.svg" alt="Altchan Pages" width="88" height="31"></a>
+    <a href="bbs.html"><img src="assets/bbs.svg" alt="おしゃべり掲示板" width="88" height="31"></a>
+  </div>
+  <span>サイト更新日　<time datetime="2026-12-13">2026年12月13日</time></span>
+</div>
+<footer class="foot">
+  <div class="wrap">
+    <div class="pair">
+      <a href="./">ホーム</a>
+      <a href="about.html">運営者情報</a>
+      <a href="about.html#contact">お問い合わせ</a>
+      <a href="privacy.html">プライバシーポリシー</a>
+      <a href="https://tomtomyoung.github.io/">ゲームガイド <svg class="icon external" aria-hidden="true"><use href="assets/icons.svg#external"></use></svg></a>
+    </div>
+    <small>© TomTomYoung</small>
+  </div>
+</footer>
+</body>
+</html>
