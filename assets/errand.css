@@ -1,0 +1,36 @@
+#errand{--edge:#254636;--moss:#24604d;background:#fffaf0;border:2px solid var(--edge);border-radius:8px;overflow:hidden;box-shadow:0 4px 0 #c3d6c3;line-height:1.5}
+#errand button{font:inherit;font-weight:600;font-size:.9rem;border:1px solid #9bb3a6;border-radius:5px;background:#fffef7;cursor:pointer;padding:.65em .3em;color:var(--edge);min-height:44px}
+#errand button:hover{background:#def0dc}
+#errand button:disabled{opacity:.5;cursor:default}
+#errand button[aria-pressed=true],#errand #play{background:var(--moss);color:white;border-color:var(--edge)}
+#errand :focus-visible{outline:3px solid #c95525;outline-offset:2px}
+#errand .choice,#errand .transport,#errand .jumps{display:grid;gap:8px}
+#errand .choice{grid-template-columns:1fr 1.2fr;padding:15px}
+#errand .shop{display:flex;align-items:center;justify-content:space-between;padding:12px 6%;color:var(--edge);background:#e8eddb;border-top:9px solid;border-image:repeating-linear-gradient(90deg,#fff2cf 0 22px,#bb5438 22px 44px) 9}
+#errand .shop span{letter-spacing:.16em;font-weight:700}
+#sign{background:#ffedbb;border:2px solid #8e4b31;color:#823916;padding:3px 12px;border-radius:3px;text-align:center}
+#sign.closed{color:white;background:#374c54;border-color:#374c54}
+#errand .witnesses{display:grid;grid-template-columns:repeat(3,1fr);background:linear-gradient(#e8eddb 66px,#d5ae80 66px 71px,#edd9b4 71px);padding-bottom:15px}
+#errand .witnesses div{display:grid;gap:5px;justify-items:center}
+#errand .witnesses img{object-fit:none;object-position:left;width:64px;height:80px;image-rendering:pixelated}
+#errand .witnesses small{font-size:.78rem;line-height:1.25;color:#554834}
+#errand .witnesses span{padding:4px 10px;border-radius:4px;font-size:.86rem;color:#5d473c;background:#fff7df}
+#errand .witnesses .known{background:var(--moss);color:#fff}
+#errand .facts,#errand .time{display:flex;align-items:center;justify-content:space-between}
+#errand .facts{background:var(--edge);color:#fff;padding:8px 6%;font-size:.88rem}
+#errand .controls{padding:14px 5%}
+#errand .time{gap:10px;font-size:.83rem}
+#seconds{font-size:1.25rem;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+#moment{width:100%;height:36px;margin:1px 0;accent-color:var(--moss);cursor:pointer}
+#errand .transport{grid-template-columns:1fr 1.5fr 1fr}
+#errand .jumps{grid-template-columns:repeat(4,1fr);margin-top:10px}
+#errand .jumps button{font-weight:500;font-size:.82rem}
+#errand #explain{padding:12px 0 0;margin:12px 0 0;border-top:1px dashed #bbac8b;min-height:4.4em;line-height:1.65;font-size:.93rem}
+@media(max-width:480px){
+ #errand .controls,#errand .choice{padding:12px}
+ #errand .jumps,#errand .transport{gap:5px}
+ #errand .jumps button,#errand .transport button,#errand .choice button{font-size:.8rem}
+ #errand .shop span{letter-spacing:.06em;font-size:.94rem}
+ #errand #explain{min-height:6em}
+}
+@media(max-width:365px){#errand .jumps{grid-template-columns:1fr 1fr}}
