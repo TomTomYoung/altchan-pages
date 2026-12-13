@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>履歴の基本と操作単位｜PenLab のアルゴリズム辞典｜Altchan Pages</title>
+  <title>履歴の基本と操作単位｜PenLab のアルゴリズム辞典｜Altchan</title>
   <meta name="description" content="PenLab「履歴の基本と操作単位」の10項目。最後の操作を先に取り出す規則で、過去と未来を行き来します。よく使う一連の描き方を、同じ順番で何度でも適用できる命令列として保存します。">
-  <meta name="author" content="TomTomYoung">
+  <meta name="author" content="Altchan">
   <link rel="canonical" href="https://tomtomyoung.github.io/altchan-pages/dict-penlab-06.html">
   <meta property="og:locale" content="ja_JP">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="履歴の基本と操作単位｜PenLab のアルゴリズム辞典｜Altchan Pages">
+  <meta property="og:title" content="履歴の基本と操作単位｜PenLab のアルゴリズム辞典｜Altchan">
   <meta property="og:description" content="PenLab「履歴の基本と操作単位」の10項目。最後の操作を先に取り出す規則で、過去と未来を行き来します。よく使う一連の描き方を、同じ順番で何度でも適用できる命令列として保存します。">
   <meta property="og:url" content="https://tomtomyoung.github.io/altchan-pages/dict-penlab-06.html">
   <meta property="og:image" content="https://tomtomyoung.github.io/altchan-pages/assets/coast.png">
@@ -23,23 +23,23 @@
 <a href="#main" class="skip">本文へ移動</a>
 <header class="mast">
   <div class="wrap bar">
-    <a class="brand" href="./"><img src="assets/cat.png" width="40" height="40" alt="">Altchan Pages</a>
+    <a class="brand" href="/"><img src="/altchan-pages/assets/cat.png" width="40" height="40" alt="">Altchan</a>
     <nav class="nav" aria-label="メインメニュー">
-      <a href="./#works">作品一覧</a>
-      <a href="./#notes">制作ノート</a>
-      <a href="addition.html">数式で描く</a>
-      <a href="library.html#tech">技術室</a>
-      <a href="library.html#world">設定資料室</a>
-      <a href="bbs.html">掲示板</a>
+      <a href="/games/">ゲーム</a>
+      <a href="/tools/">ツール</a>
+      <a href="/library/">資料室</a>
+      <a href="/notes/">制作ノート</a>
+      <a href="/experiments/">実験室</a>
+      <a href="/bbs/">掲示板</a>
     </nav>
-    <a class="git" href="https://github.com/TomTomYoung"><svg class="icon github" aria-hidden="true"><use href="assets/icons.svg#github"></use></svg> GitHub <svg class="icon external" aria-hidden="true"><use href="assets/icons.svg#external"></use></svg></a>
+    <a class="git" href="https://github.com/TomTomYoung"><svg class="icon github" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#github"></use></svg> GitHub <svg class="icon external" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#external"></use></svg></a>
   </div>
 </header>
 <main id="main" class="read wrap narrow chapter theme-penlab">
-<div class="crumb"><a href="library.html">資料室</a>　/　<a href="dictionary.html">アルゴリズム辞典</a>　/　<a href="dictionary.html#penlab">PenLab</a></div>
+<div class="crumb"><a href="/library/">資料室</a>　/　<a href="/dictionary/">アルゴリズム辞典</a>　/　<a href="/dictionary/#penlab">PenLab</a></div>
 <div class="chapter-no">PenLab　 第 06 章　全10項目</div>
 <h1>履歴の基本と操作単位</h1>
-<div class="byline">TomTomYoung　<time datetime="2026-12-13">2026年12月13日</time></div>
+<div class="byline">Altchan　<time datetime="2026-12-13">2026年12月13日</time></div>
 <p class="guide">PenLab の描画実験と履歴の設計をもとにした解説です。簡易デモにとどまる方式も、成立条件や実用時の注意点まで扱います。数値例は説明用です。</p>
 <nav class="toc" id="toc" aria-label="この章の目次"><strong>この章の目次</strong><ol>
 <li><a href="#undo-01">二つのスタックで「元に戻す」と「やり直す」を作る</a></li>
@@ -59,7 +59,7 @@
 <p class="lead">最後の操作を先に取り出す規則で、過去と未来を行き来します。</p>
 <p>線を引くときに、点列・太さ・色を一つの命令にまとめます。描いた命令を順に積み、取り消すたびに末尾の命令をもう一方の山へ移します。画面には実行済みの命令だけを先頭から適用します。</p><div class="formula">実行済み A B C → 2回取り消す → A<br>やり直しの山は下から C B → 1回戻すと実行済み A B</div><p>ここで新しい線 D を引くと A B D になります。C は別の未来なので、直線型の履歴ではやり直しの山を空にします。</p><p>命令を山から山に動かすだけなら通常は定数時間です。画像を白紙から作り直す時間には、それまでの線の長さと本数が効いてきます。100本目が重い理由は、取り消しボタンより再描画の側にあります。</p>
 <p class="sources">編集履歴の実験・方式 01</p>
-<div class="pair back"><a href="#undo-01" aria-label="二つのスタックで「元に戻す」と「やり直す」を作るの固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#penlab">索引へ</a></div>
+<div class="pair back"><a href="#undo-01" aria-label="二つのスタックで「元に戻す」と「やり直す」を作るの固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="/dictionary/#penlab">索引へ</a></div>
 </section>
 <section id="undo-02" class="entry">
 <div class="entry-no">UNDO-02</div>
@@ -67,7 +67,7 @@
 <p class="lead">小刻みにペンを離して描いた一連の線を、一度の操作で取り消せるようにします。</p>
 <p>前後の色と幅を比べ、前の操作の確定から次の確定までの時間と、終点から始点までの距離を測ります。間隔が短く、位置も近い組だけを一件に束ねます。</p><div class="formula">距離 d＝√((x₂−x₁)²＋(y₂−y₁)²)</div><p>上限を200ミリ秒と5画素に設定し、150ミリ秒後に (10,10) から (13,14) へ移っていれば d＝5 で条件内です。縦にあと1画素離れると d＝√34 になり、別の操作になります。</p><p>二本の点列を連結してそのまま線でなぞると、空白の5画素にも線が引かれます。離した跡を残すには、線ごとの点列を維持して取り消しの単位だけを共有します。</p>
 <p class="sources">編集履歴の実験・方式 02</p>
-<div class="pair back"><a href="#undo-02" aria-label="時間と距離で続きの線をひとまとめにするの固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#penlab">索引へ</a></div>
+<div class="pair back"><a href="#undo-02" aria-label="時間と距離で続きの線をひとまとめにするの固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="/dictionary/#penlab">索引へ</a></div>
 </section>
 <section id="undo-03" class="entry">
 <div class="entry-no">UNDO-03</div>
@@ -75,7 +75,7 @@
 <p class="lead">描く前後の画素を保存しておけば、複雑な効果をかけた絵も同じ見た目に戻せます。</p>
 <p>8ビットの赤・緑・青・不透明度なら、1画素に4バイトを使います。画面を複製するたびに、線の長さにかかわらず同量のメモリが必要です。</p><div class="formula">1枚の容量＝横幅×高さ×4 バイト<br>1024×1024×4＝4,194,304 バイト＝4 MiB</div><p>前後2枚を50手分、独立に保存すると計400 MiBです。操作の間に別の変更が入らなければ、前の手の結果を次の手の開始状態として共有できます。初期状態と50枚の結果で204 MiBになります。</p><p>絵が同じに見えても、複数のレイヤーを合成した後の画素から元の層は取り出せません。再び編集したい範囲に合わせて、層ごとの画像や背景設定も保存対象に含めます。</p>
 <p class="sources">編集履歴の実験・方式 03</p>
-<div class="pair back"><a href="#undo-03" aria-label="画面全体を保存するスナップショットの固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#penlab">索引へ</a></div>
+<div class="pair back"><a href="#undo-03" aria-label="画面全体を保存するスナップショットの固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="/dictionary/#penlab">索引へ</a></div>
 </section>
 <section id="undo-04" class="entry">
 <div class="entry-no">UNDO-04</div>
@@ -83,7 +83,7 @@
 <p class="lead">一定の手数ごとに保存した画像が、長い履歴を途中から再開する起点になります。</p>
 <p>k 手ごとに、その手を適用し終えた画像と手数を記録します。目標の n 手目を越えない最新の保存位置を選び、次の手から n 手目まで順に描きます。</p><div class="formula">保存位置 s＝k×floor(n/k)<br>必要な再生回数＝n−s</div><p>10手おきに保存した絵を37手目まで戻すなら、30手目の画像と31〜37手目の7命令を使います。最悪でも9命令です。保存時点に戻ったら、画面を消去する初期化を再度呼ばないようにします。</p><p>25手目に戻って描き直したときは、旧30手目の画像も再利用できません。保存画像がどの操作列に対応するかを管理して初めて、この計算どおりに短縮できます。</p>
 <p class="sources">編集履歴の実験・方式 04</p>
-<div class="pair back"><a href="#undo-04" aria-label="チェックポイントから操作列を再生するの固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#penlab">索引へ</a></div>
+<div class="pair back"><a href="#undo-04" aria-label="チェックポイントから操作列を再生するの固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="/dictionary/#penlab">索引へ</a></div>
 </section>
 <section id="undo-05" class="entry">
 <div class="entry-no">UNDO-05</div>
@@ -91,7 +91,7 @@
 <p class="lead">同じ下絵から別々の配色を試すとき、以前の案も選び直せるようにします。</p>
 <p>白紙を根にして、新しい操作のたびに現在位置の下に子を一つ増やします。一手戻ると親に移り、そこから別の色を選ぶと前の案と兄弟の関係になります。</p><div class="formula">下絵 A → 青 B → ハイライト C<br>下絵 A → 赤 D</div><p>C から2回戻って D を描いた例です。根を含めると節は5個です。C を表示するには親を C、B、A、根の順にたどり、逆向きに A、B、C を実行します。赤い塗りは混ざりません。</p><p>再描画の手間を決めるのは選んだ節の深さです。保存量には選ばなかった枝も効きます。自動で最新の子へ進む機能と、別の子を明示的に選ぶ機能を分けると、試作した案を見失いにくくなります。</p>
 <p class="sources">編集履歴の実験・方式 05</p>
-<div class="pair back"><a href="#undo-05" aria-label="取り消した先も残す履歴ツリーの固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#penlab">索引へ</a></div>
+<div class="pair back"><a href="#undo-05" aria-label="取り消した先も残す履歴ツリーの固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="/dictionary/#penlab">索引へ</a></div>
 </section>
 <section id="undo-11" class="entry">
 <div class="entry-no">UNDO-11</div>
@@ -99,7 +99,7 @@
 <p class="lead">図形を一つ配置する間に行った細かな描画を、まとめて取り消せるようにします。</p>
 <p>開始時に空のリストを積み、確定までの命令をそこにためます。輪郭、塗り、影を順に描けば、画面では3回更新しても、確定した履歴は1件です。途中でキャンセルすれば開始時の絵に戻れます。</p><p>入れ子の例として、輪郭 A を描き、内側の組で塗り B と影 C を確定し、最後に光 D を加えます。内側の確定先を直上のリストにすると、全体の順序は A、B、C、D です。</p><p>内側だけを先に全体の履歴へ出すと B、C が A より早く実行されます。半透明の影や消しゴムでは順序で結果が変わります。最外側を確定するまで組の構造を保つことが大切です。</p>
 <p class="sources">編集履歴の実験・方式 11</p>
-<div class="pair back"><a href="#undo-11" aria-label="複数の操作をまとめて確定するトランザクションの固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#penlab">索引へ</a></div>
+<div class="pair back"><a href="#undo-11" aria-label="複数の操作をまとめて確定するトランザクションの固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="/dictionary/#penlab">索引へ</a></div>
 </section>
 <section id="undo-12" class="entry">
 <div class="entry-no">UNDO-12</div>
@@ -107,7 +107,7 @@
 <p class="lead">「下描き完了」などの節目を記録し、必要な手数だけまとめて移動します。</p>
 <p>連続した一本道の履歴なら、しおりに名前と実行済みの手数を持たせます。現在が目標より先なら取り消し側から、手前ならやり直し側から命令を移します。途中の画面を描く必要はありません。</p><div class="formula">移す件数＝現在の手数と目標の手数の差の絶対値</div><p>38手目から12手目へは26件を移し、そこで一度だけ画像を組み立てます。続いて25手目へ進むには13件を戻します。</p><p>12手目から別の案を描いて25手に達しても、先ほどの25手目と同じ絵とは限りません。一本道なら到達不能になったしおりを無効にし、枝を残す方式なら節を指定して記録します。</p>
 <p class="sources">編集履歴の実験・方式 12</p>
-<div class="pair back"><a href="#undo-12" aria-label="履歴に名前を付けて戻るブックマークの固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#penlab">索引へ</a></div>
+<div class="pair back"><a href="#undo-12" aria-label="履歴に名前を付けて戻るブックマークの固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="/dictionary/#penlab">索引へ</a></div>
 </section>
 <section id="undo-13" class="entry">
 <div class="entry-no">UNDO-13</div>
@@ -115,7 +115,7 @@
 <p class="lead">背景の変更を残したまま直前の線だけを消すなど、条件に合う命令を末尾から探します。</p>
 <p>時系列で、赤い線 A、交差する青い線 B、背景変更 C を記録したとします。最後の描線が対象なら、末尾の C を通り過ぎて B を外し、残る A と C の順に再生します。</p><p>色を条件にして赤だけを外すこともできます。この場合、赤をやり直す位置が問題です。末尾に足すと B、C、A になり、交点の上に赤が出ます。元は青が上でした。</p><p>履歴に戻す位置まで保存しておくと、元の重なりを復元できます。ある線を消した結果、その線を参照する移動命令や色の抽出が成立しなくなる場合もあります。依存する操作も一緒に外すかを決めておきます。</p>
 <p class="sources">編集履歴の実験・方式 13</p>
-<div class="pair back"><a href="#undo-13" aria-label="途中の一手だけを選んで取り消すの固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#penlab">索引へ</a></div>
+<div class="pair back"><a href="#undo-13" aria-label="途中の一手だけを選んで取り消すの固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="/dictionary/#penlab">索引へ</a></div>
 </section>
 <section id="undo-14" class="entry">
 <div class="entry-no">UNDO-14</div>
@@ -123,7 +123,7 @@
 <p class="lead">固定個数の履歴枠を順に再利用し、古い操作を新しい基準画像へ取り込みます。</p>
 <p>容量を M、最古の枠を h とすると、そこから i 件先の枠は割り算の余りで求められます。列の先頭を捨てるたびに全要素を詰め直す必要がありません。</p><div class="formula">格納位置＝(h＋i) mod M</div><p>容量3で A、B、C の後に D を描くと、A の枠に D が入り、先頭は B の枠へ進みます。ここで A を基準画像に焼き込みます。三手取り消したとき、画面には A だけが残ります。</p><p>命令を単に削って白紙から再生すると、取り消せなくなった古い線まで消えてしまいます。また、1件が長い線か短い点かで必要な記憶量は異なります。容量を厳密に管理したい場合はバイト数も数えます。</p>
 <p class="sources">編集履歴の実験・方式 14</p>
-<div class="pair back"><a href="#undo-14" aria-label="リングバッファで戻れる手数を制限するの固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#penlab">索引へ</a></div>
+<div class="pair back"><a href="#undo-14" aria-label="リングバッファで戻れる手数を制限するの固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="/dictionary/#penlab">索引へ</a></div>
 </section>
 <section id="undo-15" class="entry">
 <div class="entry-no">UNDO-15</div>
@@ -131,27 +131,30 @@
 <p class="lead">よく使う一連の描き方を、同じ順番で何度でも適用できる命令列として保存します。</p>
 <p>記録を開始してから停止するまで、普段どおり絵に反映しつつ命令を別のリストにも写します。三つの点を三角に置いたマクロを2回再生すると、新たに6件の点が描かれます。</p><p>座標をそのまま使うと同じ場所に重なります。不透明度が0.5の点を透明な面に置き、記録時と合わせて3回重ねると不透明度は 1−0.5³＝0.875 になります。模様を横に並べたいなら、再生開始位置の差を全点に足します。</p><p>色や座標の配列を元の線と共有すると、後で線を動かした際にマクロまで変わります。確定時の値を複製しておくと、記録当時の形を保てます。再生全体を一手にするにはトランザクションが使えます。</p>
 <p class="sources">編集履歴の実験・方式 15</p>
-<div class="pair back"><a href="#undo-15" aria-label="描画マクロを記録して再生するの固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#penlab">索引へ</a></div>
+<div class="pair back"><a href="#undo-15" aria-label="描画マクロを記録して再生するの固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="/dictionary/#penlab">索引へ</a></div>
 </section>
-<nav class="chapter-links" aria-label="章の移動"><a href="dict-penlab-05.html">← 前の章　紙と絵の具の表現</a><a href="dict-penlab-07.html">次の章 →　画像の履歴と再生</a><a href="dictionary.html#penlab">PenLab の全項目</a><a href="library.html">資料室へ</a></nav>
+<nav class="chapter-links" aria-label="章の移動"><a href="dict-penlab-05.html">← 前の章　紙と絵の具の表現</a><a href="dict-penlab-07.html">次の章 →　画像の履歴と再生</a><a href="/dictionary/#penlab">PenLab の全項目</a><a href="/library/">資料室へ</a></nav>
 </main>
 <div class="stamp-line">
   <div class="stamps">
-    <a href="./"><img src="assets/altchan.svg" alt="Altchan Pages" width="88" height="31"></a>
-    <a href="bbs.html"><img src="assets/bbs.svg" alt="おしゃべり掲示板" width="88" height="31"></a>
+    <a href="/"><img src="/altchan-pages/assets/altchan.svg" alt="Altchan" width="88" height="31"></a>
+    <a href="/bbs/"><img src="/altchan-pages/assets/bbs.svg" alt="おしゃべり掲示板" width="88" height="31"></a>
   </div>
-  <span>サイト更新日　<time datetime="2026-12-13">2026年12月13日</time></span>
+  <a href="/about/#links">X（Twitter）・YouTube・note ほか</a>
+  <span>サイト更新日　<time datetime="2026-12-14">2026年12月14日</time></span>
 </div>
 <footer class="foot">
   <div class="wrap">
     <div class="pair">
-      <a href="./">ホーム</a>
-      <a href="about.html">運営者情報</a>
-      <a href="about.html#contact">お問い合わせ</a>
-      <a href="privacy.html">プライバシーポリシー</a>
-      <a href="https://tomtomyoung.github.io/">ゲームガイド <svg class="icon external" aria-hidden="true"><use href="assets/icons.svg#external"></use></svg></a>
+      <a href="/">ホーム</a>
+      <a href="/#works">作品一覧</a>
+      <a href="/dictionary/">辞典</a>
+      <a href="/world/">設定資料室</a>
+      <a href="/about/">運営者情報</a>
+      <a href="/about/#contact">お問い合わせ</a>
+      <a href="/privacy.html">プライバシーポリシー</a>
     </div>
-    <small>© TomTomYoung</small>
+    <small>© Altchan</small>
   </div>
 </footer>
 </body>

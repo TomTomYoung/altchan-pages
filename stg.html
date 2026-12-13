@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>4回に1発のつもりが、なぜ倍の弾が出る？｜Altchan Pages</title>
+  <title>4回に1発のつもりが、なぜ倍の弾が出る？｜Altchan</title>
   <meta name="description" content="星環航路の連射間隔を一刻みずつ比較し、弾の移動、命中、得点とアイテム取得までをゲームのコードで試します。">
-  <meta name="author" content="TomTomYoung">
+  <meta name="author" content="Altchan">
   <link rel="canonical" href="https://tomtomyoung.github.io/altchan-pages/stg.html">
   <meta property="og:locale" content="ja_JP">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="4回に1発のつもりが、なぜ倍の弾が出る？｜Altchan Pages">
+  <meta property="og:title" content="4回に1発のつもりが、なぜ倍の弾が出る？｜Altchan">
   <meta property="og:description" content="星環航路の連射間隔を一刻みずつ比較し、弾の移動、命中、得点とアイテム取得までをゲームのコードで試します。">
   <meta property="og:url" content="https://tomtomyoung.github.io/altchan-pages/stg.html">
   <meta property="og:image" content="https://tomtomyoung.github.io/altchan-pages/assets/coast.png">
@@ -29,23 +29,23 @@
 <a href="#main" class="skip">本文へ移動</a>
 <header class="mast">
   <div class="wrap bar">
-    <a class="brand" href="./"><img src="assets/cat.png" width="40" height="40" alt="">Altchan Pages</a>
+    <a class="brand" href="/"><img src="/altchan-pages/assets/cat.png" width="40" height="40" alt="">Altchan</a>
     <nav class="nav" aria-label="メインメニュー">
-      <a href="./#works">作品一覧</a>
-      <a href="./#notes">制作ノート</a>
-      <a href="addition.html">数式で描く</a>
-      <a href="library.html#tech">技術室</a>
-      <a href="library.html#world">設定資料室</a>
-      <a href="bbs.html">掲示板</a>
+      <a href="/games/">ゲーム</a>
+      <a href="/tools/">ツール</a>
+      <a href="/library/">資料室</a>
+      <a href="/notes/">制作ノート</a>
+      <a href="/experiments/">実験室</a>
+      <a href="/bbs/">掲示板</a>
     </nav>
-    <a class="git" href="https://github.com/TomTomYoung"><svg class="icon github" aria-hidden="true"><use href="assets/icons.svg#github"></use></svg> GitHub <svg class="icon external" aria-hidden="true"><use href="assets/icons.svg#external"></use></svg></a>
+    <a class="git" href="https://github.com/TomTomYoung"><svg class="icon github" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#github"></use></svg> GitHub <svg class="icon external" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#external"></use></svg></a>
   </div>
 </header>
 <main id="main" class="read wrap narrow">
 <article>
-<a class="crumb" href="./#notes">制作ノート</a>　/　星環航路
+<a class="crumb" href="/notes/">制作ノート</a>　/　星環航路
 <h1>4回に1発のつもりが、なぜ倍の弾が出る？</h1>
-<div class="byline">TomTomYoung　·　2026年12月13日</div>
+<div class="byline">Altchan　·　2026年12月13日</div>
 <p>自機を右へ動かしながら撃ち続けてみます。5回目の更新が終わったところで画面を止めると、同じ発射条件を使った二つの画面で、弾が1発ずれています。どの時点から差がつくでしょうか。</p>
 <section class="lab shot-lab" aria-label="射撃を一刻みずつ比較">
   <div class="traces">
@@ -90,27 +90,30 @@
 <details>
   <summary>実験に使ったコードと条件</summary>
   <p>左の図は<a href="dict-shoot-04.html#stg-tick">旧版の連射テスト</a>にある年齢と座標の規則を再現します。右の図と命中実験は公開版と同じ <a href="https://github.com/TomTomYoung/shoot/blob/41c7f186398629dbaa80fe162ff2a428f253556d/engine.js">engine.js</a> を読み込み、敵や壁を自動で追加しない場面で実行しています。命中実験では自機の前に fighter を置き、発射ボタンを必要な回だけ押しています。</p>
-  <p><a href="dict-shoot-03.html#stg-pierce">貫通弾と命中履歴</a>　／　<a href="dictionary.html#shoot">シューティングの辞典 全20項目</a>　／　<a href="https://github.com/TomTomYoung/shoot/blob/41c7f186398629dbaa80fe162ff2a428f253556d/test/engine.test.cjs">回帰テスト</a></p>
+  <p><a href="dict-shoot-03.html#stg-pierce">貫通弾と命中履歴</a>　／　<a href="/dictionary/#shoot">シューティングの辞典 全20項目</a>　／　<a href="https://github.com/TomTomYoung/shoot/blob/41c7f186398629dbaa80fe162ff2a428f253556d/test/engine.test.cjs">回帰テスト</a></p>
 </details>
 </article>
 </main>
 <div class="stamp-line">
   <div class="stamps">
-    <a href="./"><img src="assets/altchan.svg" alt="Altchan Pages" width="88" height="31"></a>
-    <a href="bbs.html"><img src="assets/bbs.svg" alt="おしゃべり掲示板" width="88" height="31"></a>
+    <a href="/"><img src="/altchan-pages/assets/altchan.svg" alt="Altchan" width="88" height="31"></a>
+    <a href="/bbs/"><img src="/altchan-pages/assets/bbs.svg" alt="おしゃべり掲示板" width="88" height="31"></a>
   </div>
-  <span>サイト更新日　<time datetime="2026-12-13">2026年12月13日</time></span>
+  <a href="/about/#links">X（Twitter）・YouTube・note ほか</a>
+  <span>サイト更新日　<time datetime="2026-12-14">2026年12月14日</time></span>
 </div>
 <footer class="foot">
   <div class="wrap">
     <div class="pair">
-      <a href="./">ホーム</a>
-      <a href="about.html">運営者情報</a>
-      <a href="about.html#contact">お問い合わせ</a>
-      <a href="privacy.html">プライバシーポリシー</a>
-      <a href="https://tomtomyoung.github.io/">ゲームガイド <svg class="icon external" aria-hidden="true"><use href="assets/icons.svg#external"></use></svg></a>
+      <a href="/">ホーム</a>
+      <a href="/#works">作品一覧</a>
+      <a href="/dictionary/">辞典</a>
+      <a href="/world/">設定資料室</a>
+      <a href="/about/">運営者情報</a>
+      <a href="/about/#contact">お問い合わせ</a>
+      <a href="/privacy.html">プライバシーポリシー</a>
     </div>
-    <small>© TomTomYoung</small>
+    <small>© Altchan</small>
   </div>
 </footer>
 </body>

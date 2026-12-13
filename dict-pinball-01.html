@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>プランジャーとチャージ曲線｜Pinball のアルゴリズム辞典｜Altchan Pages</title>
+  <title>プランジャーとチャージ曲線｜Pinball のアルゴリズム辞典｜Altchan</title>
   <meta name="description" content="Pinball「プランジャーとチャージ曲線」の5項目。発射操作を三つの状態と二つの入力の変化で記録する。ゲージの半分が初速の半分になる条件を調べる。">
-  <meta name="author" content="TomTomYoung">
+  <meta name="author" content="Altchan">
   <link rel="canonical" href="https://tomtomyoung.github.io/altchan-pages/dict-pinball-01.html">
   <meta property="og:locale" content="ja_JP">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="プランジャーとチャージ曲線｜Pinball のアルゴリズム辞典｜Altchan Pages">
+  <meta property="og:title" content="プランジャーとチャージ曲線｜Pinball のアルゴリズム辞典｜Altchan">
   <meta property="og:description" content="Pinball「プランジャーとチャージ曲線」の5項目。発射操作を三つの状態と二つの入力の変化で記録する。ゲージの半分が初速の半分になる条件を調べる。">
   <meta property="og:url" content="https://tomtomyoung.github.io/altchan-pages/dict-pinball-01.html">
   <meta property="og:image" content="https://tomtomyoung.github.io/altchan-pages/assets/coast.png">
@@ -23,23 +23,23 @@
 <a href="#main" class="skip">本文へ移動</a>
 <header class="mast">
   <div class="wrap bar">
-    <a class="brand" href="./"><img src="assets/cat.png" width="40" height="40" alt="">Altchan Pages</a>
+    <a class="brand" href="/"><img src="/altchan-pages/assets/cat.png" width="40" height="40" alt="">Altchan</a>
     <nav class="nav" aria-label="メインメニュー">
-      <a href="./#works">作品一覧</a>
-      <a href="./#notes">制作ノート</a>
-      <a href="addition.html">数式で描く</a>
-      <a href="library.html#tech">技術室</a>
-      <a href="library.html#world">設定資料室</a>
-      <a href="bbs.html">掲示板</a>
+      <a href="/games/">ゲーム</a>
+      <a href="/tools/">ツール</a>
+      <a href="/library/">資料室</a>
+      <a href="/notes/">制作ノート</a>
+      <a href="/experiments/">実験室</a>
+      <a href="/bbs/">掲示板</a>
     </nav>
-    <a class="git" href="https://github.com/TomTomYoung"><svg class="icon github" aria-hidden="true"><use href="assets/icons.svg#github"></use></svg> GitHub <svg class="icon external" aria-hidden="true"><use href="assets/icons.svg#external"></use></svg></a>
+    <a class="git" href="https://github.com/TomTomYoung"><svg class="icon github" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#github"></use></svg> GitHub <svg class="icon external" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#external"></use></svg></a>
   </div>
 </header>
 <main id="main" class="read wrap narrow chapter theme-pinball">
-<div class="crumb"><a href="library.html">資料室</a>　/　<a href="dictionary.html">アルゴリズム辞典</a>　/　<a href="dictionary.html#pinball">Pinball</a></div>
+<div class="crumb"><a href="/library/">資料室</a>　/　<a href="/dictionary/">アルゴリズム辞典</a>　/　<a href="/dictionary/#pinball">Pinball</a></div>
 <div class="chapter-no">Pinball　 第 01 章　全5項目</div>
 <h1>プランジャーとチャージ曲線</h1>
-<div class="byline">TomTomYoung　<time datetime="2026-12-13">2026年12月13日</time></div>
+<div class="byline">Altchan　<time datetime="2026-12-13">2026年12月13日</time></div>
 <p class="guide">初期の設計ノートにある計算例と、Pinball Arcade の公開版を区別しています。別作品の Pinball6 については<a href="impact.html">衝突と反発の実験</a>もどうぞ。</p>
 <nav class="toc" id="toc" aria-label="この章の目次"><strong>この章の目次</strong><ol>
 <li><a href="#pb-plunger">押す・保つ・離すを分ける</a></li>
@@ -54,7 +54,7 @@
 <p class="lead">発射操作を三つの状態と二つの入力の変化で記録する。</p>
 <p>プランジャーは球を台へ送り出す装置。押し始めで「待機」から「充填中」へ移り、押し続けた時間だけ値を更新する。充填中に離した瞬間の値を読み取って初速を決め、球を「運動中」に移す。初速を書き込んだ後でゲージを初期化するのが肝心だ。</p><div class="formula">押下開始 = uₜ ∧ ¬uₜ₋₁　　解放 = ¬uₜ ∧ uₜ₋₁</div><p>入力が 0,1,1,1,0,0 と並べば、開始と解放はそれぞれ一度だけ。押しっぱなしで届くキーリピートは再度の開始に数えない。フォーカス喪失のような取消は充填値を捨てて待機へ戻す。解放と同じ扱いにすると画面を離れた瞬間に球が飛ぶ。</p><p>公開版の通常の初球では、発射待ちのときに台データの launch.x と launch.y をそのまま速度に設定し、物理計算を再開する。以下の往復式は初期に検討した操作モデル。実際に充填が効く装置は第18台で比較できる。</p>
 <p class="sources">設計ノート「プランジャー」／公開版 src/index.template.html の launchBall</p>
-<div class="pair back"><a href="#pb-plunger" aria-label="押す・保つ・離すを分けるの固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#pinball">索引へ</a></div>
+<div class="pair back"><a href="#pb-plunger" aria-label="押す・保つ・離すを分けるの固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="/dictionary/#pinball">索引へ</a></div>
 </section>
 <section id="pb-triangle" class="entry">
 <div class="entry-no">01.02</div>
@@ -63,7 +63,7 @@
 <p>充填率 C を 0 から 1、進む向き d を +1 または −1 とする。Δ は経過ミリ秒を約 16.666 で割った基準フレーム数。更新ごとに 2 で頭打ちにするので、100 ms 止まっても一度に進む量は 0.05 までになる。</p><div class="formula">C′ = clamp(C + 0.025 d Δ, 0, 1)</div><p>上端に着いたら d を −1、下端では +1 にする。Δ=1 なら40刻みで満タン、80刻みで一周。20刻みと60刻みの強さはどちらも半分だが、さらに5刻み待つと 0.625 と 0.375 に分かれる。</p><div class="formula">位相 p = (n mod 80) / 80　　C = 1 − |2p − 1|</div><p>この閉じた式は一定刻みでの比較用。端を越えて 1.02 になった更新で切り詰める方式は 1、折り返して余りを使う方式は 0.98。長く押すと頂点の時刻がずれるため、録画を再現するなら更新幅と端の処理も揃える。</p>
 <div class="lab try" data-experiment="charge" hidden><h3>解放する時刻を動かす</h3><p>基準の60刻みを1秒として往復ゲージと初速を比べます。次の項の二成分の式を使います。</p><svg role="img" aria-label="解放する時刻を動かす" viewBox="0 0 360 156" width="540"></svg><label>押してからの刻み <b>20</b><input type="range" min="0" max="80" value="20"></label><output aria-live="polite"></output><button class="tiny-button" type="button">初期値に戻す</button></div><p class="sources">設計ノート「チャージ」「プランジャー」</p>
 <p class="See">関連項目　<a href="dict-pinball-04.html#pb-launcher18">Pinball　第18台の捕獲と充填率</a></p>
-<div class="pair back"><a href="#pb-triangle" aria-label="往復ゲージの三角波の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#pinball">索引へ</a></div>
+<div class="pair back"><a href="#pb-triangle" aria-label="往復ゲージの三角波の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="/dictionary/#pinball">索引へ</a></div>
 </section>
 <section id="pb-launch" class="entry">
 <div class="entry-no">01.03</div>
@@ -71,7 +71,7 @@
 <p class="lead">上向きの速さと横への流れを別々に変えると、狙える入口が変わる。</p>
 <p>画面の右と下が正方向。解放時の C に対して横と縦の速度を別々の一次式で与える。負の符号は左と上へ進むことを表す。単位は基準フレームあたりの座標量。</p><div class="formula">vₓ = −1.8 − 1.2 C　　 vᵧ = −(8 + 10 C)</div><p>C=0.5 なら (−2.4, −13)。速さは √(2.4² + 13²) ≈ 13.22 となる。重力が効く前に上へ 13 進む間の横ずれは 2.4。最弱の横縦比は 1.8/8=0.225、最強なら 3/18≈0.167 で、強いほど鉛直に近づく。</p><p>発射方向を固定したいときは単位ベクトルとスカラー速度を分け、両成分に同じ倍率を掛ける。どのゲージ位置でレール側面に触れるかを調整するなら、二成分の比も観察したい。</p>
 <p class="sources">設計ノート「プランジャー」「弾理論」</p>
-<div class="pair back"><a href="#pb-launch" aria-label="強さを二方向の速度へ写すの固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#pinball">索引へ</a></div>
+<div class="pair back"><a href="#pb-launch" aria-label="強さを二方向の速度へ写すの固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="/dictionary/#pinball">索引へ</a></div>
 </section>
 <section id="pb-charge-flow" class="entry">
 <div class="entry-no">01.04</div>
@@ -79,7 +79,7 @@
 <p class="lead">ゲージの増え方を、いまの蓄積量と押下状態から決める。</p>
 <p>押下を u=1、離した状態を u=0 と置く。一定型は dC/dt=a u。毎秒 0.5 なら2秒で端に着く。漸近型の dC/dt=a u(1−C) は残りが少ないほど遅い。C(0)=0、押下中の a=1 なら1秒で約63%、3秒で約95%に届く。満量イベントには到達と見なす閾値が要る。</p><div class="formula">加速型　dC/dt = aC + b　　 放電型　dC/dt = au − λC</div><p>加速型は a が正なら後半ほど速い。初期値と b が両方ゼロだと永遠に始まらない。放電型を離すと C は exp(−λt) 倍。λ=ln 2 /秒なら1秒ごとに半減し、短い連打でも残量を引き継げる。</p><p>押している間の挙動と解放後に値を残すかを独立に決める。上端で止める、反転する、過充填で失うという規則は、どの増加式にも付けられる。</p>
 <p class="sources">設計ノート「チャージ理論」</p>
-<div class="pair back"><a href="#pb-charge-flow" aria-label="一定・漸近・加速・放電の四つの蓄積則の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#pinball">索引へ</a></div>
+<div class="pair back"><a href="#pb-charge-flow" aria-label="一定・漸近・加速・放電の四つの蓄積則の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="/dictionary/#pinball">索引へ</a></div>
 </section>
 <section id="pb-charge-map" class="entry">
 <div class="entry-no">01.05</div>
@@ -87,28 +87,31 @@
 <p class="lead">ゲージの半分が初速の半分になる条件を調べる。</p>
 <p>内部量 C、表示 G(C)、速度の上乗せ h(C) を分ける。C=0.5 で h を C、C²、√C とすると、上向き速度 8+10h は順に 13、10.5、約15.07。二乗型は終盤での操作が大きく効き、平方根型は短押しでも強い。</p><div class="formula">ばねの蓄積 E = kx²/2　　 mv²/2 = ηE　　 v = x√(ηk/m)</div><p>x は引いた長さ、k はばね定数、m は球の質量、η は運動に移る割合。長さを半分にするとエネルギーは 1/4、静止からの速さは 1/2。ゲージがエネルギーの割合を示す設計なら半分で速さは最大の約71%になる。</p><p>飽和曲線 1−exp(−kC) は C=1 でも 1 に届かない。両端を 0 と 1 に揃えるには k&gt;0 で 1−exp(−k) で割る。表示にも同じ変換を掛けるかで、目盛りの読み方が変わる。</p>
 <p class="sources">設計ノート「チャージ理論」／数値は比較例</p>
-<div class="pair back"><a href="#pb-charge-map" aria-label="表示・出力・ばねのエネルギーの固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#pinball">索引へ</a></div>
+<div class="pair back"><a href="#pb-charge-map" aria-label="表示・出力・ばねのエネルギーの固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="/dictionary/#pinball">索引へ</a></div>
 </section>
 <p class="guide">参照した公開ソース　<a href="https://github.com/TomTomYoung/Pinball/tree/18f40a3006914a1cff8e0dc7427205dc6204d217">Pinball　18f40a3</a></p>
-<nav class="chapter-links" aria-label="章の移動"><a href="dict-pinball-02.html">次の章 →　タイミングの数理</a><a href="dictionary.html#pinball">Pinball の全項目</a><a href="library.html">資料室へ</a></nav>
+<nav class="chapter-links" aria-label="章の移動"><a href="dict-pinball-02.html">次の章 →　タイミングの数理</a><a href="/dictionary/#pinball">Pinball の全項目</a><a href="/library/">資料室へ</a></nav>
 </main>
 <div class="stamp-line">
   <div class="stamps">
-    <a href="./"><img src="assets/altchan.svg" alt="Altchan Pages" width="88" height="31"></a>
-    <a href="bbs.html"><img src="assets/bbs.svg" alt="おしゃべり掲示板" width="88" height="31"></a>
+    <a href="/"><img src="/altchan-pages/assets/altchan.svg" alt="Altchan" width="88" height="31"></a>
+    <a href="/bbs/"><img src="/altchan-pages/assets/bbs.svg" alt="おしゃべり掲示板" width="88" height="31"></a>
   </div>
-  <span>サイト更新日　<time datetime="2026-12-13">2026年12月13日</time></span>
+  <a href="/about/#links">X（Twitter）・YouTube・note ほか</a>
+  <span>サイト更新日　<time datetime="2026-12-14">2026年12月14日</time></span>
 </div>
 <footer class="foot">
   <div class="wrap">
     <div class="pair">
-      <a href="./">ホーム</a>
-      <a href="about.html">運営者情報</a>
-      <a href="about.html#contact">お問い合わせ</a>
-      <a href="privacy.html">プライバシーポリシー</a>
-      <a href="https://tomtomyoung.github.io/">ゲームガイド <svg class="icon external" aria-hidden="true"><use href="assets/icons.svg#external"></use></svg></a>
+      <a href="/">ホーム</a>
+      <a href="/#works">作品一覧</a>
+      <a href="/dictionary/">辞典</a>
+      <a href="/world/">設定資料室</a>
+      <a href="/about/">運営者情報</a>
+      <a href="/about/#contact">お問い合わせ</a>
+      <a href="/privacy.html">プライバシーポリシー</a>
     </div>
-    <small>© TomTomYoung</small>
+    <small>© Altchan</small>
   </div>
 </footer>
 </body>

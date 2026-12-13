@@ -3,100 +3,20 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>おしゃべり掲示板｜Altchan Pages</title>
-  <meta name="description" content="ゲームの感想や創作の話、キリ番の報告ができる TomTomYoung の掲示板。">
-  <meta name="author" content="TomTomYoung">
-  <link rel="canonical" href="https://tomtomyoung.github.io/altchan-pages/bbs.html">
-  <meta property="og:locale" content="ja_JP">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="おしゃべり掲示板｜Altchan Pages">
-  <meta property="og:description" content="ゲームの感想や創作の話、キリ番の報告ができる TomTomYoung の掲示板。">
-  <meta property="og:url" content="https://tomtomyoung.github.io/altchan-pages/bbs.html">
-  <meta property="og:image" content="https://tomtomyoung.github.io/altchan-pages/assets/coast.png">
-  <link rel="icon" type="image/png" href="assets/cat.png">
-  <link rel="stylesheet" href="assets/site.css">
-  <link rel="stylesheet" href="assets/retro.css">
-  <meta name="robots" content="noindex">
-  <script src="assets/board.js" defer></script>
+  <title>おしゃべり掲示板の移転先｜Altchan</title>
+  <link rel="canonical" href="https://tomtomyoung.github.io/bbs/">
+  <link rel="stylesheet" href="/altchan-pages/assets/site.css">
+  <script>
+    let dest = "/bbs/";
+    location.replace(dest + location.search + location.hash);
+  </script>
+  <noscript><meta http-equiv="refresh" content="0; url=/bbs/"></noscript>
 </head>
 <body>
-<a href="#main" class="skip">本文へ移動</a>
-<header class="mast">
-  <div class="wrap bar">
-    <a class="brand" href="./"><img src="assets/cat.png" width="40" height="40" alt="">Altchan Pages</a>
-    <nav class="nav" aria-label="メインメニュー">
-      <a href="./#works">作品一覧</a>
-      <a href="./#notes">制作ノート</a>
-      <a href="addition.html">数式で描く</a>
-      <a href="library.html#tech">技術室</a>
-      <a href="library.html#world">設定資料室</a>
-      <a href="bbs.html" aria-current="page">掲示板</a>
-    </nav>
-    <a class="git" href="https://github.com/TomTomYoung"><svg class="icon github" aria-hidden="true"><use href="assets/icons.svg#github"></use></svg> GitHub <svg class="icon external" aria-hidden="true"><use href="assets/icons.svg#external"></use></svg></a>
-  </div>
-</header>
-<main id="main" class="wrap bbs">
-<div class="bbs-top">
-  <img src="assets/post.png" alt="" width="72" height="72" class="pixel">
-  <div><h1>おしゃべり掲示板</h1>
-    <p>いらっしゃいませ！　ゲームの感想、作品づくりの話、キリ番のご報告など、お気軽にどうぞ。</p>
-  </div>
-</div>
-<div class="bbs-frame">
-  <h2>新しい話題を書き込む</h2>
-  <div class="bbs-inner">
-    <p>読むだけなら登録不要です。投稿と返信には GitHub アカウントを使います。投稿するとアカウント名と内容が公開されます。個人情報や秘密の情報は書かないでください。</p>
-    <form id="post-form" hidden>
-      <label for="subject">題名</label>
-      <input id="subject" type="text" required maxlength="36" placeholder="例　100番を踏みました！">
-      <label for="body-text">本文</label>
-      <textarea id="body-text" rows="4" required maxlength="400" aria-describedby="bbs-help"></textarea>
-      <div class="pair"><button class="old-button" type="submit">書き込みを確認</button>
-        <output id="length" for="body-text">0 / 400</output></div>
-      <p class="hint" id="bbs-help">次の確認画面までは内容を送信しません。作品の結末に触れる場合は、題名に「ネタバレ」とお書きください。</p>
-    </form>
-    <noscript><p>JavaScript が無効です。<a href="https://github.com/TomTomYoung/altchan-pages/issues/new?title=%E3%80%90%E6%8E%B2%E7%A4%BA%E6%9D%BF%E3%80%91">GitHub から投稿</a>できます。題名の先頭にある【掲示板】を残してください。</p></noscript>
-    <section id="preview" hidden aria-labelledby="preview-title">
-      <h3 id="preview-title" tabindex="-1">この内容でよろしいですか？</h3>
-      <div id="draft"></div>
-      <p>「GitHub へ進む」を押すと、題名と本文がURLに入って GitHub に渡り、ブラウザの履歴に残る場合があります。題名の【掲示板】を残し、GitHub 側の作成ボタンで投稿を確定してください。</p>
-      <div class="pair"><button id="send" type="button" class="old-button">GitHub へ進む ↗</button>
-        <button id="edit" type="button" class="plain">書き直す</button></div>
-    </section>
-  </div>
-</div>
-<div class="board-line">
-  <h2>みんなの書き込み</h2>
-  <button class="old-button" id="reload" hidden type="button">再読み込み</button>
-</div>
-<p class="hint">新しい話題が上に並びます。投稿が反映されるまで少し時間がかかることがあります。</p>
-<p id="board-status" role="status"></p>
-<div id="threads"></div>
-<button type="button" class="old-button" id="older" hidden>以前の書き込みを読む</button>
-<p><a href="https://github.com/TomTomYoung/altchan-pages/issues?q=is%3Aissue+is%3Aopen+in%3Atitle+%E6%8E%B2%E7%A4%BA%E6%9D%BF">GitHub で掲示板を見る ↗</a></p>
-<details><summary>掲示板の使い方とお願い</summary>
-<p>書き込みはこのサイトの GitHub Issues で公開されます。返信は各記事の「返信する」から GitHub で書き込んでください。自分の投稿は GitHub で編集できます。話題を閉じるとこの掲示板の一覧から外れますが、GitHub 側には記録が残ります。</p>
-<p>宣伝、他人への中傷、無断転載はご遠慮ください。管理者が話題を閉じたり、投稿を削除したりする場合があります。問題を見つけたときは <a href="about.html#contact">お問い合わせ</a> までお願いします。</p>
-</details>
+<main id="main" class="read wrap narrow">
+  <h1>Altchan の新しいページへ</h1>
+  <p>自動で移動しない場合は、<a href="/bbs/">おしゃべり掲示板</a>を開いてください。</p>
+  <p><a href="/#works">作品一覧</a>　<a href="/library/">資料室</a>　<a href="/world/">設定資料室</a>　<a href="/notes/">制作ノート</a></p>
 </main>
-<div class="stamp-line">
-  <div class="stamps">
-    <a href="./"><img src="assets/altchan.svg" alt="Altchan Pages" width="88" height="31"></a>
-    <a href="bbs.html"><img src="assets/bbs.svg" alt="おしゃべり掲示板" width="88" height="31"></a>
-  </div>
-  <span>サイト更新日　<time datetime="2026-12-13">2026年12月13日</time></span>
-</div>
-<footer class="foot">
-  <div class="wrap">
-    <div class="pair">
-      <a href="./">ホーム</a>
-      <a href="about.html">運営者情報</a>
-      <a href="about.html#contact">お問い合わせ</a>
-      <a href="privacy.html">プライバシーポリシー</a>
-      <a href="https://tomtomyoung.github.io/">ゲームガイド <svg class="icon external" aria-hidden="true"><use href="assets/icons.svg#external"></use></svg></a>
-    </div>
-    <small>© TomTomYoung</small>
-  </div>
-</footer>
 </body>
 </html>

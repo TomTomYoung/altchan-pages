@@ -1,5 +1,8 @@
-"""Run with python tests/browser.py and Playwright for Python + Chromium."""
-from functools import partial
+"""Run with python tests/browser.py and Playwright for Python + Chromium.
+
+Check out TomTomYoung/tomtomyoung.github.io next to this repository or
+set ALTCHAN_HOME to its checkout. Both sites run on the same local origin.
+"""
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from threading import Thread
@@ -8,19 +11,49 @@ import json
 from playwright.sync_api import sync_playwright
 
 
+project = Path(__file__).resolve().parents[1]
+home = Path(os.environ.get('ALTCHAN_HOME', project.parent / 'tomtomyoung.github.io')).expanduser().resolve()
+if not (home / 'index.html').is_file():
+    raise SystemExit('Set ALTCHAN_HOME to a checkout of TomTomYoung/tomtomyoung.github.io')
+
+
 class QuietHandler(SimpleHTTPRequestHandler):
+    def translate_path(self, path):
+        # Mirror the GitHub Pages project mount, including its static assets.
+        mount = '/altchan-pages'
+        if path.startswith(mount + '/') or path.partition('?')[0] == mount:
+            self.directory = str(project)
+            path = path[len(mount):]
+        else:
+            self.directory = str(home)
+        return super().translate_path(path)
+
     def log_message(self, *args):
         pass
 
 
-root = Path(__file__).resolve().parents[1]
-http = ThreadingHTTPServer(('127.0.0.1', 0), partial(QuietHandler, directory=str(root)))
+http = ThreadingHTTPServer(('127.0.0.1', 0), QuietHandler)
 origin = 'http://127.0.0.1:' + str(http.server_port) + '/'
+project_url = origin + 'altchan-pages/'
 Thread(target=http.serve_forever, daemon=True).start()
 
 
+def legacy_links(page):
+    for old, new in [
+        ('', ''), ('#works', '#works'), ('#notes', 'notes/#notes'),
+        ('about.html', 'about/'), ('privacy.html', 'privacy.html'),
+        ('library.html', 'library/'), ('library.html#world', 'world/#world'),
+        ('dictionary.html', 'dictionary/'), ('bbs.html', 'bbs/'),
+    ]:
+        page.goto(project_url + old, wait_until='commit')
+        page.wait_for_url(origin + new)
+        assert page.locator('h1').is_visible(), new
+        if '#' in new:
+            assert page.locator(':target').is_visible(), new
+
+
 def drawing(page):
-    page.goto(origin + 'addition.html')
+    page.goto(project_url + 'addition.html')
     source = page.locator('#commandInput')
     for index, knobs in enumerate([2, 1, 2, 1, 2, 4, 2, 2]):
         page.select_option('#example', str(index))
@@ -90,7 +123,7 @@ def catalog(page):
     page.click('[data-filter="パズル・卓上"]')
     page.check('#filters [type=checkbox]')
     search.fill('数独')
-    page.click('#repo-suudoku a[href="sudoku.html"]')
+    page.click('#repo-suudoku a[href="/altchan-pages/sudoku.html"]')
     page.go_back()
     assert search.input_value() == '数独'
     assert page.locator('.work:visible').count() == 1
@@ -106,8 +139,8 @@ def tools(page):
         page.fill('[type=search]', keyword)
         card = page.locator('#repo-' + app)
         assert card.is_visible() and card.locator('a.source').count() == 1
-        card.locator('.pair a.go[href^="apps/"]').click()
-        page.wait_for_url(origin + 'apps/' + app + '/')
+        card.locator('.pair a.go[href^="/altchan-pages/apps/"]').click()
+        page.wait_for_url(project_url + 'apps/' + app + '/')
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
         if app == 'calendar':
             page.fill('#yearInput', '2024')
@@ -136,7 +169,7 @@ def pinball(page):
     root = 'https://tomtomyoung.github.io/Pinball/?'
     for query in ('table=classic', 'table=lab-prisms', 'table=action-giant', 'edit=1'):
         assert card.locator('a[href="'+root+query+'"]').count() == 1
-    card.locator('a[href="flipper.html"]').click()
+    card.locator('a[href="/altchan-pages/flipper.html"]').click()
     page.tap('[data-tick="124"]')
     assert page.input_value('#timeline') == '124'
     assert '押下中' in page.locator('#totals > div').nth(0).inner_text()
@@ -170,7 +203,7 @@ def mines(page):
     root = 'https://tomtomyoung.github.io/Minesweeper/?mode='
     for mode in ['classic','simple','layered']:
         assert card.locator('a[href="'+root+mode+'"]').count()==1
-    card.locator('a[href="mines.html"]').click()
+    card.locator('a[href="/altchan-pages/mines.html"]').click()
     for pattern, solutions in [('111', [1]), ('121',[0,2]), ('1221',[1,2])]:
         page.tap('[data-pattern="'+pattern+'"]')
         assert page.locator('#flags button').count()==len(pattern)
@@ -194,13 +227,13 @@ def shooting(page):
     card = page.locator('#repo-shoot')
     assert card.is_visible() and card.locator('a.source').count() == 1
     card.locator('h3 a').click()
-    page.wait_for_url(origin + 'apps/shoot/')
+    page.wait_for_url(project_url + 'apps/shoot/')
     page.tap('#start')
     page.wait_for_function('GAME_STATS.score > 0')
     page.tap('#pause')
     assert page.inner_text('#result') == '一時停止'
     page.go_back()
-    page.click('#repo-shoot a[href="stg.html"]')
+    page.click('#repo-shoot a[href="/altchan-pages/stg.html"]')
     assert page.inner_text('#old-count').startswith('3発')
     assert page.inner_text('#new-count').startswith('2発')
     assert '305、325' in page.inner_text('#report')
@@ -217,13 +250,13 @@ def shooting(page):
         assert page.text_content('#reading') == f'耐久値　{hp}\n得点　{score}\n強化　{power}\n残機　3'
     page.click('#reset-hit')
     assert '耐久値　4' in page.text_content('#reading')
-    page.click('a[href="apps/shoot/?route=lab"]')
+    page.click('a[href$="apps/shoot/?route=lab"]')
     assert '衝突実験室' in page.inner_text('#routes [aria-pressed=true]')
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
 
 
 def geometry(page):
-    page.goto(origin+'geometry.html')
+    page.goto(project_url + 'geometry.html')
     assert page.locator('#motif circle').count()==24
     for radius,text in [('125','高さは 100'),('75','交点は1個'),('74','交点はありません')]:
         page.fill('#radius',radius)
@@ -240,7 +273,7 @@ def geometry(page):
     assert page.inner_text('#object-count')=='9個'
     assert '-129.904' in page.inner_text('#info')
     page.go_back()
-    page.click('article a[href="apps/p5geometry/"]')
+    page.click('article a[href$="apps/p5geometry/"]')
     assert page.locator('#layers button[aria-pressed=true]').inner_text().startswith('青磁の花弁')
 
 
@@ -248,7 +281,7 @@ def workshops(page):
     for keyword,app,note in [('透明度','SimplePaint','layers'), ('対称差','wordSerial','word-sets')]:
         page.goto(origin)
         page.fill('[type=search]',keyword)
-        page.click('#repo-' + app + ' a[href="' + note + '.html"]')
+        page.click('#repo-' + app + ' a[href="/altchan-pages/' + note + '.html"]')
         assert page.locator('.workshop').is_visible()
     for op, expected in [('common',['白波港','月見坂','灯台岬']), ('added',['潮見橋','風待ち駅']),
                          ('lost',['汐見橋']), ('changed',['汐見橋','潮見橋','風待ち駅'])]:
@@ -262,7 +295,7 @@ def workshops(page):
     assert json.loads(data.value.path().read_text())['items']==['A港','白波港']
     page.click('#reset')
     assert page.input_value('#compare')=='added'
-    page.goto(origin+'layers.html')
+    page.goto(project_url + 'layers.html')
     original=page.locator('#coast').evaluate('c=>c.toDataURL()')
     page.fill('#alpha','25')
     assert original!=page.locator('#coast').evaluate('c=>c.toDataURL()')
@@ -287,6 +320,7 @@ with sync_playwright() as pw:
         page.on('pageerror', lambda e: errors.append(str(e)))
         # Keep this check local. No visitor counter or message board requests.
         page.route('**/*', lambda r: r.continue_() if r.request.url.startswith(origin) else r.abort())
+        legacy_links(page)
         drawing(page)
         catalog(page)
         tools(page)
@@ -296,7 +330,9 @@ with sync_playwright() as pw:
         geometry(page)
         workshops(page)
         for name in ['index', 'addition', 'pixels', 'sudoku', 'privacy', 'geometry', 'word-sets', 'layers', 'stg', 'mines', 'flipper']:
-            page.goto(origin + name + '.html')
+            base = origin if name in ('index', 'privacy') else project_url
+            response = page.goto(base + name + '.html')
+            assert response.ok, response.url
             assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), (name, width)
         print('Drawing, catalog, layout OK', width)
         page.close()

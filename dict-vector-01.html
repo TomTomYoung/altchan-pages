@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>作図の基本と計測｜vector のアルゴリズム辞典｜Altchan Pages</title>
+  <title>作図の基本と計測｜vector のアルゴリズム辞典｜Altchan</title>
   <meta name="description" content="vector「作図の基本と計測」の11項目。始点を固定し、終点だけを動かして軸に沿う線分を作る。最初の頂点を共通の基準に、三角形の向きを残して面積を足す。">
-  <meta name="author" content="TomTomYoung">
+  <meta name="author" content="Altchan">
   <link rel="canonical" href="https://tomtomyoung.github.io/altchan-pages/dict-vector-01.html">
   <meta property="og:locale" content="ja_JP">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="作図の基本と計測｜vector のアルゴリズム辞典｜Altchan Pages">
+  <meta property="og:title" content="作図の基本と計測｜vector のアルゴリズム辞典｜Altchan">
   <meta property="og:description" content="vector「作図の基本と計測」の11項目。始点を固定し、終点だけを動かして軸に沿う線分を作る。最初の頂点を共通の基準に、三角形の向きを残して面積を足す。">
   <meta property="og:url" content="https://tomtomyoung.github.io/altchan-pages/dict-vector-01.html">
   <meta property="og:image" content="https://tomtomyoung.github.io/altchan-pages/assets/coast.png">
@@ -23,23 +23,23 @@
 <a href="#main" class="skip">本文へ移動</a>
 <header class="mast">
   <div class="wrap bar">
-    <a class="brand" href="./"><img src="assets/cat.png" width="40" height="40" alt="">Altchan Pages</a>
+    <a class="brand" href="/"><img src="/altchan-pages/assets/cat.png" width="40" height="40" alt="">Altchan</a>
     <nav class="nav" aria-label="メインメニュー">
-      <a href="./#works">作品一覧</a>
-      <a href="./#notes">制作ノート</a>
-      <a href="addition.html">数式で描く</a>
-      <a href="library.html#tech">技術室</a>
-      <a href="library.html#world">設定資料室</a>
-      <a href="bbs.html">掲示板</a>
+      <a href="/games/">ゲーム</a>
+      <a href="/tools/">ツール</a>
+      <a href="/library/">資料室</a>
+      <a href="/notes/">制作ノート</a>
+      <a href="/experiments/">実験室</a>
+      <a href="/bbs/">掲示板</a>
     </nav>
-    <a class="git" href="https://github.com/TomTomYoung"><svg class="icon github" aria-hidden="true"><use href="assets/icons.svg#github"></use></svg> GitHub <svg class="icon external" aria-hidden="true"><use href="assets/icons.svg#external"></use></svg></a>
+    <a class="git" href="https://github.com/TomTomYoung"><svg class="icon github" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#github"></use></svg> GitHub <svg class="icon external" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#external"></use></svg></a>
   </div>
 </header>
 <main id="main" class="read wrap narrow chapter theme-vector">
-<div class="crumb"><a href="library.html">資料室</a>　/　<a href="dictionary.html">アルゴリズム辞典</a>　/　<a href="dictionary.html#vector">vector</a></div>
+<div class="crumb"><a href="/library/">資料室</a>　/　<a href="/dictionary/">アルゴリズム辞典</a>　/　<a href="/dictionary/#vector">vector</a></div>
 <div class="chapter-no">vector　 第 01 章　全11項目</div>
 <h1>作図の基本と計測</h1>
-<div class="byline">TomTomYoung　<time datetime="2026-12-13">2026年12月13日</time></div>
+<div class="byline">Altchan　<time datetime="2026-12-13">2026年12月13日</time></div>
 <p class="guide">vector の作図モデル、選択処理、編集資料に沿って解説します。各項末に実装をたどるためのファイル名や関数名を添えました。</p>
 <nav class="toc" id="toc" aria-label="この章の目次"><strong>この章の目次</strong><ol>
 <li><a href="#vg-line">線分と水平・垂直拘束</a></li>
@@ -60,7 +60,7 @@
 <p class="lead">始点を固定し、終点だけを動かして軸に沿う線分を作る。</p>
 <p>始点 A、候補 B の差の絶対値を x と y で比較する。横の移動が大きければ B の y を A に合わせ、残りは縦に揃える。斜めの長さを移し替える操作とは結果が違う。</p><p>A=(1,2)、B=(5,5) なら水平な長さ 4 の線分になる。B=(4,5) は両方向とも差が 3 なので垂直を選ぶ。拘束を外すと元の B がそのまま終点になる。</p>
 <p class="sources">src/model/drawing.js · line · src/utils/geometry.js · snapToOrtho</p>
-<div class="pair back"><a href="#vg-line" aria-label="線分と水平・垂直拘束の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#vector">索引へ</a></div>
+<div class="pair back"><a href="#vg-line" aria-label="線分と水平・垂直拘束の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="/dictionary/#vector">索引へ</a></div>
 </section>
 <section id="vg-rectangle" class="entry">
 <div class="entry-no">01.02</div>
@@ -68,7 +68,7 @@
 <p class="lead">ドラッグの向きによらず、原点と非負の幅・高さで長方形を表す。</p>
 <p>左右と上下は独立に入れ替わる。そこで各座標の小さい方を原点とし、辺長は差の絶対値を取る。</p><div class="formula">x=min(x₁,x₂)　y=min(y₁,y₂)　幅=｜x₂−x₁｜　高さ=｜y₂−y₁｜</div><p>(5,1) と (2,7) を指定すると原点 (2,1) はどちらの入力点とも異なる。幅 3、高さ 6 となり、片方の座標が同じなら面積ゼロの箱も表現できる。</p>
 <p class="sources">src/model/drawing.js · rectangle</p>
-<div class="pair back"><a href="#vg-rectangle" aria-label="対角の二点から作る長方形の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#vector">索引へ</a></div>
+<div class="pair back"><a href="#vg-rectangle" aria-label="対角の二点から作る長方形の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="/dictionary/#vector">索引へ</a></div>
 </section>
 <section id="vg-circle" class="entry">
 <div class="entry-no">01.03</div>
@@ -76,7 +76,7 @@
 <p class="lead">円周上の点を動かす入力と、半径を数値で決める入力を同じ円の形式に揃える。</p>
 <p>中心 C から点 P までの水平差と垂直差を直角三角形の二辺とみなす。</p><div class="formula">r=√((Pₓ−Cₓ)²+(Pᵧ−Cᵧ)²)</div><p>C=(2,1)、P=(5,5) なら r=5。半径 2 も明示していれば数値が優先される。半径を指定する経路では中心と半径の有限性を調べ、負の値を退ける一方で 0 は受け付ける。</p>
 <p class="sources">src/model/drawing.js · circle</p>
-<div class="pair back"><a href="#vg-circle" aria-label="中心と半径で決める円の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#vector">索引へ</a></div>
+<div class="pair back"><a href="#vg-circle" aria-label="中心と半径で決める円の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="/dictionary/#vector">索引へ</a></div>
 </section>
 <section id="vg-arc" class="entry">
 <div class="entry-no">01.04</div>
@@ -84,7 +84,7 @@
 <p class="lead">始点と終点が同じ組でも、通過点によって短い弧と長い弧を描き分ける。</p>
 <p>始点 A から通過点 B、終点 C への差を u,v とする。中心 O は三点から等距離なので、二本の一次方程式を解けばよい。</p><div class="formula">2u·(O−A)=u·u　　2v·(O−A)=v·v</div><p>A=(1,0)、C=(0,1) で B=(−1,0) なら、正角の π/2 では B を通らない。そこで一周分を引き −3π/2 とする。通過点も結果に残る。</p><p>標準の中心計算は 2 倍の外積の絶対値が 0.0001 未満なら中止する。座標を一様に縮めると値は倍率の二乗で小さくなる。</p>
 <p class="sources">src/model/drawing.js · arc · circleCenter</p>
-<div class="pair back"><a href="#vg-arc" aria-label="三点を通る円弧と回転方向の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#vector">索引へ</a></div>
+<div class="pair back"><a href="#vg-arc" aria-label="三点を通る円弧と回転方向の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="/dictionary/#vector">索引へ</a></div>
 </section>
 <section id="vg-polygon" class="entry">
 <div class="entry-no">01.05</div>
@@ -92,7 +92,7 @@
 <p class="lead">最後の点から最初の点へ戻る辺を、図形の種類で表す。</p>
 <p>生成時は頂点列を順に写し、先頭の複製を末尾に加えない。たとえば (0,0)、(3,0)、(3,2)、(0,2) は閉じると面積 6 の長方形になる。</p><p>二番目と三番目を交換すると対角線同士が交差する。生成関数は順序の並べ替えも自己交差の検査も行わないため、三角形分割に渡す前には単純性を確認したい。</p>
 <p class="sources">src/model/drawing.js · polygon</p>
-<div class="pair back"><a href="#vg-polygon" aria-label="頂点順と多角形の閉じ方の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#vector">索引へ</a></div>
+<div class="pair back"><a href="#vg-polygon" aria-label="頂点順と多角形の閉じ方の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="/dictionary/#vector">索引へ</a></div>
 </section>
 <section id="vg-polyline" class="entry">
 <div class="entry-no">01.06</div>
@@ -100,7 +100,7 @@
 <p class="lead">点を順につなぎ、終点から始点へ戻るかどうかを別のフラグに持つ。</p>
 <p>頂点が n 個なら開いた列の辺数は n−1。閉じる指定をすると末尾と先頭の間も一辺として扱える。三点 (0,0)、(3,0)、(3,4) では全長が 7 から 12 に変わる。</p><p>初期値は開いた状態。配列は新しく作るが、中の点への参照は共有される。元の座標を書き換える場合は、点自体も複製すると独立した図形になる。</p>
 <p class="sources">src/model/drawing.js · polyline</p>
-<div class="pair back"><a href="#vg-polyline" aria-label="開いた折れ線と閉じた折れ線の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#vector">索引へ</a></div>
+<div class="pair back"><a href="#vg-polyline" aria-label="開いた折れ線と閉じた折れ線の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="/dictionary/#vector">索引へ</a></div>
 </section>
 <section id="vg-path" class="entry">
 <div class="entry-no">01.07</div>
@@ -108,7 +108,7 @@
 <p class="lead">先頭を出発点とし、残りの点を線分と三次曲線の命令に読み替える。</p>
 <p>直線モードでは一点読むごとにその点へ線分を引く。曲線モードは三点をまとめて第一制御点、第二制御点、終点に割り当て、次の区間は直前の終点から始める。</p><p>A,B,C,D,E の五点なら A から B,C で曲げて D へ進み、余った E まで直線で結ぶ。二点余る場合も線分が二本続く。空の列は作図できず、一点だけなら命令のない始点が残る。</p>
 <p class="sources">src/model/drawing.js · path</p>
-<div class="pair back"><a href="#vg-path" aria-label="直線と三次曲線をつなぐパスの固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#vector">索引へ</a></div>
+<div class="pair back"><a href="#vg-path" aria-label="直線と三次曲線をつなぐパスの固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="/dictionary/#vector">索引へ</a></div>
 </section>
 <section id="vg-vertices" class="entry">
 <div class="entry-no">01.08</div>
@@ -116,7 +116,7 @@
 <p class="lead">点の保管順と、実際に辺をたどる順序を分離する。</p>
 <p>番号は 0 始まりで、存在しない項目を取り除いてから作図関数に渡す。三点 A,B,C を持つとき [2,0,9,1] は C,A,B と読まれる。線分なら先頭の C と A だけを使う。</p><p>多角形には三点、ほかには最低二点が必要で、個々の曲線にも次数に応じた点数の条件がある。同じ番号の繰り返しは残るので、長さゼロの辺が生じ得る。</p>
 <p class="sources">src/model/drawing.js · vertices</p>
-<div class="pair back"><a href="#vg-vertices" aria-label="頂点の番号から図形を組み立てるの固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#vector">索引へ</a></div>
+<div class="pair back"><a href="#vg-vertices" aria-label="頂点の番号から図形を組み立てるの固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="/dictionary/#vector">索引へ</a></div>
 </section>
 <section id="vg-dimension" class="entry">
 <div class="entry-no">01.09</div>
@@ -124,7 +124,7 @@
 <p class="lead">寸法値に加えて、注記を置く中点や角度の基準を求める。</p>
 <p>長さ寸法では二点の距離、中点、差ベクトルの atan2 を返す。(0,0) と (3,4) の距離は 5、中点は (1.5,2) になる。</p><p>角度寸法は三点の中央を頂点とし、第一方向から最終方向への差角を 0 以上 2π 未満に直す。正の y 軸から正の x 軸へ測ると 3π/2。点順の反転で小さい角へ切り替わる。</p>
 <p class="sources">src/model/drawing.js · dimension</p>
-<div class="pair back"><a href="#vg-dimension" aria-label="長さ寸法と向きのある角度寸法の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#vector">索引へ</a></div>
+<div class="pair back"><a href="#vg-dimension" aria-label="長さ寸法と向きのある角度寸法の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="/dictionary/#vector">索引へ</a></div>
 </section>
 <section id="vg-polyline-length" class="entry">
 <div class="entry-no">01.10</div>
@@ -132,7 +132,7 @@
 <p class="lead">途中で引き返す部分も含めて実際にたどる距離を足す。</p>
 <p>各辺の成分差を先に合計すると、始点から終点への変位しか残らない。各区間を長さに変換した後に加算するのが要点だ。</p><div class="formula">L=Σᵢ √((xᵢ₊₁−xᵢ)²+(yᵢ₊₁−yᵢ)²)</div><p>(0,0) から (4,0) へ進んで (1,0) へ戻ると全長は 7。閉路指定では最後の 1 も加わる。連続する同一点は総和に影響しない。</p>
 <p class="sources">src/model/measurements.js · polylineLength</p>
-<div class="pair back"><a href="#vg-polyline-length" aria-label="折れ線の全長と閉路の周長の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#vector">索引へ</a></div>
+<div class="pair back"><a href="#vg-polyline-length" aria-label="折れ線の全長と閉路の周長の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="/dictionary/#vector">索引へ</a></div>
 </section>
 <section id="vg-signed-area" class="entry">
 <div class="entry-no">01.11</div>
@@ -140,28 +140,31 @@
 <p class="lead">最初の頂点を共通の基準に、三角形の向きを残して面積を足す。</p>
 <p>二次元の外積 u×v は uₓvᵧ−uᵧvₓ。頂点 A を固定し、隣り合う二点と作る三角形を集計する。凹んだ形で外へはみ出す部分は逆符号で相殺される。</p><div class="formula">S=Σᵢ (Pᵢ−A)×(Pᵢ₊₁−A) / 2</div><p>(0,0)、(4,0)、(0,3) なら +6、逆順なら −6。下向きが正の画面では見た目の回転方向も逆転する。自己交差があると塗り面積と一致しない場合がある。</p>
 <p class="sources">src/model/measurements.js · signedArea</p>
-<div class="pair back"><a href="#vg-signed-area" aria-label="符号付き面積と頂点の巻き方向の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#vector">索引へ</a></div>
+<div class="pair back"><a href="#vg-signed-area" aria-label="符号付き面積と頂点の巻き方向の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="/dictionary/#vector">索引へ</a></div>
 </section>
 <p class="guide">参照した公開ソース　<a href="https://github.com/TomTomYoung/vector/tree/55596b817b8adc74db4e3c5237beb43a46fa0a49">vector　55596b8</a></p>
-<nav class="chapter-links" aria-label="章の移動"><a href="dict-vector-02.html">次の章 →　座標系とアフィン変換</a><a href="dictionary.html#vector">vector の全項目</a><a href="library.html">資料室へ</a></nav>
+<nav class="chapter-links" aria-label="章の移動"><a href="dict-vector-02.html">次の章 →　座標系とアフィン変換</a><a href="/dictionary/#vector">vector の全項目</a><a href="/library/">資料室へ</a></nav>
 </main>
 <div class="stamp-line">
   <div class="stamps">
-    <a href="./"><img src="assets/altchan.svg" alt="Altchan Pages" width="88" height="31"></a>
-    <a href="bbs.html"><img src="assets/bbs.svg" alt="おしゃべり掲示板" width="88" height="31"></a>
+    <a href="/"><img src="/altchan-pages/assets/altchan.svg" alt="Altchan" width="88" height="31"></a>
+    <a href="/bbs/"><img src="/altchan-pages/assets/bbs.svg" alt="おしゃべり掲示板" width="88" height="31"></a>
   </div>
-  <span>サイト更新日　<time datetime="2026-12-13">2026年12月13日</time></span>
+  <a href="/about/#links">X（Twitter）・YouTube・note ほか</a>
+  <span>サイト更新日　<time datetime="2026-12-14">2026年12月14日</time></span>
 </div>
 <footer class="foot">
   <div class="wrap">
     <div class="pair">
-      <a href="./">ホーム</a>
-      <a href="about.html">運営者情報</a>
-      <a href="about.html#contact">お問い合わせ</a>
-      <a href="privacy.html">プライバシーポリシー</a>
-      <a href="https://tomtomyoung.github.io/">ゲームガイド <svg class="icon external" aria-hidden="true"><use href="assets/icons.svg#external"></use></svg></a>
+      <a href="/">ホーム</a>
+      <a href="/#works">作品一覧</a>
+      <a href="/dictionary/">辞典</a>
+      <a href="/world/">設定資料室</a>
+      <a href="/about/">運営者情報</a>
+      <a href="/about/#contact">お問い合わせ</a>
+      <a href="/privacy.html">プライバシーポリシー</a>
     </div>
-    <small>© TomTomYoung</small>
+    <small>© Altchan</small>
   </div>
 </footer>
 </body>

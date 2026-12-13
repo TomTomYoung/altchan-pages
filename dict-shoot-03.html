@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>衝突の組合せと応答｜シューティング のアルゴリズム辞典｜Altchan Pages</title>
+  <title>衝突の組合せと応答｜シューティング のアルゴリズム辞典｜Altchan</title>
   <meta name="description" content="シューティング「衝突の組合せと応答」の5項目。二つの図形が重なっても、どちらが何に反応するかは別々に決まる。盾の前方に位置しているかを、角度の境目でも一貫して判定する。">
-  <meta name="author" content="TomTomYoung">
+  <meta name="author" content="Altchan">
   <link rel="canonical" href="https://tomtomyoung.github.io/altchan-pages/dict-shoot-03.html">
   <meta property="og:locale" content="ja_JP">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="衝突の組合せと応答｜シューティング のアルゴリズム辞典｜Altchan Pages">
+  <meta property="og:title" content="衝突の組合せと応答｜シューティング のアルゴリズム辞典｜Altchan">
   <meta property="og:description" content="シューティング「衝突の組合せと応答」の5項目。二つの図形が重なっても、どちらが何に反応するかは別々に決まる。盾の前方に位置しているかを、角度の境目でも一貫して判定する。">
   <meta property="og:url" content="https://tomtomyoung.github.io/altchan-pages/dict-shoot-03.html">
   <meta property="og:image" content="https://tomtomyoung.github.io/altchan-pages/assets/coast.png">
@@ -23,23 +23,23 @@
 <a href="#main" class="skip">本文へ移動</a>
 <header class="mast">
   <div class="wrap bar">
-    <a class="brand" href="./"><img src="assets/cat.png" width="40" height="40" alt="">Altchan Pages</a>
+    <a class="brand" href="/"><img src="/altchan-pages/assets/cat.png" width="40" height="40" alt="">Altchan</a>
     <nav class="nav" aria-label="メインメニュー">
-      <a href="./#works">作品一覧</a>
-      <a href="./#notes">制作ノート</a>
-      <a href="addition.html">数式で描く</a>
-      <a href="library.html#tech">技術室</a>
-      <a href="library.html#world">設定資料室</a>
-      <a href="bbs.html">掲示板</a>
+      <a href="/games/">ゲーム</a>
+      <a href="/tools/">ツール</a>
+      <a href="/library/">資料室</a>
+      <a href="/notes/">制作ノート</a>
+      <a href="/experiments/">実験室</a>
+      <a href="/bbs/">掲示板</a>
     </nav>
-    <a class="git" href="https://github.com/TomTomYoung"><svg class="icon github" aria-hidden="true"><use href="assets/icons.svg#github"></use></svg> GitHub <svg class="icon external" aria-hidden="true"><use href="assets/icons.svg#external"></use></svg></a>
+    <a class="git" href="https://github.com/TomTomYoung"><svg class="icon github" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#github"></use></svg> GitHub <svg class="icon external" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#external"></use></svg></a>
   </div>
 </header>
 <main id="main" class="read wrap narrow chapter theme-shoot">
-<div class="crumb"><a href="library.html">資料室</a>　/　<a href="dictionary.html">アルゴリズム辞典</a>　/　<a href="dictionary.html#shoot">シューティング</a></div>
+<div class="crumb"><a href="/library/">資料室</a>　/　<a href="/dictionary/">アルゴリズム辞典</a>　/　<a href="/dictionary/#shoot">シューティング</a></div>
 <div class="chapter-no">シューティング　 第 03 章　全5項目</div>
 <h1>衝突の組合せと応答</h1>
-<div class="byline">TomTomYoung　<time datetime="2026-12-13">2026年12月13日</time></div>
+<div class="byline">Altchan　<time datetime="2026-12-13">2026年12月13日</time></div>
 <p class="guide">統合数理モデル STG 2.0 と shoot の実装を照らし合わせています。試験用の配置で観察した挙動は、参照した版についての記録です。</p>
 <p>この章の参照版は 3b78943 です。公開版は命中した弾の効果を敵に適用し、アイテムを取ったときは強化や補充を一度だけ処理します。　<a href="stg.html#hits">新旧の違いを試す</a>　／　<a href="apps/shoot/?route=lab">星環航路を遊ぶ</a></p>
 <nav class="toc" id="toc" aria-label="この章の目次"><strong>この章の目次</strong><ol>
@@ -55,7 +55,7 @@
 <p class="lead">二つの図形が重なっても、どちらが何に反応するかは別々に決まる。</p>
 <p>個体 a の所属を layer(a)、相手にする層の集合を mask(a) と置く。a から b への反応条件は、b の層が a のマスクに含まれ、かつ図形が重なること。重なりが対称でも、マスクの関係は一方向にできる。</p><div class="formula">C(a,b) = [layer(b) ∈ mask(a)] ∧ overlap(a,b)</div><p>実装は i &lt; j の組だけを走査する。100個体なら最大 100×99/2=4950 組。どちらも相手を対象にしていなければ形状検査を省く。地形はこの組に入る前に個別に処理し、格子ボスは専用の命中処理へ分岐する。</p><p>通常は a→b を適用してから双方が有効なら b→a を適用する。方向盾の条件に該当する分岐では b→a が先になる。この順序は配列内の a,b に依存する。検証用の正面衝突では、弾を先に登録すると盾が反射したが、盾を先に登録した場合は盾の耐久が10から9に減り、弾は消えた。登録順によって結果が変わる例だ。</p>
 <p class="sources">統合数理モデル §4／engine.js の updateGame</p>
-<div class="pair back"><a href="#stg-mask" aria-label="方向を持つ衝突マスクの固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#shoot">索引へ</a></div>
+<div class="pair back"><a href="#stg-mask" aria-label="方向を持つ衝突マスクの固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="/dictionary/#shoot">索引へ</a></div>
 </section>
 <section id="stg-overlap" class="entry">
 <div class="entry-no">03.02</div>
@@ -63,7 +63,7 @@
 <p class="lead">半径と幅から、三種類の重なり判定を手計算する。</p>
 <p>円同士は中心差の二乗和と半径和の二乗を比較する。矩形同士なら軸ごとに中心差が幅の半分の和、高さの半分の和より小さいかを調べる。通常の矩形は画面の軸に平行なものとして扱う。</p><div class="formula">円同士　Δx²+Δy² &lt; (r₁+r₂)²　　矩形同士　|Δx| &lt; (w₁+w₂)/2 かつ |Δy| &lt; (h₁+h₂)/2</div><p>円と矩形では円の中心から矩形までの最短距離を測る。各軸の距離から矩形の半幅・半高を引き、負ならゼロ。残った二成分の二乗和が半径の二乗以下なら当たる。</p><p>半径2と3の円で中心間距離5なら等号なので外れる。矩形の角から (3,4) の位置に半径5の円を置くと、こちらは等号を含むので当たる。同じ「接する」でも組合せで結果が違う。</p>
 <p class="sources">engine.js の checkOverlap</p>
-<div class="pair back"><a href="#stg-overlap" aria-label="円・矩形とちょうど接する境界の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#shoot">索引へ</a></div>
+<div class="pair back"><a href="#stg-overlap" aria-label="円・矩形とちょうど接する境界の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="/dictionary/#shoot">索引へ</a></div>
 </section>
 <section id="stg-pierce" class="entry">
 <div class="entry-no">03.03</div>
@@ -71,7 +71,7 @@
 <p class="lead">貫通回数4のテスト弾が何回目の判定で消えるかを数える。</p>
 <p>衝突に対して自分をどう変えるかと、相手へ何を与えるかを分ける。消滅型は自分を無効にし、貫通型は残数が正のとき一つ消費する。残数が既にゼロなら無効になる。通常の命中効果はその後で適用できる。</p><div class="formula">初期残数 4 → 3 → 2 → 1 → 0 → 消滅</div><p>試験用の縦長の弾は判定の大きさが 6×24、縦速度 −12、貫通4、命中ごとの減少量3。異なる五つの対象に一回ずつ反応できた場合、最後の判定でも効果が届く。地形との接触でも残数を使う。</p><p>一方、弾を先頭に置いて六体に同時に重ねた検証では、六体目も耐久10から7に減った。内側のループは対象を替えるたびに先頭の弾の生存を再確認していない。無効にすることと、その刻みの列挙を打ち切ることは別の処理だ。</p><p>同じ相手に重なったまま次の刻みに進めば、もう一度反応することもある。貫通できる敵の体数を保証するには、接触の開始だけを数えるか、一度処理した相手の ID を記録する仕組みが要る。</p>
 <p class="sources">engine.js の resolveCollision・resolveTerrainCollision／data/library/bullets.js</p>
-<div class="pair back"><a href="#stg-pierce" aria-label="消滅・貫通と命中効果の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#shoot">索引へ</a></div>
+<div class="pair back"><a href="#stg-pierce" aria-label="消滅・貫通と命中効果の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="/dictionary/#shoot">索引へ</a></div>
 </section>
 <section id="stg-bounce" class="entry">
 <div class="entry-no">03.04</div>
@@ -80,7 +80,7 @@
 <p>水平面では vᵧ、垂直面では vₓ の符号を反転し、両軸指定なら両方を反転する。自動選択は相手の中心からの差の絶対値を比べ、大きい側の軸を反転する。同値なら y 軸側。地形などで比較相手がない自動選択は両軸を反転する。</p><div class="formula">例　(3,−4) → 水平面で (3,4) → 減衰率0.8で (2.4,3.2)</div><p>速さは5から4になる。減衰は反転した成分と面に沿う成分の両方に掛かる。斜面の角度を求める法線反射とは応答が異なり、細長い矩形の端付近では中心差から選んだ軸が近い面と一致しないこともある。</p><p>上限が2なら反射ごとに数え、3回目に 3 &gt; 2 となって無効になる。寿命を物理的な経過時間で決める場合とは、狭い通路に入ったときの残り方が違う。</p>
 <p class="sources">engine.js の reflectEntity</p>
 <p class="See">関連項目　<a href="dict-pinball-03.html#pb-reflect">Pinball　法線反射と能動バンパー</a></p>
-<div class="pair back"><a href="#stg-bounce" aria-label="軸を選ぶ反射と減衰の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#shoot">索引へ</a></div>
+<div class="pair back"><a href="#stg-bounce" aria-label="軸を選ぶ反射と減衰の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="/dictionary/#shoot">索引へ</a></div>
 </section>
 <section id="stg-shield" class="entry">
 <div class="entry-no">03.05</div>
@@ -88,28 +88,31 @@
 <p class="lead">盾の前方に位置しているかを、角度の境目でも一貫して判定する。</p>
 <p>盾の中心から相手の中心への変位 (Δx,Δy) を取り、α=atan2(Δy,Δx) で方位を求める。盾の向き θ と全開き角 β を指定する。既定は上向き −90°、全幅90°。</p><div class="formula">δ = atan2(sin(α−θ), cos(α−θ))　　 有効条件 |δ| ≤ β/2</div><p>向きが 175°、相手が −170°なら差は −345°。一周分を折り返すと +15°なので、幅40°の盾が届く。数式はちょうど ±20°の位置も含む。実際の浮動小数点計算では、155°は入っても −165°は丸めで外れた。</p><p>ここで参照するのは相手の現在位置。進行方向を使っていないので、背後から飛来したものでも判定時点の中心が前側にあれば対象になり得る。範囲内では吸収または反射を行い、盾側の通常の命中効果を抑える。</p>
 <p class="sources">engine.js の handleDirectionalShield</p>
-<div class="pair back"><a href="#stg-shield" aria-label="方向盾と角度差の折り返しの固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#shoot">索引へ</a></div>
+<div class="pair back"><a href="#stg-shield" aria-label="方向盾と角度差の折り返しの固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="/dictionary/#shoot">索引へ</a></div>
 </section>
 <p class="guide">参照した公開ソース　<a href="https://github.com/TomTomYoung/shoot/tree/3b7894302550718d4999043fe3dfb3a24b48f8a8">shoot　3b78943</a></p>
-<nav class="chapter-links" aria-label="章の移動"><a href="dict-shoot-02.html">← 前の章　座標変換と破壊できる格子</a><a href="dict-shoot-04.html">次の章 →　弾幕・地形と更新の順序</a><a href="dictionary.html#shoot">シューティング の全項目</a><a href="library.html">資料室へ</a></nav>
+<nav class="chapter-links" aria-label="章の移動"><a href="dict-shoot-02.html">← 前の章　座標変換と破壊できる格子</a><a href="dict-shoot-04.html">次の章 →　弾幕・地形と更新の順序</a><a href="/dictionary/#shoot">シューティング の全項目</a><a href="/library/">資料室へ</a></nav>
 </main>
 <div class="stamp-line">
   <div class="stamps">
-    <a href="./"><img src="assets/altchan.svg" alt="Altchan Pages" width="88" height="31"></a>
-    <a href="bbs.html"><img src="assets/bbs.svg" alt="おしゃべり掲示板" width="88" height="31"></a>
+    <a href="/"><img src="/altchan-pages/assets/altchan.svg" alt="Altchan" width="88" height="31"></a>
+    <a href="/bbs/"><img src="/altchan-pages/assets/bbs.svg" alt="おしゃべり掲示板" width="88" height="31"></a>
   </div>
-  <span>サイト更新日　<time datetime="2026-12-13">2026年12月13日</time></span>
+  <a href="/about/#links">X（Twitter）・YouTube・note ほか</a>
+  <span>サイト更新日　<time datetime="2026-12-14">2026年12月14日</time></span>
 </div>
 <footer class="foot">
   <div class="wrap">
     <div class="pair">
-      <a href="./">ホーム</a>
-      <a href="about.html">運営者情報</a>
-      <a href="about.html#contact">お問い合わせ</a>
-      <a href="privacy.html">プライバシーポリシー</a>
-      <a href="https://tomtomyoung.github.io/">ゲームガイド <svg class="icon external" aria-hidden="true"><use href="assets/icons.svg#external"></use></svg></a>
+      <a href="/">ホーム</a>
+      <a href="/#works">作品一覧</a>
+      <a href="/dictionary/">辞典</a>
+      <a href="/world/">設定資料室</a>
+      <a href="/about/">運営者情報</a>
+      <a href="/about/#contact">お問い合わせ</a>
+      <a href="/privacy.html">プライバシーポリシー</a>
     </div>
-    <small>© TomTomYoung</small>
+    <small>© Altchan</small>
   </div>
 </footer>
 </body>

@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>射影変換と四点対応｜vector のアルゴリズム辞典｜Altchan Pages</title>
+  <title>射影変換と四点対応｜vector のアルゴリズム辞典｜Altchan</title>
   <meta name="description" content="vector「射影変換と四点対応」の4項目。奥行きによって縮尺が変わる変換を、一つの行列で扱う。長方形を台形へ写すような変形を、四組の対応点から決める。">
-  <meta name="author" content="TomTomYoung">
+  <meta name="author" content="Altchan">
   <link rel="canonical" href="https://tomtomyoung.github.io/altchan-pages/dict-vector-03.html">
   <meta property="og:locale" content="ja_JP">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="射影変換と四点対応｜vector のアルゴリズム辞典｜Altchan Pages">
+  <meta property="og:title" content="射影変換と四点対応｜vector のアルゴリズム辞典｜Altchan">
   <meta property="og:description" content="vector「射影変換と四点対応」の4項目。奥行きによって縮尺が変わる変換を、一つの行列で扱う。長方形を台形へ写すような変形を、四組の対応点から決める。">
   <meta property="og:url" content="https://tomtomyoung.github.io/altchan-pages/dict-vector-03.html">
   <meta property="og:image" content="https://tomtomyoung.github.io/altchan-pages/assets/coast.png">
@@ -23,23 +23,23 @@
 <a href="#main" class="skip">本文へ移動</a>
 <header class="mast">
   <div class="wrap bar">
-    <a class="brand" href="./"><img src="assets/cat.png" width="40" height="40" alt="">Altchan Pages</a>
+    <a class="brand" href="/"><img src="/altchan-pages/assets/cat.png" width="40" height="40" alt="">Altchan</a>
     <nav class="nav" aria-label="メインメニュー">
-      <a href="./#works">作品一覧</a>
-      <a href="./#notes">制作ノート</a>
-      <a href="addition.html">数式で描く</a>
-      <a href="library.html#tech">技術室</a>
-      <a href="library.html#world">設定資料室</a>
-      <a href="bbs.html">掲示板</a>
+      <a href="/games/">ゲーム</a>
+      <a href="/tools/">ツール</a>
+      <a href="/library/">資料室</a>
+      <a href="/notes/">制作ノート</a>
+      <a href="/experiments/">実験室</a>
+      <a href="/bbs/">掲示板</a>
     </nav>
-    <a class="git" href="https://github.com/TomTomYoung"><svg class="icon github" aria-hidden="true"><use href="assets/icons.svg#github"></use></svg> GitHub <svg class="icon external" aria-hidden="true"><use href="assets/icons.svg#external"></use></svg></a>
+    <a class="git" href="https://github.com/TomTomYoung"><svg class="icon github" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#github"></use></svg> GitHub <svg class="icon external" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#external"></use></svg></a>
   </div>
 </header>
 <main id="main" class="read wrap narrow chapter theme-vector">
-<div class="crumb"><a href="library.html">資料室</a>　/　<a href="dictionary.html">アルゴリズム辞典</a>　/　<a href="dictionary.html#vector">vector</a></div>
+<div class="crumb"><a href="/library/">資料室</a>　/　<a href="/dictionary/">アルゴリズム辞典</a>　/　<a href="/dictionary/#vector">vector</a></div>
 <div class="chapter-no">vector　 第 03 章　全4項目</div>
 <h1>射影変換と四点対応</h1>
-<div class="byline">TomTomYoung　<time datetime="2026-12-13">2026年12月13日</time></div>
+<div class="byline">Altchan　<time datetime="2026-12-13">2026年12月13日</time></div>
 <p class="guide">vector の作図モデル、選択処理、編集資料に沿って解説します。各項末に実装をたどるためのファイル名や関数名を添えました。</p>
 <nav class="toc" id="toc" aria-label="この章の目次"><strong>この章の目次</strong><ol>
 <li><a href="#vg-project-point">同次座標と射影後の除算</a></li>
@@ -53,7 +53,7 @@
 <p class="lead">奥行きによって縮尺が変わる変換を、一つの行列で扱う。</p>
 <p>三行三列の係数を行ごとに並べ、(x,y,1) に掛けて (X,Y,W) を得る。最後の成分で割ると平面に戻る。</p><div class="formula">x′=X/W　　y′=Y/W</div><p>X=x、Y=y、W=1+y/2 とすると (2,0) はそのまま、(2,2) は (1,1) に移る。y=−2 は W が 0 となり有限の座標に戻せないため null を返す。</p>
 <p class="sources">src/model/projective.js · projectPoint</p>
-<div class="pair back"><a href="#vg-project-point" aria-label="同次座標と射影後の除算の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#vector">索引へ</a></div>
+<div class="pair back"><a href="#vg-project-point" aria-label="同次座標と射影後の除算の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="/dictionary/#vector">索引へ</a></div>
 </section>
 <section id="vg-compose-projective" class="entry">
 <div class="entry-no">03.02</div>
@@ -61,7 +61,7 @@
 <p class="lead">途中の座標を平面に戻さず、同次座標を保って二つの行列を掛ける。</p>
 <p>先に F、次に G とすると合成行列は GF。各要素を G の行と F の列の内積で求め、最後に一度だけ射影後の除算を行う。</p><div class="formula">Hᵢⱼ=Σₖ Gᵢₖ Fₖⱼ</div><p>先に x を 2 増やし、次に W=1+y/2 で割ると (2,2) は (2,1)。先に割ってから移動すれば (3,1) となり、平行移動の入る位置で結果が変わる。</p>
 <p class="sources">src/model/projective.js · composeProjective</p>
-<div class="pair back"><a href="#vg-compose-projective" aria-label="射影行列の合成の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#vector">索引へ</a></div>
+<div class="pair back"><a href="#vg-compose-projective" aria-label="射影行列の合成の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="/dictionary/#vector">索引へ</a></div>
 </section>
 <section id="vg-invert-projective" class="entry">
 <div class="entry-no">03.03</div>
@@ -69,7 +69,7 @@
 <p class="lead">透視変形した図から元の平面の座標を逆算する。</p>
 <p>各要素の行と列を除いた二行二列の行列式に交互の符号を付けて余因子とする。余因子行列を転置し、元の行列式で割る。</p><div class="formula">H⁻¹=adj(H)/det(H)</div><p>分母 1+y/2 で両座標を割る変換なら逆の分母は 1−y′/2。(1,1) から (2,2) を復元できる。行列式が非ゼロでも、個々の点で逆射影の分母がゼロになる場合はある。</p>
 <p class="sources">src/model/projective.js · invertProjective</p>
-<div class="pair back"><a href="#vg-invert-projective" aria-label="射影を元に戻す余因子行列の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#vector">索引へ</a></div>
+<div class="pair back"><a href="#vg-invert-projective" aria-label="射影を元に戻す余因子行列の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="/dictionary/#vector">索引へ</a></div>
 </section>
 <section id="vg-homography-from-quads" class="entry">
 <div class="entry-no">03.04</div>
@@ -77,28 +77,31 @@
 <p class="lead">長方形を台形へ写すような変形を、四組の対応点から決める。</p>
 <p>最初の三点の同次座標を列に並べ、四点目の重心座標で各列を拡大縮小する。列の和が四点目になるので、四つの基準点を両側で共通化できる。元の枠を A、移し先を B とする。</p><div class="formula">H=B A⁻¹</div><p>一辺 2 の正方形を (0,0)、(2,0)、(1,1)、(0,1) に順に写すと、対角線の交点 (1,1) は (2/3,2/3) へ移る。四頂点の座標平均とは異なる。</p><p>どちらかの四点中三点が共線だと逆行列が存在しないか重みがゼロになる。ノイズを含む多数の点を平均的に合わせる機能は含まない。</p>
 <p class="sources">src/model/projective.js · homographyFromQuads</p>
-<div class="pair back"><a href="#vg-homography-from-quads" aria-label="四点対応とホモグラフィーの固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#vector">索引へ</a></div>
+<div class="pair back"><a href="#vg-homography-from-quads" aria-label="四点対応とホモグラフィーの固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="/dictionary/#vector">索引へ</a></div>
 </section>
 <p class="guide">参照した公開ソース　<a href="https://github.com/TomTomYoung/vector/tree/55596b817b8adc74db4e3c5237beb43a46fa0a49">vector　55596b8</a></p>
-<nav class="chapter-links" aria-label="章の移動"><a href="dict-vector-02.html">← 前の章　座標系とアフィン変換</a><a href="dict-vector-04.html">次の章 →　交点とクリッピング</a><a href="dictionary.html#vector">vector の全項目</a><a href="library.html">資料室へ</a></nav>
+<nav class="chapter-links" aria-label="章の移動"><a href="dict-vector-02.html">← 前の章　座標系とアフィン変換</a><a href="dict-vector-04.html">次の章 →　交点とクリッピング</a><a href="/dictionary/#vector">vector の全項目</a><a href="/library/">資料室へ</a></nav>
 </main>
 <div class="stamp-line">
   <div class="stamps">
-    <a href="./"><img src="assets/altchan.svg" alt="Altchan Pages" width="88" height="31"></a>
-    <a href="bbs.html"><img src="assets/bbs.svg" alt="おしゃべり掲示板" width="88" height="31"></a>
+    <a href="/"><img src="/altchan-pages/assets/altchan.svg" alt="Altchan" width="88" height="31"></a>
+    <a href="/bbs/"><img src="/altchan-pages/assets/bbs.svg" alt="おしゃべり掲示板" width="88" height="31"></a>
   </div>
-  <span>サイト更新日　<time datetime="2026-12-13">2026年12月13日</time></span>
+  <a href="/about/#links">X（Twitter）・YouTube・note ほか</a>
+  <span>サイト更新日　<time datetime="2026-12-14">2026年12月14日</time></span>
 </div>
 <footer class="foot">
   <div class="wrap">
     <div class="pair">
-      <a href="./">ホーム</a>
-      <a href="about.html">運営者情報</a>
-      <a href="about.html#contact">お問い合わせ</a>
-      <a href="privacy.html">プライバシーポリシー</a>
-      <a href="https://tomtomyoung.github.io/">ゲームガイド <svg class="icon external" aria-hidden="true"><use href="assets/icons.svg#external"></use></svg></a>
+      <a href="/">ホーム</a>
+      <a href="/#works">作品一覧</a>
+      <a href="/dictionary/">辞典</a>
+      <a href="/world/">設定資料室</a>
+      <a href="/about/">運営者情報</a>
+      <a href="/about/#contact">お問い合わせ</a>
+      <a href="/privacy.html">プライバシーポリシー</a>
     </div>
-    <small>© TomTomYoung</small>
+    <small>© Altchan</small>
   </div>
 </footer>
 </body>

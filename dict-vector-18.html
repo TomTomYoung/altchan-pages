@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>通過点を結ぶ三次スプライン｜vector のアルゴリズム辞典｜Altchan Pages</title>
+  <title>通過点を結ぶ三次スプライン｜vector のアルゴリズム辞典｜Altchan</title>
   <meta name="description" content="vector「通過点を結ぶ三次スプライン」の5項目。両端の位置と速度を、そのまま SVG の三次ベジェのハンドルに変換できる。通過点間の直線距離を時間間隔に採り、折れ線の各辺を単位速度で進むように差分を作る。">
-  <meta name="author" content="TomTomYoung">
+  <meta name="author" content="Altchan">
   <link rel="canonical" href="https://tomtomyoung.github.io/altchan-pages/dict-vector-18.html">
   <meta property="og:locale" content="ja_JP">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="通過点を結ぶ三次スプライン｜vector のアルゴリズム辞典｜Altchan Pages">
+  <meta property="og:title" content="通過点を結ぶ三次スプライン｜vector のアルゴリズム辞典｜Altchan">
   <meta property="og:description" content="vector「通過点を結ぶ三次スプライン」の5項目。両端の位置と速度を、そのまま SVG の三次ベジェのハンドルに変換できる。通過点間の直線距離を時間間隔に採り、折れ線の各辺を単位速度で進むように差分を作る。">
   <meta property="og:url" content="https://tomtomyoung.github.io/altchan-pages/dict-vector-18.html">
   <meta property="og:image" content="https://tomtomyoung.github.io/altchan-pages/assets/coast.png">
@@ -23,23 +23,23 @@
 <a href="#main" class="skip">本文へ移動</a>
 <header class="mast">
   <div class="wrap bar">
-    <a class="brand" href="./"><img src="assets/cat.png" width="40" height="40" alt="">Altchan Pages</a>
+    <a class="brand" href="/"><img src="/altchan-pages/assets/cat.png" width="40" height="40" alt="">Altchan</a>
     <nav class="nav" aria-label="メインメニュー">
-      <a href="./#works">作品一覧</a>
-      <a href="./#notes">制作ノート</a>
-      <a href="addition.html">数式で描く</a>
-      <a href="library.html#tech">技術室</a>
-      <a href="library.html#world">設定資料室</a>
-      <a href="bbs.html">掲示板</a>
+      <a href="/games/">ゲーム</a>
+      <a href="/tools/">ツール</a>
+      <a href="/library/">資料室</a>
+      <a href="/notes/">制作ノート</a>
+      <a href="/experiments/">実験室</a>
+      <a href="/bbs/">掲示板</a>
     </nav>
-    <a class="git" href="https://github.com/TomTomYoung"><svg class="icon github" aria-hidden="true"><use href="assets/icons.svg#github"></use></svg> GitHub <svg class="icon external" aria-hidden="true"><use href="assets/icons.svg#external"></use></svg></a>
+    <a class="git" href="https://github.com/TomTomYoung"><svg class="icon github" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#github"></use></svg> GitHub <svg class="icon external" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#external"></use></svg></a>
   </div>
 </header>
 <main id="main" class="read wrap narrow chapter theme-vector">
-<div class="crumb"><a href="library.html">資料室</a>　/　<a href="dictionary.html">アルゴリズム辞典</a>　/　<a href="dictionary.html#vector">vector</a></div>
+<div class="crumb"><a href="/library/">資料室</a>　/　<a href="/dictionary/">アルゴリズム辞典</a>　/　<a href="/dictionary/#vector">vector</a></div>
 <div class="chapter-no">vector　 第 18 章　全5項目</div>
 <h1>通過点を結ぶ三次スプライン</h1>
-<div class="byline">TomTomYoung　<time datetime="2026-12-13">2026年12月13日</time></div>
+<div class="byline">Altchan　<time datetime="2026-12-13">2026年12月13日</time></div>
 <p class="guide">vector の作図モデル、選択処理、編集資料に沿って解説します。各項末に実装をたどるためのファイル名や関数名を添えました。</p>
 <nav class="toc" id="toc" aria-label="この章の目次"><strong>この章の目次</strong><ol>
 <li><a href="#vc-hermite">三次 Hermite 曲線とベジェの相互変換</a></li>
@@ -54,7 +54,7 @@
 <p class="lead">両端の位置と速度を、そのまま SVG の三次ベジェのハンドルに変換できる。</p>
 <p>区間を 0〜1 とし、両端を A,B、そこでの微分を v,w とする。三次ベジェの端点微分は隣の制御辺の 3 倍なので、逆変換には 1/3 を使う。終点側は到着時の向きに注意する。</p><div class="formula">P₀=A　　P₁=A+v/3　　P₂=B−w/3　　P₃=B<br>v=3(P₁−A)　　w=3(B−P₂)</div><p>A=(0,0)、B=(4,0)、v=(0,9)、w=(0,−9) なら制御点は (0,3)、(4,3) になる。物理時間で 2 秒の区間を 0〜1 に正規化した場合、1 秒あたりの速度には先に 2 を掛けてから変換する。単位接線だけを渡すと速度の情報が失われる。</p>
 <p class="sources">src/model/curveAnalysis.js · hermiteToBezier ／ bezierToHermite</p>
-<div class="pair back"><a href="#vc-hermite" aria-label="三次 Hermite 曲線とベジェの相互変換の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#vector">索引へ</a></div>
+<div class="pair back"><a href="#vc-hermite" aria-label="三次 Hermite 曲線とベジェの相互変換の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="/dictionary/#vector">索引へ</a></div>
 </section>
 <section id="vc-cardinal" class="entry">
 <div class="entry-no">18.02</div>
@@ -62,7 +62,7 @@
 <p class="lead">前後の通過点から接線を推定し、その長さを一括で変えて三次ベジェ列を作る。</p>
 <p>連続する四点を a,b,c,d とする。b から c を結ぶ一区間の両端に置くハンドルは下式になる。先頭や末尾で隣が欠ける場合はその端点をもう一度使う。通過点が 2 個だけなら直線でつなぐ。</p><div class="formula">P₁=b+τ(c−a)/6　　P₂=c−τ(d−b)/6</div><p>入力の <code>tension</code> は接線の倍率 τ で、既定は 0.5。a=(0,0)、b=(1,0)、c=(1,4) なら P₁=(13/12,1/3)。τ を 2 倍にすると b からハンドルまでの距離も 2 倍になる。τ=0 ではハンドルが各端点に重なり、辺を直線状にたどりながら通過点で速度が 0 になる。</p>
 <p class="sources">src/model/drawing.js · spline</p>
-<div class="pair back"><a href="#vc-cardinal" aria-label="Cardinal スプラインの接線倍率の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#vector">索引へ</a></div>
+<div class="pair back"><a href="#vc-cardinal" aria-label="Cardinal スプラインの接線倍率の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="/dictionary/#vector">索引へ</a></div>
 </section>
 <section id="vc-uniform" class="entry">
 <div class="entry-no">18.03</div>
@@ -70,7 +70,7 @@
 <p class="lead">通過点の間をすべて同じ時間で進むと仮定し、左右の差分の平均で接線を決める。</p>
 <p>通過点 a,b,c の b における左側差分 b−a と右側差分 c−b を平均する。両側の区間が同じベクトルを端点微分として使うため、内側の継ぎ目では微分がつながる。Cardinal の倍率を 1 にした場合に当たる。</p><div class="formula">vᵦ = ((b−a)+(c−b))/2 = (c−a)/2</div><p>a=(0,0)、b=(1,0)、c=(1,4) なら vᵦ=(1/2,2)、次に出るハンドルは (7/6,2/3)。前の短い区間に入るハンドルも b−vᵦ/3=(5/6,−2/3) まで張り出す。長い辺が短い辺のふくらみに与える影響を見たいときの比較基準になる。</p>
 <p class="sources">src/model/alternatives.js · uniformCatmullRom</p>
-<div class="pair back"><a href="#vc-uniform" aria-label="一様 Catmull–Rom 補間の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#vector">索引へ</a></div>
+<div class="pair back"><a href="#vc-uniform" aria-label="一様 Catmull–Rom 補間の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="/dictionary/#vector">索引へ</a></div>
 </section>
 <section id="vc-centripetal" class="entry">
 <div class="entry-no">18.04</div>
@@ -78,7 +78,7 @@
 <p class="lead">点間距離の平方根を時間間隔に使い、長短の差が大きな点列で接線を調整する。</p>
 <p>連続する点を a,b,c とし、h₀=√‖b−a‖、h₁=√‖c−b‖ とする。区間 b→c を 0〜1 に縮めて扱うため、三つの割線から得た微分に h₁ を掛ける。</p><div class="formula">m = h₁((b−a)/h₀ − (c−a)/(h₀+h₁) + (c−b)/h₁)</div><p>a=(0,0)、b=(1,0)、c=(1,4) なら間隔は 1 と 2。m=(4/3,4/3) となり、出発ハンドルは b+m/3=(13/9,4/9)。間隔 0 で割らないように隣接する同一点を除き、残りが 2 点未満なら計算を打ち切る。端の外側には隣の点を端点に関して反転した補助点を置く。</p>
 <p class="sources">src/model/alternatives.js · parameterizedCatmullRom (α=0.5)</p>
-<div class="pair back"><a href="#vc-centripetal" aria-label="求心 Catmull–Rom 補間の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#vector">索引へ</a></div>
+<div class="pair back"><a href="#vc-centripetal" aria-label="求心 Catmull–Rom 補間の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="/dictionary/#vector">索引へ</a></div>
 </section>
 <section id="vc-chordal" class="entry">
 <div class="entry-no">18.05</div>
@@ -86,28 +86,31 @@
 <p class="lead">通過点間の直線距離を時間間隔に採り、折れ線の各辺を単位速度で進むように差分を作る。</p>
 <p>辺 a→b、b→c の長さを h₀,h₁、単位方向を e₀,e₁ とする。点 b での速度は、各方向に反対側の間隔を掛けた加重平均になる。次の区間のハンドルを置くときは、その区間の長さを掛けて三等分する。</p><div class="formula">v = (h₁e₀+h₀e₁)/(h₀+h₁)　　P₁=b+h₁v/3</div><p>a=(0,0)、b=(1,0)、c=(1,4) の例では h₀=1、h₁=4。v=(4/5,1/5)、P₁=(31/15,4/15)。曲線は b から大きく右へ出る。弦長を使っても実際にできた曲線の弧長には一致しないので、等速移動に使うなら弧長との対応も調べたい。</p>
 <p class="sources">src/model/alternatives.js · parameterizedCatmullRom (α=1)</p>
-<div class="pair back"><a href="#vc-chordal" aria-label="弦長 Catmull–Rom 補間の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#vector">索引へ</a></div>
+<div class="pair back"><a href="#vc-chordal" aria-label="弦長 Catmull–Rom 補間の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="/dictionary/#vector">索引へ</a></div>
 </section>
 <p class="guide">参照した公開ソース　<a href="https://github.com/TomTomYoung/vector/tree/55596b817b8adc74db4e3c5237beb43a46fa0a49">vector　55596b8</a></p>
-<nav class="chapter-links" aria-label="章の移動"><a href="dict-vector-17.html">← 前の章　ベジェ曲線の交点</a><a href="dict-vector-19.html">次の章 →　Bスプラインと NURBS の評価</a><a href="dictionary.html#vector">vector の全項目</a><a href="library.html">資料室へ</a></nav>
+<nav class="chapter-links" aria-label="章の移動"><a href="dict-vector-17.html">← 前の章　ベジェ曲線の交点</a><a href="dict-vector-19.html">次の章 →　Bスプラインと NURBS の評価</a><a href="/dictionary/#vector">vector の全項目</a><a href="/library/">資料室へ</a></nav>
 </main>
 <div class="stamp-line">
   <div class="stamps">
-    <a href="./"><img src="assets/altchan.svg" alt="Altchan Pages" width="88" height="31"></a>
-    <a href="bbs.html"><img src="assets/bbs.svg" alt="おしゃべり掲示板" width="88" height="31"></a>
+    <a href="/"><img src="/altchan-pages/assets/altchan.svg" alt="Altchan" width="88" height="31"></a>
+    <a href="/bbs/"><img src="/altchan-pages/assets/bbs.svg" alt="おしゃべり掲示板" width="88" height="31"></a>
   </div>
-  <span>サイト更新日　<time datetime="2026-12-13">2026年12月13日</time></span>
+  <a href="/about/#links">X（Twitter）・YouTube・note ほか</a>
+  <span>サイト更新日　<time datetime="2026-12-14">2026年12月14日</time></span>
 </div>
 <footer class="foot">
   <div class="wrap">
     <div class="pair">
-      <a href="./">ホーム</a>
-      <a href="about.html">運営者情報</a>
-      <a href="about.html#contact">お問い合わせ</a>
-      <a href="privacy.html">プライバシーポリシー</a>
-      <a href="https://tomtomyoung.github.io/">ゲームガイド <svg class="icon external" aria-hidden="true"><use href="assets/icons.svg#external"></use></svg></a>
+      <a href="/">ホーム</a>
+      <a href="/#works">作品一覧</a>
+      <a href="/dictionary/">辞典</a>
+      <a href="/world/">設定資料室</a>
+      <a href="/about/">運営者情報</a>
+      <a href="/about/#contact">お問い合わせ</a>
+      <a href="/privacy.html">プライバシーポリシー</a>
     </div>
-    <small>© TomTomYoung</small>
+    <small>© Altchan</small>
   </div>
 </footer>
 </body>

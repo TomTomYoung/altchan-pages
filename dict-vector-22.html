@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>スプライン編集の許容差｜vector のアルゴリズム辞典｜Altchan Pages</title>
+  <title>スプライン編集の許容差｜vector のアルゴリズム辞典｜Altchan</title>
   <meta name="description" content="vector「スプライン編集の許容差」の4項目。同じ基底に並べ直すと、全パラメータを走査せずに位置の差の上限を見積もれる。元の位置へ戻す操作も含めて変化量を制限したいときは、適用した曲線を順に比較する。">
-  <meta name="author" content="TomTomYoung">
+  <meta name="author" content="Altchan">
   <link rel="canonical" href="https://tomtomyoung.github.io/altchan-pages/dict-vector-22.html">
   <meta property="og:locale" content="ja_JP">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="スプライン編集の許容差｜vector のアルゴリズム辞典｜Altchan Pages">
+  <meta property="og:title" content="スプライン編集の許容差｜vector のアルゴリズム辞典｜Altchan">
   <meta property="og:description" content="vector「スプライン編集の許容差」の4項目。同じ基底に並べ直すと、全パラメータを走査せずに位置の差の上限を見積もれる。元の位置へ戻す操作も含めて変化量を制限したいときは、適用した曲線を順に比較する。">
   <meta property="og:url" content="https://tomtomyoung.github.io/altchan-pages/dict-vector-22.html">
   <meta property="og:image" content="https://tomtomyoung.github.io/altchan-pages/assets/coast.png">
@@ -23,23 +23,23 @@
 <a href="#main" class="skip">本文へ移動</a>
 <header class="mast">
   <div class="wrap bar">
-    <a class="brand" href="./"><img src="assets/cat.png" width="40" height="40" alt="">Altchan Pages</a>
+    <a class="brand" href="/"><img src="/altchan-pages/assets/cat.png" width="40" height="40" alt="">Altchan</a>
     <nav class="nav" aria-label="メインメニュー">
-      <a href="./#works">作品一覧</a>
-      <a href="./#notes">制作ノート</a>
-      <a href="addition.html">数式で描く</a>
-      <a href="library.html#tech">技術室</a>
-      <a href="library.html#world">設定資料室</a>
-      <a href="bbs.html">掲示板</a>
+      <a href="/games/">ゲーム</a>
+      <a href="/tools/">ツール</a>
+      <a href="/library/">資料室</a>
+      <a href="/notes/">制作ノート</a>
+      <a href="/experiments/">実験室</a>
+      <a href="/bbs/">掲示板</a>
     </nav>
-    <a class="git" href="https://github.com/TomTomYoung"><svg class="icon github" aria-hidden="true"><use href="assets/icons.svg#github"></use></svg> GitHub <svg class="icon external" aria-hidden="true"><use href="assets/icons.svg#external"></use></svg></a>
+    <a class="git" href="https://github.com/TomTomYoung"><svg class="icon github" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#github"></use></svg> GitHub <svg class="icon external" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#external"></use></svg></a>
   </div>
 </header>
 <main id="main" class="read wrap narrow chapter theme-vector">
-<div class="crumb"><a href="library.html">資料室</a>　/　<a href="dictionary.html">アルゴリズム辞典</a>　/　<a href="dictionary.html#vector">vector</a></div>
+<div class="crumb"><a href="/library/">資料室</a>　/　<a href="/dictionary/">アルゴリズム辞典</a>　/　<a href="/dictionary/#vector">vector</a></div>
 <div class="chapter-no">vector　 第 22 章　全4項目</div>
 <h1>スプライン編集の許容差</h1>
-<div class="byline">TomTomYoung　<time datetime="2026-12-13">2026年12月13日</time></div>
+<div class="byline">Altchan　<time datetime="2026-12-13">2026年12月13日</time></div>
 <p class="guide">vector の作図モデル、選択処理、編集資料に沿って解説します。各項末に実装をたどるためのファイル名や関数名を添えました。</p>
 <nav class="toc" id="toc" aria-label="この章の目次"><strong>この章の目次</strong><ol>
 <li><a href="#vc-bound">共通の基底で測る制御点偏差</a></li>
@@ -53,7 +53,7 @@
 <p class="lead">同じ基底に並べ直すと、全パラメータを走査せずに位置の差の上限を見積もれる。</p>
 <p>Bスプライン基底の値は非負で和が 1。各点の差の加重平均の長さは、最大の差 ΔH 以下になる。有理曲線では共通の原点と尺度を使い、同次座標の先頭二成分の最大差を ΔH、重みの最大差を ΔW、候補全体を含む半径を R とする。</p><div class="formula">偏差上限 = (ΔH + RΔW) / 元の最小重み</div><p>正の重みで ΔH=0.02、ΔW=0.001、R=10、最小重み 0.5 なら上限は (0.02+0.01)/0.5=0.06。許容差 0.05 では安全に収まると判定できない。ノット削除後は再挿入して基底をそろえてから、この差を取る。</p>
 <p class="sources">src/model/splineDeviation.js · homogeneousSplineDeviation</p>
-<div class="pair back"><a href="#vc-bound" aria-label="共通の基底で測る制御点偏差の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#vector">索引へ</a></div>
+<div class="pair back"><a href="#vc-bound" aria-label="共通の基底で測る制御点偏差の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="/dictionary/#vector">索引へ</a></div>
 </section>
 <section id="vc-signed" class="entry">
 <div class="entry-no">22.02</div>
@@ -61,7 +61,7 @@
 <p class="lead">負の制御重みがあっても、分母関数が全域で 0 から離れていることを細分化で確認できる場合がある。</p>
 <p>元と候補を同じベジェ区間に取り出し、両方の分母係数を調べる。各列が同符号なら絶対値の最小が分母の下限になる。片方でも決まらなければ両方を同じ位置で二分する。</p><div class="formula">重み (1,−1/8,1) を中央で分割<br>左 (1,7/16,7/16)　　右 (7/16,7/16,1)</div><p>初めは負の係数を含むが、一度分けると両側の下限は 7/16。対して (1,−1,1) では中央の分母が 0 になり、全域の比較を止める。下限は各曲線の最大絶対重みの 10⁻¹² を超える必要がある。既定の深さ 18、訪問数 32,768 で未確定区間が残る場合も受理しない。</p>
 <p class="sources">src/model/splineDeviation.js · rationalBezierDeviation</p>
-<div class="pair back"><a href="#vc-signed" aria-label="符号が混じる NURBS の分母下限の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#vector">索引へ</a></div>
+<div class="pair back"><a href="#vc-signed" aria-label="符号が混じる NURBS の分母下限の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="/dictionary/#vector">索引へ</a></div>
 </section>
 <section id="vc-reference" class="entry">
 <div class="entry-no">22.03</div>
@@ -69,7 +69,7 @@
 <p class="lead">曲線を編集し直しても、固定した基準の同じパラメータ位置と比較できるようにする。</p>
 <p>双方のノットを合わせた境界で区間を切り、低い次数を上げてそろえる。例えば一方が 0.5、もう一方が 0.25 に内部ノットを持てば、[0,0.25]、[0.25,0.5]、[0.5,1] の三つを比較する。有理曲線は同次分子 H、分母 W を使って通分する。</p><div class="formula">A−B = (HₐWᵦ−HᵦWₐ)/(WₐWᵦ)<br>積の係数 k=i+j への寄与率 = C(p,i)C(p,j)/C(2p,k)</div><p>C は二項係数。p=2、i=j=1 なら寄与率は 4/6。こうして求めた分子係数の最大ノルムを両分母の絶対値下限の積で割る。開曲線は同じ定義域、周期曲線は同じ周期が必要になる。画面上の描画誤差や、相手の曲線への最短距離はこの値に含まれない。</p>
 <p class="sources">src/model/splineReferenceBudget.js · splineReferenceDeviation</p>
-<div class="pair back"><a href="#vc-reference" aria-label="異なる次数・ノットを持つ基準曲線との比較の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#vector">索引へ</a></div>
+<div class="pair back"><a href="#vc-reference" aria-label="異なる次数・ノットを持つ基準曲線との比較の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="/dictionary/#vector">索引へ</a></div>
 </section>
 <section id="vc-history" class="entry">
 <div class="entry-no">22.04</div>
@@ -77,28 +77,31 @@
 <p class="lead">元の位置へ戻す操作も含めて変化量を制限したいときは、適用した曲線を順に比較する。</p>
 <p>既定では固定した基準と現在の形を比較する。「適用ごとの変化も累積する」を選ぶと、二つの連続する確定状態ごとの偏差上限も加算し、両方が許容差内に入るかを検査する。</p><div class="formula">上へ 3 移動して適用し、次に下へ 3 戻す<br>基準からの距離 0　　累積上限 約 6</div><p>許容差 5 なら累積を使う場合の二回目は止まる。ドラッグ中の経路やプレビューの回数は加算しない。SVG に確定した入力を保存し、再編集時に記録から上限を計算し直す。記録は 128 回、基準を含め合計 16,000 制御点まで。数値は倍精度で計算した推定上限として扱う。</p>
 <p class="sources">src/model/splineReferenceBudget.js · checkSplineReferenceBudget</p>
-<div class="pair back"><a href="#vc-history" aria-label="基準からの偏差と適用ごとの累積上限の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#vector">索引へ</a></div>
+<div class="pair back"><a href="#vc-history" aria-label="基準からの偏差と適用ごとの累積上限の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="/dictionary/#vector">索引へ</a></div>
 </section>
 <p class="guide">参照した公開ソース　<a href="https://github.com/TomTomYoung/vector/tree/55596b817b8adc74db4e3c5237beb43a46fa0a49">vector　55596b8</a></p>
-<nav class="chapter-links" aria-label="章の移動"><a href="dict-vector-21.html">← 前の章　スプラインの次数変更</a><a href="dict-vector-23.html">次の章 →　文字の配置とスナップ</a><a href="dictionary.html#vector">vector の全項目</a><a href="library.html">資料室へ</a></nav>
+<nav class="chapter-links" aria-label="章の移動"><a href="dict-vector-21.html">← 前の章　スプラインの次数変更</a><a href="dict-vector-23.html">次の章 →　文字の配置とスナップ</a><a href="/dictionary/#vector">vector の全項目</a><a href="/library/">資料室へ</a></nav>
 </main>
 <div class="stamp-line">
   <div class="stamps">
-    <a href="./"><img src="assets/altchan.svg" alt="Altchan Pages" width="88" height="31"></a>
-    <a href="bbs.html"><img src="assets/bbs.svg" alt="おしゃべり掲示板" width="88" height="31"></a>
+    <a href="/"><img src="/altchan-pages/assets/altchan.svg" alt="Altchan" width="88" height="31"></a>
+    <a href="/bbs/"><img src="/altchan-pages/assets/bbs.svg" alt="おしゃべり掲示板" width="88" height="31"></a>
   </div>
-  <span>サイト更新日　<time datetime="2026-12-13">2026年12月13日</time></span>
+  <a href="/about/#links">X（Twitter）・YouTube・note ほか</a>
+  <span>サイト更新日　<time datetime="2026-12-14">2026年12月14日</time></span>
 </div>
 <footer class="foot">
   <div class="wrap">
     <div class="pair">
-      <a href="./">ホーム</a>
-      <a href="about.html">運営者情報</a>
-      <a href="about.html#contact">お問い合わせ</a>
-      <a href="privacy.html">プライバシーポリシー</a>
-      <a href="https://tomtomyoung.github.io/">ゲームガイド <svg class="icon external" aria-hidden="true"><use href="assets/icons.svg#external"></use></svg></a>
+      <a href="/">ホーム</a>
+      <a href="/#works">作品一覧</a>
+      <a href="/dictionary/">辞典</a>
+      <a href="/world/">設定資料室</a>
+      <a href="/about/">運営者情報</a>
+      <a href="/about/#contact">お問い合わせ</a>
+      <a href="/privacy.html">プライバシーポリシー</a>
     </div>
-    <small>© TomTomYoung</small>
+    <small>© Altchan</small>
   </div>
 </footer>
 </body>

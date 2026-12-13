@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>輪の中をクリックしても選べない理由｜Altchan Pages</title>
+  <title>輪の中をクリックしても選べない理由｜Altchan</title>
   <meta name="description" content="塗りのない円に触れるには、どこまで近づけばいいのでしょう。クリックで選ぶ場合と、四角で囲む場合の違いを距離と線幅から考えます。">
-  <meta name="author" content="TomTomYoung">
+  <meta name="author" content="Altchan">
   <link rel="canonical" href="https://tomtomyoung.github.io/altchan-pages/selection.html">
   <meta property="og:locale" content="ja_JP">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="輪の中をクリックしても選べない理由｜Altchan Pages">
+  <meta property="og:title" content="輪の中をクリックしても選べない理由｜Altchan">
   <meta property="og:description" content="塗りのない円に触れるには、どこまで近づけばいいのでしょう。クリックで選ぶ場合と、四角で囲む場合の違いを距離と線幅から考えます。">
   <meta property="og:url" content="https://tomtomyoung.github.io/altchan-pages/selection.html">
   <meta property="og:image" content="https://tomtomyoung.github.io/altchan-pages/assets/coast.png">
@@ -21,22 +21,22 @@
 <a href="#main" class="skip">本文へ移動</a>
 <header class="mast">
   <div class="wrap bar">
-    <a class="brand" href="./"><img src="assets/cat.png" width="40" height="40" alt="">Altchan Pages</a>
+    <a class="brand" href="/"><img src="/altchan-pages/assets/cat.png" width="40" height="40" alt="">Altchan</a>
     <nav class="nav" aria-label="メインメニュー">
-      <a href="./#works">作品一覧</a>
-      <a href="./#notes">制作ノート</a>
-      <a href="addition.html">数式で描く</a>
-      <a href="library.html#tech">技術室</a>
-      <a href="library.html#world">設定資料室</a>
-      <a href="bbs.html">掲示板</a>
+      <a href="/games/">ゲーム</a>
+      <a href="/tools/">ツール</a>
+      <a href="/library/">資料室</a>
+      <a href="/notes/">制作ノート</a>
+      <a href="/experiments/">実験室</a>
+      <a href="/bbs/">掲示板</a>
     </nav>
-    <a class="git" href="https://github.com/TomTomYoung"><svg class="icon github" aria-hidden="true"><use href="assets/icons.svg#github"></use></svg> GitHub <svg class="icon external" aria-hidden="true"><use href="assets/icons.svg#external"></use></svg></a>
+    <a class="git" href="https://github.com/TomTomYoung"><svg class="icon github" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#github"></use></svg> GitHub <svg class="icon external" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#external"></use></svg></a>
   </div>
 </header>
 <main id="main" class="read wrap narrow">
-<div class="crumb"><a href="library.html#tech">技術室</a>　/　vector　/　図形の選択判定</div>
+<div class="crumb"><a href="/library/#tech">技術室</a>　/　vector　/　図形の選択判定</div>
 <h1>輪の中をクリックしても選べない理由</h1>
-<div class="byline">TomTomYoung　<time datetime="2026-12-13">2026年12月13日</time></div>
+<div class="byline">Altchan　<time datetime="2026-12-13">2026年12月13日</time></div>
 <p>塗りを消した円の真ん中をクリックしても、円は選べません。ところが輪郭の少し手前をクリックすると、まだ白いところなのに選べます。ベクターエディタは、この二つの空白をどう見分けているのでしょうか。</p>
 <h2>線の太さを含めて、あと何ピクセルか</h2>
 <p>画面に半径30ピクセル、線幅8ピクセルの円を一つ描きます。SVGの円の半径は線の中心までの距離です。線の半分は内側に、残り半分は外側に広がるので、色が付くのは中心から26〜34ピクセルの帯です。ここではすべて画面上の長さをCSSピクセルで測ります。</p>
@@ -92,26 +92,29 @@
 <div class="refs"><strong>この記事の資料</strong><br>vector の版 <code>55596b8</code> を参照しました。<br>doc/selection.md、src/model/selectionRegion.js</div>
 <nav class="actions" aria-label="次に読む">
   <a class="go" href="synthesis.html">ベルの余韻から高い音が先に消える仕組み <svg class="icon right" aria-hidden="true"><use href="assets/icons.svg#right"></use></svg></a>
-  <p class="pair"><a href="library.html#tech">技術室の目次</a><a href="./#repo-vector">作品紹介</a><a href="bbs.html">掲示板に感想を書く</a></p>
+  <p class="pair"><a href="/library/#tech">技術室の目次</a><a href="/#repo-vector">作品紹介</a><a href="/bbs/">掲示板に感想を書く</a></p>
 </nav>
 </main>
 <div class="stamp-line">
   <div class="stamps">
-    <a href="./"><img src="assets/altchan.svg" alt="Altchan Pages" width="88" height="31"></a>
-    <a href="bbs.html"><img src="assets/bbs.svg" alt="おしゃべり掲示板" width="88" height="31"></a>
+    <a href="/"><img src="/altchan-pages/assets/altchan.svg" alt="Altchan" width="88" height="31"></a>
+    <a href="/bbs/"><img src="/altchan-pages/assets/bbs.svg" alt="おしゃべり掲示板" width="88" height="31"></a>
   </div>
-  <span>サイト更新日　<time datetime="2026-12-13">2026年12月13日</time></span>
+  <a href="/about/#links">X（Twitter）・YouTube・note ほか</a>
+  <span>サイト更新日　<time datetime="2026-12-14">2026年12月14日</time></span>
 </div>
 <footer class="foot">
   <div class="wrap">
     <div class="pair">
-      <a href="./">ホーム</a>
-      <a href="about.html">運営者情報</a>
-      <a href="about.html#contact">お問い合わせ</a>
-      <a href="privacy.html">プライバシーポリシー</a>
-      <a href="https://tomtomyoung.github.io/">ゲームガイド <svg class="icon external" aria-hidden="true"><use href="assets/icons.svg#external"></use></svg></a>
+      <a href="/">ホーム</a>
+      <a href="/#works">作品一覧</a>
+      <a href="/dictionary/">辞典</a>
+      <a href="/world/">設定資料室</a>
+      <a href="/about/">運営者情報</a>
+      <a href="/about/#contact">お問い合わせ</a>
+      <a href="/privacy.html">プライバシーポリシー</a>
     </div>
-    <small>© TomTomYoung</small>
+    <small>© Altchan</small>
   </div>
 </footer>
 </body>

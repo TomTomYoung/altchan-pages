@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>弾幕・地形と更新の順序｜シューティング のアルゴリズム辞典｜Altchan Pages</title>
+  <title>弾幕・地形と更新の順序｜シューティング のアルゴリズム辞典｜Altchan</title>
   <meta name="description" content="シューティング「弾幕・地形と更新の順序」の6項目。一つの発生点から、同じ開き角の中へ任意の数を配置する。4で割った余りを調べる実装で、なぜ2刻みごとに出るのか。">
-  <meta name="author" content="TomTomYoung">
+  <meta name="author" content="Altchan">
   <link rel="canonical" href="https://tomtomyoung.github.io/altchan-pages/dict-shoot-04.html">
   <meta property="og:locale" content="ja_JP">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="弾幕・地形と更新の順序｜シューティング のアルゴリズム辞典｜Altchan Pages">
+  <meta property="og:title" content="弾幕・地形と更新の順序｜シューティング のアルゴリズム辞典｜Altchan">
   <meta property="og:description" content="シューティング「弾幕・地形と更新の順序」の6項目。一つの発生点から、同じ開き角の中へ任意の数を配置する。4で割った余りを調べる実装で、なぜ2刻みごとに出るのか。">
   <meta property="og:url" content="https://tomtomyoung.github.io/altchan-pages/dict-shoot-04.html">
   <meta property="og:image" content="https://tomtomyoung.github.io/altchan-pages/assets/coast.png">
@@ -23,23 +23,23 @@
 <a href="#main" class="skip">本文へ移動</a>
 <header class="mast">
   <div class="wrap bar">
-    <a class="brand" href="./"><img src="assets/cat.png" width="40" height="40" alt="">Altchan Pages</a>
+    <a class="brand" href="/"><img src="/altchan-pages/assets/cat.png" width="40" height="40" alt="">Altchan</a>
     <nav class="nav" aria-label="メインメニュー">
-      <a href="./#works">作品一覧</a>
-      <a href="./#notes">制作ノート</a>
-      <a href="addition.html">数式で描く</a>
-      <a href="library.html#tech">技術室</a>
-      <a href="library.html#world">設定資料室</a>
-      <a href="bbs.html">掲示板</a>
+      <a href="/games/">ゲーム</a>
+      <a href="/tools/">ツール</a>
+      <a href="/library/">資料室</a>
+      <a href="/notes/">制作ノート</a>
+      <a href="/experiments/">実験室</a>
+      <a href="/bbs/">掲示板</a>
     </nav>
-    <a class="git" href="https://github.com/TomTomYoung"><svg class="icon github" aria-hidden="true"><use href="assets/icons.svg#github"></use></svg> GitHub <svg class="icon external" aria-hidden="true"><use href="assets/icons.svg#external"></use></svg></a>
+    <a class="git" href="https://github.com/TomTomYoung"><svg class="icon github" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#github"></use></svg> GitHub <svg class="icon external" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#external"></use></svg></a>
   </div>
 </header>
 <main id="main" class="read wrap narrow chapter theme-shoot">
-<div class="crumb"><a href="library.html">資料室</a>　/　<a href="dictionary.html">アルゴリズム辞典</a>　/　<a href="dictionary.html#shoot">シューティング</a></div>
+<div class="crumb"><a href="/library/">資料室</a>　/　<a href="/dictionary/">アルゴリズム辞典</a>　/　<a href="/dictionary/#shoot">シューティング</a></div>
 <div class="chapter-no">シューティング　 第 04 章　全6項目</div>
 <h1>弾幕・地形と更新の順序</h1>
-<div class="byline">TomTomYoung　<time datetime="2026-12-13">2026年12月13日</time></div>
+<div class="byline">Altchan　<time datetime="2026-12-13">2026年12月13日</time></div>
 <p class="guide">統合数理モデル STG 2.0 と shoot の実装を照らし合わせています。試験用の配置で観察した挙動は、参照した版についての記録です。</p>
 <p>この章の参照版は 3b78943 です。公開版での自機の年齢更新は1刻みにつき1回。通常射撃の発生は1、5、9刻み目です。　<a href="stg.html">新旧の違いを試す</a>　／　<a href="apps/shoot/">星環航路を遊ぶ</a></p>
 <nav class="toc" id="toc" aria-label="この章の目次"><strong>この章の目次</strong><ol>
@@ -57,7 +57,7 @@
 <p>弾幕関数 B は時刻、発生元、乱数状態を受けて、新しい個体の位置と速度の列を作る。進行方向 θ を中心に全幅 β、個数 N で扇を作るなら、0 から N−1 の添字を両端に対応させる。</p><div class="formula">θᵢ = θ + β(i/(N−1) − 1/2)　　 vᵢ = s(cos θᵢ, sin θᵢ)</div><p>中心が −90°、幅90°、5個なら −135°, −112.5°, −90°, −67.5°, −45°。区間は四つなので間隔は22.5°。1個のときは分母がゼロになるため、中心角だけを用いる。偶数個では左右対称でも中心線上に一つもない。</p><p>実装は子の種類を指定して元の世界位置から生成し、呼び出し後に元の個体を無効にする。指定した種類が登録されていないと生成側は何も返さない。分裂の前に子が登録済みかを調べる試験が役に立つ。</p>
 <p class="sources">統合数理モデル §6／engine.js の splitEntity</p>
 <p class="See">関連項目　<a href="dict-pinball-04.html#pb-split">Pinball　転送・分裂・吸収と球数の保存</a></p>
-<div class="pair back"><a href="#stg-pattern" aria-label="弾幕関数と等角度の分裂の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#shoot">索引へ</a></div>
+<div class="pair back"><a href="#stg-pattern" aria-label="弾幕関数と等角度の分裂の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="/dictionary/#shoot">索引へ</a></div>
 </section>
 <section id="stg-homing" class="entry">
 <div class="entry-no">04.02</div>
@@ -65,7 +65,7 @@
 <p class="lead">目標へ向きを変えながら、直前までの運動を残す。</p>
 <p>追跡する個体から自機への方位を α とし、その方向の単位ベクトルを u とする。毎回、前の速度を 95% 残して目標側へ 0.5 を足す。右へ速度4で進んでいて更新前の世界座標で目標が真下なら次は (3.8,0.5) になる。</p><div class="formula">vₜ₊₁ = 0.95 vₜ + 0.5u　　 u = (cos α, sin α)</div><p>目標方向が変わらない場合、落ち着く速度は v=0.95v+0.5u から 10u。静止から n 回後は 10(1−0.95ⁿ)u。目標が急に反対側へ移っても、過去の速度が打ち消されるまで直進成分が残る。</p><p>コードでは位置へ速度を足し、個別の AI を呼び、追尾速度を更新してから世界行列を再計算する。追尾で得た新しい速度が通常移動へ効くのは次の刻みになる。</p>
 <p class="sources">統合数理モデル §6 の AI／engine.js の updateGame</p>
-<div class="pair back"><a href="#stg-homing" aria-label="追尾と速度の記憶の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#shoot">索引へ</a></div>
+<div class="pair back"><a href="#stg-homing" aria-label="追尾と速度の記憶の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="/dictionary/#shoot">索引へ</a></div>
 </section>
 <section id="stg-wave" class="entry">
 <div class="entry-no">04.03</div>
@@ -73,7 +73,7 @@
 <p class="lead">次の出現列が始まる刻みに、前の出現処理が走る条件を追う。</p>
 <p>ステージの状態は区間内時刻 τ、区間番号、区間固有の記憶。設計上のスポナーは独自の時計を持つ個体で、ステージと共に出現要求を返す。実装では共有スクリプトや個体の AI が生成関数を呼べる。basic_wave は50刻みごと、rush_wave は20刻みごとに出現を試みる。</p><div class="formula">区間を進める条件　τ &gt; duration かつ次の区間が存在する</div><p>長さ500の最初の区間では時刻500にも更新がある。501で次の区間へ進み、時計を0にして新しい onStart を呼ぶ。ただしその刻みに update(0) を呼ぶ相手は冒頭で取得した旧スクリプト。0 は50の倍数でもあるため、古い列からもう一体出る場合がある。</p><p>次の刻みでは新しい列の update(1) が走る。境界をテストするなら 499、500、切替時の0、次の1について生成元と生成数を記録する。最後の列では次がないため同じ切替条件は成立しない。</p>
 <p class="sources">統合数理モデル §6／model.md §8・engine.js の updateStage・data/library/scripts.js</p>
-<div class="pair back"><a href="#stg-wave" aria-label="ウェーブ、スポナーと切替時のゼロの固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#shoot">索引へ</a></div>
+<div class="pair back"><a href="#stg-wave" aria-label="ウェーブ、スポナーと切替時のゼロの固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="/dictionary/#shoot">索引へ</a></div>
 </section>
 <section id="stg-terrain" class="entry">
 <div class="entry-no">04.04</div>
@@ -81,7 +81,7 @@
 <p class="lead">縦に流れる地形を保存せずに作り、変えた場所だけを記録する。</p>
 <p>倍率を掛けた座標を 10 で割り、床関数で整数格子 (i,j) に落とす。同じ格子は同じ値を返す。変更表に値があればそれを優先し、なければ種 S と座標から 0 以上 1 未満の擬似乱数を計算する。</p><div class="formula">n = fract(sin(12.9898i + 78.233j + S) × 43758.5453)</div><p>fract(z)=z−floor(z)。入力の x が −1 なら格子は −1 で、0 への切り捨てとは異なる。設計書では閾値以上としたが、実装では n が閾値を厳密に超えたときに当たる。閾値0.6に対して値を0.6で上書きすれば当たらない。更新用の関数があることと、全弾が地面を削ることは別の仕様だ。</p><p>左右の壁では縦方向だけを引数にし、張り出し量を n×振幅+基準幅 とする。n=0.25、振幅80、基準幅30なら50。幅600の画面で左端は x &lt; 50、右端は x &gt; 550 が壁の内側になる。判定点は個体の中心だ。</p>
 <p class="sources">model.md の地形モデル／utils.js の Noise.get・Noise.set／engine.js の checkCollision</p>
-<div class="pair back"><a href="#stg-terrain" aria-label="座標ハッシュと変更可能な地形の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#shoot">索引へ</a></div>
+<div class="pair back"><a href="#stg-terrain" aria-label="座標ハッシュと変更可能な地形の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="/dictionary/#shoot">索引へ</a></div>
 </section>
 <section id="stg-step" class="entry">
 <div class="entry-no">04.05</div>
@@ -89,7 +89,7 @@
 <p class="lead">同じ刻みに生まれた個体がいつ動き、いつ当たるかを決める。</p>
 <p>設計では一刻みの入力と状態から、次の状態と演出用の出来事の列を得る。画面描画は確定した状態を読み、効果音や爆発は出来事から作る。得点を描画回数に応じて足すと、同じ状態を二度描いただけで得点が変わってしまう。</p><div class="formula">(Gₜ₊₁, Eₜ) = Step(Gₜ, Iₜ)</div><p>前半の第0段では入力とモードを確定。第1段はステージを進め、第2段は個体の AI と出現装置を進める。第3段で親子の位置を解決してから第4段で衝突の組を調べる。第5段は結果と資源の集計、第6段は削除と生成の反映、第7段はイベントの統合を担う。</p><p>現在のコードでは出現がその場で配列へ追加される。個体の forEach 開始前に追加した自機弾は同じ刻みに移動できる。ループ中に追加した個体はそのループの反復対象に入らないが、後続の行列更新や衝突候補には入り得る。分裂で衝突候補の確定後に生まれた子は、その候補列には加わらない。</p>
 <p class="sources">統合数理モデル §7–9／model.md §9・engine.js の updateGame</p>
-<div class="pair back"><a href="#stg-step" aria-label="八段階の更新とイベント列の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#shoot">索引へ</a></div>
+<div class="pair back"><a href="#stg-step" aria-label="八段階の更新とイベント列の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="/dictionary/#shoot">索引へ</a></div>
 </section>
 <section id="stg-tick" class="entry">
 <div class="entry-no">04.06</div>
@@ -97,28 +97,31 @@
 <p class="lead">4で割った余りを調べる実装で、なぜ2刻みごとに出るのか。</p>
 <p>敵も地形もない場面で、年齢0の自機が右を押しながら射撃を続ける。最初の局所位置と世界位置はともに (300,700)。移動で局所 x が305になっても、この時点の世界 x は300。発生点は更新前の世界位置を読み (300,690) になる。</p><div class="formula">発生条件　入力あり かつ age mod 4 = 0　　 更新開始時の age は 0, 2, 4, 6, 8, …</div><p>自機専用の処理で age を一度増やし、全個体を進める処理にも自機が含まれるため、もう一度増える。最初の5回で判定が通るのは1、3、5回目。射撃定義が登録されていれば三つ生まれる。通常弾で実測した生成位置は (300,690)、(310,690)、(320,690)。最初の弾は生成された刻みに15だけ上へ移動し、初回の描画位置は (300,675) になる。</p><p>この挙動は参照した版の実測対象。4刻み間隔の設計に揃えるなら、時計を進める箇所を一つに限定した上で、他の年齢依存の処理も含めて比較する必要がある。</p>
 <p class="sources">engine.js の spawnPlayer・updateGame・GAME_CONTEXT.spawnBullet</p>
-<div class="pair back"><a href="#stg-tick" aria-label="一刻みを追跡する連射テストの固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#shoot">索引へ</a></div>
+<div class="pair back"><a href="#stg-tick" aria-label="一刻みを追跡する連射テストの固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="/dictionary/#shoot">索引へ</a></div>
 </section>
 <p class="guide">参照した公開ソース　<a href="https://github.com/TomTomYoung/shoot/tree/3b7894302550718d4999043fe3dfb3a24b48f8a8">shoot　3b78943</a></p>
-<nav class="chapter-links" aria-label="章の移動"><a href="dict-shoot-03.html">← 前の章　衝突の組合せと応答</a><a href="dictionary.html#shoot">シューティング の全項目</a><a href="library.html">資料室へ</a></nav>
+<nav class="chapter-links" aria-label="章の移動"><a href="dict-shoot-03.html">← 前の章　衝突の組合せと応答</a><a href="/dictionary/#shoot">シューティング の全項目</a><a href="/library/">資料室へ</a></nav>
 </main>
 <div class="stamp-line">
   <div class="stamps">
-    <a href="./"><img src="assets/altchan.svg" alt="Altchan Pages" width="88" height="31"></a>
-    <a href="bbs.html"><img src="assets/bbs.svg" alt="おしゃべり掲示板" width="88" height="31"></a>
+    <a href="/"><img src="/altchan-pages/assets/altchan.svg" alt="Altchan" width="88" height="31"></a>
+    <a href="/bbs/"><img src="/altchan-pages/assets/bbs.svg" alt="おしゃべり掲示板" width="88" height="31"></a>
   </div>
-  <span>サイト更新日　<time datetime="2026-12-13">2026年12月13日</time></span>
+  <a href="/about/#links">X（Twitter）・YouTube・note ほか</a>
+  <span>サイト更新日　<time datetime="2026-12-14">2026年12月14日</time></span>
 </div>
 <footer class="foot">
   <div class="wrap">
     <div class="pair">
-      <a href="./">ホーム</a>
-      <a href="about.html">運営者情報</a>
-      <a href="about.html#contact">お問い合わせ</a>
-      <a href="privacy.html">プライバシーポリシー</a>
-      <a href="https://tomtomyoung.github.io/">ゲームガイド <svg class="icon external" aria-hidden="true"><use href="assets/icons.svg#external"></use></svg></a>
+      <a href="/">ホーム</a>
+      <a href="/#works">作品一覧</a>
+      <a href="/dictionary/">辞典</a>
+      <a href="/world/">設定資料室</a>
+      <a href="/about/">運営者情報</a>
+      <a href="/about/#contact">お問い合わせ</a>
+      <a href="/privacy.html">プライバシーポリシー</a>
     </div>
-    <small>© TomTomYoung</small>
+    <small>© Altchan</small>
   </div>
 </footer>
 </body>

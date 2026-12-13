@@ -1,13 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://tomtomyoung.github.io/altchan-pages/</loc></url>
   <url><loc>https://tomtomyoung.github.io/altchan-pages/gate.html</loc></url>
   <url><loc>https://tomtomyoung.github.io/altchan-pages/pixels.html</loc></url>
   <url><loc>https://tomtomyoung.github.io/altchan-pages/pinball.html</loc></url>
   <url><loc>https://tomtomyoung.github.io/altchan-pages/sudoku.html</loc></url>
   <url><loc>https://tomtomyoung.github.io/altchan-pages/addition.html</loc></url>
-  <url><loc>https://tomtomyoung.github.io/altchan-pages/about.html</loc></url>
-  <url><loc>https://tomtomyoung.github.io/altchan-pages/library.html</loc></url>
   <url><loc>https://tomtomyoung.github.io/altchan-pages/maze.html</loc></url>
   <url><loc>https://tomtomyoung.github.io/altchan-pages/damage.html</loc></url>
   <url><loc>https://tomtomyoung.github.io/altchan-pages/city.html</loc></url>
@@ -60,7 +57,6 @@
   <url><loc>https://tomtomyoung.github.io/altchan-pages/dict-vector-22.html</loc></url>
   <url><loc>https://tomtomyoung.github.io/altchan-pages/dict-vector-23.html</loc></url>
   <url><loc>https://tomtomyoung.github.io/altchan-pages/dict-vector-24.html</loc></url>
-  <url><loc>https://tomtomyoung.github.io/altchan-pages/dictionary.html</loc></url>
   <url><loc>https://tomtomyoung.github.io/altchan-pages/apps/calendar/</loc></url>
   <url><loc>https://tomtomyoung.github.io/altchan-pages/apps/multimodal/</loc></url>
   <url><loc>https://tomtomyoung.github.io/altchan-pages/apps/GeoMaster/</loc></url>

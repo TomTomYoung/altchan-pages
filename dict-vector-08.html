@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>折れ線の距離と加工｜vector のアルゴリズム辞典｜Altchan Pages</title>
+  <title>折れ線の距離と加工｜vector のアルゴリズム辞典｜Altchan</title>
   <meta name="description" content="vector「折れ線の距離と加工」の8項目。距離から位置を検索するため、折れ線の各頂点に始点からの道のりを記録する。折れ線で角の接続を保ったまま、指定した側へ一定距離ずらす。">
-  <meta name="author" content="TomTomYoung">
+  <meta name="author" content="Altchan">
   <link rel="canonical" href="https://tomtomyoung.github.io/altchan-pages/dict-vector-08.html">
   <meta property="og:locale" content="ja_JP">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="折れ線の距離と加工｜vector のアルゴリズム辞典｜Altchan Pages">
+  <meta property="og:title" content="折れ線の距離と加工｜vector のアルゴリズム辞典｜Altchan">
   <meta property="og:description" content="vector「折れ線の距離と加工」の8項目。距離から位置を検索するため、折れ線の各頂点に始点からの道のりを記録する。折れ線で角の接続を保ったまま、指定した側へ一定距離ずらす。">
   <meta property="og:url" content="https://tomtomyoung.github.io/altchan-pages/dict-vector-08.html">
   <meta property="og:image" content="https://tomtomyoung.github.io/altchan-pages/assets/coast.png">
@@ -23,23 +23,23 @@
 <a href="#main" class="skip">本文へ移動</a>
 <header class="mast">
   <div class="wrap bar">
-    <a class="brand" href="./"><img src="assets/cat.png" width="40" height="40" alt="">Altchan Pages</a>
+    <a class="brand" href="/"><img src="/altchan-pages/assets/cat.png" width="40" height="40" alt="">Altchan</a>
     <nav class="nav" aria-label="メインメニュー">
-      <a href="./#works">作品一覧</a>
-      <a href="./#notes">制作ノート</a>
-      <a href="addition.html">数式で描く</a>
-      <a href="library.html#tech">技術室</a>
-      <a href="library.html#world">設定資料室</a>
-      <a href="bbs.html">掲示板</a>
+      <a href="/games/">ゲーム</a>
+      <a href="/tools/">ツール</a>
+      <a href="/library/">資料室</a>
+      <a href="/notes/">制作ノート</a>
+      <a href="/experiments/">実験室</a>
+      <a href="/bbs/">掲示板</a>
     </nav>
-    <a class="git" href="https://github.com/TomTomYoung"><svg class="icon github" aria-hidden="true"><use href="assets/icons.svg#github"></use></svg> GitHub <svg class="icon external" aria-hidden="true"><use href="assets/icons.svg#external"></use></svg></a>
+    <a class="git" href="https://github.com/TomTomYoung"><svg class="icon github" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#github"></use></svg> GitHub <svg class="icon external" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#external"></use></svg></a>
   </div>
 </header>
 <main id="main" class="read wrap narrow chapter theme-vector">
-<div class="crumb"><a href="library.html">資料室</a>　/　<a href="dictionary.html">アルゴリズム辞典</a>　/　<a href="dictionary.html#vector">vector</a></div>
+<div class="crumb"><a href="/library/">資料室</a>　/　<a href="/dictionary/">アルゴリズム辞典</a>　/　<a href="/dictionary/#vector">vector</a></div>
 <div class="chapter-no">vector　 第 08 章　全8項目</div>
 <h1>折れ線の距離と加工</h1>
-<div class="byline">TomTomYoung　<time datetime="2026-12-13">2026年12月13日</time></div>
+<div class="byline">Altchan　<time datetime="2026-12-13">2026年12月13日</time></div>
 <p class="guide">vector の作図モデル、選択処理、編集資料に沿って解説します。各項末に実装をたどるためのファイル名や関数名を添えました。</p>
 <nav class="toc" id="toc" aria-label="この章の目次"><strong>この章の目次</strong><ol>
 <li><a href="#vg-cumulative-lengths">各頂点までの累積距離</a></li>
@@ -57,7 +57,7 @@
 <p class="lead">距離から位置を検索するため、折れ線の各頂点に始点からの道のりを記録する。</p>
 <p>先頭を 0 とし、一つ前の値に今の辺の長さを加える。一度の走査で各区間の終わりが分かる。</p><div class="formula">s₀=0　　sᵢ=sᵢ₋₁+｜Pᵢ−Pᵢ₋₁｜</div><p>(0,0)、(3,0)、(3,0)、(3,4) なら [0,3,3,7]。重複点があると値は増えないが、減ることはない。元の頂点番号との対応を残したまま二分探索ができる。</p>
 <p class="sources">src/model/polyline.js · cumulativeLengths</p>
-<div class="pair back"><a href="#vg-cumulative-lengths" aria-label="各頂点までの累積距離の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#vector">索引へ</a></div>
+<div class="pair back"><a href="#vg-cumulative-lengths" aria-label="各頂点までの累積距離の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="/dictionary/#vector">索引へ</a></div>
 </section>
 <section id="vg-point-at-length" class="entry">
 <div class="entry-no">08.02</div>
@@ -65,7 +65,7 @@
 <p class="lead">累積距離が指定値以上になる最初の頂点を見つけ、その直前の辺を補間する。</p>
 <p>目的の距離 d を挟む二頂点が分かれば、区間内の比率 t は距離の差同士の比になる。</p><div class="formula">t=(d−sᵢ₋₁)/(sᵢ−sᵢ₋₁)　　P=(1−t)Pᵢ₋₁+tPᵢ</div><p>右に 3、上に 4 進む列で距離 5 なら第二辺の中点。範囲外は最初か最後の点を使う。二分探索は対数時間だが、単発の呼び出しでは累積表を作る時間も必要になる。</p>
 <p class="sources">src/model/polyline.js · pointAtLength</p>
-<div class="pair back"><a href="#vg-point-at-length" aria-label="指定距離の点を二分探索で求めるの固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#vector">索引へ</a></div>
+<div class="pair back"><a href="#vg-point-at-length" aria-label="指定距離の点を二分探索で求めるの固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="/dictionary/#vector">索引へ</a></div>
 </section>
 <section id="vg-resample-polyline" class="entry">
 <div class="entry-no">08.03</div>
@@ -73,7 +73,7 @@
 <p class="lead">曲がり角と頂点の密度に左右されず、折れ線の上に点を配置する。</p>
 <p>全長 L と分割数 n から dᵢ=iL/n を決め、同じ累積表を使って始点から終点まで n+1 個の位置を求める。</p><p>長さ 3 の辺が直角に二本あるとき、三分割すれば距離 0,2,4,6 に点が置かれる。角を挟んだ二点の直線距離は √2 なので、結び直すと角が落ちる。全長ゼロでは先頭一点だけを返す。分割数は 1〜100000 の整数に限る。</p>
 <p class="sources">src/model/polyline.js · resamplePolyline</p>
-<div class="pair back"><a href="#vg-resample-polyline" aria-label="道のりが等間隔になる再標本化の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#vector">索引へ</a></div>
+<div class="pair back"><a href="#vg-resample-polyline" aria-label="道のりが等間隔になる再標本化の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="/dictionary/#vector">索引へ</a></div>
 </section>
 <section id="vg-slice-polyline" class="entry">
 <div class="entry-no">08.04</div>
@@ -81,7 +81,7 @@
 <p class="lead">切断端だけを補間し、間にある元の頂点を保つ。</p>
 <p>両端の距離を 0 から全長に収め、開始値を厳密に超える最初の頂点を二分探索する。終了値より小さい頂点だけを間に入れるので、端がちょうど頂点でも二重に加えずに済む。</p><p>点列 (0,0)、(3,0)、(3,4) の距離 5 から 2 へ戻る指定では (3,2)、(3,0)、(2,0) の逆向きになる。両距離が同じなら一点のみを取り出す。</p>
 <p class="sources">src/model/polyline.js · slicePolyline</p>
-<div class="pair back"><a href="#vg-slice-polyline" aria-label="二つの距離で折れ線の一部を取り出すの固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#vector">索引へ</a></div>
+<div class="pair back"><a href="#vg-slice-polyline" aria-label="二つの距離で折れ線の一部を取り出すの固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="/dictionary/#vector">索引へ</a></div>
 </section>
 <section id="vg-simplify-polyline" class="entry">
 <div class="entry-no">08.05</div>
@@ -89,7 +89,7 @@
 <p class="lead">区間の両端を結んでみて、許容距離を超えて離れる点だけを残す。</p>
 <p>両端をまず保存し、途中で最も離れる点が許容値を超えたらそこを境に二分する。未処理の区間をスタックに積み、最後は元の順に採用点を取り出す。</p><p>一直線上でも (0,0)、(3,0)、(1,0) は一度行き過ぎて戻る。中央の点は両端を結ぶ有限線分から 2 離れるので、許容値 1 では残る。ちょうど 2 なら省かれる。単純性や面積の保存は検査しない。</p>
 <p class="sources">src/model/polyline.js · simplifyPolyline</p>
-<div class="pair back"><a href="#vg-simplify-polyline" aria-label="Ramer–Douglas–Peucker 法で頂点を減らすの固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#vector">索引へ</a></div>
+<div class="pair back"><a href="#vg-simplify-polyline" aria-label="Ramer–Douglas–Peucker 法で頂点を減らすの固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="/dictionary/#vector">索引へ</a></div>
 </section>
 <section id="vg-dash-polyline" class="entry">
 <div class="entry-no">08.06</div>
@@ -97,7 +97,7 @@
 <p class="lead">描く区間と空白を距離で交互に割り当て、折れ曲がりを含む小さな折れ線へ分ける。</p>
 <p>パターンが奇数個なら二度繰り返して偶数にする。位相を一周期に収め、先頭で既に消費した長さとして扱う。</p><p>長さ 10 に [3,2]、位相 1 を指定すれば描画区間は [0,2]、[4,7]、[9,10]。途中の頂点を越えても位相は続く。各長さには正の有限値を要求し、数値誤差で距離が前進しない場合や大量の分割には停止条件がある。</p>
 <p class="sources">src/model/polyline.js · dashPolyline</p>
-<div class="pair back"><a href="#vg-dash-polyline" aria-label="破線を実際の点列に切り分けるの固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#vector">索引へ</a></div>
+<div class="pair back"><a href="#vg-dash-polyline" aria-label="破線を実際の点列に切り分けるの固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="/dictionary/#vector">索引へ</a></div>
 </section>
 <section id="vg-offset-miter" class="entry">
 <div class="entry-no">08.07</div>
@@ -105,7 +105,7 @@
 <p class="lead">角の前後で二本の平行線を交差させ、両方の辺から距離 d になる頂点を求める。</p>
 <p>前後の左単位法線を a,b、和を s=a+b とする。変位とどちらの法線の内積も d となるように s の長さを調整する。</p><div class="formula">P′=P+2ds/(s·s)</div><p>直角なら頂点の移動量は距離の √2 倍。折り返しに近いほどこの比は大きくなり、上限 miterLimit を超えると処理全体が null になる。完全な折り返しも解けない。閉路にも対応するが、生成後の自己交差は除かない。</p>
 <p class="sources">src/model/polyline.js · offsetMiter</p>
-<div class="pair back"><a href="#vg-offset-miter" aria-label="マイター接合による等距離の平行線の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#vector">索引へ</a></div>
+<div class="pair back"><a href="#vg-offset-miter" aria-label="マイター接合による等距離の平行線の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="/dictionary/#vector">索引へ</a></div>
 </section>
 <section id="vg-miter-offset" class="entry">
 <div class="entry-no">08.08</div>
@@ -113,28 +113,31 @@
 <p class="lead">折れ線で角の接続を保ったまま、指定した側へ一定距離ずらす。</p>
 <p>先頭と異なる最初の点を探し、そこへ向く辺とクリック位置への変位との外積を調べる。正なら距離をそのまま、ゼロ以下なら符号を逆にして全体に使う。</p><p>右へ進んでから上へ曲がる列 (0,0)、(3,0)、(3,3) に対し (1,1) 側へ 1 移すと、角は (2,1) になる。この入口ではマイター長の比の上限は既定で 10。円や長方形は標準のオフセットに渡す。</p>
 <p class="sources">src/model/alternatives.js · miterOffset</p>
-<div class="pair back"><a href="#vg-miter-offset" aria-label="クリック位置からマイターの左右を選ぶの固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#vector">索引へ</a></div>
+<div class="pair back"><a href="#vg-miter-offset" aria-label="クリック位置からマイターの左右を選ぶの固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="/dictionary/#vector">索引へ</a></div>
 </section>
 <p class="guide">参照した公開ソース　<a href="https://github.com/TomTomYoung/vector/tree/55596b817b8adc74db4e3c5237beb43a46fa0a49">vector　55596b8</a></p>
-<nav class="chapter-links" aria-label="章の移動"><a href="dict-vector-07.html">← 前の章　線分編集と角の加工</a><a href="dict-vector-09.html">次の章 →　外接矩形と多角形の判定</a><a href="dictionary.html#vector">vector の全項目</a><a href="library.html">資料室へ</a></nav>
+<nav class="chapter-links" aria-label="章の移動"><a href="dict-vector-07.html">← 前の章　線分編集と角の加工</a><a href="dict-vector-09.html">次の章 →　外接矩形と多角形の判定</a><a href="/dictionary/#vector">vector の全項目</a><a href="/library/">資料室へ</a></nav>
 </main>
 <div class="stamp-line">
   <div class="stamps">
-    <a href="./"><img src="assets/altchan.svg" alt="Altchan Pages" width="88" height="31"></a>
-    <a href="bbs.html"><img src="assets/bbs.svg" alt="おしゃべり掲示板" width="88" height="31"></a>
+    <a href="/"><img src="/altchan-pages/assets/altchan.svg" alt="Altchan" width="88" height="31"></a>
+    <a href="/bbs/"><img src="/altchan-pages/assets/bbs.svg" alt="おしゃべり掲示板" width="88" height="31"></a>
   </div>
-  <span>サイト更新日　<time datetime="2026-12-13">2026年12月13日</time></span>
+  <a href="/about/#links">X（Twitter）・YouTube・note ほか</a>
+  <span>サイト更新日　<time datetime="2026-12-14">2026年12月14日</time></span>
 </div>
 <footer class="foot">
   <div class="wrap">
     <div class="pair">
-      <a href="./">ホーム</a>
-      <a href="about.html">運営者情報</a>
-      <a href="about.html#contact">お問い合わせ</a>
-      <a href="privacy.html">プライバシーポリシー</a>
-      <a href="https://tomtomyoung.github.io/">ゲームガイド <svg class="icon external" aria-hidden="true"><use href="assets/icons.svg#external"></use></svg></a>
+      <a href="/">ホーム</a>
+      <a href="/#works">作品一覧</a>
+      <a href="/dictionary/">辞典</a>
+      <a href="/world/">設定資料室</a>
+      <a href="/about/">運営者情報</a>
+      <a href="/about/#contact">お問い合わせ</a>
+      <a href="/privacy.html">プライバシーポリシー</a>
     </div>
-    <small>© TomTomYoung</small>
+    <small>© Altchan</small>
   </div>
 </footer>
 </body>

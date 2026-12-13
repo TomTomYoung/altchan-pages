@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Pinball Arcade の装置とイベント｜Pinball のアルゴリズム辞典｜Altchan Pages</title>
+  <title>Pinball Arcade の装置とイベント｜Pinball のアルゴリズム辞典｜Altchan</title>
   <meta name="description" content="Pinball「Pinball Arcade の装置とイベント」の7項目。公開版で長押し1秒と満充填の解放速度を求める。第21～24台の特殊球を、変わる物性と対象の集合で分類する。">
-  <meta name="author" content="TomTomYoung">
+  <meta name="author" content="Altchan">
   <link rel="canonical" href="https://tomtomyoung.github.io/altchan-pages/dict-pinball-04.html">
   <meta property="og:locale" content="ja_JP">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="Pinball Arcade の装置とイベント｜Pinball のアルゴリズム辞典｜Altchan Pages">
+  <meta property="og:title" content="Pinball Arcade の装置とイベント｜Pinball のアルゴリズム辞典｜Altchan">
   <meta property="og:description" content="Pinball「Pinball Arcade の装置とイベント」の7項目。公開版で長押し1秒と満充填の解放速度を求める。第21～24台の特殊球を、変わる物性と対象の集合で分類する。">
   <meta property="og:url" content="https://tomtomyoung.github.io/altchan-pages/dict-pinball-04.html">
   <meta property="og:image" content="https://tomtomyoung.github.io/altchan-pages/assets/coast.png">
@@ -23,23 +23,23 @@
 <a href="#main" class="skip">本文へ移動</a>
 <header class="mast">
   <div class="wrap bar">
-    <a class="brand" href="./"><img src="assets/cat.png" width="40" height="40" alt="">Altchan Pages</a>
+    <a class="brand" href="/"><img src="/altchan-pages/assets/cat.png" width="40" height="40" alt="">Altchan</a>
     <nav class="nav" aria-label="メインメニュー">
-      <a href="./#works">作品一覧</a>
-      <a href="./#notes">制作ノート</a>
-      <a href="addition.html">数式で描く</a>
-      <a href="library.html#tech">技術室</a>
-      <a href="library.html#world">設定資料室</a>
-      <a href="bbs.html">掲示板</a>
+      <a href="/games/">ゲーム</a>
+      <a href="/tools/">ツール</a>
+      <a href="/library/">資料室</a>
+      <a href="/notes/">制作ノート</a>
+      <a href="/experiments/">実験室</a>
+      <a href="/bbs/">掲示板</a>
     </nav>
-    <a class="git" href="https://github.com/TomTomYoung"><svg class="icon github" aria-hidden="true"><use href="assets/icons.svg#github"></use></svg> GitHub <svg class="icon external" aria-hidden="true"><use href="assets/icons.svg#external"></use></svg></a>
+    <a class="git" href="https://github.com/TomTomYoung"><svg class="icon github" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#github"></use></svg> GitHub <svg class="icon external" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#external"></use></svg></a>
   </div>
 </header>
 <main id="main" class="read wrap narrow chapter theme-pinball">
-<div class="crumb"><a href="library.html">資料室</a>　/　<a href="dictionary.html">アルゴリズム辞典</a>　/　<a href="dictionary.html#pinball">Pinball</a></div>
+<div class="crumb"><a href="/library/">資料室</a>　/　<a href="/dictionary/">アルゴリズム辞典</a>　/　<a href="/dictionary/#pinball">Pinball</a></div>
 <div class="chapter-no">Pinball　 第 04 章　全7項目</div>
 <h1>Pinball Arcade の装置とイベント</h1>
-<div class="byline">TomTomYoung　<time datetime="2026-12-13">2026年12月13日</time></div>
+<div class="byline">Altchan　<time datetime="2026-12-13">2026年12月13日</time></div>
 <p class="guide">初期の設計ノートにある計算例と、Pinball Arcade の公開版を区別しています。別作品の Pinball6 については<a href="impact.html">衝突と反発の実験</a>もどうぞ。</p>
 <nav class="toc" id="toc" aria-label="この章の目次"><strong>この章の目次</strong><ol>
 <li><a href="#pb-launcher18">第18台の捕獲と充填率</a></li>
@@ -57,7 +57,7 @@
 <p>「チャージ・ランチャー」は台上の装置が球を捕獲する。球を保持した状態で E または特殊ボタンを押すと、毎秒55ずつ最大100まで蓄積する。台固有の設定で方向は −115°、保持の上限は6秒。満量をまたいだときだけ chargeFull が生じる。</p><div class="formula">q = min(100, 55t) / 100　　 s = min(1200, 420 + 650q)</div><p>空から1秒なら q=0.55 で秒速 777.5。100/55≈1.82 秒で上限、秒速1070に達する。解放時は方向から速度ベクトルを作って装置の移動速度を加える。上式はその加算前の値で、t は充填できた時間の合計。</p><p>短いタップと長押しの境は 0.18 秒。短い入力でも蓄積でき、長押しを離すと解放する。操作しなくても保持時間を過ぎれば自動解放を試みる。出口が塞がっているときは再試行するので、満量と発射は別の出来事になる。</p>
 <p class="sources">src/lab-tables.js・src/entity-model.js・src/entity-runtime.js の release</p>
 <p class="See">関連項目　<a href="dict-pinball-01.html#pb-triangle">Pinball　往復ゲージの三角波</a></p>
-<div class="pair back"><a href="#pb-launcher18" aria-label="第18台の捕獲と充填率の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#pinball">索引へ</a></div>
+<div class="pair back"><a href="#pb-launcher18" aria-label="第18台の捕獲と充填率の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="/dictionary/#pinball">索引へ</a></div>
 </section>
 <section id="pb-entity" class="entry">
 <div class="entry-no">04.02</div>
@@ -65,7 +65,7 @@
 <p class="lead">同じ部品から耐久の違う二枚の壁を作り、片方だけを壊す。</p>
 <p>配置ファイルには個体の形、物理設定、機能、反応ルールを記録する。実行時には残り耐久、充填値、保持球、経過時間などを個体別に持つ。雛形の最大耐久を書き換えると、同じ雛形を使った他の壁や次の試遊まで傷んでしまう。</p><div class="formula">実効ダメージ = max(0, 接触側の攻撃値 − 防護値)</div><p>第15台の壁は耐久20と30。防護なしで通常球の10を一度当てると、残りは10と20。先に壊れた壁には破壊と加点を一度だけ適用する。球も壊れる物体も同じ枠で扱える一方、衝突用の形と「何を受けたら壊れるか」は独立している。</p><p>第25台のように反応する相手が異なる場合、敵の外見と有効な相手を別の項目にする。振っているときだけ有効なフリッパーなら、充填中と戻り中を除外して判定する。</p>
 <p class="sources">doc/ENTITY_MODEL.md・src/entity-runtime.js</p>
-<div class="pair back"><a href="#pb-entity" aria-label="個体の定義と実行状態の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#pinball">索引へ</a></div>
+<div class="pair back"><a href="#pb-entity" aria-label="個体の定義と実行状態の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="/dictionary/#pinball">索引へ</a></div>
 </section>
 <section id="pb-rules" class="entry">
 <div class="entry-no">04.03</div>
@@ -73,7 +73,7 @@
 <p class="lead">一球が同時に二つの装置へ触れたときの処理順を追う。</p>
 <p>物理更新の前に入力、前回の信号、軌道、継続的な力や保持時間を処理する。接触開始では条件を調べて作用を予約し、物理更新後に順に適用する。判定中に対象の配列を削ると、後続の組が調べられないためだ。</p><p>同一イベントでは優先度が高い順、同点なら ID 順。同じ発動元・イベントの排他グループでは最初に成立した一つが通る。例えば高得点時の特別反射と常時の通常反射を同じグループに入れれば、特別反射が成立したときに二重加算しない。</p><p>条件は発生時の値を参照する。先の作用で充填値が増えても、同じイベントの後続条件を再評価するわけではない。別装置へ送った信号は次の更新で読む。捕獲や転送をする部品では一球を最初の処理が確保し、既に消えた対象への通常作用は無効になる。</p>
 <p class="sources">doc/ENTITY_MODEL.md §9–10・src/entity-runtime.js</p>
-<div class="pair back"><a href="#pb-rules" aria-label="条件の評価、優先順位と作用キューの固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#pinball">索引へ</a></div>
+<div class="pair back"><a href="#pb-rules" aria-label="条件の評価、優先順位と作用キューの固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="/dictionary/#pinball">索引へ</a></div>
 </section>
 <section id="pb-fields" class="entry">
 <div class="entry-no">04.04</div>
@@ -81,7 +81,7 @@
 <p class="lead">第11台と第13台で、速さを変える力と向きを変える力を分けて考える。</p>
 <p>範囲の中心へ向かう変位を D、長さを d、半径を R とする。捕獲中の球を除外し、1 &lt; d ≤ R の吸引では単位ベクトル D/d に距離に応じた強さを掛ける。反発は符号を逆にし、渦では成分を (−Dᵧ,Dₓ) に置き換える。</p><div class="formula">強さ = A × (0.25 + 0.75(1−d/R))</div><p>半径の半分では 0.625A、外縁でも 0.25A 残る。中心付近を除くのは、距離がほぼゼロの不安定な方向を避けるため。加速域は指定速度未満の球へ指定方向の加速度を与える。制動域は速さが60を超えるときに 60 を下限として減らす。</p><p>旋回は角度差を atan2(sin δ,cos δ) で折り返し、1回の回転を旋回率×Δt までに制限する。179°から−179°へは正方向に2°で着く。速度を直ちに逆転させる壁の反射と使い分けられる。</p>
 <p class="sources">src/entity-runtime.js の field・doc/TABLES.md</p>
-<div class="pair back"><a href="#pb-fields" aria-label="加速域・制動域・旋回・渦の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#pinball">索引へ</a></div>
+<div class="pair back"><a href="#pb-fields" aria-label="加速域・制動域・旋回・渦の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="/dictionary/#pinball">索引へ</a></div>
 </section>
 <section id="pb-motion" class="entry">
 <div class="entry-no">04.05</div>
@@ -89,7 +89,7 @@
 <p class="lead">反射板が端で折り返す瞬間や、曲がり角での速さを設計する。</p>
 <p>第12台の移動面を考える。三角波で変位を作ると区間内は等速で端で方向が急変し、正弦波では端に近づくほど遅くなる。折れ線の経路は各区間に等しい時間を配るので、長さ20と80を各1秒で進む例では後半が4倍速い。</p><div class="formula">a = k(p目標−p) − c v</div><p>位置を直接置く代わりに力で追う場合、位置誤差に比例した項が引き戻し、速度の項が行き過ぎを抑える。k=8、誤差10、c=3、速度20なら加速度は20。速度30のときは −10 になり、目標の手前から減速する。</p><p>親に装着した領域の位置は親の位置に回転済みの相対変位を足して求める。領域への進入・滞在・退出だけを知りたいときはセンサー領域にすれば、余分な物理面で球を弾かずに済む。</p>
 <p class="sources">doc/ENTITY_MODEL.md の motion・attachment・regions</p>
-<div class="pair back"><a href="#pb-motion" aria-label="往復運動・経路補間・ばね追従の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#pinball">索引へ</a></div>
+<div class="pair back"><a href="#pb-motion" aria-label="往復運動・経路補間・ばね追従の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="/dictionary/#pinball">索引へ</a></div>
 </section>
 <section id="pb-split" class="entry">
 <div class="entry-no">04.06</div>
@@ -98,7 +98,7 @@
 <p>ワープは球を出口へ移し、短時間の再転送を防ぐ。出口が塞がっていれば移動しない。速度を保つ設定でも速さは 240～1200 に収める。出口に入った直後に入口へ戻される往復を抑えるのが待ち時間の役目だ。</p><p>第16台は親一球を三球に分ける。親を消費する設定で三球が出れば差し引き +2。子が一球も置けなければ親を残す。子は半径や残りの強化時間を引き継ぐが、ルールや軌道は再帰的に増やさない。上限は同時24球、分裂3世代で、子の寿命は12秒。</p><p>第17台は先に球を資源に替え、0.65 秒後に三球の再発射を試みる。予約中は盤上の球がゼロでもラウンドを維持する。発射元の破壊や全出口の閉塞で再発射できない場合があるので、予約と生成成功を別々に数える。</p>
 <p class="sources">doc/ENTITY_MODEL.md・doc/TABLES.md・src/entity-runtime.js</p>
 <p class="See">関連項目　<a href="dict-shoot-04.html#stg-pattern">シューティング　弾幕関数と等角度の分裂</a></p>
-<div class="pair back"><a href="#pb-split" aria-label="転送・分裂・吸収と球数の保存の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#pinball">索引へ</a></div>
+<div class="pair back"><a href="#pb-split" aria-label="転送・分裂・吸収と球数の保存の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="/dictionary/#pinball">索引へ</a></div>
 </section>
 <section id="pb-special" class="entry">
 <div class="entry-no">04.07</div>
@@ -106,28 +106,31 @@
 <p class="lead">第21～24台の特殊球を、変わる物性と対象の集合で分類する。</p>
 <p>巨大化では半径を初期値の s 倍にすると質量は s² 倍。半径が12から18になると質量は 2.25 倍になる。拡大後に重ならない場所を確保できないときは大きさを保つ。弾種とサイズの期限は別に管理する。</p><p>第22台の爆風は一度の接触で周囲155以内の有効な耐久付き対象へ18ずつ与える。第23台の電撃は現在地から180以内で最も近い有効な未訪問対象を次に選び、最大4個体に各12。距離が170ずつ離れた一直線の列でも、起点から遠い対象へ順に届く可能性がある。</p><p>第24台の貫通は有効な耐久付き物体に当たったときだけ反発を抑える。ダメージは1.5倍。壁やフリッパーまで通過させると盤面に戻れなくなるため、対象外との接触は通常どおり残す。</p>
 <p class="sources">doc/ACTION_MODEL.md §6・src/action-runtime.js</p>
-<div class="pair back"><a href="#pb-special" aria-label="半径・質量・連鎖対象の選び方の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#pinball">索引へ</a></div>
+<div class="pair back"><a href="#pb-special" aria-label="半径・質量・連鎖対象の選び方の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="/dictionary/#pinball">索引へ</a></div>
 </section>
 <p class="guide">参照した公開ソース　<a href="https://github.com/TomTomYoung/Pinball/tree/18f40a3006914a1cff8e0dc7427205dc6204d217">Pinball　18f40a3</a></p>
-<nav class="chapter-links" aria-label="章の移動"><a href="dict-pinball-03.html">← 前の章　弾理論と接触点の力学</a><a href="dictionary.html#pinball">Pinball の全項目</a><a href="library.html">資料室へ</a></nav>
+<nav class="chapter-links" aria-label="章の移動"><a href="dict-pinball-03.html">← 前の章　弾理論と接触点の力学</a><a href="/dictionary/#pinball">Pinball の全項目</a><a href="/library/">資料室へ</a></nav>
 </main>
 <div class="stamp-line">
   <div class="stamps">
-    <a href="./"><img src="assets/altchan.svg" alt="Altchan Pages" width="88" height="31"></a>
-    <a href="bbs.html"><img src="assets/bbs.svg" alt="おしゃべり掲示板" width="88" height="31"></a>
+    <a href="/"><img src="/altchan-pages/assets/altchan.svg" alt="Altchan" width="88" height="31"></a>
+    <a href="/bbs/"><img src="/altchan-pages/assets/bbs.svg" alt="おしゃべり掲示板" width="88" height="31"></a>
   </div>
-  <span>サイト更新日　<time datetime="2026-12-13">2026年12月13日</time></span>
+  <a href="/about/#links">X（Twitter）・YouTube・note ほか</a>
+  <span>サイト更新日　<time datetime="2026-12-14">2026年12月14日</time></span>
 </div>
 <footer class="foot">
   <div class="wrap">
     <div class="pair">
-      <a href="./">ホーム</a>
-      <a href="about.html">運営者情報</a>
-      <a href="about.html#contact">お問い合わせ</a>
-      <a href="privacy.html">プライバシーポリシー</a>
-      <a href="https://tomtomyoung.github.io/">ゲームガイド <svg class="icon external" aria-hidden="true"><use href="assets/icons.svg#external"></use></svg></a>
+      <a href="/">ホーム</a>
+      <a href="/#works">作品一覧</a>
+      <a href="/dictionary/">辞典</a>
+      <a href="/world/">設定資料室</a>
+      <a href="/about/">運営者情報</a>
+      <a href="/about/#contact">お問い合わせ</a>
+      <a href="/privacy.html">プライバシーポリシー</a>
     </div>
-    <small>© TomTomYoung</small>
+    <small>© Altchan</small>
   </div>
 </footer>
 </body>

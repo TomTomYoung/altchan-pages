@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>座標変換と破壊できる格子｜シューティング のアルゴリズム辞典｜Altchan Pages</title>
+  <title>座標変換と破壊できる格子｜シューティング のアルゴリズム辞典｜Altchan</title>
   <meta name="description" content="シューティング「座標変換と破壊できる格子」の5項目。スクロールしても同じ場所にある地形を問い合わせる。通常の敵と格子ボスで、どの数値が減るかを追う。">
-  <meta name="author" content="TomTomYoung">
+  <meta name="author" content="Altchan">
   <link rel="canonical" href="https://tomtomyoung.github.io/altchan-pages/dict-shoot-02.html">
   <meta property="og:locale" content="ja_JP">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="座標変換と破壊できる格子｜シューティング のアルゴリズム辞典｜Altchan Pages">
+  <meta property="og:title" content="座標変換と破壊できる格子｜シューティング のアルゴリズム辞典｜Altchan">
   <meta property="og:description" content="シューティング「座標変換と破壊できる格子」の5項目。スクロールしても同じ場所にある地形を問い合わせる。通常の敵と格子ボスで、どの数値が減るかを追う。">
   <meta property="og:url" content="https://tomtomyoung.github.io/altchan-pages/dict-shoot-02.html">
   <meta property="og:image" content="https://tomtomyoung.github.io/altchan-pages/assets/coast.png">
@@ -23,23 +23,23 @@
 <a href="#main" class="skip">本文へ移動</a>
 <header class="mast">
   <div class="wrap bar">
-    <a class="brand" href="./"><img src="assets/cat.png" width="40" height="40" alt="">Altchan Pages</a>
+    <a class="brand" href="/"><img src="/altchan-pages/assets/cat.png" width="40" height="40" alt="">Altchan</a>
     <nav class="nav" aria-label="メインメニュー">
-      <a href="./#works">作品一覧</a>
-      <a href="./#notes">制作ノート</a>
-      <a href="addition.html">数式で描く</a>
-      <a href="library.html#tech">技術室</a>
-      <a href="library.html#world">設定資料室</a>
-      <a href="bbs.html">掲示板</a>
+      <a href="/games/">ゲーム</a>
+      <a href="/tools/">ツール</a>
+      <a href="/library/">資料室</a>
+      <a href="/notes/">制作ノート</a>
+      <a href="/experiments/">実験室</a>
+      <a href="/bbs/">掲示板</a>
     </nav>
-    <a class="git" href="https://github.com/TomTomYoung"><svg class="icon github" aria-hidden="true"><use href="assets/icons.svg#github"></use></svg> GitHub <svg class="icon external" aria-hidden="true"><use href="assets/icons.svg#external"></use></svg></a>
+    <a class="git" href="https://github.com/TomTomYoung"><svg class="icon github" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#github"></use></svg> GitHub <svg class="icon external" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#external"></use></svg></a>
   </div>
 </header>
 <main id="main" class="read wrap narrow chapter theme-shoot">
-<div class="crumb"><a href="library.html">資料室</a>　/　<a href="dictionary.html">アルゴリズム辞典</a>　/　<a href="dictionary.html#shoot">シューティング</a></div>
+<div class="crumb"><a href="/library/">資料室</a>　/　<a href="/dictionary/">アルゴリズム辞典</a>　/　<a href="/dictionary/#shoot">シューティング</a></div>
 <div class="chapter-no">シューティング　 第 02 章　全5項目</div>
 <h1>座標変換と破壊できる格子</h1>
-<div class="byline">TomTomYoung　<time datetime="2026-12-13">2026年12月13日</time></div>
+<div class="byline">Altchan　<time datetime="2026-12-13">2026年12月13日</time></div>
 <p class="guide">統合数理モデル STG 2.0 と shoot の実装を照らし合わせています。試験用の配置で観察した挙動は、参照した版についての記録です。</p>
 <p>この章の参照版は 3b78943 です。公開版の3体のボスは円で衝突を判定し、耐久値が尽きるとクリアします。格子はこの章で試せる別の判定方法です。　<a href="stg.html">新旧の違いを試す</a>　／　<a href="apps/shoot/">星環航路を遊ぶ</a></p>
 <nav class="toc" id="toc" aria-label="この章の目次"><strong>この章の目次</strong><ol>
@@ -55,7 +55,7 @@
 <p class="lead">スクロールしても同じ場所にある地形を問い合わせる。</p>
 <p>機体に固定した座標を局所座標、全体で共有する位置を世界座標、プレイヤーの見ている位置を画面座標と呼ぶ。設計上はカメラ Cam が世界から画面への変換を担う。画面で選んだ点を調べるときはこの変換を逆にたどる。</p><div class="formula">地形の参照位置　(x, y地形) = (x画面, y画面 − SCROLL_Y)</div><p>コードでは地形の縦スクロールを引いてノイズへ渡す。スクロール120のとき画面 y=200 が参照するのは80。次に両方が1増えても参照先は80なので、同じ地形が下へ1動いて見える。</p><p>通常の個体同士は更新後の world の値を直接比較する。全個体へ地形の補正を重ねると二重に移動してしまう。局所から世界へ移す処理と、世界の一部を表示する処理を混ぜないことが大切だ。</p>
 <p class="sources">統合数理モデル §2／engine.js の checkCollision・renderTerrain</p>
-<div class="pair back"><a href="#stg-camera" aria-label="世界・画面・局所座標の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#shoot">索引へ</a></div>
+<div class="pair back"><a href="#stg-camera" aria-label="世界・画面・局所座標の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="/dictionary/#shoot">索引へ</a></div>
 </section>
 <section id="stg-hierarchy" class="entry">
 <div class="entry-no">02.02</div>
@@ -64,7 +64,7 @@
 <p>二次元の点を列 (x,y,1) として表し、平行移動 T と回転 R を3行3列の行列で扱う。親の世界行列を P とすると、子の世界行列は P T R。右端から作用するため、子自身の回転、取付位置への移動、親の変換の順になる。</p><div class="formula">x′ = x cosθ − y sinθ + tₓ　　 y′ = x sinθ + y cosθ + tᵧ</div><p>親の位置が (300,180)、角度90°、子の取付位置が (20,0) なら、世界座標は (300,200)。画面は下が正なので正の回転は時計回りに見える。子の原点 (0,0) は子自身を回してもずれない。</p><p>実装は親のない個体から出発して子へ再帰する。親子の環を作ると、その集団は根を持てず更新の起点からたどれない。親の差し替えでは自分の子孫を親に選ばない条件が必要になる。</p>
 <p class="sources">統合数理モデル §2／engine.js の updateMatrix・utils.js の Mat3</p>
 <p class="See">関連項目　<a href="dict-vector-02.html#vg-compose-affine">vector　アフィン変換の合成順序</a></p>
-<div class="pair back"><a href="#stg-hierarchy" aria-label="親子変換と回転する発生点の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#shoot">索引へ</a></div>
+<div class="pair back"><a href="#stg-hierarchy" aria-label="親子変換と回転する発生点の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="/dictionary/#shoot">索引へ</a></div>
 </section>
 <section id="stg-grid" class="entry">
 <div class="entry-no">02.03</div>
@@ -72,7 +72,7 @@
 <p class="lead">中央に穴のあるボスの当たり領域を、格子に残った部品から組み立てる。</p>
 <p>記号集合 Σ で空白、装甲、核などを区別し、各セルに耐久やフラグを持たせる。行 r、列 c の占める四角を Qᵣ꜀ とし、空白を除いた生きているセルの集合を A とする。回転前の有効領域はそれらを合わせた形になる。</p><div class="formula">H局所 = ⋃₍ᵣ,꜀₎∈A Qᵣ꜀　　 H世界 = M(H局所)</div><p>検算用に用意した5列3行の中央一マスを抜いた図形なら、有効セルは14個。外接矩形だけでは中央を通り抜ける弾まで当たりにしてしまう。核の印と耐久を別にすれば、同じ大きさのセルでも壊したときの処理を変えられる。</p><p>実装では破壊済みセルを null に置き換える。行や列を詰めないので、左端を壊しても中央の列番号は変わらない。画面の絵と判定で同じ配列を参照すれば、消えた箇所がそのまま通路になる。</p>
 <p class="sources">統合数理モデル §3／engine.js の drawEntity・engine.js の resolveBossHit</p>
-<div class="pair back"><a href="#stg-grid" aria-label="記号・耐久・有効セルの集合の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#shoot">索引へ</a></div>
+<div class="pair back"><a href="#stg-grid" aria-label="記号・耐久・有効セルの集合の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="/dictionary/#shoot">索引へ</a></div>
 </section>
 <section id="stg-inverse" class="entry">
 <div class="entry-no">02.04</div>
@@ -81,7 +81,7 @@
 <p>ボスの世界行列 M を逆にし、弾の中心を局所点 (x,y)=M⁻¹p へ戻す。格子の中心が原点なので幅と高さの半分を加えて左上基準に直す。列数 W、行数 H、セル辺長 s で番号はゼロ始まり。</p><div class="formula">c = floor(x/s + W/2)　　 r = floor(y/s + H/2)</div><p>中心 (300,180)、90°回転の機体に (300,200) で当たると、差 (0,20) を −90°回して (20,0)。5列3行、辺長20なら列3・行1。列5や行3は既に範囲外。ちょうど境界の点は右または下のセルに割り当てる。</p><p>行列の線形部分の行列式が絶対値で 10⁻⁶ 未満なら逆変換を中止する。この判定は射影した一点だけを見るので、弾の縁が隣のマスに触れていても同時に二マスを削らない。</p>
 <div class="lab try" data-experiment="grid" hidden><h3>回転する格子を調べる</h3><p>橙の点が弾の中心です。青い機体を回し、当たるセルがどう変わるかを調べます。各辺は20、格子の中央は (300,180)。検算用に全マスを埋めた配置です。</p><svg role="img" aria-label="回転する格子を調べる" viewBox="0 0 360 156" width="540"></svg><label>機体の角度（度） <b>90</b><input type="range" min="-180" max="180" value="90"></label><label>弾の世界座標 x <b>300</b><input type="range" min="240" max="360" value="300"></label><label>弾の世界座標 y <b>200</b><input type="range" min="120" max="240" value="200"></label><output aria-live="polite"></output><button class="tiny-button" type="button">初期値に戻す</button></div><p class="sources">utils.js の Mat3.invert・engine.js の resolveBossHit</p>
 <p class="See">関連項目　<a href="dict-vector-02.html#vg-invert-affine">vector　逆アフィン変換と行列式</a></p>
-<div class="pair back"><a href="#stg-inverse" aria-label="逆行列で着弾セルを一つに絞るの固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#shoot">索引へ</a></div>
+<div class="pair back"><a href="#stg-inverse" aria-label="逆行列で着弾セルを一つに絞るの固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="/dictionary/#shoot">索引へ</a></div>
 </section>
 <section id="stg-core" class="entry">
 <div class="entry-no">02.05</div>
@@ -89,28 +89,31 @@
 <p class="lead">通常の敵と格子ボスで、どの数値が減るかを追う。</p>
 <p>格子への命中は該当セルが実在したときだけ成功する。セルの耐久を一つ減らし、ゼロ以下になったときにその場所を空白に替え、1000点を加える。ここでは通常の弾の power を掛けない。</p><div class="formula">核破壊の加点 = セルの1000点 + (ボスの設定得点 または既定の50000点)</div><p>検証用の耐久2の核を二回たたくと、一回目は1が残って無得点。二回目は既定で51000点が入り、ボス全体を無効にする。設定得点が 0 でも論理和で既定値を選ぶ実装なので、0点の核を指定したい場合には注意が要る。</p><p>通常の接触処理と格子の分岐は別経路。消滅型の弾は命中に成功したときだけ消える。穴を通ったときも弾を消してしまうと、奥のセルまで届かなくなる。</p>
 <p class="sources">engine.js の resolveBossHit・updateGame</p>
-<div class="pair back"><a href="#stg-core" aria-label="耐久がゼロになる瞬間と核の加点の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#shoot">索引へ</a></div>
+<div class="pair back"><a href="#stg-core" aria-label="耐久がゼロになる瞬間と核の加点の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="/dictionary/#shoot">索引へ</a></div>
 </section>
 <p class="guide">参照した公開ソース　<a href="https://github.com/TomTomYoung/shoot/tree/3b7894302550718d4999043fe3dfb3a24b48f8a8">shoot　3b78943</a></p>
-<nav class="chapter-links" aria-label="章の移動"><a href="dict-shoot-01.html">← 前の章　STG 2.0 の状態と時間</a><a href="dict-shoot-03.html">次の章 →　衝突の組合せと応答</a><a href="dictionary.html#shoot">シューティング の全項目</a><a href="library.html">資料室へ</a></nav>
+<nav class="chapter-links" aria-label="章の移動"><a href="dict-shoot-01.html">← 前の章　STG 2.0 の状態と時間</a><a href="dict-shoot-03.html">次の章 →　衝突の組合せと応答</a><a href="/dictionary/#shoot">シューティング の全項目</a><a href="/library/">資料室へ</a></nav>
 </main>
 <div class="stamp-line">
   <div class="stamps">
-    <a href="./"><img src="assets/altchan.svg" alt="Altchan Pages" width="88" height="31"></a>
-    <a href="bbs.html"><img src="assets/bbs.svg" alt="おしゃべり掲示板" width="88" height="31"></a>
+    <a href="/"><img src="/altchan-pages/assets/altchan.svg" alt="Altchan" width="88" height="31"></a>
+    <a href="/bbs/"><img src="/altchan-pages/assets/bbs.svg" alt="おしゃべり掲示板" width="88" height="31"></a>
   </div>
-  <span>サイト更新日　<time datetime="2026-12-13">2026年12月13日</time></span>
+  <a href="/about/#links">X（Twitter）・YouTube・note ほか</a>
+  <span>サイト更新日　<time datetime="2026-12-14">2026年12月14日</time></span>
 </div>
 <footer class="foot">
   <div class="wrap">
     <div class="pair">
-      <a href="./">ホーム</a>
-      <a href="about.html">運営者情報</a>
-      <a href="about.html#contact">お問い合わせ</a>
-      <a href="privacy.html">プライバシーポリシー</a>
-      <a href="https://tomtomyoung.github.io/">ゲームガイド <svg class="icon external" aria-hidden="true"><use href="assets/icons.svg#external"></use></svg></a>
+      <a href="/">ホーム</a>
+      <a href="/#works">作品一覧</a>
+      <a href="/dictionary/">辞典</a>
+      <a href="/world/">設定資料室</a>
+      <a href="/about/">運営者情報</a>
+      <a href="/about/#contact">お問い合わせ</a>
+      <a href="/privacy.html">プライバシーポリシー</a>
     </div>
-    <small>© TomTomYoung</small>
+    <small>© Altchan</small>
   </div>
 </footer>
 </body>
