@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>万年カレンダー｜日付と曜日の計算</title>
+  <link rel="stylesheet" href="calendar.css">
+  <script defer src="calendar-algorithms.js"></script>
+  <script defer src="calendar-extensions.js"></script>
+  <script defer src="calendar-core.js"></script>
+  <script defer src="calendar-views.js"></script>
+  <script defer src="data-export.js"></script>
+  <script defer src="calendar-ui.js"></script>
+</head>
+<body>
+<main>
+  <header>
+    <h1><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 6h24v23H4zM10 3v6M22 3v6M4 13h24" fill="none" stroke="currentColor" stroke-width="2.5"/><path fill="#cc5439" d="M9 17h6v6H9z"/></svg>万年カレンダー</h1>
+    <button id="today">今日</button>
+    <button id="print">印刷</button>
+    <button id="export" class="primary">書き出す</button>
+  </header>
+  <form id="controls">
+    <div class="period">
+      <button type="button" id="prev" aria-label="前の月">‹</button>
+      <label><input id="yearInput" aria-label="西暦年" type="number" min="1" max="9999" required step="1" inputmode="numeric">年</label>
+      <select id="month" aria-label="月"></select>
+      <button type="button" id="next" aria-label="次の月">›</button>
+    </div>
+    <label>表示<select id="viewSelect">
+      <option value="month">月間</option><option value="grid">年間</option>
+      <option value="row">月ごとに横一列</option><option value="column">月ごとに縦一列</option>
+    </select></label>
+    <label id="week">週の始まり<select id="firstDay"><option value="0">日曜</option><option value="1">月曜</option></select></label>
+    <label>曜日計算<select id="algorithmSelect"><option value="sakamoto">Sakamoto</option><option value="zeller">Zeller</option><option value="dateApi">Date API</option></select></label>
+    <button id="generateButton">表示を更新</button>
+  </form>
+  <p id="error" role="alert"></p>
+  <div id="layout">
+    <div id="calendarContainer" aria-label="カレンダー"></div>
+    <aside aria-live="polite">
+      <h2 id="chosen"></h2>
+      <strong id="weekday"></strong>
+      <p id="nth"></p>
+      <div id="meter"><span></span></div>
+      <p id="elapsed"></p><p id="left"></p>
+      <p id="agreement"></p>
+    </aside>
+  </div>
+  <p class="help">日付を選ぶと、その年の何日目かを確認できます。矢印キーでも移動できます。全期間をグレゴリオ暦で計算し、標準設定では祝日を含めません。</p>
+  <details id="stylePanel">
+    <summary>配色・ラベル・セルの設定</summary>
+    <p>設定は表示と印刷に使います。日付データに設定は含まれません。月間ではセルを画面の幅に合わせます。</p>
+    <div class="style">
+      <textarea id="styleJsonInput" spellcheck="false" aria-label="スタイルのJSON"></textarea>
+      <dl id="styleParameterList"></dl>
+    </div>
+    <p id="styleMessage" role="status"></p>
+    <button id="applyStyleButton" class="primary">設定を適用</button>
+    <button id="resetStyle">初期設定に戻す</button>
+  </details>
+  <details><summary>曜日の計算方法</summary>
+    <p>坂本のアルゴリズムは、年とうるう年の補正に月別の値と日を加え、7で割った余りを曜日にします。ツェラーの公式では1月と2月を前年の13月と14月に読み替え、世紀と年を分けて計算します。</p>
+    <p>Date APIはブラウザのUTC日付を使います。選択した日付では3通りの計算結果を照合します。書き出すデータでは日曜が0、土曜が6です。</p>
+  </details>
+</main>
+<dialog id="output">
+  <div class="dialog-top"><h2>日付データを書き出す</h2><button id="close">閉じる</button></div>
+  <p id="exportTitle"></p>
+  <div id="formats">
+    <button id="exportJsonButton" data-format="JSON">JSON</button>
+    <button id="exportCsvButton" data-format="CSV">CSV</button>
+    <button id="exportYamlButton" data-format="YAML">YAML</button>
+  </div>
+  <textarea id="exportOutput" readonly aria-label="書き出す内容"></textarea>
+  <button id="download" class="primary">ファイルを保存</button>
+  <button id="copy">コピー</button>
+  <p id="copied" role="status"></p>
+</dialog>
+</body>
+</html>

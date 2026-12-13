@@ -1,0 +1,47 @@
+"""Reproduce the published tools from sibling TomTomYoung Git checkouts.
+
+Fetch the desired commits in ../calendar and ../multimodal. After testing each
+upstream change, update the pinned SHA and files below, run python tools/sync_apps.py,
+and commit the generated apps/ diff with this script. --check only compares bytes.
+The website needs neither Git nor Python at runtime.
+"""
+import argparse
+from pathlib import Path
+from subprocess import check_output
+
+ROOT = Path(__file__).resolve().parents[1]
+SOURCES = {
+    "calendar": ("34155b82612b5bb99916b23436a1045cd6958bb7", (
+        "index.html", "calendar.css", "calendar-algorithms.js", "calendar-core.js",
+        "calendar-extensions.js", "calendar-views.js", "data-export.js", "calendar-ui.js",
+    )),
+    "multimodal": ("005ba53195655ab16534093b1950c45b3bf536ea", (
+        "index.html", "editor.css", "project-data.js", "geometry-adapter.js",
+        "narrative-geometry.js", "prompt-core.js", "geometry-board.js", "main.js",
+    )),
+}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--check", action="store_true")
+    args = parser.parse_args()
+    files = {}
+    for name, (sha, paths) in SOURCES.items():
+        repo = ROOT.parent / name
+        for path in paths:
+            files[ROOT / "apps" / name / path] = check_output(
+                ["git", "-C", str(repo), "show", sha + ":" + path]
+            )
+    for dest, contents in files.items():
+        if args.check:
+            if not dest.is_file() or dest.read_bytes() != contents:
+                raise SystemExit("Does not match upstream: " + str(dest))
+        else:
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            dest.write_bytes(contents)
+    print(len(files), "published files match the pinned source commits")
+
+
+if __name__ == "__main__":
+    main()
