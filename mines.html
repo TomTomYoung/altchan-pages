@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>真ん中の数字が1から2になると、旗はどこに移る？｜Altchan Pages</title>
+  <meta name="description" content="マインスイーパーの数字の差を、1・1・1と1・2・1などの小さな盤面に旗を立てながら確かめます。">
+  <meta name="author" content="TomTomYoung">
+  <link rel="canonical" href="https://tomtomyoung.github.io/altchan-pages/mines.html">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="真ん中の数字が1から2になると、旗はどこに移る？｜Altchan Pages">
+  <meta property="og:description" content="マインスイーパーの数字の差を、1・1・1と1・2・1などの小さな盤面に旗を立てながら確かめます。">
+  <meta property="og:url" content="https://tomtomyoung.github.io/altchan-pages/mines.html">
+  <meta property="og:image" content="https://tomtomyoung.github.io/altchan-pages/assets/coast.png">
+  <link rel="icon" type="image/png" href="assets/cat.png">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/mines.css">
+  <script type="module" src="assets/mines.js"></script>
+  <link rel="stylesheet" href="assets/retro.css">
+</head>
+<body>
+<a href="#main" class="skip">本文へ移動</a>
+<header class="mast">
+  <div class="wrap bar">
+    <a class="brand" href="./"><img src="assets/cat.png" width="40" height="40" alt="">Altchan Pages</a>
+    <nav class="nav" aria-label="メインメニュー">
+      <a href="./#works">作品一覧</a>
+      <a href="./#notes">制作ノート</a>
+      <a href="addition.html">数式で描く</a>
+      <a href="library.html#tech">技術室</a>
+      <a href="library.html#world">設定資料室</a>
+      <a href="bbs.html">掲示板</a>
+    </nav>
+    <a class="git" href="https://github.com/TomTomYoung"><svg class="icon github" aria-hidden="true"><use href="assets/icons.svg#github"></use></svg> GitHub <svg class="icon external" aria-hidden="true"><use href="assets/icons.svg#external"></use></svg></a>
+  </div>
+</header>
+<main id="main" class="read wrap narrow">
+<article>
+<a class="crumb" href="./#notes">制作ノート</a>　/　マインスイーパー
+<h1>真ん中の数字が1から2になると、旗はどこに移る？</h1>
+<div class="byline">TomTomYoung　·　2026年12月13日</div>
+<p>下の小さな盤面は、上の段だけが未開封です。下の段の数字は、それぞれのマスの周りにある地雷の数です。左下の1は、真上のAと右上のBを見ています。Cは遠すぎて数に入りません。</p>
+<p>上のマスを押して旗を立ててみてください。数字の下に、その数字から見える旗の本数が出ます。すべての本数を数字に合わせれば正解です。</p>
+<section id="lesson" class="lab" aria-label="旗を立てる練習">
+  <div class="examples" role="group" aria-label="練習問題">
+    <button data-pattern="111" aria-pressed="true">1・1・1</button>
+    <button data-pattern="121" aria-pressed="false">1・2・1</button>
+    <button data-pattern="1221" aria-pressed="false">1・2・2・1</button>
+  </div>
+  <div id="mini-board">
+    <div id="flags"></div>
+    <div id="numbers"></div>
+  </div>
+  <div class="checks"><button id="explain">考え方を見る</button><button id="clear">旗を外す</button></div>
+  <output id="feedback" aria-live="polite"></output>
+  <p id="reason" hidden></p>
+</section>
+<h2>左の1と中央の数字を引き算する</h2>
+<p>地雷があれば1、なければ0として、A、B、Cに入る数を考えます。左の数字は A＋B、中央は A＋B＋C。これを引くと、二つの範囲に共通のAとBが消えます。</p>
+<div class="equation">C ＝ 中央の数字 − 左の数字</div>
+<p>「1・1・1」なら C＝1−1＝0。右の1が数えるBとCのうち、地雷があるのはBです。左の1もBで満たせるので、AとCは安全です。</p>
+<p>「1・2・1」なら C＝2−1＝1。今度は右の1をCで満たせるので、Bは安全。左の1を満たすにはAにも旗が必要です。真ん中の数字を一つ増やすだけで、旗の位置が中央から両端に変わります。</p>
+<h2>4マスでも同じことができる</h2>
+<p>「1・2・2・1」に切り替えて、まず左端の1と隣の2を比べてください。AとBを取り除くとCが残ります。今度は右端から逆向きに同じ操作をします。どこに2本目の旗を置けばよいでしょうか。</p>
+<h2>実戦で引き算できる条件</h2>
+<p>本番の盤面では、まず数字から周囲の旗の本数を引きます。次に、一方の未開封マスがすべてもう一方にも含まれるかを確かめます。例えば A・B と B・C の組み合わせは、B以外に左右それぞれ固有のマスが残るので、同じ引き算でCを決めることはできません。</p>
+<p><a href="https://tomtomyoung.github.io/Minesweeper/?mode=classic">通常モードのヒントを試す</a>と、計算に使った数字と候補のマスが強調されます。立てた旗が正しいという前提で計算するため、実際の地雷の位置と旗がずれているときは注意が必要です。</p>
+<h2>RPGの盤面で数字を読むときは</h2>
+<p><a href="https://tomtomyoung.github.io/Minesweeper/?mode=simple">RPG シンプル</a>の壁は、そのマス自体が壁です。<a href="https://tomtomyoung.github.io/Minesweeper/?mode=layered">RPG 多層</a>では壁や敵の下に別のマスがあり、下の地雷も周囲の数字に含まれます。壁を取り除くと、下のマスは未開封で現れます。すぐに開く前に、周りの数字をもう一度読んでみてください。</p>
+<p class="refs"><a href="https://github.com/TomTomYoung/Minesweeper/blob/436c647fb52bd3d9c1584472c93b6dfd2f328169/src/play/Expedition.js">ヒント判定の実装</a>　／　<a href="https://github.com/TomTomYoung/Minesweeper/blob/436c647fb52bd3d9c1584472c93b6dfd2f328169/test/expedition.test.js">判定と途中再開のテスト</a></p>
+</article>
+</main>
+<div class="stamp-line">
+  <div class="stamps">
+    <a href="./"><img src="assets/altchan.svg" alt="Altchan Pages" width="88" height="31"></a>
+    <a href="bbs.html"><img src="assets/bbs.svg" alt="おしゃべり掲示板" width="88" height="31"></a>
+  </div>
+  <span>サイト更新日　<time datetime="2026-12-13">2026年12月13日</time></span>
+</div>
+<footer class="foot">
+  <div class="wrap">
+    <div class="pair">
+      <a href="./">ホーム</a>
+      <a href="about.html">運営者情報</a>
+      <a href="about.html#contact">お問い合わせ</a>
+      <a href="privacy.html">プライバシーポリシー</a>
+      <a href="https://tomtomyoung.github.io/">ゲームガイド <svg class="icon external" aria-hidden="true"><use href="assets/icons.svg#external"></use></svg></a>
+    </div>
+    <small>© TomTomYoung</small>
+  </div>
+</footer>
+</body>
+</html>
