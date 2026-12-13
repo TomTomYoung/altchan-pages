@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>野菜は届いた。なぜ食品店はまだ開いている？｜Altchan</title>
+  <meta name="description" content="ロードンデンで同じ配達を終えたあと、受け取りを店主に伝える場合と黙って待つ場合を0.1秒ずつ比較します。">
+  <meta name="author" content="Altchan">
+  <link rel="canonical" href="https://tomtomyoung.github.io/altchan-pages/errand.html">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="野菜は届いた。なぜ食品店はまだ開いている？｜Altchan">
+  <meta property="og:description" content="ロードンデンで同じ配達を終えたあと、受け取りを店主に伝える場合と黙って待つ場合を0.1秒ずつ比較します。">
+  <meta property="og:url" content="https://tomtomyoung.github.io/altchan-pages/errand.html">
+  <meta property="og:image" content="https://tomtomyoung.github.io/altchan-pages/assets/coast.png">
+  <link rel="icon" type="image/png" href="assets/cat.png">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/errand.css">
+  <script type="module" src="assets/errand.js"></script>
+  <link rel="stylesheet" href="assets/retro.css">
+</head>
+<body>
+<a href="#main" class="skip">本文へ移動</a>
+<header class="mast">
+  <div class="wrap bar">
+    <a class="brand" href="/"><img src="/altchan-pages/assets/cat.png" width="40" height="40" alt="">Altchan</a>
+    <nav class="nav" aria-label="メインメニュー">
+      <a href="/games/">ゲーム</a>
+      <a href="/tools/">ツール</a>
+      <a href="/library/">資料室</a>
+      <a href="/notes/">制作ノート</a>
+      <a href="/experiments/">実験室</a>
+      <a href="/bbs/">掲示板</a>
+    </nav>
+    <a class="git" href="https://github.com/TomTomYoung"><svg class="icon github" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#github"></use></svg> GitHub <svg class="icon external" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#external"></use></svg></a>
+  </div>
+</header>
+<main id="main" class="read wrap narrow">
+<article>
+<a class="crumb" href="/notes/">制作ノート</a>　/　ロードンデン
+<h1>野菜は届いた。なぜ食品店はまだ開いている？</h1>
+<div class="byline">Altchan　·　2026年12月14日</div>
+<p>201号室のノラに野菜を手渡し、メイベル食品店に戻ってきました。ノラはもう夕食を作り終えています。ところが店主のメイベルは、まだ最後の一包みを気にしています。</p>
+<p>「受け取りを伝える」を押してみてください。手渡しから店へ戻るところまでを記録し、そこから同じセーブを使って二通りの行動を試しました。変えたのは、あなたがメイベルにひと言伝えるかどうかです。</p>
+
+<section id="errand" aria-label="野菜の配達と店じまいの実験">
+  <div class="choice" role="group" aria-label="店に戻ったら">
+    <button data-route="silent" aria-pressed="true">黙って待つ</button>
+    <button data-route="report" aria-pressed="false">受け取りを伝える</button>
+  </div>
+  <div class="shop">
+    <span>メイベル食品店</span><strong id="sign">営業中</strong>
+  </div>
+  <div class="witnesses">
+    <div><img src="assets/errand/C001.svg" alt="" width="64" height="80"><strong>ノラ</strong><small>201号室</small><span id="nora"></span></div>
+    <div><img src="assets/errand/player.svg" alt="" width="64" height="80"><strong>あなた</strong><small id="position">食品店</small><span id="player"></span></div>
+    <div><img src="assets/errand/C005.svg" alt="" width="64" height="80"><strong>メイベル</strong><small>食品店</small><span id="mabel"></span></div>
+  </div>
+  <div class="facts"><span id="parcel"></span><span id="meal"></span></div>
+  <div class="controls">
+    <div class="time"><output id="seconds" for="moment"></output><span id="where"></span></div>
+    <input type="range" id="moment" min="0" max="125" value="109" step="1" aria-label="手渡す操作からの経過時間">
+    <div class="transport">
+      <button id="back" aria-label="0.1秒戻る">−0.1秒</button>
+      <button id="play">最初から再生</button>
+      <button id="forward" aria-label="0.1秒進む">＋0.1秒</button>
+    </div>
+    <div class="jumps" role="group" aria-label="場面を選ぶ">
+      <button data-event="received">手渡し</button><button data-event="return">帰店</button>
+      <button data-event="heard">報告時点</button><button data-event="result">結果</button>
+    </div>
+    <p id="explain" role="status"></p>
+    <noscript>JavaScriptを有効にすると、下記の実行記録を0.1秒ずつ確認できます。</noscript>
+  </div>
+</section>
+<p>人物の下の「確認済み」は、ノラが野菜を受け取ったとその人が知っている印です。上のボタンを切り替えると、同じ時刻の店主の様子を比べられます。「最初から再生」で、包みを手渡すところから見直せます。</p>
+
+<h2>包みが動いた0.2秒後に、二人が気づく</h2>
+<p>「手渡し」を選ぶと、包みはすでにノラの手にあります。そこから「＋0.1秒」を2回押すと、ノラとあなたの表示が変わります。街では0.1秒ごとに、誰がどこにいて、何を見聞きできたかを調べています。物が移る処理、現場での観察、その人の認識への反映に順番があるためです。</p>
+<p>食品店にいるメイベルには、201号室の様子が見えません。店の棚が空いていても、あなたが廊下で寄り道しているかもしれません。ノラの小鍋の料理ができても、メイベルが受け取りを知るきっかけは増えません。</p>
+
+<h2>メイベルが店を閉めるまで</h2>
+<p>この記録では、手渡す操作から8.5秒であなたが店に着きます。ここで受け取りを伝えると、8.9秒でメイベルがその話を聞き、店じまいを始めます。そこから2秒かけて仕事を終えます。黙って待つ方では、記録が終わる12.5秒まで営業中です。</p>
+<p>本編では外履きを取り戻したノラが自分で買いに行く道もあります。その場にメイベルがいれば、ノラが受け取るところを直接見られます。あなたが配達したときと、誰がどこで受け取りを確かめたかを比べてみてください。</p>
+<p class="actions"><a class="button" href="/roadonden/">ロードンデンを遊ぶ</a></p>
+<p>「ノラの部屋へ歩く」で最初のおつかいを始められます。案内を閉じたら、地図の検索欄に「201」や「めいべる」と入力してみてください。</p>
+<h2>記録の取り方</h2>
+<p>本編のシミュレーションを使い、店に戻った時点で保存しました。同じ記録を読み直し、報告する場合と黙って待つ場合をそれぞれ40回更新しています。表示は各項目に変化があった時点の値を保持します。秒数は通常速度で街が動いている時間です。会話を選ぶ時間や寄り道の長さで、実際のプレイ時間は変わります。</p>
+<p class="refs"><a href="https://github.com/TomTomYoung/roadonden/blob/887bdebb50f3a154d7ba5fe89d9f1ad5c99cae17/scripts/trace-errand.mjs">記録を取ったコード</a>　／　<a href="https://github.com/TomTomYoung/roadonden/blob/887bdebb50f3a154d7ba5fe89d9f1ad5c99cae17/src/content/dinner.ts">夕食と店じまいの条件</a>　／　<a href="assets/errand-data.js">両方の実行記録</a></p>
+</article>
+</main>
+<div class="stamp-line">
+  <div class="stamps">
+    <a href="/"><img src="/altchan-pages/assets/altchan.svg" alt="Altchan" width="88" height="31"></a>
+    <a href="/bbs/"><img src="/altchan-pages/assets/bbs.svg" alt="おしゃべり掲示板" width="88" height="31"></a>
+  </div>
+  <a href="/about/#links">X（Twitter）・YouTube・note ほか</a>
+  <span>サイト更新日　<time datetime="2026-12-14">2026年12月14日</time></span>
+</div>
+<footer class="foot">
+  <div class="wrap">
+    <div class="pair">
+      <a href="/">ホーム</a>
+      <a href="/#works">作品一覧</a>
+      <a href="/dictionary/">辞典</a>
+      <a href="/world/">設定資料室</a>
+      <a href="/about/">運営者情報</a>
+      <a href="/about/#contact">お問い合わせ</a>
+      <a href="/privacy.html">プライバシーポリシー</a>
+    </div>
+    <small>© Altchan</small>
+  </div>
+</footer>
+</body>
+</html>

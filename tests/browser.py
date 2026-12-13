@@ -234,6 +234,8 @@ def shooting(page):
     assert page.inner_text('#result') == '一時停止'
     page.go_back()
     page.click('#repo-shoot a[href="/altchan-pages/stg.html"]')
+    # Deferred scripts populate the counters after the HTML elements exist.
+    page.wait_for_load_state('domcontentloaded')
     assert page.inner_text('#old-count').startswith('3発')
     assert page.inner_text('#new-count').startswith('2発')
     assert '305、325' in page.inner_text('#report')
@@ -311,6 +313,43 @@ def workshops(page):
     assert original==page.locator('#coast').evaluate('c=>c.toDataURL()')
 
 
+def errand(page):
+    page.goto(origin)
+    page.click('#repo-roadonden a[href="/altchan-pages/errand.html"]')
+    page.wait_for_load_state('domcontentloaded')
+    assert page.url == project_url + 'errand.html'
+    assert page.locator('a.button[href="/roadonden/"]').count() == 1
+    assert page.inner_text('#sign') == '営業中'
+    assert page.inner_text('#mabel') == '未確認'
+    page.click('[data-route="report"]')
+    assert page.inner_text('#sign') == '閉店'
+    assert page.inner_text('#mabel') == '確認済み'
+    page.click('[data-event="received"]')
+    assert page.inner_text('#position') == '201号室'
+    assert page.inner_text('#parcel') == '野菜は届いた'
+    assert page.inner_text('#nora') == '未確認'
+    page.click('#forward')
+    assert page.inner_text('#player') == '未確認'
+    page.locator('#moment').press('ArrowRight')
+    assert page.inner_text('#player') == page.inner_text('#nora') == '確認済み'
+    assert page.inner_text('#mabel') == '未確認'
+    page.click('[data-event="heard"]')
+    assert page.inner_text('#position') == '食品店'
+    assert page.inner_text('#sign') == '店じまい中'
+    page.click('#back')
+    assert page.inner_text('#sign') == '営業中'
+    page.click('[data-event="return"]')
+    page.click('#play')
+    page.wait_for_function("document.querySelector('#sign').textContent === '閉店'")
+    page.click('[data-route="silent"]')
+    assert page.inner_text('#sign') == '営業中'
+    assert page.inner_text('#meal') == '料理は完成'
+    assert page.evaluate("Array.from(document.querySelectorAll('#errand img')).every(i => i.naturalWidth > 0)")
+    for path in ['games/', 'experiments/', 'notes/']:
+        page.goto(origin + path)
+        assert page.locator('a[href^="/altchan-pages/errand.html"]').count() == 1
+
+
 with sync_playwright() as pw:
     browser = pw.chromium.launch(executable_path=os.getenv('CHROMIUM'))
     errors = []
@@ -325,11 +364,12 @@ with sync_playwright() as pw:
         catalog(page)
         tools(page)
         mines(page)
+        errand(page)
         pinball(page)
         shooting(page)
         geometry(page)
         workshops(page)
-        for name in ['index', 'addition', 'pixels', 'sudoku', 'privacy', 'geometry', 'word-sets', 'layers', 'stg', 'mines', 'flipper']:
+        for name in ['index', 'addition', 'pixels', 'sudoku', 'privacy', 'geometry', 'word-sets', 'layers', 'stg', 'mines', 'flipper', 'errand']:
             base = origin if name in ('index', 'privacy') else project_url
             response = page.goto(base + name + '.html')
             assert response.ok, response.url
