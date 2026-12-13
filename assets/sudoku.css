@@ -1,0 +1,99 @@
+.sdk {
+  max-width: 440px;
+  margin: 2em auto;
+  color: #1c2226;
+}
+.sdk .sdk-nav:not([hidden]) {
+  display: grid;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  gap: 5px;
+  margin-bottom: .5em;
+}
+.sdk button {
+  font: inherit;
+  font-size: clamp(.8rem, 3.8vw, .95rem);
+  line-height: 1.4;
+  padding: .35em 0;
+  min-height: 44px;
+  border: 1px solid #a6b4ab;
+  border-radius: 7px;
+  color: #146847;
+  background: white;
+  cursor: pointer;
+}
+.sdk button:hover { background: #e8f2e8; }
+.sdk button[aria-pressed="true"] {
+  background: #146847;
+  border-color: #146847;
+  color: white;
+  font-weight: 700;
+}
+.sdk button:focus-visible, .sdk-answer summary:focus-visible {
+  outline: 3px solid #146847;
+  outline-offset: 2px;
+}
+.sdk table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  margin: .4em 0 .8em;
+  font: 600 clamp(1rem, 5.5vw, 1.45rem)/1 system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+.sdk th, .sdk td {
+  text-align: center;
+  vertical-align: middle;
+  padding: 0;
+  color: inherit;
+  border: 0;
+  background: transparent;
+}
+.sdk th {
+  font-size: .8rem;
+  font-weight: 500;
+  color: #596b60;
+}
+.sdk thead tr { height: 1.5rem; }
+.sdk thead td { width: 5%; }
+.sdk tbody td {
+  border: 1px solid #b6c1ba;
+  background: white;
+}
+.sdk tbody td::before {
+  display: inline-block;
+  content: "";
+  padding-top: 98%;
+  vertical-align: middle;
+}
+.sdk tbody td:nth-child(3n+2) { border-left: 2px solid #293f34; }
+.sdk tbody tr:nth-child(3n+1) td { border-top: 2px solid #293f34; }
+.sdk tbody td:last-child { border-right: 2px solid #293f34; }
+.sdk tbody tr:last-child td { border-bottom: 2px solid #293f34; }
+.sdk .sdk-zone { background: #e5f1e8; }
+.sdk .sdk-clue {
+  color: #673911;
+  background: #ffebbb;
+  text-decoration: underline;
+  text-underline-offset: .12em;
+}
+.sdk .sdk-out { color: #526a58; }
+.sdk .sdk-done { color: #146847; font-weight: 800; }
+.sdk .sdk-now { background: #146847; color: white; }
+.sdk figcaption {
+  line-height: 1.75;
+  font-size: .93rem;
+  min-height: 5.25em;
+  color: #32483c;
+}
+.sdk-answer {
+  padding: 1em 1.2em;
+  margin: 1.6em 0;
+  background: #e8f2e8;
+  border-radius: 8px;
+}
+.sdk-answer summary {
+  color: #146847;
+  cursor: pointer;
+  font-weight: 700;
+}
+.sdk-answer p:last-child { margin: .75em 0 0; }

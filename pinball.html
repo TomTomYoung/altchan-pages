@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>雷鳴発電所で、蓄電を得点に変えるタイミング｜Altchan Pages</title>
+  <meta name="description" content="右の坂から戻る球を少し待つと何が変わるのか。2本の軌道と得点を比較します。">
+  <meta name="author" content="TomTomYoung">
+  <link rel="canonical" href="https://tomtomyoung.github.io/altchan-pages/pinball.html">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="雷鳴発電所で、蓄電を得点に変えるタイミング｜Altchan Pages">
+  <meta property="og:description" content="右の坂から戻る球を少し待つと何が変わるのか。2本の軌道と得点を比較します。">
+  <meta property="og:url" content="https://tomtomyoung.github.io/altchan-pages/pinball.html">
+  <meta property="og:image" content="https://tomtomyoung.github.io/altchan-pages/assets/coast.png">
+  <link rel="icon" type="image/png" href="assets/cat.png">
+  <link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<a href="#main" class="skip">本文へ移動</a>
+<header class="mast">
+  <div class="wrap bar">
+    <a class="brand" href="./"><img src="assets/cat.png" width="40" height="40" alt="">Altchan Pages</a>
+    <nav class="nav" aria-label="メインメニュー">
+      <a href="./#works">作品一覧</a>
+      <a href="./#notes">制作ノート</a>
+      <a href="addition.html">数式で描く</a>
+      <a href="about.html">運営者情報</a>
+    </nav>
+    <a class="git" href="https://github.com/TomTomYoung"><svg class="icon github" aria-hidden="true"><use href="assets/icons.svg#github"></use></svg> GitHub <svg class="icon external" aria-hidden="true"><use href="assets/icons.svg#external"></use></svg></a>
+  </div>
+</header>
+<main id="main" class="read wrap narrow">
+<article>
+<a class="crumb" href="./#notes">制作ノート</a>　/　ピンボール
+<h1>雷鳴発電所で、蓄電を得点に変えるタイミング</h1>
+<div class="byline">TomTomYoung　·　2026年12月13日</div>
+<p>自己ベストまであと19,000点。盤面には「蓄電 18,000」。この場面なら、左の坂を一度上り切れば記録を更新できます。では、あと30,000点だったらどうでしょう。右の坂に寄り道する理由が出てきます。</p>
+
+<h2>左の坂で何点入るか</h2>
+<p>『雷鳴発電所』の盤面を跳ね回る銀球が、丸いコイルに当たると300点、中央の電極を1枚倒すと1,000点が入ります。これとは別に、コイルなら2,000点、電極なら5,000点が蓄電に回ります。たとえばコイル4回と電極2枚で、得点は3,200点増え、蓄電は18,000点増えます。</p>
+<p>蓄電を得点に移すのは、左の坂「送電ランプ」です。上り切ると蓄電の全額に基本点の2,000点が付きます。冒頭の例では、ここで<strong>20,000点</strong>が入ります。坂の途中で球が戻ると送電は成立しません。落球の救済も切れていると、そのまま球を失ったときに蓄電も消えます。</p>
+
+<h2>右を狙ったら、次の一打までが勝負</h2>
+<p>先に右の「昇圧ランプ」を上り切ると、基本点の2,000点が入ります。蓄電18,000点は60％の確率で36,000点に増え、残りの40％でゼロになります。成功したら右から戻ってくる球を右フリッパーで受けて、左の送電ランプを狙います。</p>
+<p>ここで効くのが、左右の坂を交互に上り切ると付く連続ボーナスです。最初の右を上り切ってから<strong>4秒以内に左の頂上まで</strong>届けば、2連目に5,000点が付きます。昇圧に成功した場合、左で36,000点と基本点2,000点、ボーナス5,000点が入ります。右の基本点も足すと、2本で<strong>45,000点</strong>。失敗しても同じように左まで通せば、2本で9,000点は残ります。</p>
+
+<h2>打ち返すのを少し遅らせると、球はどこへ行くか</h2>
+<p>ゲーム本体で、右の坂を上り切った直後から同じ球の動きを再現しました。右の矢印キーを押して球を受け、約2.67秒後にキーを離します。ここからもう一度キーを押すまでの時間だけを変えました。</p>
+<figure style="margin:1.5em 0">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="40 320 654 815" role="img" aria-labelledby="pin-path-title pin-path-desc" style="display:block;width:100%;max-width:470px;height:auto;margin:0 auto" font-family="system-ui,sans-serif">
+    <title id="pin-path-title">右フリッパーで打ち返した球の軌道</title>
+    <desc id="pin-path-desc">キーを離してから0.75秒で押すと右端の電極に当たる。約0.83秒待って押すと、斜め左に進んで送電ランプを上り切る。</desc>
+    <rect x="42" y="322" width="650" height="811" rx="36" fill="#edf2eb"/>
+    <g fill="#fafaf7" stroke="#8da598" stroke-width="8" stroke-linejoin="round">
+      <path d="M117 565 88 425H164L193 565M548 565 577 425H641L612 565"/>
+      <path d="M145 790 208 921 151 889ZM585 790 522 921 579 889Z" fill="#d9e4d9"/>
+      <path d="M98 800V930L128 966 219 1034M632 800V930L602 966 511 1034" fill="none"/>
+    </g>
+    <g stroke="#1c2226" stroke-width="18" stroke-linecap="round">
+      <path d="M294 510H336M344 505H386M394 510H436"/>
+      <path d="M225 1035 335 1088M505 1035 395 1088" stroke-width="21"/>
+    </g>
+    <g fill="#1c2226" text-anchor="middle" font-size="34" font-weight="700">
+      <text x="128" y="390" fill="#146847">送電</text>
+      <text x="365" y="468">電極</text>
+      <text x="607" y="390">昇圧</text>
+    </g>
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M441 1044 415 1005 408 989 417 862 426 738 434 616 442 527" stroke="#934622" stroke-width="8" stroke-dasharray="13 15"/>
+      <path d="M420 1054 360 940 300 829 240 721 180 616 150 564 151 548 126 425" stroke="#146847" stroke-width="9"/>
+    </g>
+    <g fill="#146847">
+      <circle cx="420" cy="1054" r="12"/>
+      <path d="M126 417 117 457 150 450Z"/>
+      <path d="M240 721 243 763 273 746Z"/>
+    </g>
+    <g fill="#934622">
+      <circle cx="441" cy="1044" r="12"/>
+      <path d="M442 523 422 559 456 561Z"/>
+    </g>
+    <g font-size="36" font-weight="700" text-anchor="middle">
+      <text x="145" y="725" fill="#146847">約0.83秒</text>
+      <text x="535" y="725" fill="#934622">0.75秒</text>
+    </g>
+  </svg>
+  <figcaption>右フリッパーを下ろしてから打ち返すまでの時間と球の軌道。実線が送電に成功した球、破線が電極に当たった球です。</figcaption>
+</figure>
+<p>0.75秒で押し直すと、球はほぼ真上に飛んで右端の電極に当たりました。約0.83秒まで待つと、球はフリッパーの先端寄りまで転がり、左の坂に飛び込みました。右の頂上から左の頂上まで約3.80秒。2連目のボーナスにも間に合いました。</p>
+<p>実際に遊ぶときは球の位置を目印にします。今回、キーを押し直した瞬間の球の位置は、横に球の直径の約9割しか違いませんでした。同じように右で受けた球が中央の電極に当たるなら、次は球一つ分ほど先まで転がしてから打ち返してみてください。球の勢いが違えば、待つ時間も変わります。</p>
+
+<h2>蓄電が20万点なら、左を先に狙う</h2>
+<p>蓄電の上限は320,000点です。200,000点を右に運んでも、増えるのは最大120,000点。失敗すれば200,000点を丸ごと失います。ここで、左に直行する場合と、右から4秒以内に左を通す場合を比べてみます。</p>
+<p>左だけなら202,000点です。右から左なら成功で329,000点、失敗で9,000点。仮に10回のうち6回成功して4回失敗したとすると、1回あたりの平均は201,000点です。<strong>毎回きちんと2本通せたとしても、左だけのほうが平均で1,000点多くなります。</strong></p>
+<p>一方、最後の球で自己ベストまであと25万点なら、左だけでは届きません。このときは右を狙う価値があります。どちらへ打つか迷ったら、蓄電に2,000点を足して、自己ベストまでの差と比べてみてください。</p>
+<p><small>検証には『雷鳴発電所』の台バージョン1.0.0を使用しました。得点の比較は通常の1球プレイで、直前の連続ボーナスがなく、途中にほかの入賞を挟まない場合です。3球同時の「大放電」中は蓄電が保留され、左右の坂の得点も変わります。</small></p>
+
+<div class="actions pair">
+  <a class="button" href="https://tomtomyoung.github.io/Pinball6/">雷鳴発電所を開く <svg class="icon external" aria-hidden="true"><use href="assets/icons.svg#external"></use></svg></a>
+  <a class="go" href="https://github.com/TomTomYoung/Pinball6">GitHub <svg class="icon external" aria-hidden="true"><use href="assets/icons.svg#external"></use></svg></a>
+</div>
+</article>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <div class="pair">
+      <a href="./">ホーム</a>
+      <a href="about.html">運営者情報</a>
+      <a href="about.html#contact">お問い合わせ</a>
+      <a href="privacy.html">プライバシーポリシー</a>
+      <a href="https://tomtomyoung.github.io/">ゲームガイド <svg class="icon external" aria-hidden="true"><use href="assets/icons.svg#external"></use></svg></a>
+    </div>
+    <small>© TomTomYoung</small>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>数独の最初の3手を解く｜Altchan Pages</title>
+  <meta name="description" content="同じ問題を再現して、右端の列に数字が一つずつ決まっていく過程を追います。">
+  <meta name="author" content="TomTomYoung">
+  <link rel="canonical" href="https://tomtomyoung.github.io/altchan-pages/sudoku.html">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="数独の最初の3手を解く｜Altchan Pages">
+  <meta property="og:description" content="同じ問題を再現して、右端の列に数字が一つずつ決まっていく過程を追います。">
+  <meta property="og:url" content="https://tomtomyoung.github.io/altchan-pages/sudoku.html">
+  <meta property="og:image" content="https://tomtomyoung.github.io/altchan-pages/assets/coast.png">
+  <link rel="icon" type="image/png" href="assets/cat.png">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/sudoku.css">
+  <script src="assets/sudoku.js" defer></script>
+</head>
+<body>
+<a href="#main" class="skip">本文へ移動</a>
+<header class="mast">
+  <div class="wrap bar">
+    <a class="brand" href="./"><img src="assets/cat.png" width="40" height="40" alt="">Altchan Pages</a>
+    <nav class="nav" aria-label="メインメニュー">
+      <a href="./#works">作品一覧</a>
+      <a href="./#notes">制作ノート</a>
+      <a href="addition.html">数式で描く</a>
+      <a href="about.html">運営者情報</a>
+    </nav>
+    <a class="git" href="https://github.com/TomTomYoung"><svg class="icon github" aria-hidden="true"><use href="assets/icons.svg#github"></use></svg> GitHub <svg class="icon external" aria-hidden="true"><use href="assets/icons.svg#external"></use></svg></a>
+  </div>
+</header>
+<main id="main" class="read wrap narrow">
+<article>
+<a class="crumb" href="./#notes">制作ノート</a>　/　数独
+<h1>数独の最初の3手を解く</h1>
+<div class="byline">TomTomYoung　·　2026年12月13日</div>
+<p>右端の列には、空きマスが四つあります。上から順に考えると、最初のマスには2も8も入るので、いきなり手が止まります。ここで、列の真ん中まで視線を下げてみましょう。離れた場所にある二つの9が、最初の一手を教えてくれます。</p>
+
+<h2>同じ問題を開く</h2>
+<p>「数独ゲーム Pro」で難易度を<strong>「中級」</strong>にし、「Seed値」の欄を半角小文字の <code>altchan</code> に書き換えて「生成」を押します。左上のブロックに9、6、4、3、5が並び、右上の隅が7なら、下の図と同じ問題です。</p>
+<p>難易度を選ぶと、その時点で別の問題が始まります。途中の問題を残したい場合は、先に盤面のスクリーンショットを撮っておきましょう。「コピー」で控えられるのは問題を作るシード値だけで、書き込んだ数字は含まれません。</p>
+
+<figure class="sdk" id="sudoku-example">
+  <div class="sdk-nav" role="group" aria-label="盤面を切り替える" hidden>
+    <button type="button" aria-pressed="true">初期盤面</button>
+    <button type="button" aria-pressed="false">1手目</button>
+    <button type="button" aria-pressed="false">2手目</button>
+    <button type="button" aria-pressed="false">3手目</button>
+  </div>
+  <table aria-label="中級の問題 altchan。上の数字は列番号、左の数字は行番号">
+    <thead>
+      <tr><td></td><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th><th scope="col">7</th><th scope="col">8</th><th scope="col">9</th></tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row">1</th><td></td><td>9</td><td></td><td></td><td></td><td></td><td></td><td></td><td>7</td></tr>
+      <tr><th scope="row">2</th><td></td><td>6</td><td>4</td><td></td><td>8</td><td></td><td>3</td><td>1</td><td>5</td></tr>
+      <tr><th scope="row">3</th><td></td><td>3</td><td>5</td><td></td><td></td><td></td><td>9</td><td>6</td><td></td></tr>
+      <tr><th scope="row">4</th><td>9</td><td>5</td><td></td><td></td><td>3</td><td></td><td></td><td></td><td></td></tr>
+      <tr><th scope="row">5</th><td></td><td></td><td></td><td></td><td></td><td>1</td><td></td><td>5</td><td></td></tr>
+      <tr><th scope="row">6</th><td></td><td></td><td></td><td></td><td></td><td></td><td>4</td><td>2</td><td>3</td></tr>
+      <tr><th scope="row">7</th><td>6</td><td></td><td></td><td></td><td></td><td>8</td><td>7</td><td></td><td></td></tr>
+      <tr><th scope="row">8</th><td>5</td><td></td><td></td><td></td><td>7</td><td>4</td><td></td><td></td><td>1</td></tr>
+      <tr><th scope="row">9</th><td>3</td><td>1</td><td></td><td></td><td></td><td></td><td>5</td><td></td><td>4</td></tr>
+    </tbody>
+  </table>
+  <figcaption aria-live="polite" aria-atomic="true">上から何行目かを左の数字で、左から何列目かを上の数字で示しています。最初に見るのは右中央の3×3のブロックです。</figcaption>
+</figure>
+
+<h2>1手目　右中央のブロックで9の場所を探す</h2>
+<p>数独では、各行、各列、太線で囲んだ3×3のブロックに、1から9までの数字を一つずつ入れます。右中央のブロックには5、4、2、3があり、残る五つの空きマスのどこかに9が入ります。</p>
+<p>まず、4行目を左端までたどると9があります。同じ行にもう一つ9は置けないので、ブロック上段の三つが消えます。これで残るのは5行目の両端です。</p>
+<p>左の候補から上に目を移すと、3行7列に9が見つかります。これで左も消えました。9を置けるのは<strong>5行9列</strong>だけです。</p>
+
+<h2>2手目　右端の列で残りの数字を数える</h2>
+<p>右端に9を書き込んだら、その列を上から見直します。すでにある数字は7、5、9、3、1、4。残りは<strong>2、6、8</strong>です。</p>
+<p>空いている3行目、4行目、7行目のうち、7行目には左端に6、中央のブロックの右端に8があります。三つの候補から6と8を同時に消せるので、<strong>7行9列に2</strong>が入ります。</p>
+
+<h2>3手目　隣のマスを見る</h2>
+<p>右端の列に残った数字は6と8です。最初に迷った3行9列のすぐ左には6があります。ここにはもう6を置けないので、<strong>3行9列は8</strong>です。</p>
+<p>最初の時点でも左隣の6は見えていました。決め手になったのは、2手目で同じ列の下のほうに2が入ったことです。候補が二つで止まったマスは、同じ列に新しい数字が入ったときが見直しどきです。</p>
+
+<details class="sdk-answer">
+  <summary>続きの一問　4行9列に入る数字は？</summary>
+  <p>答えは<strong>6</strong>です。右端の列に一つだけ残った空きマスを埋めると、上から7、5、8、6、9、3、2、1、4と、九つの数字が一度ずつ現れます。</p>
+</details>
+
+<h2>別の問題でも使える見方</h2>
+<p>最初の一手では、9という数字を先に選び、置ける場所を一つに絞りました。次の二手では、先にマスを選んでから、そこに入る数字を絞りました。この二つを切り替えると、空きマスの多い盤面でも手がかりを拾えます。</p>
+<p>ゲーム画面では、すでに入っている数字を押すと、同じ数字がまとめて強調されます。次は右下のブロックで6を置ける場所を探してみてください。7行目と8列目の6を目印にすると、候補が一つ残ります。</p>
+
+<div class="actions pair">
+  <a class="button" href="https://tomtomyoung.github.io/suudoku/">数独ゲーム Proを開く <svg class="icon external" aria-hidden="true"><use href="assets/icons.svg#external"></use></svg></a>
+  <a class="go" href="https://github.com/TomTomYoung/suudoku">GitHub <svg class="icon external" aria-hidden="true"><use href="assets/icons.svg#external"></use></svg></a>
+</div>
+</article>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <div class="pair">
+      <a href="./">ホーム</a>
+      <a href="about.html">運営者情報</a>
+      <a href="about.html#contact">お問い合わせ</a>
+      <a href="privacy.html">プライバシーポリシー</a>
+      <a href="https://tomtomyoung.github.io/">ゲームガイド <svg class="icon external" aria-hidden="true"><use href="assets/icons.svg#external"></use></svg></a>
+    </div>
+    <small>© TomTomYoung</small>
+  </div>
+</footer>
+</body>
+</html>
