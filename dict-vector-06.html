@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>円弧と楕円の解析｜vector のアルゴリズム辞典｜Altchan Pages</title>
+  <meta name="description" content="vector「円弧と楕円の解析」の11項目。弧を進んだ割合を、始点からの回転量に換算する。直線の両端を楕円の局所座標へ移し、円の交点計算を再利用する。">
+  <meta name="author" content="TomTomYoung">
+  <link rel="canonical" href="https://tomtomyoung.github.io/altchan-pages/dict-vector-06.html">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="円弧と楕円の解析｜vector のアルゴリズム辞典｜Altchan Pages">
+  <meta property="og:description" content="vector「円弧と楕円の解析」の11項目。弧を進んだ割合を、始点からの回転量に換算する。直線の両端を楕円の局所座標へ移し、円の交点計算を再利用する。">
+  <meta property="og:url" content="https://tomtomyoung.github.io/altchan-pages/dict-vector-06.html">
+  <meta property="og:image" content="https://tomtomyoung.github.io/altchan-pages/assets/coast.png">
+  <link rel="icon" type="image/png" href="assets/cat.png">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/retro.css">
+  <link rel="stylesheet" href="assets/dictionary.css">
+  <script defer src="assets/dictionary.js"></script>
+</head>
+<body>
+<a href="#main" class="skip">本文へ移動</a>
+<header class="mast">
+  <div class="wrap bar">
+    <a class="brand" href="./"><img src="assets/cat.png" width="40" height="40" alt="">Altchan Pages</a>
+    <nav class="nav" aria-label="メインメニュー">
+      <a href="./#works">作品一覧</a>
+      <a href="./#notes">制作ノート</a>
+      <a href="addition.html">数式で描く</a>
+      <a href="library.html#tech">技術室</a>
+      <a href="library.html#world">設定資料室</a>
+      <a href="bbs.html">掲示板</a>
+    </nav>
+    <a class="git" href="https://github.com/TomTomYoung"><svg class="icon github" aria-hidden="true"><use href="assets/icons.svg#github"></use></svg> GitHub <svg class="icon external" aria-hidden="true"><use href="assets/icons.svg#external"></use></svg></a>
+  </div>
+</header>
+<main id="main" class="read wrap narrow chapter theme-vector">
+<div class="crumb"><a href="library.html">資料室</a>　/　<a href="dictionary.html">アルゴリズム辞典</a>　/　<a href="dictionary.html#vector">vector</a></div>
+<div class="chapter-no">vector　 第 06 章　全11項目</div>
+<h1>円弧と楕円の解析</h1>
+<div class="byline">TomTomYoung　<time datetime="2026-12-13">2026年12月13日</time></div>
+<p class="guide">vector の作図モデル、選択処理、編集資料に沿って解説します。各項末に実装をたどるためのファイル名や関数名を添えました。</p>
+<nav class="toc" id="toc" aria-label="この章の目次"><strong>この章の目次</strong><ol>
+<li><a href="#vg-arc-point">円弧の途中の座標</a></li>
+<li><a href="#vg-arc-length">半径と回転量から弧長を得る</a></li>
+<li><a href="#vg-chord-length">円弧の両端を結ぶ弦長</a></li>
+<li><a href="#vg-sector-area">扇形の符号付き面積</a></li>
+<li><a href="#vg-circular-segment-area">円弧と弦の間にある弓形の面積</a></li>
+<li><a href="#vg-arc-bounds">円弧の極値と外接矩形</a></li>
+<li><a href="#vg-ellipse-point">回転楕円の媒介変数表示</a></li>
+<li><a href="#vg-ellipse-tangent">楕円の接線方向と移動速度</a></li>
+<li><a href="#vg-ellipse-area">楕円の面積と半軸長</a></li>
+<li><a href="#vg-ellipse-bounds">回転楕円の外接矩形</a></li>
+<li><a href="#vg-line-ellipse-intersections">楕円と直線の交点を単位円に帰着する</a></li>
+</ol></nav>
+<section id="vg-arc-point" class="entry">
+<div class="entry-no">06.01</div>
+<h2>円弧の途中の座標</h2>
+<p class="lead">弧を進んだ割合を、始点からの回転量に換算する。</p>
+<p>中心 C から始点への方向 α を atan2 で取り、符号付き回転量 θ の t 倍を加える。</p><div class="formula">P(t)=C+r(cos(α+tθ),sin(α+tθ))</div><p>中心が原点、始点 (2,0)、θ=−π なら t=1/2 で (0,−2)。始点と終点を直接平均すると中心に落ちてしまう。t の許容範囲は 0 以上 1 以下で、外側への延長は行わない。</p>
+<p class="sources">src/model/conics.js · arcPoint</p>
+<div class="pair back"><a href="#vg-arc-point" aria-label="円弧の途中の座標の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#vector">索引へ</a></div>
+</section>
+<section id="vg-arc-length" class="entry">
+<div class="entry-no">06.02</div>
+<h2>半径と回転量から弧長を得る</h2>
+<p class="lead">単位円で測った角度を、円周に沿って進む距離に変換する。</p>
+<p>一周 2π ラジアンで距離 2πr を進むので、1 ラジアン当たりの長さは r。回る方向にかかわらず移動距離は正になる。</p><div class="formula">L=r｜θ｜</div><p>半径 3 で θ=−π/2 なら 3π/2。同じ両端を通る別の弧を 3π/2 だけ進むと長さは 9π/2 になる。引数の回転量は一周以内に丸めず、そのまま大きさを使う。</p>
+<p class="sources">src/model/conics.js · arcLength</p>
+<div class="pair back"><a href="#vg-arc-length" aria-label="半径と回転量から弧長を得るの固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#vector">索引へ</a></div>
+</section>
+<section id="vg-chord-length" class="entry">
+<div class="entry-no">06.03</div>
+<h2>円弧の両端を結ぶ弦長</h2>
+<p class="lead">曲線に沿わずに両端を直線で結んだ長さを求める。</p>
+<p>中心から弦の中点へ垂線を下ろすと、斜辺 r の直角三角形が二つできる。中心角の半分の正弦が半弦と半径の比になる。</p><div class="formula">c=2r｜sin(θ/2)｜</div><p>半径 4 なら中心角 π/3 と 5π/3 のどちらも弦長は 4。半周で最大の 8 に達し、一周では理論上 0 に戻る。弦だけから弧が長い側か短い側かは特定できない。</p>
+<p class="sources">src/model/conics.js · chordLength</p>
+<div class="pair back"><a href="#vg-chord-length" aria-label="円弧の両端を結ぶ弦長の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#vector">索引へ</a></div>
+</section>
+<section id="vg-sector-area" class="entry">
+<div class="entry-no">06.04</div>
+<h2>扇形の符号付き面積</h2>
+<p class="lead">二本の半径とその間の弧で囲まれた面積を、回転方向を残して求める。</p>
+<p>円全体の面積 πr² に、全周に対する回転量の割合 θ/(2π) を掛ける。</p><div class="formula">S=r²θ/2</div><p>半径 2 の四分円は θ=π/2 で π。逆向きにたどれば −π となる。複数の弧を積み上げる場合はこの符号で逆向きの寄与を相殺できる。単独の広さを示すなら結果の絶対値を使う。</p>
+<p class="sources">src/model/conics.js · sectorArea</p>
+<div class="pair back"><a href="#vg-sector-area" aria-label="扇形の符号付き面積の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#vector">索引へ</a></div>
+</section>
+<section id="vg-circular-segment-area" class="entry">
+<div class="entry-no">06.05</div>
+<h2>円弧と弦の間にある弓形の面積</h2>
+<p class="lead">扇形から二本の半径と弦の三角形を取り除き、弧のふくらみを測る。</p>
+<p>二本の半径の外積を半分にすると三角形の符号付き面積になる。これを扇形の値から引く。</p><div class="formula">S=r²(θ−sin θ)/2</div><p>半径 2、回転量 π/2 なら π−2。3π/2 では sin θ が負になり、3π+2 と半円より大きい領域が得られる。ごく小さな角度では θ と sin θ が近いため、直接の差で有効桁を失いやすい。</p>
+<p class="sources">src/model/conics.js · circularSegmentArea</p>
+<div class="pair back"><a href="#vg-circular-segment-area" aria-label="円弧と弦の間にある弓形の面積の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#vector">索引へ</a></div>
+</section>
+<section id="vg-arc-bounds" class="entry">
+<div class="entry-no">06.06</div>
+<h2>円弧の極値と外接矩形</h2>
+<p class="lead">両端と、弧が実際に通過する上下左右の極値から外接矩形を求める。</p>
+<p>中心から見た角度が 0、π/2、π、3π/2 の四点を候補にする。始角から候補までの角度差に回転方向の符号を掛け、一周の範囲に直して総回転量の絶対値と比べる。</p><p>半径 2、始角 −π/4、終角 π/4 へ正向きに進む弧では、両端の x がともに √2。途中の 0 も採用することで最大 x=2、幅 2−√2 を取りこぼさずに済む。</p>
+<p class="sources">src/model/conics.js · arcBounds</p>
+<div class="pair back"><a href="#vg-arc-bounds" aria-label="円弧の極値と外接矩形の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#vector">索引へ</a></div>
+</section>
+<section id="vg-ellipse-point" class="entry">
+<div class="entry-no">06.07</div>
+<h2>回転楕円の媒介変数表示</h2>
+<p class="lead">楕円の向きと、楕円上をどこまで進んだかを別々の角度で指定する。</p>
+<p>半軸長を a,b、回転角を α として、半軸ベクトル u=a(cos α,sin α)、v=b(−sin α,cos α) を作る。</p><div class="formula">P(t)=C+u cos t+v sin t</div><p>回転なしで a=4、b=2 のとき、t=π/4 では中心から (2√2,√2) だけ離れる。中心から見た傾きは 1/2 なので、媒介変数 t と実際の偏角は一般には一致しない。半軸長には正の値を使う。</p>
+<p class="sources">src/model/conics.js · ellipsePoint</p>
+<div class="pair back"><a href="#vg-ellipse-point" aria-label="回転楕円の媒介変数表示の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#vector">索引へ</a></div>
+</section>
+<section id="vg-ellipse-tangent" class="entry">
+<div class="entry-no">06.08</div>
+<h2>楕円の接線方向と移動速度</h2>
+<p class="lead">回転した半軸ベクトルを使って楕円上の点を微分する。</p>
+<p>P(t)=C+u cos t+v sin t の各成分を微分すると接線に平行なベクトルが得られる。実装はこれを長さ 1 に揃えて返す。</p><div class="formula">D=−u sin t+v cos t　　T=D/｜D｜</div><p>半軸が (4,0) と (0,2) なら t=0 で D=(0,2)、π/2 で D=(−4,0)。正規化前の長さは二倍違い、等しい角度刻みでも曲線上を進む距離は変わる。</p>
+<p class="sources">src/model/conics.js · ellipseTangent</p>
+<div class="pair back"><a href="#vg-ellipse-tangent" aria-label="楕円の接線方向と移動速度の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#vector">索引へ</a></div>
+</section>
+<section id="vg-ellipse-area" class="entry">
+<div class="entry-no">06.09</div>
+<h2>楕円の面積と半軸長</h2>
+<p class="lead">単位円を二方向に伸ばしたときの面積倍率を使う。</p>
+<p>単位円の面積は π。横方向の拡大率 a と縦方向の拡大率 b を掛け、中心の移動と回転による面積変化はないものとして計算する。</p><div class="formula">S=πab</div><p>端から端までの幅 10、高さ 6 の軸に沿った楕円では、半軸長は 5 と 3 で面積は 15π。全幅をそのまま入力すると四倍になる。どちらかの半軸が 0 以下なら null を返す。</p>
+<p class="sources">src/model/conics.js · ellipseArea</p>
+<div class="pair back"><a href="#vg-ellipse-area" aria-label="楕円の面積と半軸長の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#vector">索引へ</a></div>
+</section>
+<section id="vg-ellipse-bounds" class="entry">
+<div class="entry-no">06.10</div>
+<h2>回転楕円の外接矩形</h2>
+<p class="lead">回転後の横幅と高さを、曲線上に点を並べずに正確な式で求める。</p>
+<p>中心からの x 成分は uₓ cos t+vₓ sin t。単位円上の方向と (uₓ,vₓ) の内積なので、最大値はこのベクトルの長さになる。y にも同じ議論を使う。</p><div class="formula">半幅=√(uₓ²+vₓ²)　　半高=√(uᵧ²+vᵧ²)</div><p>半軸長 4 と 2 を π/4 回転すると半幅も半高も √10。長軸端だけを調べた 2√2 より大きく、単純に四つの軸端を囲む箱では曲線がはみ出す。</p>
+<p class="sources">src/model/conics.js · ellipseBounds</p>
+<div class="pair back"><a href="#vg-ellipse-bounds" aria-label="回転楕円の外接矩形の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#vector">索引へ</a></div>
+</section>
+<section id="vg-line-ellipse-intersections" class="entry">
+<div class="entry-no">06.11</div>
+<h2>楕円と直線の交点を単位円に帰着する</h2>
+<p class="lead">直線の両端を楕円の局所座標へ移し、円の交点計算を再利用する。</p>
+<p>中心を引いた差 (x,y) を逆回転し、各方向を半軸長で割る。</p><div class="formula">X=(x cos α+y sin α)/a　　Y=(−x sin α+y cos α)/b</div><p>この空間では楕円が半径 1 の円になる。直線、半直線、線分の指定を保って交点を解き、拡大、回転、平行移動で元へ戻す。</p><p>原点中心で回転なし、a=4、b=2 の楕円に y=1 を通すと Y=1/2。X=±√3/2 なので交点は (±2√3,1)。無効な半軸では空配列になる。</p>
+<p class="sources">src/model/conics.js · lineEllipseIntersections</p>
+<div class="pair back"><a href="#vg-line-ellipse-intersections" aria-label="楕円と直線の交点を単位円に帰着するの固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#vector">索引へ</a></div>
+</section>
+<p class="guide">参照した公開ソース　<a href="https://github.com/TomTomYoung/vector/tree/55596b817b8adc74db4e3c5237beb43a46fa0a49">vector　55596b8</a></p>
+<nav class="chapter-links" aria-label="章の移動"><a href="dict-vector-05.html">← 前の章　円と三角形の作図</a><a href="dict-vector-07.html">次の章 →　線分編集と角の加工</a><a href="dictionary.html#vector">vector の全項目</a><a href="library.html">資料室へ</a></nav>
+</main>
+<div class="stamp-line">
+  <div class="stamps">
+    <a href="./"><img src="assets/altchan.svg" alt="Altchan Pages" width="88" height="31"></a>
+    <a href="bbs.html"><img src="assets/bbs.svg" alt="おしゃべり掲示板" width="88" height="31"></a>
+  </div>
+  <span>サイト更新日　<time datetime="2026-12-13">2026年12月13日</time></span>
+</div>
+<footer class="foot">
+  <div class="wrap">
+    <div class="pair">
+      <a href="./">ホーム</a>
+      <a href="about.html">運営者情報</a>
+      <a href="about.html#contact">お問い合わせ</a>
+      <a href="privacy.html">プライバシーポリシー</a>
+      <a href="https://tomtomyoung.github.io/">ゲームガイド <svg class="icon external" aria-hidden="true"><use href="assets/icons.svg#external"></use></svg></a>
+    </div>
+    <small>© TomTomYoung</small>
+  </div>
+</footer>
+</body>
+</html>

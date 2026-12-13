@@ -1,0 +1,100 @@
+/* The field colours also identify the related chapters. */
+.theme-penlab { --tab:#12614e; --sheet:#e4f4e7 }
+.theme-vector { --tab:#20568a; --sheet:#e2efff }
+.theme-pinball { --tab:#844413; --sheet:#fff0d6 }
+.theme-shoot { --tab:#603e83; --sheet:#f1e9ff }
+.shelf-banner,.shelves a {
+  display:flex; align-items:center; gap:9px; justify-content:space-between;
+  text-decoration:none; padding:12px 16px; color:var(--tab,var(--ink)); background:var(--sheet,#f5fbec);
+  border:1px solid var(--tab,#477665); border-left-width:6px; box-shadow:2px 2px #c2cdcf
+}
+.shelf-banner { margin-top:16px; flex-wrap:wrap; line-height:1.5 }
+.shelf-banner strong { font-size:1.14rem }
+.shelf-banner span { margin-right:auto; margin-left:8px }
+.shelf-banner span,.shelf-banner b { font-size:.91rem }
+.shelves { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-block:1em 1.4em }
+.shelves a { flex-direction:column; align-items:flex-start; padding:10px 12px; gap:0 }
+.shelves strong { font-size:1.08rem }
+.shelves span { font-size:.87rem }
+.shelves a:hover,.shelf-banner:hover,.shelf-banner:focus-visible { text-decoration:underline; box-shadow:3px 3px #8da9b8 }
+.shelf-intro .lab-picks { font-size:.94rem }
+.shelf-intro h2 a { color:inherit }
+.dictionary,.chapter { overflow-wrap:anywhere }
+.dictionary h1 { margin-top:.45em; font-size:clamp(1.7rem,4vw,2.45rem) }
+.dictionary .crumb,.dictionary .totop { font-size:.9rem; font-weight:bold }
+.dictionary [hidden],.chapter [hidden] { display:none!important }
+.finder,.toc,.chapter-links {
+  padding:16px 20px; background:#f1f6f6; border:1px solid #648197;
+  border-top:5px solid #305875; box-shadow:3px 3px #d7e1dd; margin:22px 0
+}
+.finder label,.toc strong { color:var(--ink); font-weight:700 }
+.finder .query,.searchline { display:flex; gap:10px; align-items:center; justify-content:space-between }
+.finder .query { margin:6px 0; align-items:stretch }
+.finder input { min-width:0; flex:1; padding:8px; border:1px solid #3f667b; border-radius:2px; color:var(--ink) }
+.finder small { color:#39566b }
+.searchline { flex-wrap:wrap; margin-top:10px; font-size:.93rem; font-weight:600 }
+.dictionary .tiny-button,.try .tiny-button { font-size:.9rem; min-height:36px; padding:4px 13px }
+.dictionary .shelf h2 { display:flex; flex-wrap:wrap; align-items:center; gap:8px; color:var(--tab); background:var(--sheet); border-color:var(--tab) }
+.shelf h2 img { image-rendering:pixelated }
+.shelf h2 small { margin-left:auto; font-size:.83rem; letter-spacing:normal }
+.groups { display:flex; flex-wrap:wrap; gap:4px 14px; font-size:.92rem; line-height:1.9 }
+.slice { margin:2em 0 }
+.slice h3 { display:flex; align-items:baseline; gap:14px; justify-content:space-between; margin:1.1em 0 .55em }
+.slice h3 a { color:var(--ink); text-decoration:none }
+.slice h3 a:hover { text-decoration:underline }
+.slice h3 a:last-child { padding-inline:10px; color:var(--tab) }
+.slice h3 small,.chapter-no,.entry-no { color:var(--tab); letter-spacing:.05em; font-size:.86rem; font-weight:bold }
+.cards { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 28px }
+.term { padding:12px 0; color:var(--tab); border-top:1px dashed #8ba0ab; line-height:1.68; text-decoration:none }
+.term:hover strong,.term:focus-visible strong { text-decoration:underline }
+.term span { display:block; color:var(--body); margin-top:.34em; font-size:.91rem }
+.term small,.toc small { display:inline-block; color:#653a00; background:#ffe9a3; margin-left:7px; padding:1px 6px; font-size:.76rem; line-height:1.58; font-weight:700; vertical-align:middle }
+.chapter-no { margin-top:26px }
+.chapter h1 { margin:.2em 0 .4em; font-size:clamp(1.65rem,4vw,2.28rem) }
+.chapter .guide,.chapter .sources,.chapter .See,.chapter .back { font-size:.91rem; line-height:1.85 }
+.chapter .guide,.chapter .sources { color:#456273 }
+.chapter .sources { border-left:3px solid #b5cace; padding-left:.8rem }
+.toc,.chapter-links { background:var(--sheet); border-color:var(--tab) }
+.toc ol { padding-left:1.65em; margin:.5rem 0 0 }
+.toc li { margin:.3em 0; line-height:1.8 }
+.toc a,.chapter-links a,.chapter .back a { color:var(--tab) }
+.entry { margin:2.5em 0; padding-top:1.2em; border-top:2px solid var(--tab) }
+.entry:target h2 { background:linear-gradient(transparent 68%,#ffecae 68%) }
+.entry h2 { margin:.25em 0 .7em; width:fit-content }
+.entry .lead { color:var(--tab); font-weight:600 }
+.formula { margin:1.3em 0; border-left:4px solid var(--tab); background:var(--sheet); padding:.8em 1em; color:#183447; font:1.12em/1.85 Cambria,Georgia,"Yu Mincho",serif; font-variant-numeric:tabular-nums }
+.entry .back { gap:8px 16px; flex-wrap:wrap }
+.entry .back a:first-child { margin-right:auto }
+.chapter-links { display:grid; gap:.5rem }
+.chapter .try { border:1px solid var(--tab); border-top-width:5px; background:var(--sheet); padding:clamp(12px,3vw,22px) }
+.try h3 { font-size:1.14rem }
+.try p,.try label,.try output { font-size:.96rem }
+.chapter .try svg { background:#fff; border:1px solid #b3c6cc; margin-bottom:14px; font:13px sans-serif }
+.try input { margin:0; height:32px }
+.try label b { font-variant-numeric:tabular-nums; color:var(--tab); float:right }
+.try button { margin-top:12px }
+@media(max-width:770px) {
+ .shelves { grid-template-columns:repeat(2,1fr) }
+ .shelves a { padding:8px; border-left-width:4px }
+ .shelves strong { font-size:1rem }
+ .cards { grid-template-columns:minmax(0,1fr) }
+ .shelf-banner span { order:2; margin:0; width:100% }
+ .finder,.toc { padding:14px }
+ .formula { font-size:1.03em; padding:.7em }
+}
+@media(max-width:450px) {
+ .shelf-banner { padding:10px; gap:6px }
+ .shelf-banner strong { font-size:1rem }
+ .shelf-banner span,.shelf-banner b { font-size:.8rem }
+ .dictionary .shelf h2 { font-size:1.2rem; gap:5px; padding:8px }
+ .shelf h2 small { font-size:.75rem }
+ .shelf h2 img { height:28px; width:28px }
+ .shelves { gap:8px }
+ .shelves strong { font-size:.91rem }
+ .chapter .back { font-size:.82rem; gap:6px 10px }
+}
+@media print {
+ .try button,.try input,.entry .back,.finder,.chapter-links { display:none }
+ .formula,.try,.entry h2 { break-inside:avoid }
+ .entry h2 { break-after:avoid }
+}

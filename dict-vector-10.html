@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>凸包と幾何判定の精度｜vector のアルゴリズム辞典｜Altchan Pages</title>
+  <meta name="description" content="vector「凸包と幾何判定の精度」の6項目。点 C が有向直線 AB の左右どちらにあるかを、一つの行列式で判断する。現在の頂点から全点を見渡し、すべての点が片側に乗る次の辺を探す。">
+  <meta name="author" content="TomTomYoung">
+  <link rel="canonical" href="https://tomtomyoung.github.io/altchan-pages/dict-vector-10.html">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="凸包と幾何判定の精度｜vector のアルゴリズム辞典｜Altchan Pages">
+  <meta property="og:description" content="vector「凸包と幾何判定の精度」の6項目。点 C が有向直線 AB の左右どちらにあるかを、一つの行列式で判断する。現在の頂点から全点を見渡し、すべての点が片側に乗る次の辺を探す。">
+  <meta property="og:url" content="https://tomtomyoung.github.io/altchan-pages/dict-vector-10.html">
+  <meta property="og:image" content="https://tomtomyoung.github.io/altchan-pages/assets/coast.png">
+  <link rel="icon" type="image/png" href="assets/cat.png">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/retro.css">
+  <link rel="stylesheet" href="assets/dictionary.css">
+  <script defer src="assets/dictionary.js"></script>
+</head>
+<body>
+<a href="#main" class="skip">本文へ移動</a>
+<header class="mast">
+  <div class="wrap bar">
+    <a class="brand" href="./"><img src="assets/cat.png" width="40" height="40" alt="">Altchan Pages</a>
+    <nav class="nav" aria-label="メインメニュー">
+      <a href="./#works">作品一覧</a>
+      <a href="./#notes">制作ノート</a>
+      <a href="addition.html">数式で描く</a>
+      <a href="library.html#tech">技術室</a>
+      <a href="library.html#world">設定資料室</a>
+      <a href="bbs.html">掲示板</a>
+    </nav>
+    <a class="git" href="https://github.com/TomTomYoung"><svg class="icon github" aria-hidden="true"><use href="assets/icons.svg#github"></use></svg> GitHub <svg class="icon external" aria-hidden="true"><use href="assets/icons.svg#external"></use></svg></a>
+  </div>
+</header>
+<main id="main" class="read wrap narrow chapter theme-vector">
+<div class="crumb"><a href="library.html">資料室</a>　/　<a href="dictionary.html">アルゴリズム辞典</a>　/　<a href="dictionary.html#vector">vector</a></div>
+<div class="chapter-no">vector　 第 10 章　全6項目</div>
+<h1>凸包と幾何判定の精度</h1>
+<div class="byline">TomTomYoung　<time datetime="2026-12-13">2026年12月13日</time></div>
+<p class="guide">vector の作図モデル、選択処理、編集資料に沿って解説します。各項末に実装をたどるためのファイル名や関数名を添えました。</p>
+<nav class="toc" id="toc" aria-label="この章の目次"><strong>この章の目次</strong><ol>
+<li><a href="#vg-orientation">三点の向きを決める外積</a></li>
+<li><a href="#vg-inside-circle">外接円の内側を行列式で判定する</a></li>
+<li><a href="#vg-orientation-sign">二進浮動小数点を整数化した厳密な向き判定</a></li>
+<li><a href="#vg-exact-inside-circle">共円の判定と厳密な辺反転</a></li>
+<li><a href="#vg-convex-hull">Andrew 法で上下の凸包を作る</a></li>
+<li><a href="#vg-jarvis-hull">Jarvis 法で外周を一辺ずつたどる</a></li>
+</ol></nav>
+<section id="vg-orientation" class="entry">
+<div class="entry-no">10.01</div>
+<h2>三点の向きを決める外積</h2>
+<p class="lead">点 C が有向直線 AB の左右どちらにあるかを、一つの行列式で判断する。</p>
+<p>A を原点に移した二ベクトルの外積を計算する。返る値は向きに加え、三角形の符号付き面積の二倍も表している。</p><div class="formula">D=(Bₓ−Aₓ)(Cᵧ−Aᵧ)−(Bᵧ−Aᵧ)(Cₓ−Aₓ)</div><p>A=(0,0)、B=(3,0)、C=(1,2) なら D=6。B と C を交換すると −6。ほぼ共線の入力で大きな二つの積を引くと、丸めによって符号が失われることがある。</p>
+<p class="sources">src/model/predicates.js · orientation</p>
+<div class="pair back"><a href="#vg-orientation" aria-label="三点の向きを決める外積の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#vector">索引へ</a></div>
+</section>
+<section id="vg-inside-circle" class="entry">
+<div class="entry-no">10.02</div>
+<h2>外接円の内側を行列式で判定する</h2>
+<p class="lead">三角形の中心や半径を組み立てず、辺を反転すべきか調べる。</p>
+<p>正向きの三角形 A,B,C と検査点 P を用意し、u=A−P、v=B−P、w=C−P と置く。</p><div class="formula">D=｜u｜²(v×w)+｜v｜²(w×u)+｜w｜²(u×v)</div><p>頂点 (0,0)、(2,0)、(0,2) に対して (1,1) は内側、(2,2) は円周上。標準計算は各積の絶対値に基づく誤差幅を取り、D がその正の幅を超えたときだけ内側とする。円周近くでの反転を抑える措置だ。</p>
+<p class="sources">src/model/predicates.js · insideCircle</p>
+<div class="pair back"><a href="#vg-inside-circle" aria-label="外接円の内側を行列式で判定するの固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#vector">索引へ</a></div>
+</section>
+<section id="vg-orientation-sign" class="entry">
+<div class="entry-no">10.03</div>
+<h2>二進浮動小数点を整数化した厳密な向き判定</h2>
+<p class="lead">保存済みの座標を二のべき乗の共通単位で表し、整数演算で外積の符号を求める。</p>
+<p>有限な binary64 のビット列から符号付き仮数 m と指数 e を取り出し、値を m×2ᵉ とみなす。指数を最小のものに揃えるため BigInt の左シフトを使う。</p><p>たとえば 0.5 と 0.75 は 1/4 を単位とすれば整数 2 と 3。全座標を同じ正の倍率で拡大しても向きは保たれる。返す値は −1、0、1 だけなので、面積を求める計算には通常の外積が必要になる。</p>
+<p class="sources">src/model/exactPredicates.js · orientationSign</p>
+<div class="pair back"><a href="#vg-orientation-sign" aria-label="二進浮動小数点を整数化した厳密な向き判定の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#vector">索引へ</a></div>
+</section>
+<section id="vg-exact-inside-circle" class="entry">
+<div class="entry-no">10.04</div>
+<h2>共円の判定と厳密な辺反転</h2>
+<p class="lead">外接円のすぐ内側にある点と、円周上にある点を整数の行列式で区別する。</p>
+<p>四点の座標を共通の整数尺度に変え、二乗長と外積の積の和を BigInt で計算する。座標倍率の四乗が共通因子になり、正負は変わらない。正向き三角形で行列式が正のときだけ内側とする。</p><p>正方形の四隅は行列式 0 なので対角線を保つ。この方式は入力された二進数に対する符号を厳密にする。十進小数からの変換時に既に消えた差や、別処理で求めた交点の丸めまでは復元できない。</p>
+<p class="sources">src/model/exactPredicates.js · exactInsideCircle</p>
+<div class="pair back"><a href="#vg-exact-inside-circle" aria-label="共円の判定と厳密な辺反転の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#vector">索引へ</a></div>
+</section>
+<section id="vg-convex-hull" class="entry">
+<div class="entry-no">10.05</div>
+<h2>Andrew 法で上下の凸包を作る</h2>
+<p class="lead">点群を辞書順に並べ、外周に不要な点を戻りながら取り除く。</p>
+<p>x、同じなら y の順に整列して重複を除く。新しい点を加えるとき、末尾二点と新しい点の外積が 0 以下になる間は末尾を外す。順方向と逆方向で同じ処理を行い、両端を重ねずにつなぐ。</p><p>正方形の中心と辺の中点を追加しても四隅だけが残る。すべて共線なら両端の二点になる。各点の追加と削除は各方向一度ずつまでで、整列を含む時間は O(n log n)。向きには整数による厳密符号も選べる。</p>
+<p class="sources">src/model/polygons.js · convexHull · doc/convex-hull-editing.md</p>
+<div class="pair back"><a href="#vg-convex-hull" aria-label="Andrew 法で上下の凸包を作るの固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#vector">索引へ</a></div>
+</section>
+<section id="vg-jarvis-hull" class="entry">
+<div class="entry-no">10.06</div>
+<h2>Jarvis 法で外周を一辺ずつたどる</h2>
+<p class="lead">現在の頂点から全点を見渡し、すべての点が片側に乗る次の辺を探す。</p>
+<p>x が最小で、同じなら y が小さい点から始める。候補への向きに対して外積が負になる点があれば候補を更新し、同一直線上では遠い方を残す。出発点へ戻れば完成する。</p><p>100 個の点のうち外周が四隅だけなら、全体の走査はおよそ四周で済む。外周の点数を h とすると O(nh) で、全点が円周上に並ぶ場合は二次時間になる。</p>
+<p class="sources">src/model/alternatives.js · jarvisHull</p>
+<div class="pair back"><a href="#vg-jarvis-hull" aria-label="Jarvis 法で外周を一辺ずつたどるの固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#vector">索引へ</a></div>
+</section>
+<p class="guide">参照した公開ソース　<a href="https://github.com/TomTomYoung/vector/tree/55596b817b8adc74db4e3c5237beb43a46fa0a49">vector　55596b8</a></p>
+<nav class="chapter-links" aria-label="章の移動"><a href="dict-vector-09.html">← 前の章　外接矩形と多角形の判定</a><a href="dict-vector-11.html">次の章 →　領域演算と輪郭復元</a><a href="dictionary.html#vector">vector の全項目</a><a href="library.html">資料室へ</a></nav>
+</main>
+<div class="stamp-line">
+  <div class="stamps">
+    <a href="./"><img src="assets/altchan.svg" alt="Altchan Pages" width="88" height="31"></a>
+    <a href="bbs.html"><img src="assets/bbs.svg" alt="おしゃべり掲示板" width="88" height="31"></a>
+  </div>
+  <span>サイト更新日　<time datetime="2026-12-13">2026年12月13日</time></span>
+</div>
+<footer class="foot">
+  <div class="wrap">
+    <div class="pair">
+      <a href="./">ホーム</a>
+      <a href="about.html">運営者情報</a>
+      <a href="about.html#contact">お問い合わせ</a>
+      <a href="privacy.html">プライバシーポリシー</a>
+      <a href="https://tomtomyoung.github.io/">ゲームガイド <svg class="icon external" aria-hidden="true"><use href="assets/icons.svg#external"></use></svg></a>
+    </div>
+    <small>© TomTomYoung</small>
+  </div>
+</footer>
+</body>
+</html>

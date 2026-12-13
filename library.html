@@ -16,6 +16,7 @@
   <link rel="icon" type="image/png" href="assets/cat.png">
   <link rel="stylesheet" href="assets/site.css">
   <link rel="stylesheet" href="assets/retro.css">
+  <link rel="stylesheet" href="assets/dictionary.css">
 </head>
 <body>
 <a href="#main" class="skip">本文へ移動</a>
@@ -35,8 +36,14 @@
 </header>
 <main id="main" class="wrap library">
 <h1>技術室と設定資料室</h1>
-<p>ゲームの中で通路を一本増やしたら、出口まで何歩縮むでしょう。そもそも、この町の人たちはなぜ暗い地下へ降りていくのでしょう。作品の仕組みや舞台裏を、二つの部屋に集めました。</p>
-<div class="pair jump"><a class="old-button" href="#tech">技術室へ</a><a class="old-button" href="#world">設定資料室へ</a></div>
+<p>ゲームの中で通路を一本増やしたら、出口まで何歩縮むでしょう。そもそも、この町の人たちはなぜ暗い地下へ降りていくのでしょう。作品の仕組みや舞台裏を、資料室に集めました。</p>
+<div class="pair jump"><a class="old-button" href="dictionary.html">辞典を検索</a><a class="old-button" href="#tech">技術室へ</a><a class="old-button" href="#world">設定資料室へ</a></div>
+<section class="shelf-intro">
+<h2 id="dictionary"><a href="dictionary.html">アルゴリズム辞典</a></h2>
+<p>一つの操作を、数式と具体例で掘り下げる全276項目。分野を選んで読み始めるか、<a href="dictionary.html">総索引</a>で関数名や気になる言葉を検索できます。</p>
+<nav class="shelves" aria-label="辞典の分野"><a href="dictionary.html#penlab" class="theme-penlab"><strong>PenLab</strong><span>66項目</span></a><a href="dictionary.html#vector" class="theme-vector"><strong>vector</strong><span>169項目</span></a><a href="dictionary.html#pinball" class="theme-pinball"><strong>Pinball</strong><span>21項目</span></a><a href="dictionary.html#shoot" class="theme-shoot"><strong>シューティング</strong><span>20項目</span></a></nav>
+<p class="lab-picks">試してみる　<a href="dict-penlab-01.html#pen-02">斜線の画素</a>　<a href="dict-vector-15.html#vc-quadratic">ベジェ曲線</a>　<a href="dict-pinball-01.html#pb-triangle">往復ゲージ</a>　<a href="dict-shoot-02.html#stg-inverse">回転する格子</a></p>
+</section>
 <h2 id="tech">技術室　アルゴリズムと数式</h2>
 <a class="room-link" href="maze.html">
   <span><small>灯帰りの迷宮　／　迷宮生成・経路探索</small><strong>迷宮の壁を一つ開けると、なぜ8歩縮む？</strong><span class="intro">迷路を掘る手順を一手ずつ再生。深さ優先探索で掘った通路に、抜け道を足します。最短経路を探す幅優先探索と比べてみましょう。</span></span>

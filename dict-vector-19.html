@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bスプラインと NURBS の評価｜vector のアルゴリズム辞典｜Altchan Pages</title>
+  <meta name="description" content="vector「Bスプラインと NURBS の評価」の9項目。次数 p と制御点数 N から、最初と最後の制御点を通る区間の並びを作る。末尾と先頭が同じ場所を表すため、重複度も一周を通して数える。">
+  <meta name="author" content="TomTomYoung">
+  <link rel="canonical" href="https://tomtomyoung.github.io/altchan-pages/dict-vector-19.html">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Bスプラインと NURBS の評価｜vector のアルゴリズム辞典｜Altchan Pages">
+  <meta property="og:description" content="vector「Bスプラインと NURBS の評価」の9項目。次数 p と制御点数 N から、最初と最後の制御点を通る区間の並びを作る。末尾と先頭が同じ場所を表すため、重複度も一周を通して数える。">
+  <meta property="og:url" content="https://tomtomyoung.github.io/altchan-pages/dict-vector-19.html">
+  <meta property="og:image" content="https://tomtomyoung.github.io/altchan-pages/assets/coast.png">
+  <link rel="icon" type="image/png" href="assets/cat.png">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/retro.css">
+  <link rel="stylesheet" href="assets/dictionary.css">
+  <script defer src="assets/dictionary.js"></script>
+</head>
+<body>
+<a href="#main" class="skip">本文へ移動</a>
+<header class="mast">
+  <div class="wrap bar">
+    <a class="brand" href="./"><img src="assets/cat.png" width="40" height="40" alt="">Altchan Pages</a>
+    <nav class="nav" aria-label="メインメニュー">
+      <a href="./#works">作品一覧</a>
+      <a href="./#notes">制作ノート</a>
+      <a href="addition.html">数式で描く</a>
+      <a href="library.html#tech">技術室</a>
+      <a href="library.html#world">設定資料室</a>
+      <a href="bbs.html">掲示板</a>
+    </nav>
+    <a class="git" href="https://github.com/TomTomYoung"><svg class="icon github" aria-hidden="true"><use href="assets/icons.svg#github"></use></svg> GitHub <svg class="icon external" aria-hidden="true"><use href="assets/icons.svg#external"></use></svg></a>
+  </div>
+</header>
+<main id="main" class="read wrap narrow chapter theme-vector">
+<div class="crumb"><a href="library.html">資料室</a>　/　<a href="dictionary.html">アルゴリズム辞典</a>　/　<a href="dictionary.html#vector">vector</a></div>
+<div class="chapter-no">vector　 第 19 章　全9項目</div>
+<h1>Bスプラインと NURBS の評価</h1>
+<div class="byline">TomTomYoung　<time datetime="2026-12-13">2026年12月13日</time></div>
+<p class="guide">vector の作図モデル、選択処理、編集資料に沿って解説します。各項末に実装をたどるためのファイル名や関数名を添えました。</p>
+<nav class="toc" id="toc" aria-label="この章の目次"><strong>この章の目次</strong><ol>
+<li><a href="#vc-knots">端点を固定する一様ノット列</a></li>
+<li><a href="#vc-boor">de Boor 法による Bスプライン評価</a></li>
+<li><a href="#vc-nurbs">NURBS の重みと同次 de Boor 法</a></li>
+<li><a href="#vc-bs-derivative">Bスプラインの導関数とノット幅</a></li>
+<li><a href="#vc-source">スプラインの元データとノット重複度</a></li>
+<li><a href="#vc-blossom">極形式 de Boor 法で区間ベジェを取り出す</a></li>
+<li><a href="#vc-poles">NURBS の極と枝ごとの描画</a></li>
+<li><a href="#vc-period">非一様周期スプラインの延長</a></li>
+<li><a href="#vc-seam">周期の継ぎ目に集まる重複ノット</a></li>
+</ol></nav>
+<section id="vc-knots" class="entry">
+<div class="entry-no">19.01</div>
+<h2>端点を固定する一様ノット列</h2>
+<p class="lead">次数 p と制御点数 N から、最初と最後の制御点を通る区間の並びを作る。</p>
+<p>ノットは曲線をたどるパラメータ軸上の目盛り。同じ値を繰り返して端の基底を一点に集中させる。添字を 0 から N+p まで動かし、下式の値を 0〜1 に収めると両端がそれぞれ p+1 個になる。</p><div class="formula">Uᵢ = min(1, max(0, (i−p)/(N−p)))</div><p>N=4、p=2 なら [0,0,0,0.5,1,1,1]。7 個の目盛りのうち実際に幅を持つ区間は [0,0.5] と [0.5,1] の二つ。N=p+1 のときは内部ノットが消え、単独のベジェと一致する。この生成関数の上限は 100,000 点で、p は 0 以上 N 未満に限る。</p>
+<p class="sources">src/model/splines.js · clampedKnots</p>
+<div class="pair back"><a href="#vc-knots" aria-label="端点を固定する一様ノット列の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#vector">索引へ</a></div>
+</section>
+<section id="vc-boor" class="entry">
+<div class="entry-no">19.02</div>
+<h2>de Boor 法による Bスプライン評価</h2>
+<p class="lead">求める位置の近くにある p+1 個の制御点だけを使い、段ごとに異なる比率で内分する。</p>
+<p>有効範囲は [Uₚ,Uₙ]（ここで n は制御点数）。Uₖ ≤ t &lt; Uₖ₊₁ の区間を選び、右端だけは最後の幅のある区間を使う。Pₖ₋ₚ … Pₖ を配列 D に移し、段 r=1,…,p ごとに i を k から k−p+r まで降順に動かす。</p><div class="formula">α = (t−Uᵢ)/(Uᵢ₊ₚ₋ᵣ₊₁−Uᵢ)<br>Dᵢ ← (1−α)Dᵢ₋₁ + αDᵢ</div><p>二次で制御点 (0,0)、(2,4)、(4,0)、(6,4)、ノット [0,0,0,0.5,1,1,1] を使う。t=0.25 では最初の三点が対象。第 1 段の二点は (1,2)、(2.5,3)、第 2 段で (1.75,2.5) を得る。幅 0 のときの係数は 0 と定めている。</p>
+<p class="sources">src/model/splines.js · bSplinePoint</p>
+<div class="pair back"><a href="#vc-boor" aria-label="de Boor 法による Bスプライン評価の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#vector">索引へ</a></div>
+</section>
+<section id="vc-nurbs" class="entry">
+<div class="entry-no">19.03</div>
+<h2>NURBS の重みと同次 de Boor 法</h2>
+<p class="lead">局所的に点を引き寄せる強さを調節し、円弧を含む曲線を同じ手順で評価する。</p>
+<p>基底を Nᵢ(t)、制御点を Pᵢ、重みを wᵢ とする。各点を (wᵢxᵢ,wᵢyᵢ,wᵢ) として de Boor 法に渡すと、最後の割り算だけで下式を計算できる。</p><div class="formula">C(t) = Σ Nᵢ(t)wᵢPᵢ / Σ Nᵢ(t)wᵢ</div><p>単一区間の二次で (0,0)、(2,4)、(4,0) に重み (1,2,1) を置く。中央での係数は (1/4,1,1/4)。合計 3/2 で割ると (2,8/3) となり、等重みの高さ 2 よりハンドルに近づく。全重みを同じ非零定数倍しても商は同じ。分母が 0 になる点は有限座標に戻せない。</p>
+<p class="sources">src/model/splines.js · nurbsPoint</p>
+<div class="pair back"><a href="#vc-nurbs" aria-label="NURBS の重みと同次 de Boor 法の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#vector">索引へ</a></div>
+</section>
+<section id="vc-bs-derivative" class="entry">
+<div class="entry-no">19.04</div>
+<h2>Bスプラインの導関数とノット幅</h2>
+<p class="lead">制御点の差を対応するノット幅で割ると、異なる区間の長さを反映した速度が得られる。</p>
+<p>次数を p−1 へ下げ、ノット列の先頭と末尾を一つずつ除く。元の制御点を下式の差分列に置き換え、同じ t を de Boor 法で評価する。</p><div class="formula">Dᵢ = p(Pᵢ₊₁−Pᵢ)/(Uᵢ₊ₚ₊₁−Uᵢ₊₁)</div><p>二次でノット [0,0,0,0.5,1,1,1]、制御点 (0,0)、(2,4)、(4,0)、(6,4) なら差分列は (8,16)、(4,−8)、(8,16)。t=0.25 での速度は最初の二点の平均 (6,4)。次数 0 や重複度が p 以上の内部ノット上では左右の微分の一致を前提にできず、<code>null</code> を返す。</p>
+<p class="sources">src/model/splines.js · bSplineDerivative</p>
+<div class="pair back"><a href="#vc-bs-derivative" aria-label="Bスプラインの導関数とノット幅の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#vector">索引へ</a></div>
+</section>
+<section id="vc-source" class="entry">
+<div class="entry-no">19.05</div>
+<h2>スプラインの元データとノット重複度</h2>
+<p class="lead">作図後も制御点を編集できるように、表示用の折れ線と計算に使う点列を分けて持つ。</p>
+<p>作図用モデルは制御点数が次数を超えることを求め、上限は 1,000 点。次数は 1〜12、既定は 3。NURBS の重みを省略すると全点が 1 になる。0 や負の重みも保持するが、全部が 0 の入力は受け付けない。元のモデルは SVG の <code>data-vector-spline</code> に残す。</p><div class="formula">次数 p、内部ノット重複度 m ≤ p のとき<br>保証される連続性は C<sup>p−m</sup>（有理曲線は分母が非零の場所）</div><p>三次の内部ノットを 1 回置けば 2 階微分まで、2 回なら 1 階微分まで、3 回なら位置までつながる。非周期モデルで 4 回置けば左右が独立する。描画もそこで別々の枝に分けるので、離れた端点の間に余分な線が引かれない。</p>
+<p class="sources">src/model/splineCurves.js · bSplineCurve ／ nurbsCurve · doc/spline-editing.md</p>
+<div class="pair back"><a href="#vc-source" aria-label="スプラインの元データとノット重複度の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#vector">索引へ</a></div>
+</section>
+<section id="vc-blossom" class="entry">
+<div class="entry-no">19.06</div>
+<h2>極形式 de Boor 法で区間ベジェを取り出す</h2>
+<p class="lead">一本のスプラインから、一つのノット区間またはその一部を正確なベジェ制御点列に変換する。</p>
+<p>de Boor 法の各段で違うパラメータを渡せるようにした多変数形式を f とする。同じ値 t を p 回入れると元の曲線の値が出る。区間 [a,b] を表す新しい制御点は、段ごとに渡す値を a から b へ一つずつ置き換えて得る。</p><div class="formula">Qⱼ = f(a を p−j 回, b を j 回)　　j=0,…,p</div><p>二次の制御点 (0,0)、(2,4)、(4,0)、(6,4) で内部ノットが 0.5 の場合、最初の半区間の三点は (0,0)、(2,4)、(3,2)。右端は次の区間の始点にもなる。NURBS では重みを最大絶対値で正規化して同次座標のまま処理し、分母が危うい区間でも先に係数を調べられる。</p>
+<p class="sources">src/model/splineCurves.js · homogeneousSplineBezierSpan</p>
+<div class="pair back"><a href="#vc-blossom" aria-label="極形式 de Boor 法で区間ベジェを取り出すの固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#vector">索引へ</a></div>
+</section>
+<section id="vc-poles" class="entry">
+<div class="entry-no">19.07</div>
+<h2>NURBS の極と枝ごとの描画</h2>
+<p class="lead">両端が有限でも途中の分母が 0 になり得るので、区間全体で分母の符号を確かめる。</p>
+<p>各区間を同次ベジェにし、分母の Bernstein 係数の最小値と最大値で範囲を挟む。正規化後の係数がすべて 10⁻⁸ より大きいか、すべて −10⁻⁸ より小さければ描画する。判断がつかない区間は中央で割る。</p><div class="formula">重み (1,−1,1) の例<br>W(t)=(1−t)²−2t(1−t)+t²=(1−2t)²</div><p>この W は両端で 1、中央で 0。符号変化だけを探しても見逃す。既定の深さ 18、訪問数 32,768 の範囲で分け、ゼロ近傍や未確定部分は理由と範囲を <code>omitted</code> に残す。安全な各区間の分割数は全域に占める幅の比に 80 を掛け、切り上げて最低 1 とする。一本の点列しか返せない関数は欠落や複数の枝があれば例外にする。</p>
+<p class="sources">src/model/splineCurves.js · sampleSplineBranches ／ sampleSplineCurve</p>
+<div class="pair back"><a href="#vc-poles" aria-label="NURBS の極と枝ごとの描画の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#vector">索引へ</a></div>
+</section>
+<section id="vc-period" class="entry">
+<div class="entry-no">19.08</div>
+<h2>非一様周期スプラインの延長</h2>
+<p class="lead">一周分の間隔を両側に写し、継ぎ目の前後でも通常の de Boor 法を使えるようにする。</p>
+<p>N 個の制御点には N+1 個の目盛りを与える。省略時は 0 から N までの整数列。周期 T は最後と最初の差で、必ず正とする。両側に p 個ずつノットを延長し、先頭 p 個の制御点と重みを末尾に複製する。</p><div class="formula">Uᵢ₊ₙ = Uᵢ + T　（n は一周の制御点数）</div><p>二次の [2,3,5,8,12] は T=10。左へ 5−10、8−10、右へ 3+10、5+10 を加えるので、評価用は [−5,−2,2,3,5,8,12,13,15] になる。元の一周を保存し、延長分は再構築する。平行移動時の丸めで正の幅が消える入力は拒否する。</p>
+<p class="sources">src/model/splineCurves.js · periodicKnots ／ doc/nonuniform-periodic-knots.md</p>
+<div class="pair back"><a href="#vc-period" aria-label="非一様周期スプラインの延長の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#vector">索引へ</a></div>
+</section>
+<section id="vc-seam" class="entry">
+<div class="entry-no">19.09</div>
+<h2>周期の継ぎ目に集まる重複ノット</h2>
+<p class="lead">末尾と先頭が同じ場所を表すため、重複度も一周を通して数える。</p>
+<p>一周の最後の値は最初の値の写しとして一個だけ除外する。残った末尾の同値ノットは先頭と同じ組に入れる。周期モデルでは、この合計を含むすべての重複度を次数 p 以下に保つ。</p><div class="formula">例 [0.1,0.1,1,2,2]　　T=1.9<br>継ぎ目の重複度 = 先頭の 2 個 + 末尾の残り 1 個 = 3</div><p>三次の場合、位置がつながるところまでは保証されるが接線の一致までは保証されない。末尾の 2 から 1.9 を引いて先頭の 0.1 を作ると丸め差が出るため、継ぎ目の複製には元の端の数値を直接使う。描画で閉じる条件には、欠けた区間がなく一本の枝に収まることも含まれる。</p>
+<p class="sources">src/model/splineCurves.js · periodic ／ doc/nonuniform-periodic-knots.md</p>
+<div class="pair back"><a href="#vc-seam" aria-label="周期の継ぎ目に集まる重複ノットの固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#vector">索引へ</a></div>
+</section>
+<p class="guide">参照した公開ソース　<a href="https://github.com/TomTomYoung/vector/tree/55596b817b8adc74db4e3c5237beb43a46fa0a49">vector　55596b8</a></p>
+<nav class="chapter-links" aria-label="章の移動"><a href="dict-vector-18.html">← 前の章　通過点を結ぶ三次スプライン</a><a href="dict-vector-20.html">次の章 →　ノットの挿入・削除・簡約</a><a href="dictionary.html#vector">vector の全項目</a><a href="library.html">資料室へ</a></nav>
+</main>
+<div class="stamp-line">
+  <div class="stamps">
+    <a href="./"><img src="assets/altchan.svg" alt="Altchan Pages" width="88" height="31"></a>
+    <a href="bbs.html"><img src="assets/bbs.svg" alt="おしゃべり掲示板" width="88" height="31"></a>
+  </div>
+  <span>サイト更新日　<time datetime="2026-12-13">2026年12月13日</time></span>
+</div>
+<footer class="foot">
+  <div class="wrap">
+    <div class="pair">
+      <a href="./">ホーム</a>
+      <a href="about.html">運営者情報</a>
+      <a href="about.html#contact">お問い合わせ</a>
+      <a href="privacy.html">プライバシーポリシー</a>
+      <a href="https://tomtomyoung.github.io/">ゲームガイド <svg class="icon external" aria-hidden="true"><use href="assets/icons.svg#external"></use></svg></a>
+    </div>
+    <small>© TomTomYoung</small>
+  </div>
+</footer>
+</body>
+</html>

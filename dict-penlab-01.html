@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ペンの画素と輪郭｜PenLab のアルゴリズム辞典｜Altchan Pages</title>
+  <meta name="description" content="PenLab「ペンの画素と輪郭」の10項目。拡大しても中間色が出ない、1画素幅の斜線を引きます。消しゴムの通過域を画像に描き、その重なりを使って元の線をくり抜きます。">
+  <meta name="author" content="TomTomYoung">
+  <link rel="canonical" href="https://tomtomyoung.github.io/altchan-pages/dict-penlab-01.html">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="ペンの画素と輪郭｜PenLab のアルゴリズム辞典｜Altchan Pages">
+  <meta property="og:description" content="PenLab「ペンの画素と輪郭」の10項目。拡大しても中間色が出ない、1画素幅の斜線を引きます。消しゴムの通過域を画像に描き、その重なりを使って元の線をくり抜きます。">
+  <meta property="og:url" content="https://tomtomyoung.github.io/altchan-pages/dict-penlab-01.html">
+  <meta property="og:image" content="https://tomtomyoung.github.io/altchan-pages/assets/coast.png">
+  <link rel="icon" type="image/png" href="assets/cat.png">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/retro.css">
+  <link rel="stylesheet" href="assets/dictionary.css">
+  <script defer src="assets/dictionary.js"></script>
+</head>
+<body>
+<a href="#main" class="skip">本文へ移動</a>
+<header class="mast">
+  <div class="wrap bar">
+    <a class="brand" href="./"><img src="assets/cat.png" width="40" height="40" alt="">Altchan Pages</a>
+    <nav class="nav" aria-label="メインメニュー">
+      <a href="./#works">作品一覧</a>
+      <a href="./#notes">制作ノート</a>
+      <a href="addition.html">数式で描く</a>
+      <a href="library.html#tech">技術室</a>
+      <a href="library.html#world">設定資料室</a>
+      <a href="bbs.html">掲示板</a>
+    </nav>
+    <a class="git" href="https://github.com/TomTomYoung"><svg class="icon github" aria-hidden="true"><use href="assets/icons.svg#github"></use></svg> GitHub <svg class="icon external" aria-hidden="true"><use href="assets/icons.svg#external"></use></svg></a>
+  </div>
+</header>
+<main id="main" class="read wrap narrow chapter theme-penlab">
+<div class="crumb"><a href="library.html">資料室</a>　/　<a href="dictionary.html">アルゴリズム辞典</a>　/　<a href="dictionary.html#penlab">PenLab</a></div>
+<div class="chapter-no">PenLab　 第 01 章　全10項目</div>
+<h1>ペンの画素と輪郭</h1>
+<div class="byline">TomTomYoung　<time datetime="2026-12-13">2026年12月13日</time></div>
+<p class="guide">PenLab の描画実験と履歴の設計をもとにした解説です。簡易デモにとどまる方式も、成立条件や実用時の注意点まで扱います。数値例は説明用です。</p>
+<nav class="toc" id="toc" aria-label="この章の目次"><strong>この章の目次</strong><ol>
+<li><a href="#pen-01">直線を整数画素に置く Bresenham 法</a></li>
+<li><a href="#pen-02">小数部を二つの画素に配る Wu の直線</a><small>実験</small></li>
+<li><a href="#pen-03">円スタンプを並べて入力の隙間を埋める</a></li>
+<li><a href="#pen-07">被覆率で輪郭を滑らかにする</a></li>
+<li><a href="#pen-08">線分への距離で丸い端と硬さを作る</a></li>
+<li><a href="#pen-16">色を混ぜる式と不透明度を分けて考える</a></li>
+<li><a href="#pen-17">円の輪郭を画素未満の精度で描く</a></li>
+<li><a href="#pen-19">描画後に階段状の境界をならす</a></li>
+<li><a href="#pen-20">進行方向に合わせて楕円の筆先を回す</a></li>
+<li><a href="#pen-22">画素のマスクで線の差を取る</a></li>
+</ol></nav>
+<section id="pen-01" class="entry">
+<div class="entry-no">PEN-01</div>
+<h2>直線を整数画素に置く Bresenham 法</h2>
+<p class="lead">拡大しても中間色が出ない、1画素幅の斜線を引きます。</p>
+<p>横に5、縦に2進む線を考えます。毎列の高さを割り算で求める代わりに、理想の線と今の画素のずれを整数で持ち回ります。横に一つ進むたびに縦方向の不足が2ずつ増え、上下の候補の中間を越えたら行を一つ進めて不足を5減らします。</p><div class="formula">列 x　0　1　2　3　4　5<br>行 y　0　0　1　1　2　2</div><p>始点を原点にすると、x＝1で理想の高さは0.4、x＝2で0.8です。行の切り替わりはこの間に来ます。判定では誤差を2倍しておくと、半端な0.5も整数だけで扱えます。</p><p>急な線では縦を主軸にします。横と縦の更新は同じ時点の誤差で判定するため、両方を一度に動かせます。両端を含む画素数は長いほうの軸の移動量に1を足した数です。ちょうど中間に来る点の扱いによっては、逆向きに引いたときの模様が変わります。</p>
+<p class="sources">ペンの描画実験・方式 01</p>
+<div class="pair back"><a href="#pen-01" aria-label="直線を整数画素に置く Bresenham 法の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#penlab">索引へ</a></div>
+</section>
+<section id="pen-02" class="entry">
+<div class="entry-no">PEN-02</div>
+<h2>小数部を二つの画素に配る Wu の直線</h2>
+<p class="lead">線が画素の境界を越えるとき、濃さを少しずつ隣の行に渡します。</p>
+<p>傾きの絶対値が1以下の区間を左から走査します。ある列で直線が通る高さを y、直下の整数を j＝floor(y)、余りを f＝y−j と置きます。</p><div class="formula">行 j の重み＝1−f　　行 j＋1 の重み＝f</div><p>高さ2.25なら2行目に75％、3行目に25％。不透明度を0〜255の整数にすれば191と64です。次の列では y に傾きを足すだけです。中間の列では二つの重みが常に合計1なので、線の高さが変わると濃さの中心も動きます。</p><p>両端の列は、その列の中で線が続いている割合をさらに掛けます。急な傾きには軸を入れ替えて同じ計算をします。ほぼ垂直の区間を一列に丸める簡易処理では、この配分が効きません。半透明の端点を重ねると継ぎ目の濃さも変わります。</p>
+<div class="lab try" data-experiment="pixels" hidden><h3>斜線を一列ずつ比べる</h3><p>横に11進む線。左は最近傍の一画素、右は上下二画素への配分です。両端の濃さは比較のため揃えています。</p><svg role="img" aria-label="斜線を一列ずつ比べる" viewBox="0 0 360 156" width="540"></svg><label>縦の移動量 <b>4</b><input type="range" min="0" max="7" value="4"></label><label>調べる列 <b>4</b><input type="range" min="1" max="10" value="4"></label><output aria-live="polite"></output><button class="tiny-button" type="button">初期値に戻す</button></div><p class="sources">ペンの描画実験・方式 02</p>
+<p class="See">関連項目　<a href="dict-vector-24.html#vs-tiles">vector　四分の一画素の被覆とタイル再利用</a></p>
+<div class="pair back"><a href="#pen-02" aria-label="小数部を二つの画素に配る Wu の直線の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#penlab">索引へ</a></div>
+</section>
+<section id="pen-03" class="entry">
+<div class="entry-no">PEN-03</div>
+<h2>円スタンプを並べて入力の隙間を埋める</h2>
+<p class="lead">離れて届いた二つの座標を、同じ直径の円の列でつなぎます。</p>
+<p>入力点 A、B の距離を d、直径を D、半径に対する間隔の比を s とします。目安の間隔 h＝sD/2 から分割数を選び、両端を含む中心列を作ります。</p><div class="formula">n＝max(1, floor(d/h))<br>中心 Cᵢ＝A＋(i/n)(B−A)　　i＝0,…,n</div><p>直径12、比0.5、移動10なら h＝3、n＝3。中心は0、3.33、6.67、10の4か所です。切り捨てたぶん、中心間隔は目安よりも広がります。最大間隔を厳密に守りたい場合は切り上げます。</p><p>円を密にしても輪郭の波は残ります。半径 r の中心を距離 h だけ離すと、すき間の中央で輪郭は r−√(r²−h²/4) だけへこみます。半透明の円は重なる数で濃度も変わるため、間隔を変えたら濃さも確認します。</p>
+<p class="sources">ペンの描画実験・方式 03</p>
+<div class="pair back"><a href="#pen-03" aria-label="円スタンプを並べて入力の隙間を埋めるの固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#penlab">索引へ</a></div>
+</section>
+<section id="pen-07" class="entry">
+<div class="entry-no">PEN-07</div>
+<h2>被覆率で輪郭を滑らかにする</h2>
+<p class="lead">画素の中に複数の見本点を置き、筆先に覆われた面積を見積もります。</p>
+<p>1画素を縦横 s 個ずつに分け、小区画の中心で円内かどうかを判定します。円の中心からその点までの距離の二乗が半径の二乗以下なら一票です。</p><div class="formula">被覆率＝円内の票数 / s²<br>8ビットの不透明度＝round(255×被覆率)</div><p>4×4の検査で16点中11点が内側なら、被覆率は68.75％、不透明度は175です。筆そのものの不透明度も使う場合は、被覆率にその割合を掛けます。</p><p>2×2から4×4に増やすと、被覆率の刻みは1/4から1/16になりますが、同じ面積の判定回数は4倍です。輪郭から十分に離れた画素は全域が内か外かを先に決め、境界付近だけ細かく調べると負担を抑えられます。</p>
+<p class="sources">ペンの描画実験・方式 07</p>
+<div class="pair back"><a href="#pen-07" aria-label="被覆率で輪郭を滑らかにするの固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#penlab">索引へ</a></div>
+</section>
+<section id="pen-08" class="entry">
+<div class="entry-no">PEN-08</div>
+<h2>線分への距離で丸い端と硬さを作る</h2>
+<p class="lead">有限の線分までの最短距離を使うと、太い線とその両端を同じ式で描けます。</p>
+<p>始点 A から終点 B へのベクトルを v とします。画素 P を直線に下ろした位置を t で表し、0〜1に収めると、端の外では自動的に近い端点が選ばれます。</p><div class="formula">t＝clamp(((P−A)・v) / (v・v), 0, 1)<br>d＝‖P−(A＋tv)‖　　符号付き距離＝d−r</div><p>半径 r＝5、硬さ H＝0.6 なら中心線から3までは不透明、3〜5は線形に薄くします。距離4での不透明度は (5−4)/(5−3)＝0.5。距離が同じなら、直線部分でも端の円でも同じ濃さです。</p><p>A と B が同じなら点までの距離を使います。硬さ1では減衰区間の幅が0になるので内外を直接判定します。長い斜線を覆う長方形をすべて調べると、線から遠い画素にも計算時間を費やします。</p>
+<p class="sources">ペンの描画実験・方式 08</p>
+<div class="pair back"><a href="#pen-08" aria-label="線分への距離で丸い端と硬さを作るの固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#penlab">索引へ</a></div>
+</section>
+<section id="pen-16" class="entry">
+<div class="entry-no">PEN-16</div>
+<h2>色を混ぜる式と不透明度を分けて考える</h2>
+<p class="lead">同じ色を塗っても、乗算なら影に、スクリーンなら光になります。</p>
+<p>下地の色成分を d、筆の色成分を s とし、各値を0〜1に収めます。通常なら s、比較暗なら小さい値、比較明なら大きい値を選びます。ほかの混色結果 B は次の式です。</p><div class="formula">乗算　B＝ds<br>スクリーン　B＝1−(1−d)(1−s)<br>オーバーレイ　d＜0.5 なら 2ds、それ以外は 1−2(1−d)(1−s)</div><p>d＝0.4、s＝0.75 なら、乗算0.30、スクリーン0.85、オーバーレイ0.60。下地が不透明で筆の不透明度 α＝0.5 なら、最終値は d＋α(B−d) なので順に0.35、0.625、0.50です。</p><p>赤・緑・青を別に計算するため、比較暗でも元の二色のどちらとも違う色になり得ます。下地にも透明度がある場合は、両方の色が重なる面積と片方だけが見える面積を分けて合成します。</p>
+<p class="sources">ペンの描画実験・方式 16</p>
+<div class="pair back"><a href="#pen-16" aria-label="色を混ぜる式と不透明度を分けて考えるの固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#penlab">索引へ</a></div>
+</section>
+<section id="pen-17" class="entry">
+<div class="entry-no">PEN-17</div>
+<h2>円の輪郭を画素未満の精度で描く</h2>
+<p class="lead">小さな点や円の大きさが、中心のわずかな移動で急変するのを抑えます。</p>
+<p>中心 C、半径 r の塗り円では、まず C の上下左右 r に収まる画素だけを候補にします。境界付近で画素内を細分し、各小区画の中心と C との距離を比べます。</p><div class="formula">標本 (x,y) が円内　⇔　(x−Cₓ)²＋(y−Cᵧ)² ≦ r²</div><p>単位正方形の左下を円の中心にして r＝1 とします。2×2の標本のうち (0.75,0.75) だけが円外なので、被覆率は3/4です。真の面積は円の4分の1で π/4≒0.785。標本の細かさによる誤差が見えます。</p><p>この判定で塗られるのは円の内部です。線幅 w の輪にするには、半径 r＋w/2 の円内で、かつ内半径 max(0,r−w/2) より内側を除きます。</p>
+<p class="sources">ペンの描画実験・方式 17</p>
+<div class="pair back"><a href="#pen-17" aria-label="円の輪郭を画素未満の精度で描くの固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#penlab">索引へ</a></div>
+</section>
+<section id="pen-19" class="entry">
+<div class="entry-no">PEN-19</div>
+<h2>描画後に階段状の境界をならす</h2>
+<p class="lead">描き終えた画像から明るさの変化が大きい場所を探して平均します。</p>
+<p>RGB を0〜255で表し、明るさの目安 Y を作ります。上下と左右の差を別々に取れば、向きが逆でも差が打ち消されません。</p><div class="formula">Y＝0.299R＋0.587G＋0.114B<br>Gₑ＝｜Y上−Y下｜＋｜Y右−Y左｜</div><p>中央と上と左が黒、下と右が白なら Gₑ＝510 です。閾値40を超えるので、中央と上下左右の5画素を平均し、中央は (255＋255)/5＝102 の灰色になります。全判定を元画像から読み、出力先を分けて走査順の影響を防ぎます。</p><p>これは FXAA の発想を学ぶための簡易処理です。輪郭に沿った探索や端までの距離判定は含みません。文字もぼけやすく、透明度を変えずに RGB だけ平均すると透明境界には効きません。</p>
+<p class="sources">ペンの描画実験・方式 19</p>
+<div class="pair back"><a href="#pen-19" aria-label="描画後に階段状の境界をならすの固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#penlab">索引へ</a></div>
+</section>
+<section id="pen-20" class="entry">
+<div class="entry-no">PEN-20</div>
+<h2>進行方向に合わせて楕円の筆先を回す</h2>
+<p class="lead">筆先の長軸をストロークに沿わせて、向きのある平筆の跡を作ります。</p>
+<p>角度 θ だけ回転した楕円を描くとき、検査したい画素を筆先から見た座標へ戻すと、軸に平行な楕円で判定できます。中心からの差を (x,y)、二つの半径を a、b とします。</p><div class="formula">u＝x cos θ＋y sin θ　　v＝−x sin θ＋y cos θ<br>(u/a)²＋(v/b)² ≦ 1</div><p>a＝6、b＝2 で中心の真上に4離れた点は、横長なら円外、90度回せば円内です。角度を直前の点からの移動方向で決めると、この変化が曲がり角で起きます。</p><p>ペンの傾斜センサーを使う方式とは入力が違います。回転後は描画候補の範囲も変わるため、長いほうの半径で正方形を作るか、横の半幅を √(a²cos²θ＋b²sin²θ) として縦にも同様の補正を入れます。</p>
+<p class="sources">ペンの描画実験・方式 20</p>
+<div class="pair back"><a href="#pen-20" aria-label="進行方向に合わせて楕円の筆先を回すの固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#penlab">索引へ</a></div>
+</section>
+<section id="pen-22" class="entry">
+<div class="entry-no">PEN-22</div>
+<h2>画素のマスクで線の差を取る</h2>
+<p class="lead">消しゴムの通過域を画像に描き、その重なりを使って元の線をくり抜きます。</p>
+<p>別の描画面に線幅を含む輪郭を塗り、消しゴムの軌跡をマスクとして重ねます。マスクの不透明度を m、元の不透明度を α とすると、残したいのは消しゴムに覆われなかった部分です。</p><div class="formula">残る不透明度 α′＝α(1−m)</div><p>元の線が0.8、消しゴムの縁が0.25なら残りは0.6。もう一度同じ縁を重ねると0.45です。中心を完全に不透明なマスクで通せば0になります。Canvas の destination-out はこの関係を使います。</p><p>処理後に透明度を一律255へ戻すと、消した場所が黒くなることがあります。背景は最後に合成し、元の線を再描画するときにもマスクを反映します。後で個々の切断点をつまみたい場合は、点列や輪郭を直接分割するほうが向きます。</p>
+<p class="sources">ペンの描画実験・方式 22</p>
+<div class="pair back"><a href="#pen-22" aria-label="画素のマスクで線の差を取るの固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#penlab">索引へ</a></div>
+</section>
+<nav class="chapter-links" aria-label="章の移動"><a href="dict-penlab-02.html">次の章 →　ペン入力と手ぶれ補正</a><a href="dictionary.html#penlab">PenLab の全項目</a><a href="library.html">資料室へ</a></nav>
+</main>
+<div class="stamp-line">
+  <div class="stamps">
+    <a href="./"><img src="assets/altchan.svg" alt="Altchan Pages" width="88" height="31"></a>
+    <a href="bbs.html"><img src="assets/bbs.svg" alt="おしゃべり掲示板" width="88" height="31"></a>
+  </div>
+  <span>サイト更新日　<time datetime="2026-12-13">2026年12月13日</time></span>
+</div>
+<footer class="foot">
+  <div class="wrap">
+    <div class="pair">
+      <a href="./">ホーム</a>
+      <a href="about.html">運営者情報</a>
+      <a href="about.html#contact">お問い合わせ</a>
+      <a href="privacy.html">プライバシーポリシー</a>
+      <a href="https://tomtomyoung.github.io/">ゲームガイド <svg class="icon external" aria-hidden="true"><use href="assets/icons.svg#external"></use></svg></a>
+    </div>
+    <small>© TomTomYoung</small>
+  </div>
+</footer>
+</body>
+</html>

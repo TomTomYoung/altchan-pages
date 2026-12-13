@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>描画結果から選択する｜vector のアルゴリズム辞典｜Altchan Pages</title>
+  <meta name="description" content="vector「描画結果から選択する」の7項目。範囲に入った図形と、既に選択していた図形を合わせる規則を決める。古い画像の読み込み結果が後の操作を上書きするのを防ぐ。">
+  <meta name="author" content="TomTomYoung">
+  <link rel="canonical" href="https://tomtomyoung.github.io/altchan-pages/dict-vector-24.html">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="描画結果から選択する｜vector のアルゴリズム辞典｜Altchan Pages">
+  <meta property="og:description" content="vector「描画結果から選択する」の7項目。範囲に入った図形と、既に選択していた図形を合わせる規則を決める。古い画像の読み込み結果が後の操作を上書きするのを防ぐ。">
+  <meta property="og:url" content="https://tomtomyoung.github.io/altchan-pages/dict-vector-24.html">
+  <meta property="og:image" content="https://tomtomyoung.github.io/altchan-pages/assets/coast.png">
+  <link rel="icon" type="image/png" href="assets/cat.png">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/retro.css">
+  <link rel="stylesheet" href="assets/dictionary.css">
+  <script defer src="assets/dictionary.js"></script>
+</head>
+<body>
+<a href="#main" class="skip">本文へ移動</a>
+<header class="mast">
+  <div class="wrap bar">
+    <a class="brand" href="./"><img src="assets/cat.png" width="40" height="40" alt="">Altchan Pages</a>
+    <nav class="nav" aria-label="メインメニュー">
+      <a href="./#works">作品一覧</a>
+      <a href="./#notes">制作ノート</a>
+      <a href="addition.html">数式で描く</a>
+      <a href="library.html#tech">技術室</a>
+      <a href="library.html#world">設定資料室</a>
+      <a href="bbs.html">掲示板</a>
+    </nav>
+    <a class="git" href="https://github.com/TomTomYoung"><svg class="icon github" aria-hidden="true"><use href="assets/icons.svg#github"></use></svg> GitHub <svg class="icon external" aria-hidden="true"><use href="assets/icons.svg#external"></use></svg></a>
+  </div>
+</header>
+<main id="main" class="read wrap narrow chapter theme-vector">
+<div class="crumb"><a href="library.html">資料室</a>　/　<a href="dictionary.html">アルゴリズム辞典</a>　/　<a href="dictionary.html#vector">vector</a></div>
+<div class="chapter-no">vector　 第 24 章　全7項目</div>
+<h1>描画結果から選択する</h1>
+<div class="byline">TomTomYoung　<time datetime="2026-12-13">2026年12月13日</time></div>
+<p class="guide">vector の作図モデル、選択処理、編集資料に沿って解説します。各項末に実装をたどるためのファイル名や関数名を添えました。</p>
+<nav class="toc" id="toc" aria-label="この章の目次"><strong>この章の目次</strong><ol>
+<li><a href="#vs-select">選択集合の置換と反転</a></li>
+<li><a href="#vs-click">クリック半径と重なった図形の順位</a></li>
+<li><a href="#vs-region">矩形・円と完全包含・接触</a><small>実験</small></li>
+<li><a href="#vs-lasso">横切る線分となげなわの偶奇規則</a></li>
+<li><a href="#vs-tiles">四分の一画素の被覆とタイル再利用</a></li>
+<li><a href="#vs-alpha">画像と参照図形の透明部分</a></li>
+<li><a href="#vs-pending">読み込み待ちの選択と取消</a></li>
+</ol></nav>
+<section id="vs-select" class="entry">
+<div class="entry-no">24.01</div>
+<h2>選択集合の置換と反転</h2>
+<p class="lead">範囲に入った図形と、既に選択していた図形を合わせる規則を決める。</p>
+<p>空白からドラッグした場合、確定前の選択集合を S、今の範囲に入る候補を H とする。通常は H に置き換え、Shift または Ctrl を押して始めた操作は重なったものを外して残りを合わせる。</p><div class="formula">反転後の集合 S △ H = (S ∖ H) ∪ (H ∖ S)</div><p>S={A,B} で H={B,C} なら結果は {A,C}。移動中の仮結果を S に上書きしてしまうと、同じ対象が連続するイベントごとに点滅する。開始時の S から計算し直せばこの揺れを避けられる。</p><p>基本の select 関数には箱の包含や一点の切替がある。画面上では線幅や透明部分を含めて候補を決める処理が前段にある。既に選択した本体から始めるドラッグは移動になり、ハンドルの操作が優先される。</p>
+<p class="sources">src/model/drawing.js · select · src/tools/SelectTool.js</p>
+<div class="pair back"><a href="#vs-select" aria-label="選択集合の置換と反転の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#vector">索引へ</a></div>
+</section>
+<section id="vs-click" class="entry">
+<div class="entry-no">24.02</div>
+<h2>クリック半径と重なった図形の順位</h2>
+<p class="lead">線のすぐ横を押しても選択できるようにしながら、直接触れた細線を優先する。</p>
+<p>標準の探索半径は画面上の 6 CSS px。まず直接触れた塗りや線を探し、見つからないときだけ周囲で描かれた部分への距離を測る。中心線が5 px離れていて線幅4 pxの直線なら、端からの距離はおよそ3 px になる。</p><div class="formula">探索の格子幅 h = 0.25 px　　 同順位の幅 h√2 ≈ 0.354 px</div><p>奥の線まで2.0 px、手前まで2.2 pxなら差が小さいので前面を優先する。手前まで3.0 pxなら近い奥の線が選ばれる。標準図形の半径ゼロでの直接ヒットでは Path2D を使い、この格子の丸めを挟まない。</p><p>ロックした層や非表示の対象は候補から外す。拡大すると画面上の距離が変わるので、同じ図面座標に置いた点でも補助半径に入るかどうかが変わる。</p>
+<p class="sources">doc/selection.md · src/adapters/selectionGeometry.js</p>
+<div class="pair back"><a href="#vs-click" aria-label="クリック半径と重なった図形の順位の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#vector">索引へ</a></div>
+</section>
+<section id="vs-region" class="entry">
+<div class="entry-no">24.03</div>
+<h2>矩形・円と完全包含・接触</h2>
+<p class="lead">選択範囲の形と、どこまで入ったら選ぶかの条件を独立にする。</p>
+<p>矩形は開始点と終了点を対角にし、各軸の最小値と最大値をとる。円は開始点を中心、終了点までの距離を半径にする。同じ (10,10) から (13,14) への操作でも、矩形は幅3・高さ4、円は半径5になる。</p><div class="formula">描画された部分 A ≠ ∅ に対し　包含 A ⊆ R　　 接触 A ∩ R ≠ ∅</div><p>中心が同じ半径10の円を幅4の線だけで描く。選択円の半径が7なら空洞しか触れず、9なら線の内側に届く。全体を含むには外縁の12まで必要。塗りを入れれば半径7でも接触する。</p><p>候補の境界箱が重なっても、破線の隙間や中空部分の可能性がある。箱で調べる範囲を絞ったあとで、実際の塗りと線に対して判定する。</p>
+<div class="lab try" data-experiment="ring" hidden><h3>中空の円にどこまで届くか</h3><p>青い選択円を、線幅4の輪と同じ中心から広げます。ここでは境界に触れた点を含め、幾何学的に判定します。</p><svg role="img" aria-label="中空の円にどこまで届くか" viewBox="0 0 360 156" width="540"></svg><label>選択円の半径 <b>9</b><input type="range" min="0" max="16" value="9"></label><output aria-live="polite"></output><button class="tiny-button" type="button">初期値に戻す</button></div><p class="sources">src/model/selectionRegion.js · makeSelectionRegion · doc/selection.md</p>
+<div class="pair back"><a href="#vs-region" aria-label="矩形・円と完全包含・接触の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#vector">索引へ</a></div>
+</section>
+<section id="vs-lasso" class="entry">
+<div class="entry-no">24.04</div>
+<h2>横切る線分となげなわの偶奇規則</h2>
+<p class="lead">線をかすめる選択と、自己交差する囲みの内側を決める。</p>
+<p>直線モードは有限線分との接触専用。面積がないので完全包含を使わない。開始点から終了点への射影を区間内に収め、最近点との距離を測る。例えば x=0 から x=10 までの水平線を延ばした先の x=13 は端から3離れている。</p><div class="formula">なげなわの内側　右向きの半直線が境界を横切った回数 mod 2 = 1</div><p>なげなわは軌跡の最後から最初に辺を足す。対象点と同じ高さをまたぐ辺だけを調べ、右側で交差するたびに内外を反転する。1回なら内、2回なら外、3回なら内。境界上は先に距離で判定して含める。</p><p>頂点を共有する上下の辺を二度数えないよう、一端が判定点より高く、もう一端が同じ高さ以下という組だけを扱う。自己交差でもこの規則なら、二重に囲んだ場所を外にできる。</p>
+<p class="sources">src/model/selectionRegion.js · regionContains · segmentDistance</p>
+<div class="pair back"><a href="#vs-lasso" aria-label="横切る線分となげなわの偶奇規則の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#vector">索引へ</a></div>
+</section>
+<section id="vs-tiles" class="entry">
+<div class="entry-no">24.05</div>
+<h2>四分の一画素の被覆とタイル再利用</h2>
+<p class="lead">拡大した図形の全画素を毎回描き直さずに選択範囲を動かす。</p>
+<p>計算用の画面を 1 CSS px あたり縦横4分割し、256×256画素ずつに分ける。1タイルは画面上の 64×64 CSS px に相当する。境界に揃えた 128×64 CSS px の範囲なら2タイル、同じ広さでも位置がずれると必要枚数が増える。</p><div class="formula">1タイル 65,536 画素　　 128タイルで 8,388,608 画素分</div><p>ドラッグ中は対象の被覆を最大128タイルまで再利用する。なげなわもタイルに描けば、画素ごとに入力点をすべてたどる負担が減る。選択用の飾りを元の破線と混ぜないよう、図形本来の線設定で比較する。</p><p>一回の判定の走査上限は 16,777,216 画素、なげなわは 8192 点。超過時には部分確定しない。約 0.5 CSS px 以内の境界や極細線では近似とブラウザーの描画差が出るので、厳密な曲線交点が目的のときは幾何計算を使う。</p>
+<p class="sources">src/adapters/selectionGeometry.js・doc/selection.md</p>
+<p class="See">関連項目　<a href="dict-penlab-07.html#undo-07">PenLab　タイル単位のコピーオンライト</a></p>
+<div class="pair back"><a href="#vs-tiles" aria-label="四分の一画素の被覆とタイル再利用の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#vector">索引へ</a></div>
+</section>
+<section id="vs-alpha" class="entry">
+<div class="entry-no">24.06</div>
+<h2>画像と参照図形の透明部分</h2>
+<p class="lead">画像枠の内側でも、透明な余白なら背後の図形を選べるようにする。</p>
+<p>SVG の image と同一図面の use を個別に描画する。対象の祖先、参照先、viewBox を含む透明な SVG を組み、ブラウザーで描いた結果を画面のタイルへ写す。8ビットのアルファが1以上の画素を描画済みとして扱う。</p><p>例えば幅100の画像で中央40だけに色があれば、その40をすべて囲むだけで完全包含が成立し得る。逆に透明な余白だけを通る線は当たらない。背後の図形は別々に調べるので、最終的に合成した一枚の画面からは得られない候補も拾える。</p><p>通常図形の clipPath、mask、filter、marker では参照した版は基本形状を判定する。ぼかしの外縁や親の切り抜きまで一致する保証はない。効果を含めるには参照先の依存関係と描画範囲を含めた追加の検証が要る。</p>
+<p class="sources">src/adapters/renderedSelectionGeometry.js・doc/selection.md</p>
+<p class="See">関連項目　<a href="dict-penlab-04.html#brush-01">PenLab　硬い丸筆と重ね塗り</a></p>
+<div class="pair back"><a href="#vs-alpha" aria-label="画像と参照図形の透明部分の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#vector">索引へ</a></div>
+</section>
+<section id="vs-pending" class="entry">
+<div class="entry-no">24.07</div>
+<h2>読み込み待ちの選択と取消</h2>
+<p class="lead">古い画像の読み込み結果が後の操作を上書きするのを防ぐ。</p>
+<p>画像を含む選択では操作の終了時刻と画像の読込完了時刻が前後する。例えば操作 A の終了後に操作 B が始まり、その後で A の画像が届いた場合、A の結果を確定すると今の操作を壊してしまう。</p><p>一つの操作の間だけ復号結果とタイルを再利用し、移動中には最新の範囲を使う。指を離した後は最終位置の判定を待つ。新しい操作、Esc、フォーカス喪失、参照先の変更などで待機を取り消し、確定直前には表示変換も確認する。</p><p>外部画像はブラウザーの読取制限を受ける。取得失敗や画素の読出し失敗を透明と判定してしまうと、完全包含の結果まで変わる。この場合は理由を表示し、読めた図形だけで部分確定せず、次の操作で再取得する。</p>
+<p class="sources">src/adapters/renderedSelectionGeometry.js・src/tools/SelectTool.js</p>
+<div class="pair back"><a href="#vs-pending" aria-label="読み込み待ちの選択と取消の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#vector">索引へ</a></div>
+</section>
+<p class="guide">参照した公開ソース　<a href="https://github.com/TomTomYoung/vector/tree/55596b817b8adc74db4e3c5237beb43a46fa0a49">vector　55596b8</a></p>
+<p><a href="selection.html">技術室で図形の選択判定を試す</a></p>
+<nav class="chapter-links" aria-label="章の移動"><a href="dict-vector-23.html">← 前の章　文字の配置とスナップ</a><a href="dictionary.html#vector">vector の全項目</a><a href="library.html">資料室へ</a></nav>
+</main>
+<div class="stamp-line">
+  <div class="stamps">
+    <a href="./"><img src="assets/altchan.svg" alt="Altchan Pages" width="88" height="31"></a>
+    <a href="bbs.html"><img src="assets/bbs.svg" alt="おしゃべり掲示板" width="88" height="31"></a>
+  </div>
+  <span>サイト更新日　<time datetime="2026-12-13">2026年12月13日</time></span>
+</div>
+<footer class="foot">
+  <div class="wrap">
+    <div class="pair">
+      <a href="./">ホーム</a>
+      <a href="about.html">運営者情報</a>
+      <a href="about.html#contact">お問い合わせ</a>
+      <a href="privacy.html">プライバシーポリシー</a>
+      <a href="https://tomtomyoung.github.io/">ゲームガイド <svg class="icon external" aria-hidden="true"><use href="assets/icons.svg#external"></use></svg></a>
+    </div>
+    <small>© TomTomYoung</small>
+  </div>
+</footer>
+</body>
+</html>

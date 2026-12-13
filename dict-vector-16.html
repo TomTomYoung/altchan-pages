@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ベジェ曲線の解析と近似｜vector のアルゴリズム辞典｜Altchan Pages</title>
+  <meta name="description" content="vector「ベジェ曲線の解析と近似」の8項目。制御点の隣接差から一つ低い次数の曲線を作り、速度や加速度を評価する。円弧を 90 度以下に区切り、両端の接線に沿ってハンドルを伸ばす。">
+  <meta name="author" content="TomTomYoung">
+  <link rel="canonical" href="https://tomtomyoung.github.io/altchan-pages/dict-vector-16.html">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="ベジェ曲線の解析と近似｜vector のアルゴリズム辞典｜Altchan Pages">
+  <meta property="og:description" content="vector「ベジェ曲線の解析と近似」の8項目。制御点の隣接差から一つ低い次数の曲線を作り、速度や加速度を評価する。円弧を 90 度以下に区切り、両端の接線に沿ってハンドルを伸ばす。">
+  <meta property="og:url" content="https://tomtomyoung.github.io/altchan-pages/dict-vector-16.html">
+  <meta property="og:image" content="https://tomtomyoung.github.io/altchan-pages/assets/coast.png">
+  <link rel="icon" type="image/png" href="assets/cat.png">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/retro.css">
+  <link rel="stylesheet" href="assets/dictionary.css">
+  <script defer src="assets/dictionary.js"></script>
+</head>
+<body>
+<a href="#main" class="skip">本文へ移動</a>
+<header class="mast">
+  <div class="wrap bar">
+    <a class="brand" href="./"><img src="assets/cat.png" width="40" height="40" alt="">Altchan Pages</a>
+    <nav class="nav" aria-label="メインメニュー">
+      <a href="./#works">作品一覧</a>
+      <a href="./#notes">制作ノート</a>
+      <a href="addition.html">数式で描く</a>
+      <a href="library.html#tech">技術室</a>
+      <a href="library.html#world">設定資料室</a>
+      <a href="bbs.html">掲示板</a>
+    </nav>
+    <a class="git" href="https://github.com/TomTomYoung"><svg class="icon github" aria-hidden="true"><use href="assets/icons.svg#github"></use></svg> GitHub <svg class="icon external" aria-hidden="true"><use href="assets/icons.svg#external"></use></svg></a>
+  </div>
+</header>
+<main id="main" class="read wrap narrow chapter theme-vector">
+<div class="crumb"><a href="library.html">資料室</a>　/　<a href="dictionary.html">アルゴリズム辞典</a>　/　<a href="dictionary.html#vector">vector</a></div>
+<div class="chapter-no">vector　 第 16 章　全8項目</div>
+<h1>ベジェ曲線の解析と近似</h1>
+<div class="byline">TomTomYoung　<time datetime="2026-12-13">2026年12月13日</time></div>
+<p class="guide">vector の作図モデル、選択処理、編集資料に沿って解説します。各項末に実装をたどるためのファイル名や関数名を添えました。</p>
+<nav class="toc" id="toc" aria-label="この章の目次"><strong>この章の目次</strong><ol>
+<li><a href="#vc-derivative">ベジェの高階導関数と前進差分</a></li>
+<li><a href="#vc-tangent">ベジェの単位接線と停止点</a></li>
+<li><a href="#vc-curvature">ベジェの符号付き曲率</a></li>
+<li><a href="#vc-bounds">ベジェの極値から求める境界箱</a></li>
+<li><a href="#vc-flat">弦からの距離で決める適応折れ線化</a></li>
+<li><a href="#vc-length">ベジェ弧長の下限と上限</a></li>
+<li><a href="#vc-rational">有理ベジェと正確な四分円</a></li>
+<li><a href="#vc-arc-cubic">円弧を三次ベジェで近似する</a></li>
+</ol></nav>
+<section id="vc-derivative" class="entry">
+<div class="entry-no">16.01</div>
+<h2>ベジェの高階導関数と前進差分</h2>
+<p class="lead">制御点の隣接差から一つ低い次数の曲線を作り、速度や加速度を評価する。</p>
+<p>Bernstein 基底を微分して整理すると、微分後の制御点は元の辺ベクトルを次数倍したものになる。もう一度微分するときは倍率が一つ減る。</p><div class="formula">Dᵢ = n(Pᵢ₊₁−Pᵢ)<br>Eᵢ = (n−1)(Dᵢ₊₁−Dᵢ)</div><p>二次の (0,0)、(2,4)、(4,0) からは D₀=(4,8)、D₁=(4,−8)。これを t=1/4 で内分した速度は (4,4) になる。加速度は全域で (0,−16)。さらに微分すれば零ベクトルになる。微分の独立変数は曲線パラメータ t なので、実時間を変える場合は別途その倍率を掛ける。</p>
+<p class="sources">src/model/curveAnalysis.js · bezierDerivative</p>
+<div class="pair back"><a href="#vc-derivative" aria-label="ベジェの高階導関数と前進差分の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#vector">索引へ</a></div>
+</section>
+<section id="vc-tangent" class="entry">
+<div class="entry-no">16.02</div>
+<h2>ベジェの単位接線と停止点</h2>
+<p class="lead">進行方向だけを使うには、微分ベクトルの長さが正かどうかを先に調べる。</p>
+<p>速度 v=B′(t) をその長さで割ると、長さ 1 の接線 T が得られる。法線方向に一定距離 d だけ印を置く場合には T の成分を入れ替えて片方の符号を反転する。</p><div class="formula">T = v / ‖v‖　　印の位置 = B(t) + d(−Tᵧ,Tₓ)</div><p>B(t)=(4t,8t(1−t)) の t=1/4 では v=(4,4)。したがって T=(1,1)/√2。d=√2 とすれば印は (1,1.5)+(−1,1)=(0,2.5) に来る。始点と最初のハンドルが重なると始点の速度が消え、この方法では向きが決まらないため <code>null</code> を返す。</p>
+<p class="sources">src/model/curveAnalysis.js · bezierTangent</p>
+<div class="pair back"><a href="#vc-tangent" aria-label="ベジェの単位接線と停止点の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#vector">索引へ</a></div>
+</section>
+<section id="vc-curvature" class="entry">
+<div class="entry-no">16.03</div>
+<h2>ベジェの符号付き曲率</h2>
+<p class="lead">速度と加速度の外積から、進行方向に対する曲がりの向きと強さを読む。</p>
+<p>速度を v、加速度を a と置く。外積は加速度のうち接線に沿う成分を除き、速度の長さの三乗で割るとパラメータの進み方に左右されない値になる。</p><div class="formula">κ = (vₓaᵧ − vᵧaₓ) / ‖v‖³</div><p>B(t)=(4t,8t(1−t)) の中央では v=(4,0)、a=(0,−16)。曲率は −64/64=−1、曲率半径は 1/|κ|=1 になる。制御点を逆順にすると符号が入れ替わる。SVG の下向きに増える y 座標では回転方向の見え方にも注意したい。速度ゼロでは分母が消える。</p>
+<p class="sources">src/model/curveAnalysis.js · bezierCurvature</p>
+<div class="pair back"><a href="#vc-curvature" aria-label="ベジェの符号付き曲率の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#vector">索引へ</a></div>
+</section>
+<section id="vc-bounds" class="entry">
+<div class="entry-no">16.04</div>
+<h2>ベジェの極値から求める境界箱</h2>
+<p class="lead">座標ごとに微分が 0 になる候補を調べ、ハンドルまで含めた箱よりも小さく囲う。</p>
+<p>0〜3 次を扱う。両端を候補に含め、x′ と y′ の根のうち区間内のものを合わせて元の曲線を評価する。三次なら各微分は高々二次。二次方程式 au²+bu+c=0 で二つの実根を得る際、近い数同士の引き算を避ける組み合わせを使う。</p><div class="formula">q = −(b ± √(b²−4ac))/2　（± は b と同符号、0 は正）<br>u₁ = q/a　　u₂ = c/q　（a,q ≠ 0）</div><p>B(t)=(4t,8t(1−t)) では x′=4 に根がなく、y′=8−16t に一つだけ根がある。t=0, 1/2, 1 を調べると x は [0,4]、y は [0,2]。制御点の高さ 4 まで領域を確保すると箱の面積が倍になる。</p>
+<p class="sources">src/model/curveAnalysis.js · bezierBounds</p>
+<div class="pair back"><a href="#vc-bounds" aria-label="ベジェの極値から求める境界箱の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#vector">索引へ</a></div>
+</section>
+<section id="vc-flat" class="entry">
+<div class="entry-no">16.05</div>
+<h2>弦からの距離で決める適応折れ線化</h2>
+<p class="lead">細かく曲がる部分だけを再分割し、許容距離を満たす部分から弦に置き換える。</p>
+<p>両端 A、B を結ぶ線分について、内部制御点 P の最寄り位置を求める。u は [0,1] に切り詰めるため、端の先まで折り返す制御点も検出できる。A=B のときはその一点までの距離を使う。</p><div class="formula">u = clamp(((P−A)·(B−A))/‖B−A‖², 0, 1)<br>距離 = ‖P−(A+u(B−A))‖</div><p>二次の (0,0)、(2,4)、(4,0) の初回距離は 4。中央で二分すると各側は 1/√2 なので、許容距離 0.8 なら 2 本で済む。既定は 0.25、深さは既定 12、最大 18。深さを使い切って距離を満たせなかった場合も点列を返すため、<code>withinTolerance</code> も確認する。</p>
+<p class="sources">src/model/curveAnalysis.js · flattenBezier</p>
+<div class="pair back"><a href="#vc-flat" aria-label="弦からの距離で決める適応折れ線化の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#vector">索引へ</a></div>
+</section>
+<section id="vc-length" class="entry">
+<div class="entry-no">16.06</div>
+<h2>ベジェ弧長の下限と上限</h2>
+<p class="lead">弦長と制御多角形長で弧長を挟み、二分のたびにその幅を縮める。</p>
+<p>両端の直線距離はどんな経路よりも短いか等しい。一方、速度を Bernstein 基底で展開し、各項の長さを足してから積分すると制御多角形長が上限になる。</p><div class="formula">‖Pₙ−P₀‖ ≤ 弧長 ≤ Σ ‖Pᵢ₊₁−Pᵢ‖</div><p>二次の (0,0)、(2,4)、(4,0) では初めの範囲は [4,4√5]。中央で分けて両側の値を足すと [4√2,2√5+2]、およそ [5.657,6.472] まで狭くなる。分けるたびに許容幅も半分ずつ配る。既定幅 0.01、深さ 12。最後に総上限と総下限の差で達成を判定する。浮動小数点の丸めを外側へ保証する区間演算は行わない。</p>
+<p class="sources">src/model/curveAnalysis.js · bezierLengthBounds</p>
+<div class="pair back"><a href="#vc-length" aria-label="ベジェ弧長の下限と上限の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#vector">索引へ</a></div>
+</section>
+<section id="vc-rational" class="entry">
+<div class="entry-no">16.07</div>
+<h2>有理ベジェと正確な四分円</h2>
+<p class="lead">平面上の制御点に重みを加え、三成分で補間してから平面に戻す。</p>
+<p>各点を Hᵢ=(wᵢxᵢ,wᵢyᵢ,wᵢ) へ持ち上げる。この三成分すべてに de Casteljau 法を適用し、最後に得た (X,Y,W) の先頭二成分を W で割る。</p><div class="formula">C(t) = (X/W, Y/W)　　W ≠ 0</div><p>制御点 (1,0)、(1,1)、(0,1) と重み (1,1/√2,1) は単位円の第 1 象限を正確に表す。t=1/2 では X=Y=(1+√2)/4、W=(2+√2)/4 だから両座標は 1/√2。すべて重み 1 の場合の (0.75,0.75) は円の外に出る。正負の重みが混じり W=0 となる点では <code>null</code> を返す。</p>
+<p class="sources">src/model/curveAnalysis.js · rationalBezierPoint</p>
+<div class="pair back"><a href="#vc-rational" aria-label="有理ベジェと正確な四分円の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#vector">索引へ</a></div>
+</section>
+<section id="vc-arc-cubic" class="entry">
+<div class="entry-no">16.08</div>
+<h2>円弧を三次ベジェで近似する</h2>
+<p class="lead">円弧を 90 度以下に区切り、両端の接線に沿ってハンドルを伸ばす。</p>
+<p>回転角 Θ を m=⌈|Θ|/(π/2)⌉ 等分する。一区間の角度を δ、半径を R、角度 θ の増加方向の単位接線を T(θ)=(−sin θ,cos θ) とすると、始点と終点から伸ばす量は次式で決まる。</p><div class="formula">k = (4/3) tan(δ/4)<br>P₁ = P₀ + kR T(θ)　　P₂ = P₃ − kR T(θ+δ)</div><p>単位四分円なら k≈0.552285 なので、(1,0) と (0,1) の間に (1,k)、(k,1) を挟む。中央では円に乗るが、t=1/4 で半径は約 1.000259 になる。回転を逆にすると k も負になる。通常の円弧表示では SVG の A を使うため、この近似誤差は生じない。</p>
+<p class="sources">src/model/curveAnalysis.js · arcToCubics</p>
+<div class="pair back"><a href="#vc-arc-cubic" aria-label="円弧を三次ベジェで近似するの固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#vector">索引へ</a></div>
+</section>
+<p class="guide">参照した公開ソース　<a href="https://github.com/TomTomYoung/vector/tree/55596b817b8adc74db4e3c5237beb43a46fa0a49">vector　55596b8</a></p>
+<nav class="chapter-links" aria-label="章の移動"><a href="dict-vector-15.html">← 前の章　ベジェ曲線の作図と分割</a><a href="dict-vector-17.html">次の章 →　ベジェ曲線の交点</a><a href="dictionary.html#vector">vector の全項目</a><a href="library.html">資料室へ</a></nav>
+</main>
+<div class="stamp-line">
+  <div class="stamps">
+    <a href="./"><img src="assets/altchan.svg" alt="Altchan Pages" width="88" height="31"></a>
+    <a href="bbs.html"><img src="assets/bbs.svg" alt="おしゃべり掲示板" width="88" height="31"></a>
+  </div>
+  <span>サイト更新日　<time datetime="2026-12-13">2026年12月13日</time></span>
+</div>
+<footer class="foot">
+  <div class="wrap">
+    <div class="pair">
+      <a href="./">ホーム</a>
+      <a href="about.html">運営者情報</a>
+      <a href="about.html#contact">お問い合わせ</a>
+      <a href="privacy.html">プライバシーポリシー</a>
+      <a href="https://tomtomyoung.github.io/">ゲームガイド <svg class="icon external" aria-hidden="true"><use href="assets/icons.svg#external"></use></svg></a>
+    </div>
+    <small>© TomTomYoung</small>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ノットの挿入・削除・簡約｜vector のアルゴリズム辞典｜Altchan Pages</title>
+  <meta name="description" content="vector「ノットの挿入・削除・簡約」の10項目。形を保ったまま編集できる点を増やすには、挿入位置の周囲だけ制御点を内分し直す。分母が安全な範囲から一つの枝を選び、影響がその中に収まる削除だけを許す。">
+  <meta name="author" content="TomTomYoung">
+  <link rel="canonical" href="https://tomtomyoung.github.io/altchan-pages/dict-vector-20.html">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="ノットの挿入・削除・簡約｜vector のアルゴリズム辞典｜Altchan Pages">
+  <meta property="og:description" content="vector「ノットの挿入・削除・簡約」の10項目。形を保ったまま編集できる点を増やすには、挿入位置の周囲だけ制御点を内分し直す。分母が安全な範囲から一つの枝を選び、影響がその中に収まる削除だけを許す。">
+  <meta property="og:url" content="https://tomtomyoung.github.io/altchan-pages/dict-vector-20.html">
+  <meta property="og:image" content="https://tomtomyoung.github.io/altchan-pages/assets/coast.png">
+  <link rel="icon" type="image/png" href="assets/cat.png">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/retro.css">
+  <link rel="stylesheet" href="assets/dictionary.css">
+  <script defer src="assets/dictionary.js"></script>
+</head>
+<body>
+<a href="#main" class="skip">本文へ移動</a>
+<header class="mast">
+  <div class="wrap bar">
+    <a class="brand" href="./"><img src="assets/cat.png" width="40" height="40" alt="">Altchan Pages</a>
+    <nav class="nav" aria-label="メインメニュー">
+      <a href="./#works">作品一覧</a>
+      <a href="./#notes">制作ノート</a>
+      <a href="addition.html">数式で描く</a>
+      <a href="library.html#tech">技術室</a>
+      <a href="library.html#world">設定資料室</a>
+      <a href="bbs.html">掲示板</a>
+    </nav>
+    <a class="git" href="https://github.com/TomTomYoung"><svg class="icon github" aria-hidden="true"><use href="assets/icons.svg#github"></use></svg> GitHub <svg class="icon external" aria-hidden="true"><use href="assets/icons.svg#external"></use></svg></a>
+  </div>
+</header>
+<main id="main" class="read wrap narrow chapter theme-vector">
+<div class="crumb"><a href="library.html">資料室</a>　/　<a href="dictionary.html">アルゴリズム辞典</a>　/　<a href="dictionary.html#vector">vector</a></div>
+<div class="chapter-no">vector　 第 20 章　全10項目</div>
+<h1>ノットの挿入・削除・簡約</h1>
+<div class="byline">TomTomYoung　<time datetime="2026-12-13">2026年12月13日</time></div>
+<p class="guide">vector の作図モデル、選択処理、編集資料に沿って解説します。各項末に実装をたどるためのファイル名や関数名を添えました。</p>
+<nav class="toc" id="toc" aria-label="この章の目次"><strong>この章の目次</strong><ol>
+<li><a href="#vc-insert">Boehm 法でノットを一つ挿入する</a></li>
+<li><a href="#vc-insert-rational">NURBS の重みを含むノット挿入</a></li>
+<li><a href="#vc-insert-period">周期スプラインへのノット挿入</a></li>
+<li><a href="#vc-remove">Boehm の式を逆に解くノット削除</a></li>
+<li><a href="#vc-remove-period">周期ノット削除と始端の移動</a></li>
+<li><a href="#vc-local-remove">極を持つ NURBS の局所ノット削除</a></li>
+<li><a href="#vc-ascending">始端順のノット一括簡約</a></li>
+<li><a href="#vc-descending">終端順のノット一括簡約</a></li>
+<li><a href="#vc-least">偏差の小さな候補を選ぶノット簡約</a></li>
+<li><a href="#vc-branch-list">一つの枝に限定する NURBS 簡約</a></li>
+</ol></nav>
+<section id="vc-insert" class="entry">
+<div class="entry-no">20.01</div>
+<h2>Boehm 法でノットを一つ挿入する</h2>
+<p class="lead">形を保ったまま編集できる点を増やすには、挿入位置の周囲だけ制御点を内分し直す。</p>
+<p>挿入値 t が区間 k に入り、すでに s 回現れるとする。i ≤ k−p は元の点をそのまま使い、i &gt; k−s は元の番号を一つずらす。両者の間だけで以下の計算を行う。</p><div class="formula">αᵢ=(t−Uᵢ)/(Uᵢ₊ₚ−Uᵢ)<br>Qᵢ=(1−αᵢ)Pᵢ₋₁+αᵢPᵢ</div><p>二次の (0,0)、(2,4)、(4,0) に内部ノット 0.5 を初めて入れると、中間の二点は (1,2)、(3,2)。同じノットをもう一度入れると (2,2) が加わり、左右の区間がその点を共有する。単一挿入は端点を除いた内部だけが対象で、重複度が次数に達すると追加を止める。</p>
+<p class="sources">src/model/splines.js · insertSplineKnot</p>
+<div class="pair back"><a href="#vc-insert" aria-label="Boehm 法でノットを一つ挿入するの固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#vector">索引へ</a></div>
+</section>
+<section id="vc-insert-rational" class="entry">
+<div class="entry-no">20.02</div>
+<h2>NURBS の重みを含むノット挿入</h2>
+<p class="lead">新しい制御点の位置と重みを一緒に計算し、挿入前と同じ分子と分母を保つ。</p>
+<p>内分比 α と隣り合う重みから、左右の寄与 u,v を先に作る。新しい重みはその和。新しい座標はこの重みで割って求める。</p><div class="formula">u=(1−α)wᵢ₋₁　　v=αwᵢ<br>W=u+v　　Q=(uPᵢ₋₁+vPᵢ)/W</div><p>単一区間の二次で (0,0)、(2,4)、(4,0) に重み (1,2,1) を与え、0.5 を挿入する。新しい内部点は (4/3,8/3) と (8/3,8/3)、重みはどちらも 1.5。元の中点 (2,8/3) が保たれる。正負が打ち消し合って新しい W が 0 になる内分は、この関数では受け付けない。</p>
+<p class="sources">src/model/splines.js · insertSplineKnot ／ doc/spline-knot-insertion.md</p>
+<div class="pair back"><a href="#vc-insert-rational" aria-label="NURBS の重みを含むノット挿入の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#vector">索引へ</a></div>
+</section>
+<section id="vc-insert-period" class="entry">
+<div class="entry-no">20.03</div>
+<h2>周期スプラインへのノット挿入</h2>
+<p class="lead">一周の前後にも同じ値の写しを挿入し、継ぎ目をまたいで影響する制御点を同時に更新する。</p>
+<p>一周分の点列とノットを三周へ展開し、通常の挿入を周期 T だけ離れた各位置に適用する。中央の周期から新しい点と重みを取り出す。延長に使った点が保存用データへ増え続けることはない。</p><div class="formula">T=10、[2,3,5,8,12] に 5.2、次に 12 を挿入<br>→ [2,2,3,5,5.2,8,12]</div><p>この三次の例では、終端の 12 は始端の 2 と同じ場所に当たり、先頭が 2 回に増える。元の制御点は 4 個から 6 個になる。先頭側に置ける個数は末尾側の重複と合わせて数える必要がある。</p>
+<p class="sources">src/adapters/periodicSplineRefinement.js · refinePeriodicSpline</p>
+<div class="pair back"><a href="#vc-insert-period" aria-label="周期スプラインへのノット挿入の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#vector">索引へ</a></div>
+</section>
+<section id="vc-remove" class="entry">
+<div class="entry-no">20.04</div>
+<h2>Boehm の式を逆に解くノット削除</h2>
+<p class="lead">ノットを一つ減らした候補を両側から復元し、再び挿入した結果で変化の大きさを確かめる。</p>
+<p>挿入後の点を Q、削除候補を P として内分の式を解く。左から進むときは α で、右からなら 1−α で割る。左右それぞれの次の式を調べ、大きい除数の側から復元することで丸め誤差の拡大を抑える。</p><div class="formula">左から　Pᵢ=(Qᵢ−(1−α)Pᵢ₋₁)/α<br>右から　Pᵢ₋₁=(Qᵢ−αPᵢ)/(1−α)</div><p>例えば Q₁=(1,2)、P₀=(0,0)、α=1/2 なら P₁=(2,4) に戻る。候補を元のノット列へ戻した後、全区間の偏差上限が許容差内に収まるか再計算する。既定は 10⁻⁷、指定範囲は 0〜10⁶。削除後も点数が次数を超えていなければならない。</p>
+<p class="sources">src/model/splineKnotRemoval.js · removeSplineKnot</p>
+<div class="pair back"><a href="#vc-remove" aria-label="Boehm の式を逆に解くノット削除の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#vector">索引へ</a></div>
+</section>
+<section id="vc-remove-period" class="entry">
+<div class="entry-no">20.05</div>
+<h2>周期ノット削除と始端の移動</h2>
+<p class="lead">継ぎ目に残るノットの数に応じて、一周の始まりを保つか次の目盛りへ移すかを決める。</p>
+<p>周期方向の写しも含めて候補を作る。継ぎ目の重複を一つ減らすだけなら先頭と末尾の値を保つ。最後の一つを消すときは、次に残るノットを新しい始端とし、点と重みの順序を巡回させる。</p><div class="formula">旧範囲 [2,12]、次のノット 3、周期 10<br>新範囲 [3,13]　　旧 t=2.5 ↔ 新 t=12.5</div><p>例えば [2,3,5,8,12] で、削除後も制御点が次数を超え、形の検査も通るなら [3,5,8,13] に移れる。新旧の先頭同士を比較すると別の地点を測ってしまう。周期の対応を戻し、再挿入した結果を元の曲線と照合する。</p>
+<p class="sources">src/adapters/periodicSplineRemoval.js · removePeriodicSplineKnot</p>
+<div class="pair back"><a href="#vc-remove-period" aria-label="周期ノット削除と始端の移動の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#vector">索引へ</a></div>
+</section>
+<section id="vc-local-remove" class="entry">
+<div class="entry-no">20.06</div>
+<h2>極を持つ NURBS の局所ノット削除</h2>
+<p class="lead">削除対象から離れた極をそのまま残すため、変更の影響を受けない区間では入力値の一致を検査する。</p>
+<p>区間 i を評価する de Boor 法が、どの入力を読むかを列挙する。削除ノットの写しを含む区間だけ、同次ベジェの分母と偏差を削除前後の各基底から直接検査する。</p><div class="formula">参照する点・重み　i−p … i<br>参照するノット　i−p+1 … i+p</div><p>値 7.5 の削除が [6,9] に影響する場合、そこを通して安全な分母下限を求める。外側は同じ区間に対応する点、重み、ノットが完全に一致することを求める。これなら別の位置で分母が 0 になってもその周辺を保護できる。[6,9] 内の分母が確認できなければ操作を止める。</p>
+<p class="sources">src/model/splineBranchRemoval.js · branchRemovalDeviation</p>
+<div class="pair back"><a href="#vc-local-remove" aria-label="極を持つ NURBS の局所ノット削除の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#vector">索引へ</a></div>
+</section>
+<section id="vc-ascending" class="entry">
+<div class="entry-no">20.07</div>
+<h2>始端順のノット一括簡約</h2>
+<p class="lead">小さいノットから順に削除を試み、使った許容差を差し引きながら進める。</p>
+<p>一次で x を 0 から 60 まで 10 刻み、y を順に −1,−5,0,−3,−5,−4,0 とする。ノットは [0,0,1,2,3,4,5,6,6]。許容差 7 で最初の内部ノット 1 を消すと、元の高さ −5 は前後の平均 −0.5 へ移る。</p><div class="formula">第 1 段 4.5　　第 2 段 7/3<br>累積上限 ≈ 6.8333　　残り ≈ 0.1667</div><p>次の 2 まで削除でき、5 点が残る。重複があれば同じ値をさらに試す。他の削除によって条件が変わるため、変更があった場合はもう一周する。試行回数は最大 4,096 回。上限に達して処理が完結しないときは部分的な結果を反映しない。</p>
+<p class="sources">src/adapters/splineSimplification.js · simplifySplineKnots</p>
+<div class="pair back"><a href="#vc-ascending" aria-label="始端順のノット一括簡約の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#vector">索引へ</a></div>
+</section>
+<section id="vc-descending" class="entry">
+<div class="entry-no">20.08</div>
+<h2>終端順のノット一括簡約</h2>
+<p class="lead">大きいノットから試すと、同じ許容差でも先に残される曲線の部分が変わる。</p>
+<p>一次で x=0,10,…,60、y=−1,−5,0,−3,−5,−4,0、ノット [0,0,1,2,3,4,5,6,6] とする。終端に近い 5 を消すと、そこでの高さは −4 から −2.5 へ移る。続けて 4 を消すと、3 と 6 を結ぶ線の高さ −2 と、それまでの −5 との差が加わる。</p><div class="formula">許容差 7 − (1.5 + 3) ≈ 2.5</div><p>残る制御点は 5 個。始端順でも 5 個だが、そちらで失われるのは 1 と 2 の点で、残り許容差は約 0.167 だった。削除した回数だけではどの区間がどれだけ変わったか分からない。各段の残差と削除位置を対にして比較できる。</p>
+<p class="sources">src/adapters/splineSimplification.js · simplifySplineKnotsReverse</p>
+<div class="pair back"><a href="#vc-descending" aria-label="終端順のノット一括簡約の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#vector">索引へ</a></div>
+</section>
+<section id="vc-least" class="entry">
+<div class="entry-no">20.09</div>
+<h2>偏差の小さな候補を選ぶノット簡約</h2>
+<p class="lead">一回ごとに全候補の偏差上限を比べ、いま最も小さく変更できる位置を選ぶ。</p>
+<p>一次の x=0,10,…,60、y=−1,−5,0,−3,−5,−4,0、ノット [0,0,1,2,3,4,5,6,6] を許容差 7 で簡約する。最初に 3 を消すと高さは −3 から −2.5 へ変わるだけ。ここから毎回、更新後の曲線で候補を採点し直す。</p><div class="formula">削除順 3 → 5 → 1<br>累積上限 ≈ 0.5 + 1.5 + 4.5 = 6.5</div><p>始端順・終端順の 2 個に対し、この例では 3 個消せて 4 点が残る。同点なら小さいノットを優先し、0 が出たら候補探索を打ち切れる。先の組み合わせをすべて調べる方式ではないので、常に最少の点数にできる保証はない。</p>
+<p class="sources">src/adapters/splineSimplification.js · simplifySplineKnotsLeastError</p>
+<div class="pair back"><a href="#vc-least" aria-label="偏差の小さな候補を選ぶノット簡約の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#vector">索引へ</a></div>
+</section>
+<section id="vc-branch-list" class="entry">
+<div class="entry-no">20.10</div>
+<h2>一つの枝に限定する NURBS 簡約</h2>
+<p class="lead">分母が安全な範囲から一つの枝を選び、影響がその中に収まる削除だけを許す。</p>
+<p>分母のしきい値を 10⁻¹² として元の曲線を分け、<code>branchIndex</code> を 1 から付ける。周期曲線で先頭と末尾の範囲が継ぎ目につながる場合は一つの枝にまとめる。作図用の点の密度はこの選択に影響しない。</p><div class="formula">周期 10、選んだ枝 [0,2] ∪ [8,10]<br>一周ずらすと [8,12] に連結できる</div><p>検査範囲 [9,11] はこの枝に収まるが、[7,11] は外に出る。ノット自体の位置に加えて影響する区間全体を調べるのはこのため。途中で始端が移っても最初に選んだ範囲で判定し、周期移動の丸めで端点や幅が変わる対応は採らない。</p>
+<p class="sources">src/adapters/splineSimplificationBranches.js · listSimplificationBranches ／ branchContains</p>
+<div class="pair back"><a href="#vc-branch-list" aria-label="一つの枝に限定する NURBS 簡約の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#vector">索引へ</a></div>
+</section>
+<p class="guide">参照した公開ソース　<a href="https://github.com/TomTomYoung/vector/tree/55596b817b8adc74db4e3c5237beb43a46fa0a49">vector　55596b8</a></p>
+<nav class="chapter-links" aria-label="章の移動"><a href="dict-vector-19.html">← 前の章　Bスプラインと NURBS の評価</a><a href="dict-vector-21.html">次の章 →　スプラインの次数変更</a><a href="dictionary.html#vector">vector の全項目</a><a href="library.html">資料室へ</a></nav>
+</main>
+<div class="stamp-line">
+  <div class="stamps">
+    <a href="./"><img src="assets/altchan.svg" alt="Altchan Pages" width="88" height="31"></a>
+    <a href="bbs.html"><img src="assets/bbs.svg" alt="おしゃべり掲示板" width="88" height="31"></a>
+  </div>
+  <span>サイト更新日　<time datetime="2026-12-13">2026年12月13日</time></span>
+</div>
+<footer class="foot">
+  <div class="wrap">
+    <div class="pair">
+      <a href="./">ホーム</a>
+      <a href="about.html">運営者情報</a>
+      <a href="about.html#contact">お問い合わせ</a>
+      <a href="privacy.html">プライバシーポリシー</a>
+      <a href="https://tomtomyoung.github.io/">ゲームガイド <svg class="icon external" aria-hidden="true"><use href="assets/icons.svg#external"></use></svg></a>
+    </div>
+    <small>© TomTomYoung</small>
+  </div>
+</footer>
+</body>
+</html>

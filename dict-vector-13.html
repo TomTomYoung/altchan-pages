@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>点群の統計と当てはめ｜vector のアルゴリズム辞典｜Altchan Pages</title>
+  <meta name="description" content="vector「点群の統計と当てはめ」の6項目。各点を等しい重さとして、座標の算術平均を取る。円からはみ出した点を新たな支点とし、必要なときだけ円を作り直す。">
+  <meta name="author" content="TomTomYoung">
+  <link rel="canonical" href="https://tomtomyoung.github.io/altchan-pages/dict-vector-13.html">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="点群の統計と当てはめ｜vector のアルゴリズム辞典｜Altchan Pages">
+  <meta property="og:description" content="vector「点群の統計と当てはめ」の6項目。各点を等しい重さとして、座標の算術平均を取る。円からはみ出した点を新たな支点とし、必要なときだけ円を作り直す。">
+  <meta property="og:url" content="https://tomtomyoung.github.io/altchan-pages/dict-vector-13.html">
+  <meta property="og:image" content="https://tomtomyoung.github.io/altchan-pages/assets/coast.png">
+  <link rel="icon" type="image/png" href="assets/cat.png">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/retro.css">
+  <link rel="stylesheet" href="assets/dictionary.css">
+  <script defer src="assets/dictionary.js"></script>
+</head>
+<body>
+<a href="#main" class="skip">本文へ移動</a>
+<header class="mast">
+  <div class="wrap bar">
+    <a class="brand" href="./"><img src="assets/cat.png" width="40" height="40" alt="">Altchan Pages</a>
+    <nav class="nav" aria-label="メインメニュー">
+      <a href="./#works">作品一覧</a>
+      <a href="./#notes">制作ノート</a>
+      <a href="addition.html">数式で描く</a>
+      <a href="library.html#tech">技術室</a>
+      <a href="library.html#world">設定資料室</a>
+      <a href="bbs.html">掲示板</a>
+    </nav>
+    <a class="git" href="https://github.com/TomTomYoung"><svg class="icon github" aria-hidden="true"><use href="assets/icons.svg#github"></use></svg> GitHub <svg class="icon external" aria-hidden="true"><use href="assets/icons.svg#external"></use></svg></a>
+  </div>
+</header>
+<main id="main" class="read wrap narrow chapter theme-vector">
+<div class="crumb"><a href="library.html">資料室</a>　/　<a href="dictionary.html">アルゴリズム辞典</a>　/　<a href="dictionary.html#vector">vector</a></div>
+<div class="chapter-no">vector　 第 13 章　全6項目</div>
+<h1>点群の統計と当てはめ</h1>
+<div class="byline">TomTomYoung　<time datetime="2026-12-13">2026年12月13日</time></div>
+<p class="guide">vector の作図モデル、選択処理、編集資料に沿って解説します。各項末に実装をたどるためのファイル名や関数名を添えました。</p>
+<nav class="toc" id="toc" aria-label="この章の目次"><strong>この章の目次</strong><ol>
+<li><a href="#vg-mean-point">基準点からの差で求める平均点</a></li>
+<li><a href="#vg-principal-axes">二次元の主成分分析で点群の軸を取る</a></li>
+<li><a href="#vg-fit-line">直交距離を最小にする直線当てはめ</a></li>
+<li><a href="#vg-fit-circle">Kåsa 型の代数的最小二乗による円当てはめ</a></li>
+<li><a href="#vg-closest-pair">全点対を比較する最近点探索</a></li>
+<li><a href="#vg-minimum-enclosing-circle">全点を包む最小円の逐次更新</a></li>
+</ol></nav>
+<section id="vg-mean-point" class="entry">
+<div class="entry-no">13.01</div>
+<h2>基準点からの差で求める平均点</h2>
+<p class="lead">各点を等しい重さとして、座標の算術平均を取る。</p>
+<p>先頭の点 O を基準に、各点との差を集計してから基準点を戻す。似た大きな座標の集まりでは、共通部分を何度も足さずに済む。</p><div class="formula">M=O+Σ(Pᵢ−O)/n</div><p>(1000,3)、(1002,7)、(1004,5) では横の差が 0,2,4、縦が 0,4,2 なので M=(1002,5)。重複した点も一票を持つ。輪郭上の点の密度が偏ると、面積に基づく重心とは離れる。</p>
+<p class="sources">src/model/pointSets.js · meanPoint</p>
+<div class="pair back"><a href="#vg-mean-point" aria-label="基準点からの差で求める平均点の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#vector">索引へ</a></div>
+</section>
+<section id="vg-principal-axes" class="entry">
+<div class="entry-no">13.02</div>
+<h2>二次元の主成分分析で点群の軸を取る</h2>
+<p class="lead">点が最も広がっている方向と、それに直交する方向の分散を分ける。</p>
+<p>平均を引いた x,y から x²,xy,y² の平均 A,B,C を取る。標本数 n で割った共分散行列の固有値と主軸の角度は次の式で得られる。</p><div class="formula">g=√((A−C)²+4B²)　　λ±=(A+C±g)/2　　θ=atan2(2B,A−C)/2</div><p>点 (−1,−1)、(1,1) では A=B=C=1。分散は 2 と 0、主軸は π/4。正方形の四隅なら g=0 となり、どの方向にも同じだけ広がるため軸の値は null になる。</p>
+<p class="sources">src/model/pointSets.js · principalAxes</p>
+<div class="pair back"><a href="#vg-principal-axes" aria-label="二次元の主成分分析で点群の軸を取るの固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#vector">索引へ</a></div>
+</section>
+<section id="vg-fit-line" class="entry">
+<div class="entry-no">13.03</div>
+<h2>直交距離を最小にする直線当てはめ</h2>
+<p class="lead">点から直線へ下ろした垂線の長さの二乗和が最小になる方向を探す。</p>
+<p>中心は点群の平均に置く。直線に沿った分散と垂直な分散の和は方向を変えても一定なので、主成分が最大の向きを直線に選べばよい。</p><div class="formula">P(t)=平均点+t×主軸　　RMS=√(小さい方の分散)</div><p>(2,0)、(2,3)、(2,8) は x=2 の垂直線にぴたりと乗り、RMS は 0。傾きを有限の数にする必要がない。主軸が一意に求まらなければ直線も返さない。</p>
+<p class="sources">src/model/pointSets.js · fitLine · doc/point-set-editing.md</p>
+<div class="pair back"><a href="#vg-fit-line" aria-label="直交距離を最小にする直線当てはめの固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#vector">索引へ</a></div>
+</section>
+<section id="vg-fit-circle" class="entry">
+<div class="entry-no">13.04</div>
+<h2>Kåsa 型の代数的最小二乗による円当てはめ</h2>
+<p class="lead">観測点の近くを通る円を、中心化した座標の連立一次方程式から求める。</p>
+<p>平均点からの差を (x,y)、z=x²+y² とする。円の式 z=2ux+2vy+c の残差を二乗して足す。Σx=Σy=0 なので定数項 c は z の平均になり、中心のずれ (u,v) は次の二式で求まる。</p><div class="formula">2uΣx²+2vΣxy=Σxz　　2uΣxy+2vΣy²=Σyz</div><p>半径は √(c+u²+v²)。原点から左右に 2、上下に 1 の四点なら中心は原点、半径は √2.5。戻り値の RMS は各点までの距離と半径との差から別途計測する。</p><p>三点未満や、共線に近く正規方程式の行列式が相対的に小さい場合は円を返さない。</p>
+<p class="sources">src/model/pointSets.js · fitCircle · doc/point-set-editing.md</p>
+<div class="pair back"><a href="#vg-fit-circle" aria-label="Kåsa 型の代数的最小二乗による円当てはめの固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#vector">索引へ</a></div>
+</section>
+<section id="vg-closest-pair" class="entry">
+<div class="entry-no">13.05</div>
+<h2>全点対を比較する最近点探索</h2>
+<p class="lead">点群の中で最も接近している二点の番号と距離を求める。</p>
+<p>番号 i ごとに j&gt;i の相手だけを調べ、これまでより短いときに二点の番号を更新する。自分自身と逆順の組を避けるため、n 点なら距離計算は n(n−1)/2 回になる。</p><p>(0,0)、(1,0)、(2,0) では隣同士の二組が同じ距離 1 だが、先に見つけた [0,1] が残る。重複点を含む入力では最小距離が 0 になり得る。二点未満なら組を作れない。</p>
+<p class="sources">src/model/pointSets.js · closestPair</p>
+<div class="pair back"><a href="#vg-closest-pair" aria-label="全点対を比較する最近点探索の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#vector">索引へ</a></div>
+</section>
+<section id="vg-minimum-enclosing-circle" class="entry">
+<div class="entry-no">13.06</div>
+<h2>全点を包む最小円の逐次更新</h2>
+<p class="lead">円からはみ出した点を新たな支点とし、必要なときだけ円を作り直す。</p>
+<p>最初は一点を中心とする半径 0 の円。円外の点が現れたらそこを支点に前の点を再検査する。二点なら直径の円、さらに円外の点があれば三点の外接円へと更新する。三点が共線なら最も離れた二点を使う。</p><p>点 (0,0)、(4,0)、(2,1) では最初の二点の直径円に三点目も収まり、半径は 2。すべての点が円周に乗る必要はない。</p><p>包含判定では半径に小さな相対余裕を持たせる。入力順を維持した三重ループなので、処理量は点の並びに左右され、最悪で O(n³) になる。</p>
+<p class="sources">src/model/pointSets.js · minimumEnclosingCircle · doc/point-set-editing.md</p>
+<div class="pair back"><a href="#vg-minimum-enclosing-circle" aria-label="全点を包む最小円の逐次更新の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="dictionary.html#vector">索引へ</a></div>
+</section>
+<p class="guide">参照した公開ソース　<a href="https://github.com/TomTomYoung/vector/tree/55596b817b8adc74db4e3c5237beb43a46fa0a49">vector　55596b8</a></p>
+<nav class="chapter-links" aria-label="章の移動"><a href="dict-vector-12.html">← 前の章　三角形分割とボロノイ図</a><a href="dict-vector-14.html">次の章 →　寸法拘束と数値計算</a><a href="dictionary.html#vector">vector の全項目</a><a href="library.html">資料室へ</a></nav>
+</main>
+<div class="stamp-line">
+  <div class="stamps">
+    <a href="./"><img src="assets/altchan.svg" alt="Altchan Pages" width="88" height="31"></a>
+    <a href="bbs.html"><img src="assets/bbs.svg" alt="おしゃべり掲示板" width="88" height="31"></a>
+  </div>
+  <span>サイト更新日　<time datetime="2026-12-13">2026年12月13日</time></span>
+</div>
+<footer class="foot">
+  <div class="wrap">
+    <div class="pair">
+      <a href="./">ホーム</a>
+      <a href="about.html">運営者情報</a>
+      <a href="about.html#contact">お問い合わせ</a>
+      <a href="privacy.html">プライバシーポリシー</a>
+      <a href="https://tomtomyoung.github.io/">ゲームガイド <svg class="icon external" aria-hidden="true"><use href="assets/icons.svg#external"></use></svg></a>
+    </div>
+    <small>© TomTomYoung</small>
+  </div>
+</footer>
+</body>
+</html>
