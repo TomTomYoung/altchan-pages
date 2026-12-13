@@ -127,6 +127,40 @@ def tools(page):
         assert page.input_value('[type=search]') == keyword
 
 
+def pinball(page):
+    page.goto(origin)
+    page.check('#filters [type=checkbox]')
+    page.fill('[type=search]', 'ピンボール 発射方向')
+    card = page.locator('#repo-Pinball')
+    assert card.is_visible()
+    root = 'https://tomtomyoung.github.io/Pinball/?'
+    for query in ('table=classic', 'table=lab-prisms', 'table=action-giant', 'edit=1'):
+        assert card.locator('a[href="'+root+query+'"]').count() == 1
+    card.locator('a[href="flipper.html"]').click()
+    page.tap('[data-tick="124"]')
+    assert page.input_value('#timeline') == '124'
+    assert '押下中' in page.locator('#totals > div').nth(0).inner_text()
+    assert '押下中' not in page.locator('#totals > div').nth(1).inner_text()
+    page.tap('#next')
+    assert '押下中' in page.locator('#totals > div').nth(1).inner_text()
+    page.tap('#prev')
+    assert page.input_value('#timeline') == '124'
+    page.tap('[data-run="2"]')
+    assert page.locator('#balls circle:visible').count() == 3
+    page.tap('[data-tick="319"]')
+    assert '1,360点' in page.inner_text('#totals')
+    assert page.locator('#pieces circle[fill="#53bb83"]').count() == 3
+    page.tap('[data-tick="698"]')
+    for points in ['110点', '1,610点', '100点']:
+        assert points in page.inner_text('#totals')
+    page.tap('#playback')
+    page.wait_for_function("Number(document.querySelector('#timeline').value) < 100")
+    page.wait_for_function("Number(document.querySelector('#timeline').value) > 1")
+    page.tap('#playback')
+    assert page.inner_text('#playback') == '再生'
+    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+
+
 def mines(page):
     page.goto(origin)
     page.check('#filters [type=checkbox]')
@@ -257,10 +291,11 @@ with sync_playwright() as pw:
         catalog(page)
         tools(page)
         mines(page)
+        pinball(page)
         shooting(page)
         geometry(page)
         workshops(page)
-        for name in ['index', 'addition', 'pixels', 'sudoku', 'privacy', 'geometry', 'word-sets', 'layers', 'stg', 'mines']:
+        for name in ['index', 'addition', 'pixels', 'sudoku', 'privacy', 'geometry', 'word-sets', 'layers', 'stg', 'mines', 'flipper']:
             page.goto(origin + name + '.html')
             assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), (name, width)
         print('Drawing, catalog, layout OK', width)

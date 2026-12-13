@@ -1,0 +1,26 @@
+#replay { background:#101e2a; color:#ecf5f9; border-radius:14px; padding:clamp(8px,2vw,18px); margin:20px 0; font-size:.94rem; line-height:1.5 }
+#replay button, #replay select { color:#f5faff; background:#1f3648; border:1px solid #5b7385; border-radius:7px; font:inherit; font-weight:600; min-height:44px; padding:6px 10px; cursor:pointer; touch-action:manipulation }
+#replay button:disabled { opacity:.5; cursor:default }
+#replay :focus-visible { outline:3px solid #fdffad; outline-offset:2px }
+#replay .traces, #replay .transport, #replay .bookmarks { display:flex; justify-content:center; gap:6px; flex-wrap:wrap }
+#replay .traces { margin-bottom:12px }
+#replay [data-run] { border-color:var(--ink); color:var(--ink); background:transparent }
+#replay [data-run][aria-pressed=true] { color:#0b2434; background:var(--ink) }
+#replay .viewer { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.12fr); align-items:center; gap:16px }
+#board { display:block; width:100%; max-width:350px; margin:auto; border-radius:12px }
+#replay .counter, #totals > div { display:flex; justify-content:space-between; gap:6px; align-items:center; font-variant-numeric:tabular-nums }
+#timeline { width:100%; margin:0; display:block; accent-color:#68dae4; height:36px }
+#replay #playback { background:#bee9da; color:#0e3830; min-width:64px }
+#totals { margin:12px 0 }
+#totals > div { border-bottom:1px solid #385166; padding:6px 0; color:var(--ink) }
+#replay #caption { color:#d9e8f0; font-size:.92rem; margin:12px 0 0; line-height:1.65; min-height:5em }
+#replay .bookmarks button { padding:4px 7px; font-size:.85rem }
+@media(max-width:680px) {
+    #replay .viewer { grid-template-columns:100%; gap:8px }
+    #board { width:min(100%,43dvh) }
+    #replay button, #replay select { font-size:.84rem; padding:5px }
+    #replay .traces { gap:4px }
+    #replay .transport { gap:4px }
+    #replay #caption { min-height:0 }
+    #replay #totals { font-size:.87rem }
+}

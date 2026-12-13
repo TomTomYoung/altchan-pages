@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>フリッパーを押すのが1/60秒遅れたら、なぜ1,500点増えた？｜Altchan Pages</title>
+  <meta name="description" content="Pinball Arcade の同じ台で、フリッパーを押す時点を変えた3つの軌道を重ね、得点が分かれる瞬間をコマ送りで確かめます。">
+  <meta name="author" content="TomTomYoung">
+  <link rel="canonical" href="https://tomtomyoung.github.io/altchan-pages/flipper.html">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="フリッパーを押すのが1/60秒遅れたら、なぜ1,500点増えた？｜Altchan Pages">
+  <meta property="og:description" content="Pinball Arcade の同じ台で、フリッパーを押す時点を変えた3つの軌道を重ね、得点が分かれる瞬間をコマ送りで確かめます。">
+  <meta property="og:url" content="https://tomtomyoung.github.io/altchan-pages/flipper.html">
+  <meta property="og:image" content="https://tomtomyoung.github.io/altchan-pages/assets/coast.png">
+  <link rel="icon" type="image/png" href="assets/cat.png">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/flipper.css">
+  <script type="module" src="assets/flipper.js"></script>
+  <link rel="stylesheet" href="assets/retro.css">
+</head>
+<body>
+<a href="#main" class="skip">本文へ移動</a>
+<header class="mast">
+  <div class="wrap bar">
+    <a class="brand" href="./"><img src="assets/cat.png" width="40" height="40" alt="">Altchan Pages</a>
+    <nav class="nav" aria-label="メインメニュー">
+      <a href="./#works">作品一覧</a>
+      <a href="./#notes">制作ノート</a>
+      <a href="addition.html">数式で描く</a>
+      <a href="library.html#tech">技術室</a>
+      <a href="library.html#world">設定資料室</a>
+      <a href="bbs.html">掲示板</a>
+    </nav>
+    <a class="git" href="https://github.com/TomTomYoung"><svg class="icon github" aria-hidden="true"><use href="assets/icons.svg#github"></use></svg> GitHub <svg class="icon external" aria-hidden="true"><use href="assets/icons.svg#external"></use></svg></a>
+  </div>
+</header>
+<main id="main" class="read wrap narrow">
+<article>
+<a class="crumb" href="./#notes">制作ノート</a>　/　Pinball Arcade
+<h1>フリッパーを押すのが1/60秒遅れたら、なぜ1,500点増えた？</h1>
+<div class="byline">TomTomYoung　·　2026年12月13日</div>
+<p>入門台の「クラシック・トライアングル」で、左向きに発射した球を一度だけ打ち返します。左フリッパーを押す時間はどちらも0.25秒。押し始めを1/60秒ずらしただけで、1球の得点が110点と1,610点に分かれました。</p>
+<section id="replay" aria-label="フリッパーのタイミングを比べる">
+  <div class="traces" role="group" aria-label="表示する軌道">
+    <button data-run="0" aria-pressed="true">124回目</button>
+    <button data-run="1" aria-pressed="true">125回目</button>
+    <button data-run="2" aria-pressed="false">打たない</button>
+  </div>
+  <div class="viewer">
+    <svg id="board" role="img" aria-labelledby="board-title" viewBox="0 0 800 1000">
+      <title id="board-title">左打ちの球とフリッパーを重ねた軌道図</title>
+      <path d="M6 1000 V6 H794 V1000" fill="#0d2331" stroke="#4b6c78" stroke-width="12"/>
+      <g id="pieces"></g><g id="paths"></g><g id="paddles"></g><g id="balls"></g>
+    </svg>
+    <div class="deck">
+      <div class="counter"><span id="moment"></span><span id="frame"></span></div>
+      <input type="range" id="timeline" aria-label="発射からの時間" min="0" max="698" value="165" step="1">
+      <div class="transport">
+        <button id="prev" aria-label="1コマ戻す">−1</button><button id="playback">再生</button><button id="next" aria-label="1コマ進む">＋1</button>
+        <select id="rate" aria-label="再生速度"><option value=".25">¼倍速</option><option value=".5" selected>½倍速</option><option value="1">等速</option></select>
+      </div>
+      <div id="totals"></div>
+      <div class="bookmarks" role="group" aria-label="見どころ">
+        <button data-tick="0">発射</button><button data-tick="124">押す瞬間</button>
+        <button data-tick="232">右上の的</button><button data-tick="319">全点灯</button>
+        <button data-tick="698">結果</button>
+      </div>
+      <p id="caption"></p>
+    </div>
+  </div>
+</section>
+<p>上のボタンで、重ねて表示する軌道を選べます。「押す瞬間」に戻り、＋1でコマ送りしてみてください。回数は、発射から物理計算を何回進めたかを表します。表示中の球が一度でも当たった的は緑色になります。</p>
+<h2>同じ位置でも、板の角度が違う</h2>
+<p>124回目の計算が終わったとき、二つの球の中心はどちらも盤面の左上から右へ311、下へ842の位置にあります。ところが左フリッパーの角度は、先に押した水色が12.6度、まだ押していない黄橙色が24.7度です。角度は水平から時計回りに測っています。</p>
+<p>球を押し上げる向きは、板の傾きで変わります。125回目の計算で二つの球の高さはすでに1ほどずれ、165回目には横方向にも約89の差がつきます。その後、水色の球は右の壁へ、黄橙色の球は右上のバンパーへ向かいます。</p>
+<h2>1,500点の差はどこから来たか</h2>
+<p>どちらの球も、左上の的で100点、振っているフリッパーとの接触で10点を得ます。水色はこの110点のまま落ちます。</p>
+<p>黄橙色は232回目に右上の的で100点を追加。319回目に中央の的の150点と、3基すべてに当てたボーナス1,000点が一緒に入り、1,360点になります。その直後にさらに100点と150点が入って1,610点です。</p>
+<h2>自分でも試す</h2>
+<p><a href="https://tomtomyoung.github.io/Pinball/?table=classic">入門台を開き</a>、方向を「左」にして発射します。左下の坂を下りてきた球が、赤い板の根元に乗るあたりで左ボタンか Z を押してください。球を待つ長さを少しずつ変えて、右上の的に届くか試してみましょう。</p>
+<p>ここに表示したのは、ゲーム本体で台を揺らさずに計算した3回分の記録です。毎秒60回の物理計算の後で球の座標を整数に、左の板の角度を0.1度単位に丸めて保存しています。ボタンを押すのが遅いほど高得点になるとは限りません。角度や位置が変われば、別の軌道になります。</p>
+<p class="refs"><a href="https://github.com/TomTomYoung/Pinball/blob/85c878c12a701aa01e0a28b411b82c90fb1574a9/tools/trace-classic.cjs">軌道を記録するコード</a>　／　<a href="https://github.com/TomTomYoung/Pinball/blob/85c878c12a701aa01e0a28b411b82c90fb1574a9/src/tables.js">台の配置と発射方向</a>　／　<a href="dictionary.html#pinball">ピンボールの計算</a></p>
+</article>
+</main>
+<div class="stamp-line">
+  <div class="stamps">
+    <a href="./"><img src="assets/altchan.svg" alt="Altchan Pages" width="88" height="31"></a>
+    <a href="bbs.html"><img src="assets/bbs.svg" alt="おしゃべり掲示板" width="88" height="31"></a>
+  </div>
+  <span>サイト更新日　<time datetime="2026-12-13">2026年12月13日</time></span>
+</div>
+<footer class="foot">
+  <div class="wrap">
+    <div class="pair">
+      <a href="./">ホーム</a>
+      <a href="about.html">運営者情報</a>
+      <a href="about.html#contact">お問い合わせ</a>
+      <a href="privacy.html">プライバシーポリシー</a>
+      <a href="https://tomtomyoung.github.io/">ゲームガイド <svg class="icon external" aria-hidden="true"><use href="assets/icons.svg#external"></use></svg></a>
+    </div>
+    <small>© TomTomYoung</small>
+  </div>
+</footer>
+</body>
+</html>
