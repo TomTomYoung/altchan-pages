@@ -11,6 +11,7 @@ from subprocess import check_output
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCES = {
+    "D3": ("b86f3d381849184220af3496fcac491f93fb7af7", ("src/framing.js",)),
     "vector": ("5a8d31db821e4d8792ba8dc50a20c98dccdc40d5", (
         "src/adapters/renderedSelectionGeometry.js", "src/adapters/selectionGeometry.js",
         "src/model/selectionRegion.js", "src/model/selectionSample.js",

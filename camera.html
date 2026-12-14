@@ -4,18 +4,20 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>同じ構図でカメラを近づけると、手は何倍に見える？｜Altchan</title>
-  <meta name="description" content="顔を同じ大きさに保ったまま、手前に伸ばした手を大きく描くには。D3 Pose Studio の画角と表示範囲を使い、カメラの位置を図と式で求めます。">
+  <meta name="description" content="D3の3D素体で、画角を30°から90°に変えてみましょう。顔と手の位置で、同じ10 cmが何ピクセルに写るかを比べられます。">
   <meta name="author" content="Altchan">
   <link rel="canonical" href="https://tomtomyoung.github.io/altchan-pages/camera.html">
   <meta property="og:locale" content="ja_JP">
   <meta property="og:type" content="article">
   <meta property="og:title" content="同じ構図でカメラを近づけると、手は何倍に見える？｜Altchan">
-  <meta property="og:description" content="顔を同じ大きさに保ったまま、手前に伸ばした手を大きく描くには。D3 Pose Studio の画角と表示範囲を使い、カメラの位置を図と式で求めます。">
+  <meta property="og:description" content="D3の3D素体で、画角を30°から90°に変えてみましょう。顔と手の位置で、同じ10 cmが何ピクセルに写るかを比べられます。">
   <meta property="og:url" content="https://tomtomyoung.github.io/altchan-pages/camera.html">
   <meta property="og:image" content="https://tomtomyoung.github.io/altchan-pages/assets/coast.png">
   <link rel="icon" type="image/png" href="assets/cat.png">
   <link rel="stylesheet" href="assets/site.css">
   <link rel="stylesheet" href="assets/retro.css">
+  <link rel="stylesheet" href="assets/camera.css">
+  <script type="module" src="assets/camera.js"></script>
 </head>
 <body>
 <a href="#main" class="skip">本文へ移動</a>
@@ -36,8 +38,42 @@
 <main id="main" class="read wrap narrow">
 <div class="crumb"><a href="/library/#tech">技術室</a>　/　D3　/　画角と遠近法</div>
 <h1>同じ構図でカメラを近づけると、手は何倍に見える？</h1>
-<div class="byline">Altchan　<time datetime="2026-12-13">2026年12月13日</time></div>
+<div class="byline">Altchan　<time datetime="2026-12-14">2026年12月14日</time></div>
 <p>漫画のコマで、こちらに手を差し出す人物を描くとします。顔の大きさはちょうどいい。手だけをもっと大きく見せたい。D3 Pose Studio では、同じポーズのまま「表示範囲」を固定して「画角」を広げると、手を手前に突き出した感じが強くなります。ここで実際に動いているのは、カメラです。</p>
+<section id="camera-lab" aria-labelledby="camera-try">
+<h2 id="camera-try">右手をかざして、画角を比べる</h2>
+<div class="lens" hidden>
+  <div class="lens-presets" role="group" aria-label="投影を切り替える">
+    <button type="button" data-angle="30">30°</button>
+    <button type="button" data-angle="60">60°</button>
+    <button type="button" data-angle="90">90°</button>
+    <button type="button" data-angle="ortho">平行投影</button>
+  </div>
+  <div class="lens-demo">
+    <div class="lens-view">
+      <iframe title="D3の3D作例。右手を前にかざした人物" tabindex="-1"></iframe>
+      <div id="lens-message">3D作例を準備中…</div>
+      <div class="lens-plane lens-hand"><span>手の位置</span><i></i><b id="hand-px"></b></div>
+      <div class="lens-plane lens-face"><span>顔の位置</span><i></i><b id="face-px"></b></div>
+      <div class="lens-scale">左右の物差しは各 10 cm</div>
+    </div>
+    <div class="lens-panel">
+      <label for="lens-angle">縦の画角 <output id="lens-deg" for="lens-angle"></output></label>
+      <input type="range" id="lens-angle" min="20" max="90" value="60">
+      <label for="lens-height">写る高さ <output id="lens-cm" for="lens-height"></output></label>
+      <input type="range" id="lens-height" min="160" max="250" step="5" value="200">
+      <div class="lens-calcs" role="status">
+        <span>カメラから顔の面まで</span><strong id="lens-distance"></strong>
+        <span>50 cm 手前の倍率</span><strong id="lens-factor"></strong>
+      </div>
+      <button type="button" id="lens-reset">初期値に戻す</button>
+    </div>
+  </div>
+  <div class="lens-caption">4:3 のコマを 1,600 × 1,200 px で書き出した場合の値です。</div>
+</div>
+<p>「30°」と「90°」を交互に押してみてください。右手の中指の付け根は目の位置より約50 cm手前です。左右の物差しは、それぞれの位置に同じ長さの線を置いたときの見え方を示しています。平行投影にすると、二本はぴったり同じ長さになります。</p>
+<p class="pair"><a class="old-button" id="lens-edit" href="/D3/?example=reach">この構図をD3で開く ↗</a><span>姿勢や手指も編集できます。</span></p>
+</section>
 <h2>画角とカメラの距離を組にする</h2>
 <p>「カメラ」で「透視投影」を選びます。人物の顔の位置に注目して、顔を通り画面と平行な面を考えましょう。この面を基準面と呼びます。D3 では注視点を通る面がそれに当たります。今回は画面の縦に、この面の上の200 cmがちょうど収まるようにします。</p>
 <p>カメラを横から見て、レンズの位置から画面の上端と下端に線を引くと三角形ができます。この二本の線がなす角度が縦の画角です。三角形を水平に二つに分けると、高さ100 cm、底辺がカメラから基準面までの距離 D の直角三角形になります。</p>
@@ -104,8 +140,8 @@
 <h2>ポーズを崩さずに構図を試す</h2>
 <p>実際の素体では、腕が斜めに伸びていれば、腕の長さのうちカメラに向いた分だけが距離の差になります。手のひらを横に向ければ、見えている面の幅も変わります。手の向きや大きさを調整する前に、ポーズを一つ決めて投影方法を切り替えてみてください。</p>
 <p>まず「平行投影」で指の開きや手首の角度を確認します。次に「透視投影」に戻し、「表示範囲」を保って画角を30°から少しずつ上げます。手のシルエットが顔に重なりすぎたら、水平角をずらして、指と目の間に背景が見える位置を探します。</p>
-<p><small>計算例は編集画面が横1,600×縦1,200ピクセル、コマの切り抜きなし、表示範囲200 cmの条件です。編集画面の横幅を高さで割った値が0.83より小さい場合、D3 は表示範囲に補正をかけます。コマの比率を指定した場合も、書き出す範囲が変わります。</small></p>
-<div class="refs"><strong>この記事の資料</strong><br>D3 の版 <code>3f224f0</code> を参照しました。<br>README.md「カメラと背景」、src/viewport.js、src/ui.js、src/export.js</div>
+<p><small>計算例は縦横比4:3のコマで「コマ内の構図を固定」を有効にし、表示範囲を200 cmにしています。端末を縦向きにしてもコマ内の画角は保たれます。旧版で比率を指定して保存した図面では、固定がオフの状態で開きます。「画面全体」を選んだときと固定を外したときは、編集画面の幅と高さの比も写る範囲に影響します。</small></p>
+<div class="refs"><strong>この記事の資料</strong><br>作例はD3と同じ投影計算を使っています。<br><a href="https://github.com/TomTomYoung/D3/blob/b86f3d381849184220af3496fcac491f93fb7af7/src/framing.js">カメラの距離と画角の計算</a>　<a href="https://github.com/TomTomYoung/D3/blob/b86f3d381849184220af3496fcac491f93fb7af7/tests/framing.test.js">構図と書き出しの検査</a></div>
 <nav class="actions" aria-label="次に読む">
   <a class="go" href="/world/">『灯帰りの迷宮』の設定資料室へ <svg class="icon right" aria-hidden="true"><use href="assets/icons.svg#right"></use></svg></a>
   <p class="pair"><a href="/library/#tech">技術室の目次</a><a href="/#repo-D3">作品紹介</a><a href="/bbs/">掲示板に感想を書く</a></p>

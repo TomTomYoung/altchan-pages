@@ -1,7 +1,8 @@
 """Run with python tests/browser.py and Playwright for Python + Chromium.
 
 Check out TomTomYoung/tomtomyoung.github.io next to this repository or
-set ALTCHAN_HOME to its checkout. Both sites run on the same local origin.
+set ALTCHAN_HOME to its checkout. A sibling D3 checkout also enables the
+3D preview and export-to-editor checks. All sites run on the same local origin.
 """
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -13,6 +14,8 @@ from playwright.sync_api import sync_playwright
 
 
 project = Path(__file__).resolve().parents[1]
+d3 = project.parent / 'D3'
+has_d3 = (d3 / 'index.html').is_file()
 home = Path(os.environ.get('ALTCHAN_HOME', project.parent / 'tomtomyoung.github.io')).expanduser().resolve()
 if not (home / 'index.html').is_file():
     raise SystemExit('Set ALTCHAN_HOME to a checkout of TomTomYoung/tomtomyoung.github.io')
@@ -22,7 +25,13 @@ class QuietHandler(SimpleHTTPRequestHandler):
     def translate_path(self, path):
         # Mirror the GitHub Pages project mount, including its static assets.
         mount = '/altchan-pages'
-        if path.startswith(mount + '/') or path.partition('?')[0] == mount:
+        if path.partition('?')[0] == '/D3/':
+            if not has_d3:
+                self.directory = str(project)
+                return super().translate_path('/missing-local-preview')
+            self.directory = str(d3)
+            path = '/index.html'
+        elif path.startswith(mount + '/') or path.partition('?')[0] == mount:
             self.directory = str(project)
             path = path[len(mount):]
         else:
@@ -738,6 +747,45 @@ def selection(page):
     assert '<mask ' in markup and '<clipPath ' in markup and '<filter ' in markup and '<canvas' not in markup
 
 
+def camera(page):
+    page.goto(origin + '#repo-D3')
+    page.click('#repo-D3 a[href$="#camera-lab"]')
+    page.wait_for_url(project_url + 'camera.html#camera-lab')
+    page.wait_for_selector('#lens-angle')
+    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+    if has_d3:
+        page.wait_for_selector('.lens-view iframe.ready', timeout=15000)
+        assert page.frame_locator('.lens-view iframe').locator('#viewport').is_visible()
+    assert page.locator('.lens-hand').evaluate("e=>getComputedStyle(e).backgroundColor") == 'rgba(0, 0, 0, 0)'
+    for angle, distance, hand in [('30', '373.2 cm', '69.3 px'), ('90', '100 cm', '120 px'),
+                                  ('ortho', '平行投影', '60 px')]:
+        page.tap('[data-angle="' + angle + '"]')
+        assert page.inner_text('#lens-distance') == distance
+        assert page.inner_text('#face-px') == '60 px'
+        assert page.inner_text('#hand-px') == hand
+    assert page.is_disabled('#lens-angle')
+    assert page.inner_text('#lens-factor') == '1.00 倍'
+    assert 'ortho=1' in page.get_attribute('#lens-edit', 'href')
+    page.click('[data-angle="60"]')
+    page.press('#lens-angle', 'End')
+    page.press('#lens-height', 'Home')
+    assert page.inner_text('#lens-distance') == '80 cm'
+    assert page.inner_text('#hand-px') == '200 px'
+    assert page.inner_text('#face-px') == '75 px'
+    assert page.get_attribute('#lens-edit','href') == '/D3/?example=reach&fov=90&span=160&ortho=0'
+    page.click('#lens-reset')
+    assert page.input_value('#lens-angle') == '60' and page.input_value('#lens-height') == '200'
+    if has_d3:
+        page.click('[data-angle="30"]')
+        page.click('#lens-edit')
+        page.wait_for_selector('#viewport', timeout=15000)
+        if page.viewport_size['width'] < 600:
+            page.click('[data-do="right"]', timeout=15000)
+        page.wait_for_selector('#camera-size', timeout=15000)
+        assert '373.2 cm' in page.inner_text('#camera-size')
+        assert page.input_value('#frame') == '4:3'
+
+
 with sync_playwright() as pw:
     browser = pw.chromium.launch(executable_path=os.getenv('CHROMIUM'))
     errors = []
@@ -751,6 +799,7 @@ with sync_playwright() as pw:
         drawing(page)
         catalog(page)
         selection(page)
+        camera(page)
         tools(page)
         mines(page)
         errand(page)
