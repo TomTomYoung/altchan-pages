@@ -1,6 +1,5 @@
 (() => {
   const $ = id => document.getElementById(id);
-  const fmt = n => n.toLocaleString('ja-JP');
   const svgNS = 'http://www.w3.org/2000/svg';
   function start(id, update) {
     const panel = $(id);
@@ -9,16 +8,6 @@
     update();
     panel.hidden = false;
   }
-  start('mahjong-lab', () => {
-    const high = $('tile').value === '5', reach = $('reach').checked;
-    const han = 1 + (high ? 2 : 0) + (reach ? 1 : 0);
-    const points = Math.ceil(30 * 2 ** (han + 2) * 4 / 100) * 100;
-    const mine = 27000 + points;
-    const top = 32500 - (Number($('loser').value) ? points : 0);
-    $('score-out').textContent = '平和' + (high ? '・三色同順' : '') + (reach ? '・リーチ' : '')
-      + 'で' + han + '翻30符、' + fmt(points) + '点。自分は' + fmt(mine) + '点、もとの首位は'
-      + fmt(top) + '点。' + fmt(Math.abs(mine - top)) + (mine > top ? '点差で逆転！' : '点届かず2位。');
-  });
   start('city-lab', () => {
     const n = Number($('meadows').value);
     $('hex-count').textContent = n;

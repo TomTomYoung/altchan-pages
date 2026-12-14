@@ -1,0 +1,28 @@
+#mahjong-lab { padding:clamp(10px,2vw,20px); border:1px solid #ccded4; border-radius:10px }
+.mj-options,.mj-caption,.mj-actions { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:6px }
+.mj-options { font-size:.94rem; margin-bottom:8px }
+.mj-options select:focus-visible { outline:3px solid #a94810 }
+.mj-board { padding:12px clamp(8px,3vw,28px) 18px; background:radial-gradient(ellipse at top,#256c57,#133e33); color:white; border-radius:8px; text-align:center }
+.mj-caption { color:#fce5ae; font-size:.84rem }
+.mj-run { display:flex; justify-content:center; gap:5px; margin:6px 0 14px }
+.mj-run span { background:#fffdf0; color:#183327; font:bold 1.5rem/1.1 serif; border-radius:4px; box-shadow:0 3px #bfba9b,0 5px #102b25; padding:5px 10px }
+.mj-run small { display:block; font-size:1rem; color:#146847 }
+.mj-run .mj-win { background:#ffda87; transform:translateY(-4px); box-shadow:0 3px #bc8c38,0 5px #102b25 }
+#roles { font-weight:bold; font-size:1rem; margin-bottom:10px }
+.mj-seat { display:grid; grid-template-columns:1.1fr 1fr .5fr 1fr 1.4fr; align-items:center; padding:6px 0; border-top:1px solid #ffffff40; font:normal 1.05rem/1.65 system-ui,sans-serif; font-variant-numeric:tabular-nums }
+.mj-seat strong { text-align:left }
+.mj-seat small { text-align:right; color:#dceee3 }
+.mj-seat span { color:#d6e9e2 }
+.mj-seat b { font-size:1.12em }
+.mj-seat .mj-gain { color:#ffe3a5 }
+.mj-seat .mj-loss { color:#ffc5b7 }
+#mahjong-lab output { font-size:1rem; padding:.75em; margin:.7em 0 1em }
+.mj-actions .button { flex:auto; justify-content:center; padding:10px }
+@media (max-width:550px) {
+  .mj-seat { font-size:clamp(.75rem,3.6vw,1rem) }
+  .mj-seat small { font-size:.88em }
+  .mj-actions .button { font-size:.88rem; padding-inline:6px }
+  .mj-options label:last-child { width:100%; line-height:2.25 }
+  .mj-options label:last-child select { float:right; margin:0 }
+  #roles { font-size:.89rem }
+}
