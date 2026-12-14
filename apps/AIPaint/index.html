@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>AIPaint — Pixel workspace</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="./style.css">
+<script type="module" src="./src/app.js"></script>
+</head>
+<body>
+<header>
+  <h1><svg width="30" height="30" viewBox="0 0 10 10" aria-hidden="true"><path fill="#137456" d="M1 0h8v1h1v8H9v1H1V9H0V1h1Z"/><path fill="#fff8dc" d="M2 8V4h1V3h1V2h2v1h1v1h1v4H6V6H4v2Z"/><path fill="#ffbb50" d="M7 1h2v2H7z"/><path fill="#137456" d="M4 4h2v1H4z"/></svg>AIPaint</h1>
+  <nav aria-label="制作画面"><a href="#studio" aria-current="page">ドット絵</a><a href="./modeler.html">3Dモデラー</a></nav>
+  <div class="files">
+    <button id="files">新規・開く</button>
+    <button id="save-project" title="レイヤー付きJSONを保存">原稿保存</button>
+    <div class="export"><select id="scale" aria-label="PNGの書き出し倍率"><option value="1">1倍</option><option value="2">2倍</option><option value="4">4倍</option><option value="8">8倍</option></select>
+    <button id="save-png" class="primary" aria-label="PNGを書き出す">PNG<span>書き出し</span> ↓</button></div>
+  </div>
+</header>
+<main>
+<div class="recovery" id="recovery" hidden>前回の自動保存を編集前に復元できます。<button id="resume">続きから描く</button><button id="dismiss" aria-label="復元案内を閉じる">×</button></div>
+<div id="studio">
+  <section class="panel tools" aria-label="描画設定">
+    <div class="tool-set">
+      <h2>描画ツール</h2>
+      <div id="tools" role="group" aria-label="描画ツール"></div>
+      <p id="tool-help" class="help"></p>
+    </div>
+    <div class="colors">
+      <div class="heading"><h2>描画色</h2><label id="swatch"><input id="color" type="color" value="#245749" aria-label="描画色"><span id="hex"></span></label></div>
+      <div id="palette" aria-label="カラーパレット"></div>
+      <div class="sliders">
+        <label>太さ <output id="size-label">1 px</output><input id="size" type="range" min="1" max="32" value="1"></label>
+        <label>濃さ <output id="alpha-label">100%</output><input id="alpha" type="range" min="1" max="100" value="100"></label>
+      </div>
+    </div>
+  </section>
+  <section class="workspace" aria-label="編集画面">
+    <div class="bar">
+      <button id="undo" title="元に戻す" aria-label="元に戻す">↶</button><button id="redo" title="やり直す" aria-label="やり直す">↷</button>
+      <span id="dimensions"></span>
+      <button id="pan" aria-pressed="false" title="ドラッグで表示位置を移動">移動</button>
+      <button id="grid" aria-pressed="false" title="4倍以上でマス目を表示">格子</button>
+      <select id="zoom" aria-label="表示倍率">
+        <option value="fit">全体</option><option value="1">1倍</option><option value="2">2倍</option><option value="4">4倍</option><option value="6">6倍</option><option value="8">8倍</option><option value="12">12倍</option><option value="16">16倍</option><option value="24">24倍</option><option value="32">32倍</option>
+      </select>
+    </div>
+    <div class="canvas-area" id="area"><div id="paper"><canvas id="canvas" width="128" height="128" aria-label="描画キャンバス。ドラッグで描きます。" tabindex="0"></canvas></div></div>
+    <div class="readout"><button id="active-name" title="レイヤーを管理"></button><span id="coordinates">x — / y —</span><span id="document-state"></span></div>
+    <div id="status" class="status" role="status" aria-live="polite">準備中です。</div>
+  </section>
+  <aside>
+    <section class="panel sheets" id="sheets">
+      <div class="heading"><h2>レイヤー</h2><button id="to-canvas">絵に戻る ↑</button><button id="add-layer">＋ 追加</button></div>
+      <div id="layers"></div>
+      <div class="row"><button id="layer-up">前面へ</button><button id="layer-down">背面へ</button><button id="rename">名前</button><button id="remove-layer">削除</button></div>
+      <label>不透明度 <output id="opacity-label"></output><input id="layer-opacity" type="range" min="0" max="100" value="100"></label>
+    </section>
+    <section class="panel examples">
+      <h2>見本から描く</h2>
+      <div class="row"><button id="cat">夜番の猫</button><button id="bottle">薬びん</button><button id="demo">スライム</button></div>
+      <p class="help">レイヤーを選び、「色替え」で変えたい色をタップします。</p>
+    </section>
+    <div class="quick"><a href="#automation">JSON操作 ↓</a><a href="./modeler.html">3Dモデラー ↗</a></div>
+    <p id="autosave" class="help">自動保存はこのブラウザ内だけです。</p>
+  </aside>
+</div>
+<div id="automation">
+  <section class="panel">
+    <div class="heading"><h2>JSONでまとめて描く</h2><a href="#studio">編集画面へ ↑</a></div>
+    <p class="help">選択中のレイヤーIDは <code id="layer-id"></code> です。「直前の描画」で、自分が描いた線や図形の命令を取り込めます。操作全体を一度で取り消せます。</p>
+    <textarea id="commands" spellcheck="false" aria-label="操作JSON" rows="8"></textarea>
+    <div class="row"><button id="apply-json" class="primary">操作を適用</button><button id="last-command" disabled>直前の描画</button><button id="sample-commands">入力例</button></div>
+    <p role="status" id="command-result"></p>
+    <details><summary>現在の状態と機能</summary><pre id="agent-state"></pre></details>
+  </section>
+  <section class="panel">
+    <h2>用途に合うツールを調べる</h2>
+    <label>用途<select id="production-purpose" aria-label="制作用途"></select></label>
+    <label>使用ツール<select id="production-tool" aria-label="使用ツール"></select></label>
+    <p id="engine-badge"></p><p id="route-summary"></p>
+    <button id="open-routed-tool" hidden>3Dモデラーを開く</button>
+    <p class="help">用途を変えても原稿は移動しません。3Dモデラーや他のページに移る前に、原稿を保存してください。</p>
+  </section>
+</div>
+</main>
+<dialog id="file-panel" aria-labelledby="file-title">
+  <div class="heading"><h2 id="file-title">新規・開く</h2><button id="close-files" aria-label="閉じる">×</button></div>
+  <div class="row presets"><button data-side="16">16角</button><button data-side="32">32角</button><button data-side="64">64角</button><button data-side="128">128角</button></div>
+  <form id="create"><div class="row"><label>幅 (px)<input id="width" required type="number" min="1" max="1024" value="128"></label><label>高さ (px)<input id="height" required type="number" min="1" max="1024" value="128"></label></div>
+  <button id="new-document" class="primary">透明な原稿を作る</button></form>
+  <h2>保存した絵を開く</h2>
+  <p class="help">レイヤー付きの原稿JSON、または縦横1〜1024pxのPNGを選べます。画像の処理は端末内で行います。</p>
+  <input id="open-project" type="file" aria-label="原稿JSONまたはPNGを開く" accept=".json,.png,image/png,application/json">
+  <button id="restore">ブラウザ内の自動保存を復元</button>
+  <p role="alert" id="file-error"></p>
+</dialog>
+<footer><a href="https://github.com/TomTomYoung/AIPaint">AIPaint のソースと使い方</a></footer>
+<noscript>このペイントソフトにはJavaScriptが必要です。</noscript>
+</body></html>

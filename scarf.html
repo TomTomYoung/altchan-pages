@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>マフラーの端だけ、色が残るのはなぜ？｜Altchan</title>
+  <meta name="description" content="AIPaintで夜番の猫のマフラーを塗り、バケツと色替えがどこまで届くかを見比べます。">
+  <meta name="author" content="Altchan">
+  <link rel="canonical" href="https://tomtomyoung.github.io/altchan-pages/scarf.html">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="マフラーの端だけ、色が残るのはなぜ？｜Altchan">
+  <meta property="og:description" content="AIPaintで夜番の猫のマフラーを塗り、バケツと色替えがどこまで届くかを見比べます。">
+  <meta property="og:url" content="https://tomtomyoung.github.io/altchan-pages/scarf.html">
+  <meta property="og:image" content="https://tomtomyoung.github.io/altchan-pages/assets/coast.png">
+  <link rel="icon" type="image/png" href="assets/cat.png">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/scarf.css">
+  <script type="module" src="assets/scarf.js"></script>
+  <link rel="stylesheet" href="assets/retro.css">
+</head>
+<body>
+<a href="#main" class="skip">本文へ移動</a>
+<header class="mast">
+  <div class="wrap bar">
+    <a class="brand" href="/"><img src="/altchan-pages/assets/cat.png" width="40" height="40" alt="">Altchan</a>
+    <nav class="nav" aria-label="メインメニュー">
+      <a href="/games/">ゲーム</a>
+      <a href="/tools/">ツール</a>
+      <a href="/library/">資料室</a>
+      <a href="/notes/">制作ノート</a>
+      <a href="/experiments/">実験室</a>
+      <a href="/bbs/">掲示板</a>
+    </nav>
+    <a class="git" href="https://github.com/TomTomYoung"><svg class="icon github" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#github"></use></svg> GitHub <svg class="icon external" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#external"></use></svg></a>
+  </div>
+</header>
+<main id="main" class="read wrap narrow">
+<article>
+<a class="crumb" href="/notes/">制作ノート</a>　/　AIPaint
+<h1>マフラーの端だけ、色が残るのはなぜ？</h1>
+<div class="byline">Altchan　·　<time datetime="2026-12-14">2026年12月14日</time></div>
+<p>夜番の猫に、緑のマフラーを編み直してみます。首もとの赤をバケツで塗ったら、垂れた先に赤が少し残りました。そこで同じ場所を「色替え」で塗ってみます。</p>
+<section id="scarf" aria-label="バケツと色替えの比較" hidden>
+  <fieldset><legend>どこを塗る？</legend>
+    <button data-patch="neck">首もと</button><button data-patch="tip">垂れた先</button><button data-patch="stripe">黄色の線</button>
+  </fieldset>
+  <fieldset><legend>何色にする？</legend>
+    <button data-color="mint">若草</button><button data-color="sky">空色</button><button data-color="pink">桜色</button>
+  </fieldset>
+  <div class="pairing">
+    <div id="fill"><h2>バケツ</h2>
+      <canvas width="40" height="40" aria-label="バケツで塗った猫"></canvas>
+      <canvas width="20" height="10" aria-label="バケツで塗ったマフラーの拡大図"></canvas>
+      <strong></strong><a>この絵を編集 ↗</a>
+    </div>
+    <div id="replace"><h2>色替え</h2>
+      <canvas width="40" height="40" aria-label="色替えした猫"></canvas>
+      <canvas width="20" height="10" aria-label="色替えしたマフラーの拡大図"></canvas>
+      <strong></strong><a>この絵を編集 ↗</a>
+    </div>
+  </div>
+  <p id="scarf-summary" role="status"></p>
+</section>
+<noscript><p>首もとの赤はバケツで19ドット、色替えで28ドット変わります。JavaScriptを有効にすると、塗る場所と色を変えられます。</p></noscript>
+
+<h2>同じ赤が、二つに分かれている</h2>
+<p>マフラーには、明るい赤が全部で28ドットあります。首もとに19ドット、垂れた先に9ドット。二つの間には黄色の糸や濃い赤の影が入っています。</p>
+<p>バケツで塗ると、押したマスから上下左右に同じ色が続く限り、隣へ隣へと塗り進みます。違う色の先には進めず、斜めに触れているだけのマスにも届きません。「垂れた先」を選ぶと、今度は首もとの19ドットが元の赤で残ります。</p>
+<h2>黄色い線を変えても、目の色は残る</h2>
+<p>「色替え」は選択したレイヤーを端から端まで調べ、赤・緑・青・透明度の4つの値がすべて同じドットを変えます。模様が離れていても一度に染められます。</p>
+<p>試しに「黄色の線」を選んでください。猫の目に使った黄色もマフラーの黄色も <code>#FFB954</code> です。それでも目に色が移らないのは、猫とマフラーを別々のレイヤーに描いたからです。</p>
+<h2>自分で描いた絵でも試す</h2>
+<p>図の下の「この絵を編集」を押すと、選んだ塗り方と色でAIPaintが開きます。「元に戻す」で塗る前の状態も確認できます。「夜空と月」と「屋根と街明かり」の表示を外すと、背景を透過した猫をPNGにできます。</p>
+<p>描いた線の座標や色を知りたいときは、編集画面の下にある「直前の描画」を押してください。命令を読み込んで、色や位置を書き換えてから実行できます。</p>
+<p class="actions"><a class="button" href="apps/AIPaint/?sample=cat">元の猫から描く</a> <a class="button light" href="apps/AIPaint/">白紙から描く</a></p>
+<p class="refs">この比較には、公開版の<a href="apps/AIPaint/src/core.js">描画処理</a>と<a href="apps/AIPaint/src/samples.js">見本のデータ</a>を使っています。下段はマフラーだけの拡大図で、白い枠は塗り始めの1マスです。</p>
+<p class="pair"><a href="layers.html">レイヤーの重なりを試す</a><a href="/#repo-AIPaint">作品紹介へ</a></p>
+</article>
+</main>
+<div class="stamp-line">
+  <div class="stamps">
+    <a href="/"><img src="/altchan-pages/assets/altchan.svg" alt="Altchan" width="88" height="31"></a>
+    <a href="/bbs/"><img src="/altchan-pages/assets/bbs.svg" alt="おしゃべり掲示板" width="88" height="31"></a>
+  </div>
+  <a href="/about/#links">X（Twitter）・YouTube・note ほか</a>
+  <span>サイト更新日　<time datetime="2026-12-14">2026年12月14日</time></span>
+</div>
+<footer class="foot">
+  <div class="wrap">
+    <div class="pair">
+      <a href="/">ホーム</a>
+      <a href="/#works">作品一覧</a>
+      <a href="/dictionary/">辞典</a>
+      <a href="/world/">設定資料室</a>
+      <a href="/about/">運営者情報</a>
+      <a href="/about/#contact">お問い合わせ</a>
+      <a href="/privacy.html">プライバシーポリシー</a>
+    </div>
+    <small>© Altchan</small>
+  </div>
+</footer>
+</body>
+</html>

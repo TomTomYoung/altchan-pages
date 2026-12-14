@@ -397,6 +397,69 @@ def kingdom(page):
     page.wait_for_selector('#kingdom')
 
 
+def aipaint(page):
+    app = project_url + 'apps/AIPaint/'
+    page.goto(origin)
+    page.check('#filters [type=checkbox]')
+    page.fill('[type=search]', '夜番の猫')
+    card = page.locator('#repo-AIPaint')
+    assert card.is_visible()
+    card.get_by_text('夜番の猫を編集', exact=True).click()
+    page.wait_for_selector('#layers .layer')
+    assert page.url == app + '?sample=cat'
+    assert page.locator('#layers .layer').count() == 4
+    assert page.inner_text('#active-name') == 'マフラー'
+    assert page.evaluate("""() => {
+        const box = document.querySelector('#canvas').getBoundingClientRect();
+        return box.left >= 0 && box.right <= innerWidth && box.top > 0 && box.bottom <= innerHeight;
+    }""")
+    page.goto(origin)
+    card.locator('a[href="/altchan-pages/scarf.html"]').click()
+    page.wait_for_selector('#scarf')
+    assert page.inner_text('#fill strong') == '19ドット'
+    assert page.inner_text('#replace strong') == '28ドット'
+    page.click('[data-patch="stripe"]')
+    assert page.inner_text('#fill strong') == '2ドット'
+    assert page.inner_text('#replace strong') == '8ドット'
+    page.click('[data-patch="tip"]')
+    page.click('[data-color="pink"]')
+    assert page.inner_text('#fill strong') == '9ドット'
+    assert page.inner_text('#replace strong') == '28ドット'
+    page.click('#fill a')
+    page.wait_for_selector('#layers .layer')
+    assert page.url.startswith(app + '?sample=cat')
+    assert page.input_value('#color') == '#f49ca6'
+    count = """() => {
+        const d=document.getElementById('canvas').getContext('2d').getImageData(0,0,40,40).data;
+        let n=0;
+        for (let i=0;i<d.length;i+=4)
+            if (d[i]===244 && d[i+1]===156 && d[i+2]===166 && d[i+3]===255) n++;
+        return n;
+    }"""
+    assert page.evaluate(count) == 9
+    page.click('#undo')
+    assert page.evaluate(count) == 0
+    page.click('#redo')
+    assert page.evaluate(count) == 9
+    page.goto(origin + 'tools/')
+    page.get_by_text('薬びんを編集', exact=True).click()
+    page.wait_for_selector('#layers .layer')
+    assert page.locator('#layers .layer').count() == 3
+    page.click('#demo')
+    page.wait_for_function("document.querySelectorAll('#layers .layer').length === 2")
+    page.goto(origin + 'tools/')
+    page.locator('a[href="/altchan-pages/apps/AIPaint/modeler.html"]').click()
+    page.wait_for_selector('#model-canvas')
+    assert page.url == app + 'modeler.html'
+    page.goto(app)
+    page.wait_for_selector('#layers .layer')
+    assert page.inner_text('#dimensions') == '128 × 128 px'
+    assert page.locator('#layers .layer').count() == 1
+    for path in ['tools/', 'experiments/', 'notes/']:
+        page.goto(origin + path)
+        assert page.locator('a[href^="/altchan-pages/scarf.html"]').count() == 1
+
+
 with sync_playwright() as pw:
     browser = pw.chromium.launch(executable_path=os.getenv('CHROMIUM'))
     errors = []
@@ -413,11 +476,12 @@ with sync_playwright() as pw:
         mines(page)
         errand(page)
         kingdom(page)
+        aipaint(page)
         pinball(page)
         shooting(page)
         geometry(page)
         workshops(page)
-        for name in ['index', 'addition', 'pixels', 'sudoku', 'privacy', 'geometry', 'word-sets', 'layers', 'stg', 'mines', 'flipper', 'errand', 'kingdom']:
+        for name in ['index', 'addition', 'pixels', 'sudoku', 'privacy', 'geometry', 'word-sets', 'layers', 'stg', 'mines', 'flipper', 'errand', 'kingdom', 'scarf']:
             base = origin if name in ('index', 'privacy') else project_url
             response = page.goto(base + name + '.html')
             assert response.ok, response.url
