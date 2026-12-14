@@ -1,0 +1,172 @@
+{
+  "id": "kagaribi_f1",
+  "region": 1,
+  "floor": 1,
+  "name": "篝火の迷宮・1F 灯番の巡回路",
+  "tiles": [
+    "###############",
+    "#.............#",
+    "#.###.###.###.#",
+    "#...#...#...#.#",
+    "###.#.#.#.#.#.#",
+    "#...#.#...#...#",
+    "#.###.#####.#.#",
+    "#.............#",
+    "###############"
+  ],
+  "entrance": {
+    "x": 1,
+    "y": 1,
+    "facing": "east"
+  },
+  "background": "corridor",
+  "music": "exploration",
+  "encounter": "kagaribi_roaming",
+  "encounterRate": 0.22,
+  "objects": [
+    {
+      "id": "exit",
+      "x": 1,
+      "y": 1,
+      "name": "灯帰りへの階段",
+      "kind": "exit",
+      "trigger": "interact",
+      "safe": true,
+      "script": "kagaribi.exit",
+      "interactionRange": "here"
+    },
+    {
+      "id": "history",
+      "x": 3,
+      "y": 1,
+      "name": "灯番の巡回記録",
+      "kind": "clue",
+      "trigger": "interact",
+      "script": "kagaribi.history",
+      "interactionRange": "here"
+    },
+    {
+      "id": "supply_rope",
+      "name": "配管固定用の備品箱",
+      "x": 1,
+      "y": 1,
+      "kind": "chest",
+      "trigger": "interact",
+      "interactionRange": "here",
+      "safe": true,
+      "script": "treasure.package.kagaribi_f1.supply_rope",
+      "treasure": {
+        "kind": "chest",
+        "uses": 1,
+        "reset": "never",
+        "rewards": {
+          "items": {
+            "rope": 1
+          }
+        },
+        "afterText": "予備のロープは受け取り済みだ。",
+        "message": "配管修理用のロープを1本受け取った。使い切った場合は町の旅道具店で補充できる。"
+      },
+      "once": false
+    }
+  ],
+  "initiallyKnown": [
+    "0,0",
+    "1,0",
+    "2,0",
+    "3,0",
+    "4,0",
+    "5,0",
+    "6,0",
+    "7,0",
+    "8,0",
+    "9,0",
+    "10,0",
+    "11,0",
+    "12,0",
+    "13,0",
+    "14,0",
+    "0,1",
+    "1,1",
+    "2,1",
+    "3,1",
+    "4,1",
+    "5,1",
+    "6,1",
+    "7,1",
+    "8,1",
+    "9,1",
+    "10,1",
+    "11,1",
+    "12,1",
+    "13,1",
+    "14,1",
+    "0,2",
+    "1,2",
+    "2,2",
+    "3,2",
+    "4,2",
+    "5,2",
+    "6,2",
+    "7,2",
+    "8,2",
+    "9,2",
+    "10,2",
+    "11,2",
+    "12,2",
+    "13,2",
+    "14,2",
+    "0,3",
+    "1,3",
+    "2,3",
+    "3,3",
+    "4,3",
+    "5,3",
+    "6,3",
+    "7,3",
+    "8,3",
+    "9,3",
+    "10,3",
+    "11,3",
+    "12,3",
+    "13,3",
+    "14,3"
+  ],
+  "encounterPool": [
+    {
+      "encounter": "kagaribi_roaming",
+      "weight": 40
+    },
+    {
+      "encounter": "kagaribi_soot_ball_solo",
+      "weight": 10
+    },
+    {
+      "encounter": "kagaribi_wax",
+      "weight": 35
+    },
+    {
+      "encounter": "kagaribi_pests",
+      "weight": 15
+    }
+  ],
+  "dungeon": "kagaribi",
+  "cells": {
+    "legend": {
+      "F": "stone_floor",
+      "W": "stone_wall"
+    },
+    "rows": [
+      "WWWWWWWWWWWWWWW",
+      "WFFFFFFFFFFFFFW",
+      "WFWWWFWWWFWWWFW",
+      "WFFFWFFFWFFFWFW",
+      "WWWFWFWFWFWFWFW",
+      "WFFFWFWFFFWFFFW",
+      "WFWWWFWWWWWFWFW",
+      "WFFFFFFFFFFFFFW",
+      "WWWWWWWWWWWWWWW"
+    ],
+    "overrides": {}
+  }
+}
