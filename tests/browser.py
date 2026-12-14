@@ -350,6 +350,53 @@ def errand(page):
         assert page.locator('a[href^="/altchan-pages/errand.html"]').count() == 1
 
 
+def kingdom(page):
+    page.goto(origin)
+    card = page.locator('#repo-kingdom')
+    for mode in ('single', 'ai-conquest'):
+        assert card.locator(f'a[href="/kingdom/?mode={mode}"]').count() >= 1
+    card.locator('a[href="/altchan-pages/kingdom.html"]').click()
+    page.wait_for_load_state('domcontentloaded')
+    assert page.url == project_url + 'kingdom.html'
+    assert page.locator('a.button[href="/kingdom/?mode=single"]').count() == 1
+
+    def verify(side, land, gold, culture, border, gain):
+        root = page.locator('#' + side)
+        assert root.locator('.area').inner_text() == f'{land}マス'
+        assert root.locator('.budget').inner_text() == f'{gold} Gold'
+        assert root.locator('.total').inner_text() == f'累計文化 {culture}'
+        assert root.locator('.bank').inner_text() == f'次の拡張へ {border} / 10'
+        assert root.locator('polygon.home').count() == 7
+        assert root.locator('polygon.extension').count() == land - 7
+        assert root.locator('path.added').count() == gain
+
+    verify('produce', 7, 106, 6, 6, 0)
+    verify('buy', 8, 26, 12, 2, 1)
+    page.click('[data-turn="0"]')
+    assert page.is_disabled('#previous')
+    verify('buy', 7, 20, 0, 0, 0)
+    verify('produce', 7, 100, 0, 0, 0)
+    page.click('[data-turn="5"]')
+    verify('produce', 8, 110, 10, 0, 1)
+    verify('buy', 9, 30, 20, 0, 1)
+    page.click('#previous')
+    assert page.inner_text('#produce .construction') == '生産 16 / 20'
+    page.locator('#round').press('ArrowRight')
+    assert page.inner_text('#produce .construction') == '建設済み'
+    page.click('#next')
+    verify('produce', 8, 112, 14, 4, 0)
+    page.click('[data-turn="12"]')
+    assert page.is_disabled('#next')
+    verify('buy', 11, 44, 48, 8, 0)
+    verify('produce', 10, 124, 38, 8, 0)
+    for path in ['games/', 'experiments/', 'notes/']:
+        page.goto(origin + path)
+        assert page.locator('a[href^="/altchan-pages/kingdom.html"]').count() == 1
+    page.goto(project_url + 'city.html')
+    page.click('a[href="kingdom.html"]')
+    page.wait_for_selector('#kingdom')
+
+
 with sync_playwright() as pw:
     browser = pw.chromium.launch(executable_path=os.getenv('CHROMIUM'))
     errors = []
@@ -365,11 +412,12 @@ with sync_playwright() as pw:
         tools(page)
         mines(page)
         errand(page)
+        kingdom(page)
         pinball(page)
         shooting(page)
         geometry(page)
         workshops(page)
-        for name in ['index', 'addition', 'pixels', 'sudoku', 'privacy', 'geometry', 'word-sets', 'layers', 'stg', 'mines', 'flipper', 'errand']:
+        for name in ['index', 'addition', 'pixels', 'sudoku', 'privacy', 'geometry', 'word-sets', 'layers', 'stg', 'mines', 'flipper', 'errand', 'kingdom']:
             base = origin if name in ('index', 'privacy') else project_url
             response = page.goto(base + name + '.html')
             assert response.ok, response.url
