@@ -1,0 +1,55 @@
+.gate-lab {
+  border: 2px solid #162e40;
+  background: #edf3ef;
+  margin: 1rem auto 1.5rem;
+  box-shadow: 3px 3px #162e40;
+  border-radius: 4px;
+  line-height: 1.5;
+  font-size: .96rem;
+  max-width: 580px;
+}
+.gate-lab button,.gate-start select {
+  min-height: 42px;
+  border: 1px solid #243d51;
+  border-radius: 3px;
+  background: white;
+  color: #162e40;
+  font: inherit;
+  padding: 4px 9px;
+  font-weight: 650;
+  touch-action: manipulation;
+}
+.gate-start,.gate-state,.gate-advice,.gate-key { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 14px }
+.gate-start { flex-wrap: wrap }
+.gate-state,.gate-key { background: #162e40; color: #f9ebc9; font-variant-numeric: tabular-nums }
+.gate-state { padding-bottom: 0 }
+.gate-key { justify-content: center; gap: 1.35em; padding-top: 0; font-size: .88em }
+.gate-key span:first-child { color: #74e6e1 }
+.gate-key span:nth-child(2) { color: #ffe389 }
+.gate-key span:last-child { color: #ffb689 }
+.gate-board:focus-visible { outline: 3px solid #b75416; outline-offset: 3px }
+#gate-floor { display: block; width: 100%; cursor: pointer }
+.gate-progress { padding: 10px 14px; background: #fff8dc; border-bottom: 1px solid #d1c7a9 }
+.gate-progress strong { display: block; color: #86441c; margin-bottom: 3px }
+.gate-progress span { display: block; min-height: 3em }
+.gate-pad { display: grid; grid-template-columns: repeat(3,1fr); gap: 7px; padding: 12px 14px 4px }
+.gate-pad button { box-shadow: 1px 1px #19374e; min-height: 45px }
+.gate-lab button:disabled { color: #687573; cursor: default; background: #eef0eb; box-shadow: none }
+.gate-lab button:hover:enabled,.gate-pad button.suggested { background: #ffe78e }
+.gate-pad button:active:enabled { transform: translateY(1px); box-shadow: none }
+.gate-advice { color: #1e4d46; font-size: .91em; min-height: 48px }
+.gate-advice label { display: flex; align-items: center; gap: 4px; white-space: nowrap; cursor: pointer; font-weight: 650 }
+.gate-advice input { accent-color: #126547; width: 18px; height: 18px }
+#gate-detail { font-size: .94rem; color: #405862 }
+@media(max-width:550px){
+  .gate-lab { font-size: .86rem; margin-right: 3px }
+  .gate-pad,.gate-advice,.gate-start,.gate-progress,.gate-key { padding-inline: 8px }
+  .gate-pad { gap: 5px }
+  .gate-start label { display: flex; flex-direction: column; gap: 2px; flex: 1 }
+  .gate-start { align-items: end }
+  .gate-lab button { padding-inline: 1px; font-size: clamp(.72rem,3.65vw,.87rem) }
+  #gate-reset { padding: 4px 10px }
+  .gate-key { gap: .85em }
+  .gate-progress span { min-height: 4.5em }
+  .gate-advice { font-size: .85em }
+}

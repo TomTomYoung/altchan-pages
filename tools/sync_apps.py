@@ -11,6 +11,7 @@ from subprocess import check_output
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCES = {
+    "adv": ("b65a3abd4b88f6f24394109c7ea131e535c5d7c6", ("data/maps/kagaribi_f1.json",)),
     "D3": ("b86f3d381849184220af3496fcac491f93fb7af7", ("src/framing.js",)),
     "vector": ("5a8d31db821e4d8792ba8dc50a20c98dccdc40d5", (
         "src/adapters/renderedSelectionGeometry.js", "src/adapters/selectionGeometry.js",

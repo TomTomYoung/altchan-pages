@@ -786,6 +786,64 @@ def camera(page):
         assert page.input_value('#frame') == '4:3'
 
 
+def gate(page):
+    page.goto(origin+'#repo-adv')
+    page.click('#repo-adv a[href$="#gate-practice"]')
+    page.wait_for_url(project_url + 'gate.html#gate-practice')
+    page.wait_for_selector('#gate-position')
+    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+    board=page.locator('.gate-board')
+    def position(x,y,d,steps):
+        assert page.inner_text('#gate-position').split()==[f'（{x},',f'{y}）',d+'向き']
+        assert page.inner_text('#gate-steps')==f'{steps} 歩'
+    def tap(command):
+        page.tap('[data-step="'+command+'"]')
+    def key(k,n=1):
+        for _ in range(n):
+            board.press(k)
+    position(1,1,'東',0)
+    tap('right')
+    tap('forward')
+    position(1,2,'南',1)
+    page.check('#gate-hints')
+    assert '後退' in page.inner_text('#gate-tip')
+    page.click('#gate-undo')
+    position(1,1,'南',0)
+    key('ArrowLeft')
+    key('ArrowUp',7)
+    position(8,1,'東',7)
+    key('ArrowLeft')
+    key('Enter')
+    assert '消えた松明' in page.inner_text('#gate-news')
+    key('ArrowRight')
+    key('ArrowUp')
+    assert '老灯番' in page.inner_text('#gate-goal')
+    key('ArrowUp',4)
+    key('ArrowRight')
+    key('ArrowUp',2)
+    position(13,3,'南',14)
+    key('ArrowDown',2)
+    key('ArrowRight')
+    key('ArrowUp',12)
+    position(1,1,'西',28)
+    assert '練習完了' in page.inner_text('#gate-goal')
+    assert page.is_disabled('[data-step="forward"]')
+    page.click('#gate-undo')
+    position(2,1,'西',27)
+    page.select_option('#gate-start','corner')
+    position(13,1,'東',0)
+    tap('forward')
+    position(13,1,'東',0)
+    assert '壁' in page.inner_text('#gate-news')
+    page.select_option('#gate-start','return')
+    tap('forward')
+    tap('forward')
+    assert '入口の灯' in page.inner_text('#gate-goal')
+    page.click('#gate-reset')
+    position(13,3,'南',0)
+    assert page.is_disabled('#gate-undo')
+
+
 with sync_playwright() as pw:
     browser = pw.chromium.launch(executable_path=os.getenv('CHROMIUM'))
     errors = []
@@ -800,6 +858,7 @@ with sync_playwright() as pw:
         catalog(page)
         selection(page)
         camera(page)
+        gate(page)
         tools(page)
         mines(page)
         errand(page)

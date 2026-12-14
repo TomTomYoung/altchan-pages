@@ -4,18 +4,20 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>「帰らない灯番」の歩き方｜Altchan</title>
-  <meta name="description" content="篝火の迷宮の入口から最初の曲がり角へ。地図と向きの読み方を解説します。">
+  <meta name="description" content="『灯帰りの迷宮』の1階を歩き、見習いと老灯番を捜す道順を練習できます。曲がり角や帰り道からも始められます。">
   <meta name="author" content="Altchan">
   <link rel="canonical" href="https://tomtomyoung.github.io/altchan-pages/gate.html">
   <meta property="og:locale" content="ja_JP">
   <meta property="og:type" content="article">
   <meta property="og:title" content="「帰らない灯番」の歩き方｜Altchan">
-  <meta property="og:description" content="篝火の迷宮の入口から最初の曲がり角へ。地図と向きの読み方を解説します。">
+  <meta property="og:description" content="『灯帰りの迷宮』の1階を歩き、見習いと老灯番を捜す道順を練習できます。曲がり角や帰り道からも始められます。">
   <meta property="og:url" content="https://tomtomyoung.github.io/altchan-pages/gate.html">
   <meta property="og:image" content="https://tomtomyoung.github.io/altchan-pages/assets/coast.png">
   <link rel="icon" type="image/png" href="assets/cat.png">
   <link rel="stylesheet" href="assets/site.css">
   <link rel="stylesheet" href="assets/retro.css">
+  <link rel="stylesheet" href="assets/gate.css">
+  <script type="module" src="assets/gate.js"></script>
 </head>
 <body>
 <a href="#main" class="skip">本文へ移動</a>
@@ -37,12 +39,73 @@
 <article>
 <a class="crumb" href="/notes/">制作ノート</a>　/　探索 RPG
 <h1>「帰らない灯番」の歩き方</h1>
-<div class="byline">Altchan　·　2026年12月13日</div>
+<div class="byline">Altchan　·　2026年12月14日</div>
 <p>『灯帰りの迷宮』で最初の依頼「帰らない灯番」を受けたら、捜すのは巡回から戻らない見習いと老灯番の二人です。見習いは入口のすぐそば。老灯番のいる支道も、同じ1階にあります。まずは地図の一番上の通路をたどってみましょう。</p>
 
 <h2>篝火広場で最初に入るのは灯番組合</h2>
 <p>新しく始めたときのシナリオ第2版では、篝火広場に「灯番組合」と「迷宮へ」の両方が並びます。先に「灯番組合」に入り、「依頼掲示板を見る」を選びます。依頼が多くて見つからないときは、検索欄に「帰らない」と入れてください。</p>
 <p>「帰らない灯番」の<strong>「依頼を受ける」</strong>を押すと、同じ依頼の欄に「迷宮の入口へ向かう（篝火の迷宮）」が現れます。そこから直接出発できます。もし先に迷宮へ入ってしまい、最初の一歩で誰にも会えなかったら、「手帳」の「受注中」にこの依頼があるか確かめましょう。</p>
+
+<section id="gate-practice" aria-labelledby="gate-heading">
+<h2 id="gate-heading">灯番の巡回路を歩いてみる</h2>
+<p>地図は北が上で、隊は東を向いています。右隣に進むには、最初にどのボタンを押せばいいでしょうか。</p>
+<div class="gate-lab" hidden>
+  <div class="gate-start">
+    <label>練習する区間
+      <select id="gate-start">
+        <option value="start">入口から往復</option>
+        <option value="corner">曲がり角から</option>
+        <option value="return">帰り道から</option>
+      </select>
+    </label>
+    <button id="gate-reset" type="button">やり直す</button>
+  </div>
+  <div class="gate-board" tabindex="0" role="group" aria-label="篝火の迷宮1階の歩行練習。上で前進、下で後退、左右で方向転換、Enterで調べる">
+    <div class="gate-state"><strong id="gate-position"></strong><span id="gate-steps"></span></div>
+    <svg id="gate-floor" viewBox="0 0 600 360" role="img" aria-labelledby="gate-floor-title gate-floor-desc">
+      <title id="gate-floor-title">篝火の迷宮1階の地図</title>
+      <desc id="gate-floor-desc"></desc>
+      <defs>
+        <pattern id="gate-block" width="40" height="40" patternUnits="userSpaceOnUse">
+          <rect width="40" height="40" fill="#162e40"/>
+          <path d="M0 1H40M0 21H40M20 0V20M1 20V40" fill="none" stroke="#203d4e" stroke-width="2"/>
+        </pattern>
+        <pattern id="gate-tile" width="40" height="40" patternUnits="userSpaceOnUse">
+          <rect width="40" height="40" fill="#c2cfc8"/>
+          <path d="M0 40V0H40" stroke="#f9ecd2" stroke-width="5" fill="none"/>
+          <path d="M0 39H39V0" stroke="#96afab" stroke-width="2" fill="none"/>
+        </pattern>
+      </defs>
+      <rect width="600" height="360" fill="url(#gate-block)"/>
+      <path id="gate-rooms" fill="url(#gate-tile)"/>
+      <g id="gate-torches" stroke="#ed9960" stroke-width="5" fill="#182530"></g>
+      <path d="M47 72H55V64H64V56H73V48" fill="none" stroke="#40536b" stroke-width="4"/>
+      <text x="580" y="25" fill="#fff3cc" font-size="21" text-anchor="middle">北</text>
+      <polyline id="gate-way" fill="none" stroke="#087558" stroke-width="6" stroke-linecap="round" stroke-dasharray="4 11"/>
+      <path id="gate-target" d="M0 -17 16 0 0 17 -16 0Z" fill="#ffd652" stroke="#75430d" stroke-width="3"/>
+      <g id="gate-party"><circle r="18" fill="#112d43" stroke="white" stroke-width="2"/><path d="M0 -15 12 12 0 6 -12 12Z" fill="#68eaea"/></g>
+    </svg>
+    <div class="gate-key"><span>▲ 現在地</span><span>◆ 目的地</span><span>▥ 消えた松明</span></div>
+    <div class="gate-progress" role="status" aria-atomic="true">
+      <strong id="gate-goal"></strong>
+      <span id="gate-news"></span>
+    </div>
+    <div class="gate-pad">
+      <button type="button" data-step="left">↶ 左を向く</button>
+      <button type="button" data-step="forward">↑ 前へ</button>
+      <button type="button" data-step="right">↷ 右を向く</button>
+      <button type="button" data-step="check">調べる</button>
+      <button type="button" data-step="back">↓ 後退</button>
+      <button type="button" id="gate-undo">1手戻す</button>
+    </div>
+    <div class="gate-advice">
+      <label><input id="gate-hints" type="checkbox"> 道順を表示</label>
+      <span id="gate-tip"></span>
+    </div>
+  </div>
+</div>
+<p id="gate-detail">本編の1階を使った移動の練習です。地図を選ぶと矢印キーでも操作でき、Enterで周囲を調べられます。戦闘と会話は省略し、燃料やセーブデータには影響しません。帰りは北の通路へ戻る道順を案内します。</p>
+</section>
 
 <h2>入口で右を向くと、最初の一歩で道を外れます</h2>
 <p>「地図」を開くと、入口の現在地は（1, 1）。右に伸びる通路が東です。隊はすでに東を向いています。地図を閉じたら、<strong>上矢印を1回</strong>押してください。画面の「前へ」も同じ操作です。（2, 1）に足を踏み入れると、新人の灯番が話し始めます。</p>
@@ -97,6 +160,7 @@
 <p>老灯番に肩を貸したあと、一時的に「帰還印で町へ戻る」が使えなくなります。来た道を戻るなら、南を向いたまま下矢印で2歩後退すると、さっきの角です。そこから右を向くと西、つまり入口の方角になります。帰り道で何が起きるかは、入口で新人に頼んだことを思い出しながら確かめてみてください。</p>
 <p>「手帳」の次の目的地が灯番詰所に変わったら、入口の（1, 1）で Enter を押します。調べる対象がいくつか並んだら「灯帰りへの階段」を選びます。灯番詰所は広場から「灯番組合」に入った奥にあります。</p>
 
+<div class="refs"><strong>練習で使った本編の資料</strong><br><a href="https://github.com/TomTomYoung/adv/blob/b65a3abd4b88f6f24394109c7ea131e535c5d7c6/data/maps/kagaribi_f1.json">篝火の迷宮1階の地図</a>　<a href="https://github.com/TomTomYoung/adv/blob/b65a3abd4b88f6f24394109c7ea131e535c5d7c6/authoring/story-q001.mjs">灯番を捜す経路</a></div>
 <div class="actions pair">
   <a class="button" href="https://tomtomyoung.github.io/adv/">灯帰りの迷宮を開く <svg class="icon external" aria-hidden="true"><use href="assets/icons.svg#external"></use></svg></a>
   <a class="go" href="https://github.com/TomTomYoung/adv">GitHub <svg class="icon external" aria-hidden="true"><use href="assets/icons.svg#external"></use></svg></a>
