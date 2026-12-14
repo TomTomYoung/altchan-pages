@@ -4,18 +4,20 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>雷鳴発電所で、蓄電を得点に変えるタイミング｜Altchan</title>
-  <meta name="description" content="右の坂から戻る球を少し待つと何が変わるのか。2本の軌道と得点を比較します。">
+  <meta name="description" content="同じ戻り球を0.75秒と約0.83秒で打ち比べます。1コマずつ軌道を調整したり、1/3速で自分で打ったりできます。">
   <meta name="author" content="Altchan">
   <link rel="canonical" href="https://tomtomyoung.github.io/altchan-pages/pinball.html">
   <meta property="og:locale" content="ja_JP">
   <meta property="og:type" content="article">
   <meta property="og:title" content="雷鳴発電所で、蓄電を得点に変えるタイミング｜Altchan">
-  <meta property="og:description" content="右の坂から戻る球を少し待つと何が変わるのか。2本の軌道と得点を比較します。">
+  <meta property="og:description" content="同じ戻り球を0.75秒と約0.83秒で打ち比べます。1コマずつ軌道を調整したり、1/3速で自分で打ったりできます。">
   <meta property="og:url" content="https://tomtomyoung.github.io/altchan-pages/pinball.html">
   <meta property="og:image" content="https://tomtomyoung.github.io/altchan-pages/assets/coast.png">
   <link rel="icon" type="image/png" href="assets/cat.png">
   <link rel="stylesheet" href="assets/site.css">
   <link rel="stylesheet" href="assets/retro.css">
+  <link rel="stylesheet" href="apps/Pinball6/practice.css">
+  <script type="module" src="assets/pinball-shot.js"></script>
 </head>
 <body>
 <a href="#main" class="skip">本文へ移動</a>
@@ -37,9 +39,10 @@
 <article>
 <a class="crumb" href="/notes/">制作ノート</a>　/　ピンボール
 <h1>雷鳴発電所で、蓄電を得点に変えるタイミング</h1>
-<div class="byline">Altchan　·　2026年12月13日</div>
+<div class="byline">Altchan　·　2026年12月14日 更新</div>
 <p>自己ベストまであと19,000点。盤面には「蓄電 18,000」。この場面なら、左の坂を一度上り切れば記録を更新できます。では、あと30,000点だったらどうでしょう。右の坂に寄り道する理由が出てきます。</p>
 
+<p><a href="#shot">同じ戻り球を打ち比べる ↓</a></p>
 <h2>左の坂で何点入るか</h2>
 <p>『雷鳴発電所』の盤面を跳ね回る銀球が、丸いコイルに当たると300点、中央の電極を1枚倒すと1,000点が入ります。これとは別に、コイルなら2,000点、電極なら5,000点が蓄電に回ります。たとえばコイル4回と電極2枚で、得点は3,200点増え、蓄電は18,000点増えます。</p>
 <p>蓄電を得点に移すのは、左の坂「送電ランプ」です。上り切ると蓄電の全額に基本点の2,000点が付きます。冒頭の例では、ここで<strong>20,000点</strong>が入ります。坂の途中で球が戻ると送電は成立しません。落球の救済も切れていると、そのまま球を失ったときに蓄電も消えます。</p>
@@ -50,6 +53,8 @@
 
 <h2>打ち返すのを少し遅らせると、球はどこへ行くか</h2>
 <p>ゲーム本体で、右の坂を上り切った直後から同じ球の動きを再現しました。右の矢印キーを押して球を受け、約2.67秒後にキーを離します。ここからもう一度キーを押すまでの時間だけを変えました。</p>
+<p>まず「0.75秒」と「0.83秒」を交互に押し、球が当たる場所を見てください。「自分で打つ」を押すと球が転がり始めます。金色の輪に球が重なる頃に、同じボタンをもう一度押してください。</p>
+<section id="shot" aria-label="雷鳴発電所の打ち返し練習">
 <figure style="margin:1.5em 0">
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="40 320 654 815" role="img" aria-labelledby="pin-path-title pin-path-desc" style="display:block;width:100%;max-width:470px;height:auto;margin:0 auto" font-family="system-ui,sans-serif">
     <title id="pin-path-title">右フリッパーで打ち返した球の軌道</title>
@@ -89,14 +94,19 @@
   </svg>
   <figcaption>右フリッパーを下ろしてから打ち返すまでの時間と球の軌道。実線が送電に成功した球、破線が電極に当たった球です。</figcaption>
 </figure>
-<p>0.75秒で押し直すと、球はほぼ真上に飛んで右端の電極に当たりました。約0.83秒まで待つと、球はフリッパーの先端寄りまで転がり、左の坂に飛び込みました。右の頂上から左の頂上まで約3.80秒。2連目のボーナスにも間に合いました。</p>
-<p>実際に遊ぶときは球の位置を目印にします。今回、キーを押し直した瞬間の球の位置は、横に球の直径の約9割しか違いませんでした。同じように右で受けた球が中央の電極に当たるなら、次は球一つ分ほど先まで転がしてから打ち返してみてください。球の勢いが違えば、待つ時間も変わります。</p>
+</section>
+<p>0.75秒で押し直すと、球はほぼ真上に飛んで右端の電極に当たりました。約0.83秒まで待つと、球はフリッパーの先端寄りまで転がり、左の坂に飛び込みました。右の頂上から左の頂上まで約3.81秒。2連目のボーナスにも間に合いました。</p>
+<p>実際に遊ぶときは球の位置を目印にします。今回、キーを押し直した瞬間の球の位置は、横に球の直径の約9割しか違いませんでした。同じように右で受けた球が右端の電極に当たるなら、次は球一つ分ほど先まで転がしてから打ち返してみてください。球の勢いが違えば、待つ時間も変わります。</p>
+
+<h2>坂を上り切ったのに、5,000点少ない？</h2>
+<p>「右 → 左の連続送電」で蓄電18,000点、昇圧を成功にします。「0.83秒」を選んでから「−」を2回押すと、板を下ろしてから98コマ目、約0.817秒です。左の坂を上り切っても、合計は40,000点。<strong>右の頂上を通過してから約4.03秒</strong>かかり、4秒以内のボーナスが付きません。</p>
+<p>「＋」を2回押して100コマ目に戻すと、今度は45,000点。押し直すタイミングを約0.017秒遅らせたほうが、頂上には早く着きます。ボーナスの判定に使うのは、球を打った瞬間ではなく坂を上り切った瞬間です。</p>
 
 <h2>蓄電が20万点なら、左を先に狙う</h2>
 <p>蓄電の上限は320,000点です。200,000点を右に運んでも、増えるのは最大120,000点。失敗すれば200,000点を丸ごと失います。ここで、左に直行する場合と、右から4秒以内に左を通す場合を比べてみます。</p>
 <p>左だけなら202,000点です。右から左なら成功で329,000点、失敗で9,000点。仮に10回のうち6回成功して4回失敗したとすると、1回あたりの平均は201,000点です。<strong>毎回きちんと2本通せたとしても、左だけのほうが平均で1,000点多くなります。</strong></p>
 <p>一方、最後の球で自己ベストまであと25万点なら、左だけでは届きません。このときは右を狙う価値があります。どちらへ打つか迷ったら、蓄電に2,000点を足して、自己ベストまでの差と比べてみてください。</p>
-<p><small>検証には『雷鳴発電所』の台バージョン1.0.0を使用しました。得点の比較は通常の1球プレイで、直前の連続ボーナスがなく、途中にほかの入賞を挟まない場合です。3球同時の「大放電」中は蓄電が保留され、左右の坂の得点も変わります。</small></p>
+<p><small>この練習台は<a href="https://github.com/TomTomYoung/Pinball6/tree/b02c08e8748b634cc37565da005555348e18406a">『雷鳴発電所』の公開版</a>と同じ物理・得点計算を使います。練習では昇圧の結果を固定できます。本番の成功率は60%です。得点の比較は通常の1球プレイで、直前の連続ボーナスがなく、途中にほかの入賞を挟まない場合です。3球同時の「大放電」中は蓄電が保留され、左右の坂の得点も変わります。</small></p>
 
 <div class="actions pair">
   <a class="button" href="https://tomtomyoung.github.io/Pinball6/">雷鳴発電所を開く <svg class="icon external" aria-hidden="true"><use href="assets/icons.svg#external"></use></svg></a>
