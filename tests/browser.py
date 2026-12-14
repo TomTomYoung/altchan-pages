@@ -631,6 +631,44 @@ def mahjong(page):
     assert page.get_by_text('南四局の練習', exact=True).get_attribute('href') == app + 'high&reach=0'
 
 
+def books(page):
+    route = '/altchan-pages/books.html'
+    page.goto(origin)
+    page.locator('#repo-GAMEBOOK a[href="' + route + '"]').click()
+    page.wait_for_selector('#sample')
+    assert page.locator('#pick option').count() == 43
+    assert page.locator('#story-name').text_content() == '潮の下の郵便局'
+    assert page.locator('#distances li').all_text_contents() == ['4手', '6手', '8手', '8手']
+    page.click('#prev-book')
+    assert page.locator('#pick').input_value() == 'M03'
+    page.click('#next-book')
+    assert page.locator('#pick').input_value() == 'GB01'
+    page.select_option('#length', 'medium')
+    assert page.locator('#pick option').count() == 3
+    page.select_option('#pick', 'M02')
+    assert page.locator('#start').get_attribute('href') == '/GAMEBOOK/?book=M02'
+    assert page.locator('#distances li').all_text_contents() == ['257手'] * 3 + ['258手']
+    page.click('#draw')
+    assert page.locator('#pick').input_value() in ('M01', 'M03')
+    page.fill('#query', '郵便局')
+    assert page.locator('#empty').is_visible() and not page.locator('#start').is_visible()
+    page.click('#reset')
+    page.fill('#query', 'ＧＢ２３　影')
+    assert page.locator('#pick').input_value() == 'GB23'
+    assert page.locator('#draw').is_disabled()
+    assert page.locator('#opening').text_content().startswith('窓の内側')
+    page.goto(project_url + 'books.html?book=GB23')
+    page.wait_for_selector('#sample')
+    assert page.locator('#pick').input_value() == 'GB23'
+    page.select_option('#length', 'quick')
+    assert 1 < page.locator('#pick option').count() < 40
+    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+    page.goto(origin + 'games/')
+    assert page.locator('#guide-GAMEBOOK a[href="' + route + '"]').count() == 1
+    page.goto(origin + 'notes/')
+    assert page.locator('a[href="' + route + '"]').count() == 1
+
+
 with sync_playwright() as pw:
     browser = pw.chromium.launch(executable_path=os.getenv('CHROMIUM'))
     errors = []
@@ -649,6 +687,7 @@ with sync_playwright() as pw:
         kingdom(page)
         patrol(page)
         mahjong(page)
+        books(page)
         aimusic(page)
         aipaint(page)
         station(page)
