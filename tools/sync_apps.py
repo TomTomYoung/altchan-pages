@@ -11,6 +11,7 @@ from subprocess import check_output
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCES = {
+    "saw": ("cda93e4400bc4bc3eaad90c0f2f6fae0f0998f74", ("src/core/patrol.js",)),
     "AIMusic": ("a6d40351f7f672357b647c50555e63c866a30258", (
         "index.html",
         "src/studio.css",

@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>午前0時をまたぐと、巡回票はどの順に並ぶ？｜Altchan</title>
+  <meta name="description" content="四枚の時刻を読み解いて、夜の巡回を再現します。旧館探索「最後の当直」とは別の練習問題を3問用意しました。">
+  <meta name="author" content="Altchan">
+  <link rel="canonical" href="https://tomtomyoung.github.io/altchan-pages/patrol.html">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="午前0時をまたぐと、巡回票はどの順に並ぶ？｜Altchan">
+  <meta property="og:description" content="四枚の時刻を読み解いて、夜の巡回を再現します。旧館探索「最後の当直」とは別の練習問題を3問用意しました。">
+  <meta property="og:url" content="https://tomtomyoung.github.io/altchan-pages/patrol.html">
+  <meta property="og:image" content="https://tomtomyoung.github.io/altchan-pages/assets/coast.png">
+  <link rel="icon" type="image/png" href="assets/cat.png">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/patrol.css">
+  <script type="module" src="assets/patrol.js"></script>
+  <link rel="stylesheet" href="assets/retro.css">
+</head>
+<body>
+<a href="#main" class="skip">本文へ移動</a>
+<header class="mast">
+  <div class="wrap bar">
+    <a class="brand" href="/"><img src="/altchan-pages/assets/cat.png" width="40" height="40" alt="">Altchan</a>
+    <nav class="nav" aria-label="メインメニュー">
+      <a href="/games/">ゲーム</a>
+      <a href="/tools/">ツール</a>
+      <a href="/library/">資料室</a>
+      <a href="/notes/">制作ノート</a>
+      <a href="/experiments/">実験室</a>
+      <a href="/bbs/">掲示板</a>
+    </nav>
+    <a class="git" href="https://github.com/TomTomYoung"><svg class="icon github" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#github"></use></svg> GitHub <svg class="icon external" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#external"></use></svg></a>
+  </div>
+</header>
+<main id="main" class="read wrap narrow">
+<article>
+<a class="crumb" href="/notes/">制作ノート</a>　/　旧館探索
+<h1>午前0時をまたぐと、巡回票はどの順に並ぶ？</h1>
+<div class="byline">Altchan　·　<time datetime="2026-12-14">2026年12月14日</time></div>
+<p>守衛室の机に四枚の巡回票。雨で時刻がにじんだ二枚には、当直の人が鉛筆でメモを残しています。夕方の18時に始まった夜勤で、最初に見回ったのはどこでしょう。</p>
+<section id="patrol" aria-label="巡回票の練習問題" hidden>
+  <div class="shift-head"><strong>夜間巡回簿</strong><span id="round"></span></div>
+  <p id="instruction">早く着いた場所から順に、四枚を押してください。</p>
+  <div id="tickets"></div>
+  <div id="slots" aria-label="選んだ順番"></div>
+  <div class="controls"><button id="undo">一つ戻す</button><button id="reset">並べ直す</button><button id="check">照合する</button></div>
+  <p id="feedback" role="status"></p>
+  <div id="result" hidden>
+    <div class="axis"><span>23時</span><b>午前0時</b><span>翌1時</span></div>
+    <div id="minutes"></div>
+    <p id="explain"></p>
+    <button id="next">次の巡回へ</button>
+  </div>
+  <button id="hint" aria-expanded="false" aria-controls="advice">ヒントを読む</button>
+  <p id="advice" hidden></p>
+</section>
+<noscript>練習問題を遊ぶには JavaScript が必要です。</noscript>
+<p>この3問で使う建物と巡回票は練習用です。<a href="https://tomtomyoung.github.io/saw/?case=night">「最後の当直」の本編</a>では、自分で旧館を歩いて票を探します。練習中も本編のセーブは変わりません。</p>
+<h2>時計の数字が小さくなる瞬間</h2>
+<p>23時58分から7分たつと0時05分です。時刻の数字だけを比べると、後から着いた0時05分のほうが先に並んでしまいます。</p>
+<p>そこで旧館探索では、夜勤が始まる18時にストップウォッチを押したと考えます。23時58分は開始から358分後。翌0時05分は、午前0時までの360分に5分を足して365分後です。差を取れば、日付が変わっても7分と分かります。</p>
+<h2>自分の足で巡回する</h2>
+<p>本編の入口では、画面の下にある「古い配電盤」を押してみてください。次に進む方向が分からないときは「道案内」を押すと、今いる場所から次の目的地に向かうボタンが光ります。</p>
+<p><a href="https://tomtomyoung.github.io/saw/?case=night">最後の当直を始める</a>　·　<a href="https://tomtomyoung.github.io/saw/?case=night&amp;guide=on">道案内つきで始める</a>　·　<a href="https://tomtomyoung.github.io/saw/">旧館を自由に歩く</a></p>
+</article>
+</main>
+<div class="stamp-line">
+  <div class="stamps">
+    <a href="/"><img src="/altchan-pages/assets/altchan.svg" alt="Altchan" width="88" height="31"></a>
+    <a href="/bbs/"><img src="/altchan-pages/assets/bbs.svg" alt="おしゃべり掲示板" width="88" height="31"></a>
+  </div>
+  <a href="/about/#links">X（Twitter）・YouTube・note ほか</a>
+  <span>サイト更新日　<time datetime="2026-12-14">2026年12月14日</time></span>
+</div>
+<footer class="foot">
+  <div class="wrap">
+    <div class="pair">
+      <a href="/">ホーム</a>
+      <a href="/#works">作品一覧</a>
+      <a href="/dictionary/">辞典</a>
+      <a href="/world/">設定資料室</a>
+      <a href="/about/">運営者情報</a>
+      <a href="/about/#contact">お問い合わせ</a>
+      <a href="/privacy.html">プライバシーポリシー</a>
+    </div>
+    <small>© Altchan</small>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,52 @@
+#patrol {
+  margin:1.5em 0; padding:18px 4%; color:#f1edda; background:#20372f; border:2px solid #132b23;
+  border-radius:10px; box-shadow:0 4px #becfbf; font-variant-numeric:tabular-nums; scroll-margin-top:10px;
+}
+#patrol p { color:inherit; font-size:.94rem; line-height:1.65; margin:10px 0 }
+#patrol .shift-head,#patrol .axis { display:flex; align-items:center; justify-content:space-between; gap:10px; color:#f7d595 }
+#patrol .shift-head strong { font:600 1.32rem serif; letter-spacing:.08em; color:inherit }
+#patrol button {
+  background:#29483d; color:inherit; border:1px solid #809484; font:inherit; font-size:.92rem;
+  min-height:44px; border-radius:4px; cursor:pointer; padding:6px 9px; line-height:1.5;
+}
+#patrol button:disabled { opacity:.58; cursor:default }
+#patrol button:enabled:hover,#patrol button:focus-visible { outline:2px solid #fbd289; outline-offset:2px }
+#tickets,#slots,#patrol .controls { display:grid; gap:10px; grid-template-columns:repeat(2,minmax(0,1fr)) }
+#patrol #tickets button {
+  text-align:left; display:grid; position:relative; gap:9px; background:#f8edcf; color:#29392d;
+  border:0; border-left:5px dotted #20372f; padding:12px 14px; box-shadow:0 2px #0e1d17;
+}
+#tickets button strong { color:#283734; font-size:1.08rem }
+#tickets button span { border-top:1px solid #bbae92; padding-top:7px; font-weight:600 }
+#tickets button b:not(:empty) {
+  position:absolute; right:10px; top:8px; width:29px; height:29px; color:#a53622;
+  font:bold 18px/25px monospace; border:2px solid; border-radius:50%; text-align:center; transform:rotate(-12deg);
+}
+#patrol #tickets button:disabled { opacity:.85; background:#dfd4b6 }
+#slots { grid-template-columns:repeat(4,minmax(0,1fr)); margin:16px 0 11px }
+#slots span {
+  display:grid; place-items:center; border:1px dashed #8ea69a; border-radius:4px; font-size:.94rem;
+  color:#becec2; background:#10271e; min-height:44px;
+}
+#slots .chosen { border:1px solid #ecc382; color:#f8d89e }
+#patrol .controls { grid-template-columns:repeat(3,1fr); margin:0; padding:0 }
+#patrol #check,#patrol #next { background:#f5d18e; color:#243a30; font-weight:bold }
+#patrol #feedback { color:#ffe0a4 }
+#patrol #hint { font-size:.87rem; padding:0; background:none; border:none; text-decoration:underline }
+#patrol .axis { font-size:.9rem; color:#edd7b0 }
+#patrol #result { margin:16px 0 0 }
+#minutes { background:linear-gradient(90deg,#2d4a41 49.8%,#d7b57c 49.8% 50.2%,#1b2b31 50.2%); border:1px solid #749480 }
+#minutes div { display:flex; justify-content:space-between; align-items:center; position:relative; padding:7px 9px; font-size:.87rem }
+#minutes div+div { border-top:1px solid #b5ceb32a }
+#minutes div::before { position:absolute; content:""; left:var(--at); transform:translateX(-50%); width:12px; height:12px; background:#ffd282; border-radius:50%; box-shadow:0 0 0 2px #142721 }
+#minutes time { font:600 14px monospace }
+@media(max-width:490px) {
+  #patrol { padding:13px 10px }
+  #tickets,#slots,#patrol .controls { gap:6px }
+  #patrol #tickets button { padding:10px 7px; border-left-width:3px }
+  #patrol #tickets strong { font-size:.97rem }
+  #patrol #tickets button b { right:5px; top:6px }
+  #patrol button,#slots span,#tickets button span { font-size:.8rem; padding-inline:2px }
+  #patrol p { font-size:.87rem }
+  #minutes div { font-size:.78rem }
+}
