@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>二十の分岐　43作の試し読み｜Altchan</title>
+  <meta name="description" content="ゲームブック短編40作と中編3作の表紙と冒頭を読み比べ、結末ごとの最短手数から遊ぶ本を探せます。">
+  <meta name="author" content="Altchan">
+  <link rel="canonical" href="https://tomtomyoung.github.io/altchan-pages/books.html">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="二十の分岐　43作の試し読み｜Altchan">
+  <meta property="og:description" content="ゲームブック短編40作と中編3作の表紙と冒頭を読み比べ、結末ごとの最短手数から遊ぶ本を探せます。">
+  <meta property="og:url" content="https://tomtomyoung.github.io/altchan-pages/books.html">
+  <meta property="og:image" content="https://tomtomyoung.github.io/GAMEBOOK/assets/images/gb01-cover.webp">
+  <link rel="icon" type="image/png" href="assets/cat.png">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/books.css">
+  <script type="module" src="assets/books.js"></script>
+  <link rel="stylesheet" href="assets/retro.css">
+</head>
+<body>
+<a href="#main" class="skip">本文へ移動</a>
+<header class="mast">
+  <div class="wrap bar">
+    <a class="brand" href="/"><img src="/altchan-pages/assets/cat.png" width="40" height="40" alt="">Altchan</a>
+    <nav class="nav" aria-label="メインメニュー">
+      <a href="/games/">ゲーム</a>
+      <a href="/tools/">ツール</a>
+      <a href="/library/">資料室</a>
+      <a href="/notes/">制作ノート</a>
+      <a href="/experiments/">実験室</a>
+      <a href="/bbs/">掲示板</a>
+    </nav>
+    <a class="git" href="https://github.com/TomTomYoung"><svg class="icon github" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#github"></use></svg> GitHub <svg class="icon external" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#external"></use></svg></a>
+  </div>
+</header>
+<main id="main" class="wrap book-room">
+  <div class="book-top">
+    <div>
+      <a class="crumb" href="/games/">ゲーム</a>　/　二十の分岐
+      <h1>43作の試し読み</h1>
+    </div>
+    <a class="bookshelf" href="/GAMEBOOK/">本編へ ↗</a>
+  </div>
+  <p>冒頭を読んで、気になる物語を探せます。ここでは本編の栞は動きません。</p>
+  <section id="finder" aria-label="物語を探す" hidden>
+    <div class="finder-tools">
+      <input type="search" id="query" aria-label="題名・あらすじ・作品番号から検索" placeholder="題名、あらすじ、作品番号" autocomplete="off">
+      <select id="length" aria-label="長さで絞り込む">
+        <option value="all">すべて</option>
+        <option value="short">短編</option>
+        <option value="quick">最短3手以内</option>
+        <option value="medium">中編</option>
+      </select>
+      <select id="pick" aria-label="作品名から選ぶ"></select>
+      <button id="draw" type="button">おまかせ</button>
+    </div>
+    <div class="book-nav">
+      <button type="button" id="prev-book">← 前の本</button>
+      <span id="matches" role="status"></span>
+      <button type="button" id="next-book">次の本 →</button>
+    </div>
+    <div id="empty" hidden>
+      <p>当てはまる本がありません。</p><button id="reset" type="button">すべての本に戻す</button>
+    </div>
+    <article id="sample" aria-labelledby="story-name" hidden>
+      <div class="jacket">
+        <div class="picture"><img id="cover" alt=""><span id="spine"></span></div>
+        <div class="blurb">
+          <p id="genre"></p>
+          <h2 id="story-name"></h2>
+          <p id="hook"></p>
+          <a class="start" id="start">本編を開く ↗</a>
+        </div>
+      </div>
+      <div class="leaf">
+        <div>
+          <h3>最初の一節から</h3>
+          <blockquote id="opening"></blockquote>
+        </div>
+        <div class="measures">
+          <h3>結末までの最短手数</h3>
+          <ul id="distances"></ul>
+          <p id="endings"></p>
+        </div>
+      </div>
+    </article>
+  </section>
+  <noscript><p>試し読みには JavaScript が必要です。<a href="/GAMEBOOK/">二十の分岐の本棚</a></p></noscript>
+  <section class="reading-notes">
+    <h2>同じ本でも、結末によって長さが違う</h2>
+    <p>『潮の下の郵便局』では、いちばん早く着ける結末まで4手。ほかの三つの結末には、それぞれ最低6手、8手、8手が必要です。途中で別の場所へ寄れば、もっとかかることもあります。</p>
+    <p>手数は、物語を始めてから行動を選んだ回数です。選択肢が一つの場面も1手に数え、本文のページ送りは除きました。棒の長さは開いている作品の中で比べられます。結末の名前と内容は本編でのお楽しみです。</p>
+    <h2>迷ったところに戻るには</h2>
+    <p>本編の「足あと」で「分岐だけ」を押すと、ほかの行動も選べた節が新しい順に並びます。「ここで選び直す」を押すと、当時の選択肢を確かめられます。確定するとその節まで戻り、元の続きは「控えの栞」に残ります。</p>
+    <p>「本編を開く」で最新版の栞から再開します。初版の続きは、本編で「本棚」に戻って「栞一覧」から選べます。控えは作品・版ごとに1つです。</p>
+    <p class="refs">本文・表紙・選択肢のデータ　<a href="https://github.com/TomTomYoung/GAMEBOOK">二十の分岐</a>　／　<a href="https://github.com/TomTomYoung/altchan-pages/blob/main/tools/build_books.cjs">手数の計算方法</a></p>
+  </section>
+</main>
+<div class="stamp-line">
+  <div class="stamps">
+    <a href="/"><img src="/altchan-pages/assets/altchan.svg" alt="Altchan" width="88" height="31"></a>
+    <a href="/bbs/"><img src="/altchan-pages/assets/bbs.svg" alt="おしゃべり掲示板" width="88" height="31"></a>
+  </div>
+  <a href="/about/#links">X（Twitter）・YouTube・note ほか</a>
+  <span>サイト更新日　<time datetime="2026-12-14">2026年12月14日</time></span>
+</div>
+<footer class="foot">
+  <div class="wrap">
+    <div class="pair">
+      <a href="/">ホーム</a>
+      <a href="/#works">作品一覧</a>
+      <a href="/dictionary/">辞典</a>
+      <a href="/world/">設定資料室</a>
+      <a href="/about/">運営者情報</a>
+      <a href="/about/#contact">お問い合わせ</a>
+      <a href="/privacy.html">プライバシーポリシー</a>
+    </div>
+    <small>© Altchan</small>
+  </div>
+</footer>
+</body>
+</html>
