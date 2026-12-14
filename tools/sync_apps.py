@@ -3,7 +3,7 @@
 Fetch the desired commits in sibling checkouts named in SOURCES. After testing each
 upstream change, update the pinned SHA and files below, run python tools/sync_apps.py,
 and commit the generated apps/ diff with this script. --check only compares bytes.
-The website needs neither Git nor Python at runtime.
+Pass --app AIPaint to sync just that tool. The website needs neither Git nor Python at runtime.
 """
 import argparse
 from pathlib import Path
@@ -11,6 +11,11 @@ from subprocess import check_output
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCES = {
+    "AIPaint": ("d15fea2002748fe0eb60b1813d2230cfe8a34325", (
+        "index.html", "style.css", "modeler.html", "modeler.css", "examples/slime.json",
+        "src/app.js", "src/agent.js", "src/core.js", "src/workspace.js", "src/samples.js",
+        "src/tool-router.js", "src/modeler-app.js", "src/modeler-core.js",
+    )),
     "shoot": ("41c7f186398629dbaa80fe162ff2a428f253556d", (
         "index.html", "style.css", "utils.js", "engine.js", "art.js", "arcade.js",
         "data/core.js", "data/library/enemies.js", "data/library/bosses.js",
@@ -38,9 +43,12 @@ SOURCES = {
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true")
+    parser.add_argument("--app", choices=sorted(SOURCES), help="Only sync this application")
     args = parser.parse_args()
     files = {}
     for name, (sha, paths) in SOURCES.items():
+        if args.app and args.app != name:
+            continue
         repo = ROOT.parent / name
         for path in paths:
             files[ROOT / "apps" / name / path] = check_output(
