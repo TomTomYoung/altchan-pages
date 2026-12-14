@@ -550,6 +550,39 @@ def patrol(page):
         assert page.locator('a[href^="/altchan-pages/patrol.html"]').count() == 1
 
 
+def mahjong(page):
+    app = 'https://tomtomyoung.github.io/Mahjong6/?practice='
+    page.goto(origin)
+    page.fill('[type=search]', 'オーラス')
+    card = page.locator('#repo-Mahjong6')
+    assert card.is_visible()
+    assert card.get_by_text('南四局の練習', exact=True).get_attribute('href') == app + 'high&reach=0'
+    card.get_by_text('点数と順位', exact=True).click()
+    page.wait_for_selector('#mahjong-lab')
+    for tile, reach, value, diff, direct_diff in [
+        ('5', False, '3,900', '1,600点届かず', '2,300点差で逆転'),
+        ('5', True, '7,700', '2,200点差で逆転', '9,900点差で逆転'),
+        ('2', False, '1,000', '4,500点届かず', '3,500点届かず'),
+        ('2', True, '2,000', '3,500点届かず', '1,500点届かず'),
+    ]:
+        page.select_option('#tile', tile)
+        page.set_checked('#reach', reach)
+        page.select_option('#loser', '0')
+        for direct, expected in [(False, diff), (True, direct_diff)]:
+            if direct:
+                page.tap('#swap')
+            variant = ('high' if tile == '5' else 'low') + ('-direct' if direct else '')
+            assert page.get_attribute('#play-hand', 'href') == app + variant + '&reach=' + str(int(reach))
+            score = page.inner_text('#score-out')
+            assert value + '点のロン' in score and expected in score, score
+            assert ('三色同順' in page.inner_text('#roles')) == (tile == '5')
+            assert page.locator('.mj-win').text_content() == ('五索' if tile == '5' else '二索')
+            assert page.locator('.mj-seat .mj-loss').count() == 1
+            assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+    page.goto(origin + 'games/')
+    assert page.get_by_text('南四局の練習', exact=True).get_attribute('href') == app + 'high&reach=0'
+
+
 with sync_playwright() as pw:
     browser = pw.chromium.launch(executable_path=os.getenv('CHROMIUM'))
     errors = []
@@ -567,6 +600,7 @@ with sync_playwright() as pw:
         errand(page)
         kingdom(page)
         patrol(page)
+        mahjong(page)
         aimusic(page)
         aipaint(page)
         pinball(page)
