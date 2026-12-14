@@ -161,6 +161,54 @@ def tools(page):
         assert page.input_value('[type=search]') == keyword
 
 
+def station(page):
+    root = 'https://tomtomyoung.github.io/Pinball6/?practice='
+    page.goto(origin)
+    page.fill('[type=search]', 'ピンボール 送電')
+    card = page.locator('#repo-Pinball6')
+    assert card.is_visible()
+    assert card.get_by_text('打ち返し練習', exact=True).get_attribute('href') == root + 'combo&delay=90'
+    card.locator('a[href="/altchan-pages/pinball.html"]').click()
+    page.wait_for_selector('#shot [data-hit]')
+    assert '45,000点' in page.inner_text('#shot [data-score]')
+    page.tap('[data-tick="90"]')
+    assert page.inner_text('[data-hit]') == '右の電極'
+    assert '3,000点' in page.inner_text('[data-score]')
+    page.tap('[data-tick="100"]')
+    for _ in range(2):
+        page.tap('[data-step="-1"]')
+    assert page.input_value('#ts-delay') == '98'
+    assert '40,000点' in page.inner_text('[data-score]')
+    assert 'ボーナスなし' in page.inner_text('[data-coach]')
+    page.tap('[data-tick="100"]')
+    page.select_option('[name="boost"]', 'miss')
+    assert '9,000点' in page.inner_text('[data-score]')
+    page.select_option('[name="charge"]', '200000')
+    page.select_option('[name="boost"]', 'hit')
+    assert '329,000点' in page.inner_text('[data-score]')
+    page.select_option('[name="route"]', 'bank')
+    assert '202,000点' in page.inner_text('[data-score]')
+    assert page.get_attribute('[data-open]', 'href') == root + 'bank&delay=100&boost=hit&charge=200000'
+    page.tap('[data-replay]')
+    assert page.locator('#ts-delay').is_disabled()
+    page.tap('[data-replay]')
+    assert page.locator('#ts-delay').is_enabled()
+    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+    page.goto(origin + 'games/')
+    assert page.get_by_text('打ち返し練習', exact=True).get_attribute('href') == root + 'combo&delay=90'
+    page.goto(origin + 'experiments/')
+    page.tap('a[href="/altchan-pages/pinball.html#shot"]')
+    page.wait_for_selector('#shot [data-strike]')
+    assert page.url.endswith('pinball.html#shot')
+    original = page.viewport_size
+    page.set_viewport_size({'width': 568, 'height': 320})
+    board = page.locator('#shot .ts-board').bounding_box()
+    strike = page.locator('#shot [data-strike]').bounding_box()
+    assert strike['y'] + strike['height'] - board['y'] <= 320
+    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+    page.set_viewport_size(original)
+
+
 def pinball(page):
     page.goto(origin)
     page.check('#filters [type=checkbox]')
@@ -603,6 +651,7 @@ with sync_playwright() as pw:
         mahjong(page)
         aimusic(page)
         aipaint(page)
+        station(page)
         pinball(page)
         shooting(page)
         geometry(page)
