@@ -506,6 +506,50 @@ def aimusic(page):
         assert page.locator('a[href^="/altchan-pages/dynamics.html"]').count() == 1
 
 
+def patrol(page):
+    app = 'https://tomtomyoung.github.io/saw/'
+    guided = app + '?case=night&guide=on'
+    page.goto(origin)
+    page.check('#filters [type=checkbox]')
+    page.fill('[type=search]', '最後の当直')
+    card = page.locator('#repo-saw')
+    assert card.is_visible()
+    assert card.get_by_text('道案内つき', exact=True).get_attribute('href') == guided
+    assert card.get_by_text('自由探索', exact=True).get_attribute('href') == app
+    card.get_by_text('巡回票の練習', exact=True).click()
+    page.wait_for_selector('#patrol')
+    page.tap('#hint')
+    assert '00:02' in page.inner_text('#advice')
+    page.tap('#tickets [data-id="desk"]')
+    assert page.locator('#tickets [data-id="desk"]').is_disabled()
+    page.tap('#undo')
+    assert page.locator('#check').is_disabled()
+    for key in ['desk', 'yard', 'post', 'shop']:
+        page.tap('#tickets [data-id="'+key+'"]')
+    page.tap('#check')
+    assert '48分前' in page.inner_text('#feedback')
+    assert not page.locator('#result').is_visible()
+    page.tap('#reset')
+    for number, keys, times in [
+        (1, ['yard', 'post', 'shop', 'desk'], ['23:44','00:02','00:17','00:32']),
+        (2, ['gate', 'hall', 'dock', 'shed'], ['23:39','23:55','00:11','00:18']),
+        (3, ['roof', 'lift', 'cafe', 'stairs'], ['23:54','23:59','00:08','00:11']),
+    ]:
+        assert str(number)+' / 3' in page.inner_text('#round')
+        for key in keys:
+            page.tap('#tickets [data-id="'+key+'"]')
+        page.tap('#check')
+        assert '照合完了' in page.inner_text('#feedback')
+        assert page.locator('#minutes time').all_text_contents() == times
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+        page.tap('#next')
+    assert '1 / 3' in page.inner_text('#round')
+    assert page.get_by_text('道案内つきで始める', exact=True).get_attribute('href') == guided
+    for d in ['games/', 'notes/', 'experiments/']:
+        page.goto(origin+d)
+        assert page.locator('a[href^="/altchan-pages/patrol.html"]').count() == 1
+
+
 with sync_playwright() as pw:
     browser = pw.chromium.launch(executable_path=os.getenv('CHROMIUM'))
     errors = []
@@ -522,13 +566,14 @@ with sync_playwright() as pw:
         mines(page)
         errand(page)
         kingdom(page)
+        patrol(page)
         aimusic(page)
         aipaint(page)
         pinball(page)
         shooting(page)
         geometry(page)
         workshops(page)
-        for name in ['index', 'addition', 'pixels', 'sudoku', 'privacy', 'geometry', 'word-sets', 'layers', 'stg', 'mines', 'flipper', 'errand', 'kingdom', 'scarf', 'dynamics']:
+        for name in ['index', 'addition', 'pixels', 'sudoku', 'privacy', 'geometry', 'word-sets', 'layers', 'stg', 'mines', 'flipper', 'errand', 'kingdom', 'scarf', 'dynamics', 'patrol']:
             base = origin if name in ('index', 'privacy') else project_url
             response = page.goto(base + name + '.html')
             assert response.ok, response.url
