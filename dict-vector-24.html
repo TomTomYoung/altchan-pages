@@ -95,7 +95,8 @@
 <div class="entry-no">24.06</div>
 <h2>画像と参照図形の透明部分</h2>
 <p class="lead">画像枠の内側でも、透明な余白なら背後の図形を選べるようにする。</p>
-<p>SVG の image と同一図面の use を個別に描画する。対象の祖先、参照先、viewBox を含む透明な SVG を組み、ブラウザーで描いた結果を画面のタイルへ写す。8ビットのアルファが1以上の画素を描画済みとして扱う。</p><p>例えば幅100の画像で中央40だけに色があれば、その40をすべて囲むだけで完全包含が成立し得る。逆に透明な余白だけを通る線は当たらない。背後の図形は別々に調べるので、最終的に合成した一枚の画面からは得られない候補も拾える。</p><p>通常図形の clipPath、mask、filter、marker では参照した版は基本形状を判定する。ぼかしの外縁や親の切り抜きまで一致する保証はない。効果を含めるには参照先の依存関係と描画範囲を含めた追加の検証が要る。</p>
+<p>SVG の image と同一図面の use を個別に描画する。対象の祖先、参照先、viewBox を含む透明な SVG を組み、ブラウザーで描いた結果を画面のタイルへ写す。8ビットのアルファが1以上の画素を描画済みとして扱う。</p><p>例えば幅100の画像で中央40だけに色があれば、その40をすべて囲むだけで完全包含が成立し得る。逆に透明な余白だけを通る線は当たらない。背後の図形は別々に調べるので、最終的に合成した一枚の画面からは得られない候補も拾える。</p><p>clipPath で切り落とした部分や mask で透明にした穴も、描画後のアルファを使って除外する。グループの幅の半分を切り落とすとき、子を一つずつ切ると各図形の半分が残ってしまう。両端に離れた図形があるなら、片方だけ残るのが正しい。そこでグループに対する効果は、すべての子を合わせて描く。</p>
+<p>逆に filter で作った影や marker で加えた線端は、元の図形の枠からはみ出す。影だけを横切る線でも接触が成立し、影を囲み損ねると完全包含は成立しない。<a href="selection.html#selection-lab">浮き輪と封筒の作例で試す</a>。</p>
 <p class="sources">src/adapters/renderedSelectionGeometry.js・doc/selection.md</p>
 <p class="See">関連項目　<a href="dict-penlab-04.html#brush-01">PenLab　硬い丸筆と重ね塗り</a></p>
 <div class="pair back"><a href="#vs-alpha" aria-label="画像と参照図形の透明部分の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="/dictionary/#vector">索引へ</a></div>
@@ -108,7 +109,7 @@
 <p class="sources">src/adapters/renderedSelectionGeometry.js・src/tools/SelectTool.js</p>
 <div class="pair back"><a href="#vs-pending" aria-label="読み込み待ちの選択と取消の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="/dictionary/#vector">索引へ</a></div>
 </section>
-<p class="guide">参照した公開ソース　<a href="https://github.com/TomTomYoung/vector/tree/55596b817b8adc74db4e3c5237beb43a46fa0a49">vector　55596b8</a></p>
+<p class="guide">参照した公開ソース　<a href="https://github.com/TomTomYoung/vector/tree/5a8d31db821e4d8792ba8dc50a20c98dccdc40d5">vector　5a8d31d</a></p>
 <p><a href="selection.html">技術室で図形の選択判定を試す</a></p>
 <nav class="chapter-links" aria-label="章の移動"><a href="dict-vector-23.html">← 前の章　文字の配置とスナップ</a><a href="/dictionary/#vector">vector の全項目</a><a href="/library/">資料室へ</a></nav>
 </main>

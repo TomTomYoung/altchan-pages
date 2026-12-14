@@ -669,6 +669,75 @@ def books(page):
     assert page.locator('a[href="' + route + '"]').count() == 1
 
 
+def selection(page):
+    page.goto(origin + '#repo-vector')
+    page.click('#repo-vector a[href$="#selection-lab"]')
+    page.wait_for_url(project_url + 'selection.html#selection-lab')
+    art = page.locator('.hit-art svg')
+    art.wait_for()
+    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+    assert page.locator('#selection-lab a[href="/vector/?example=selection"]').count() == 1
+
+    def selected(name):
+        page.wait_for_function("name => document.querySelector('#hit-result').textContent === name", arg=name)
+
+    # The corner is inside the source rectangle, outside the clipped disk.
+    for key, name in [('hole','青い帯'), ('shadow','封筒'), ('corner','選択なし')]:
+        page.tap('[data-try="' + key + '"]')
+        selected(name)
+    page.press('#hit-radius', 'End')
+    selected('海')
+    page.press('#hit-radius', 'Home')
+    selected('選択なし')
+    page.click('[data-try="half"]')
+    selected('選択なし')
+    page.select_option('#hit-match', 'touch')
+    selected('海')
+    page.select_option('#hit-match', 'contain')
+    selected('選択なし')
+
+    def xy(x, y):
+        box = art.bounding_box()
+        return (box['x'] + x * box['width'] / 600, box['y'] + y * box['height'] / 200)
+
+    def drag(shape, *points):
+        page.select_option('#hit-shape', shape)
+        page.mouse.move(*xy(*points[0]))
+        page.mouse.down()
+        for end in points[1:]:
+            page.mouse.move(*xy(*end), steps=4)
+        page.mouse.up()
+
+    page.touchscreen.tap(*xy(100, 100))
+    selected('青い帯')
+    page.mouse.click(*xy(490, 154))
+    selected('封筒')
+    drag('rectangle', (411, 30), (565, 148))
+    selected('選択なし')
+    drag('rectangle', (411, 30), (585, 175))
+    selected('封筒')
+    drag('circle', (300, 100), (380, 100))
+    selected('海')
+    drag('line', (3, 100), (594, 100))
+    selected('青い帯・浮き輪・海・封筒')
+    assert page.is_disabled('#hit-match')
+    drag('lasso', (20, 20), (180, 20), (180, 180), (20, 180), (20, 20))
+    selected('浮き輪')
+    assert page.input_value('#hit-match') == 'contain'
+    page.mouse.move(*xy(230, 20))
+    page.mouse.down()
+    page.mouse.move(*xy(390, 180))
+    page.keyboard.press('Escape')
+    page.mouse.up()
+    selected('浮き輪')
+    page.click('#hit-clear')
+    assert page.input_value('#hit-radius') == '6' and page.input_value('#hit-shape') == 'rectangle'
+    with page.expect_download() as svg:
+        page.click('#hit-download')
+    markup = svg.value.path().read_text()
+    assert '<mask ' in markup and '<clipPath ' in markup and '<filter ' in markup and '<canvas' not in markup
+
+
 with sync_playwright() as pw:
     browser = pw.chromium.launch(executable_path=os.getenv('CHROMIUM'))
     errors = []
@@ -681,6 +750,7 @@ with sync_playwright() as pw:
         legacy_links(page)
         drawing(page)
         catalog(page)
+        selection(page)
         tools(page)
         mines(page)
         errand(page)
