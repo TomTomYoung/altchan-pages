@@ -11,6 +11,10 @@ from subprocess import check_output
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCES = {
+    "vector": ("5a8d31db821e4d8792ba8dc50a20c98dccdc40d5", (
+        "src/adapters/renderedSelectionGeometry.js", "src/adapters/selectionGeometry.js",
+        "src/model/selectionRegion.js", "src/model/selectionSample.js",
+    )),
     "Pinball6": ("b02c08e8748b634cc37565da005555348e18406a", (
         "practice.css", "src/practice.js", "src/shots.js", "src/game.js",
         "src/rules.js", "src/physics.js", "src/render.js", "src/table.js",

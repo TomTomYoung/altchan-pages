@@ -4,18 +4,20 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>輪の中をクリックしても選べない理由｜Altchan</title>
-  <meta name="description" content="塗りのない円に触れるには、どこまで近づけばいいのでしょう。クリックで選ぶ場合と、四角で囲む場合の違いを距離と線幅から考えます。">
+  <meta name="description" content="浮き輪の穴、丸く切り抜いた海、封筒の影を選んでみましょう。クリックやドラッグで試せるSVGの選択判定です。">
   <meta name="author" content="Altchan">
   <link rel="canonical" href="https://tomtomyoung.github.io/altchan-pages/selection.html">
   <meta property="og:locale" content="ja_JP">
   <meta property="og:type" content="article">
   <meta property="og:title" content="輪の中をクリックしても選べない理由｜Altchan">
-  <meta property="og:description" content="塗りのない円に触れるには、どこまで近づけばいいのでしょう。クリックで選ぶ場合と、四角で囲む場合の違いを距離と線幅から考えます。">
+  <meta property="og:description" content="浮き輪の穴、丸く切り抜いた海、封筒の影を選んでみましょう。クリックやドラッグで試せるSVGの選択判定です。">
   <meta property="og:url" content="https://tomtomyoung.github.io/altchan-pages/selection.html">
   <meta property="og:image" content="https://tomtomyoung.github.io/altchan-pages/assets/coast.png">
   <link rel="icon" type="image/png" href="assets/cat.png">
   <link rel="stylesheet" href="assets/site.css">
   <link rel="stylesheet" href="assets/retro.css">
+  <link rel="stylesheet" href="assets/selection.css">
+  <script type="module" src="assets/selection.js"></script>
 </head>
 <body>
 <a href="#main" class="skip">本文へ移動</a>
@@ -36,8 +38,46 @@
 <main id="main" class="read wrap narrow">
 <div class="crumb"><a href="/library/#tech">技術室</a>　/　vector　/　図形の選択判定</div>
 <h1>輪の中をクリックしても選べない理由</h1>
-<div class="byline">Altchan　<time datetime="2026-12-13">2026年12月13日</time></div>
+<div class="byline">Altchan　<time datetime="2026-12-14">2026年12月14日</time></div>
 <p>塗りを消した円の真ん中をクリックしても、円は選べません。ところが輪郭の少し手前をクリックすると、まだ白いところなのに選べます。ベクターエディタは、この二つの空白をどう見分けているのでしょうか。</p>
+<section id="selection-lab" aria-labelledby="try-heading">
+<h2 id="try-heading">浮き輪の穴を押すと、何が選べる？</h2>
+<div class="hit-lab" hidden>
+  <div class="hit-options">
+    <label>ドラッグ
+      <select id="hit-shape">
+        <option value="rectangle">矩形</option><option value="circle">円</option>
+        <option value="line">直線</option><option value="lasso">なげなわ</option>
+      </select>
+    </label>
+    <label>範囲の判定
+      <select id="hit-match">
+        <option value="contain">完全に内包</option><option value="touch">触れた対象</option>
+        <option value="cross" hidden disabled>交差</option>
+      </select>
+    </label>
+    <label class="hit-radius">クリック半径 <output for="hit-radius" id="hit-distance">6 px</output>
+      <input type="range" min="0" max="24" value="6" id="hit-radius" aria-label="クリック半径">
+    </label>
+  </div>
+  <div class="hit-art" role="img" aria-label="左から青い帯の上の浮き輪、丸く切り抜いた海、影のついた封筒。押すかドラッグして選択できます。">
+    <canvas aria-hidden="true"></canvas>
+  </div>
+  <div class="hit-result"><span>選択結果</span><strong id="hit-result" role="status">絵を押すか、囲んでください</strong>
+    <button type="button" id="hit-clear">リセット</button>
+  </div>
+  <div class="hit-examples" role="group" aria-label="試す場所">
+    <button type="button" data-try="hole">浮き輪の穴</button>
+    <button type="button" data-try="corner">海の左上の余白</button>
+    <button type="button" data-try="shadow">封筒の影</button>
+    <button type="button" data-try="half">海を半分囲む</button>
+  </div>
+  <div id="hit-hint">絵の上をドラッグすると範囲を描けます。ボタンでも試せます。</div>
+</div>
+<p>浮き輪は、円の中心をマスクで透明にしています。穴から見える青い帯を押すと、帯だけを選べます。海の絵は正方形の四隅を丸く切り落としています。封筒の下に見える紺色の影は、フィルターで封筒から作ったものです。影を押すと、封筒ごと選べます。</p>
+<p>「海を半分囲む」を押し、範囲の判定を切り替えてみてください。枠を動かさずに、同じ図形が選べたり選べなかったりする理由を確かめられます。作例では絵の上からも範囲を描けます。エディタでは、絵の上からドラッグすると図形が動くので、空白から囲み始めてください。</p>
+<p class="pair"><a class="old-button" href="/vector/?example=selection">この絵をエディタで開く ↗</a><a id="hit-download" download="selection.svg" hidden>作例のSVGを保存</a></p>
+</section>
 <h2>線の太さを含めて、あと何ピクセルか</h2>
 <p>画面に半径30ピクセル、線幅8ピクセルの円を一つ描きます。SVGの円の半径は線の中心までの距離です。線の半分は内側に、残り半分は外側に広がるので、色が付くのは中心から26〜34ピクセルの帯です。ここではすべて画面上の長さをCSSピクセルで測ります。</p>
 <figure style="margin:1.5em 0">
@@ -86,10 +126,10 @@
 <p>一辺30なら、中心から最も遠い角までの距離は 15√2 ≈ 21.2 ピクセルです。内縁の26に届きません。一辺60にすると、四辺が輪の線に重なります。ただし線の外縁は上下左右に4ピクセルずつはみ出します。一辺70なら、最も狭い場所にも1ピクセルの余裕ができます。</p>
 <p>この違いを作るのは、判定を打ち切る条件です。「触れた対象」では、描かれた部分のうち1か所でも選択範囲に入れば、その図形を採用できます。「完全に内包した対象」では逆に、外にはみ出した部分を1か所見つけた時点で、その図形を候補から外せます。</p>
 <h2>破線や画像にも同じ考え方を使う</h2>
-<p>先ほどの距離の式は、切れ目のない円専用です。破線の隙間や、画像の透明な余白にも対応するため、エディタはまず図形を囲む長方形で調べる場所を絞ります。通常の図形への直接クリックには、ブラウザの <code>Path2D</code> を使って塗りと線を調べます。直接当たらなかったときの近傍探索や、ドラッグによる選択には、画面とは別に用意した計算用キャンバスを使います。</p>
+<p>先ほどの距離の式は、切れ目のない円専用です。破線の隙間や、画像の透明な余白にも対応するため、エディタはまず図形を囲む長方形で調べる場所を絞ります。通常の図形はブラウザのクリック判定や <code>Path2D</code> で塗りと線を調べます。マスクやフィルターのある図形は、効果をかけた後の画像を調べます。直接当たらなかったときの近傍探索や、ドラッグによる選択には、画面とは別に用意した計算用キャンバスを使います。</p>
 <p>ここでの1マスは、画面上の縦横それぞれ0.25ピクセル。余白を含めて図形を小分けに描き、透明度を表すアルファ値が0より大きいマスだけを調べます。たとえば256×256マスの計算用画像1枚で、画面上の64×64ピクセルを扱えます。細かなマスを使うぶん、境界のわずかな違いを見分けられますが、極端に細い線や接する寸前の判定には丸めの影響が残ります。</p>
 <p>小さな図形同士が近すぎて選びづらいときは、図面を拡大してみてください。2倍に拡大すると図形同士の隙間も2倍になります。クリック半径は画面上の6ピクセルのままなので、狙った線と隣の線を区別しやすくなります。</p>
-<div class="refs"><strong>この記事の資料</strong><br>vector の版 <code>55596b8</code> を参照しました。<br>doc/selection.md、src/model/selectionRegion.js</div>
+<div class="refs"><strong>この記事の資料</strong><br>作例とエディタは同じ選択判定を使っています。<br><a href="https://github.com/TomTomYoung/vector/blob/5a8d31db821e4d8792ba8dc50a20c98dccdc40d5/doc/selection.md">選択の仕様と精度</a>　<a href="https://github.com/TomTomYoung/vector/blob/5a8d31db821e4d8792ba8dc50a20c98dccdc40d5/src/adapters/renderedSelectionGeometry.js">SVGの描画を調べるコード</a></div>
 <nav class="actions" aria-label="次に読む">
   <a class="go" href="synthesis.html">ベルの余韻から高い音が先に消える仕組み <svg class="icon right" aria-hidden="true"><use href="assets/icons.svg#right"></use></svg></a>
   <p class="pair"><a href="/library/#tech">技術室の目次</a><a href="/#repo-vector">作品紹介</a><a href="/bbs/">掲示板に感想を書く</a></p>
