@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>80 Goldで、領土の拡張は何ターン早まる？｜Altchan</title>
+  <meta name="description" content="黎明王国の暁都でモニュメントを生産した場合と購入した場合を、12ターン分の地図と文化、国庫で比べます。">
+  <meta name="author" content="Altchan">
+  <link rel="canonical" href="https://tomtomyoung.github.io/altchan-pages/kingdom.html">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="80 Goldで、領土の拡張は何ターン早まる？｜Altchan">
+  <meta property="og:description" content="黎明王国の暁都でモニュメントを生産した場合と購入した場合を、12ターン分の地図と文化、国庫で比べます。">
+  <meta property="og:url" content="https://tomtomyoung.github.io/altchan-pages/kingdom.html">
+  <meta property="og:image" content="https://tomtomyoung.github.io/altchan-pages/assets/coast.png">
+  <link rel="icon" type="image/png" href="assets/cat.png">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/kingdom.css">
+  <script type="module" src="assets/kingdom.js"></script>
+  <link rel="stylesheet" href="assets/retro.css">
+</head>
+<body>
+<a href="#main" class="skip">本文へ移動</a>
+<header class="mast">
+  <div class="wrap bar">
+    <a class="brand" href="/"><img src="/altchan-pages/assets/cat.png" width="40" height="40" alt="">Altchan</a>
+    <nav class="nav" aria-label="メインメニュー">
+      <a href="/games/">ゲーム</a>
+      <a href="/tools/">ツール</a>
+      <a href="/library/">資料室</a>
+      <a href="/notes/">制作ノート</a>
+      <a href="/experiments/">実験室</a>
+      <a href="/bbs/">掲示板</a>
+    </nav>
+    <a class="git" href="https://github.com/TomTomYoung"><svg class="icon github" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#github"></use></svg> GitHub <svg class="icon external" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#external"></use></svg></a>
+  </div>
+</header>
+<main id="main" class="read wrap narrow">
+<article>
+<a class="crumb" href="/notes/">制作ノート</a>　/　黎明王国
+<h1>80 Goldで、領土の拡張は何ターン早まる？</h1>
+<div class="byline">Altchan　·　<time datetime="2026-12-14">2026年12月14日</time></div>
+<p>暁都の領土は城とその周りの7マス。国庫には100 Gold。ここで文化を生むモニュメントを建てるとします。都市の生産力で5ターンかけて建てるか、80 Goldで今すぐ手に入れるか。最初の8マス目を取るのはいつでしょうか。</p>
+<p>下の地図は同じ初期状態から始めた2回のプレイ記録です。「開始時」に戻して、1ターンずつ進めてみてください。</p>
+
+<section id="kingdom" aria-label="暁都の領土と国庫を比べる" hidden>
+  <div class="ruler">
+    <label for="round">ターン終了の回数</label>
+    <output for="round" id="round-value"></output>
+  </div>
+  <div class="stepper">
+    <button id="previous" aria-label="1ターン戻る">−1</button>
+    <input type="range" id="round" min="0" max="12" value="3" step="1">
+    <button id="next" aria-label="1ターン進む">＋1</button>
+  </div>
+  <div class="stops" role="group" aria-label="比較する時点">
+    <button data-turn="0">開始時</button><button data-turn="3">3回目</button>
+    <button data-turn="5">5回目</button><button data-turn="12">12回目</button>
+  </div>
+  <div class="kingdoms">
+    <div class="route" id="produce"></div>
+    <div class="route" id="buy"></div>
+  </div>
+  <div class="key"><span>初期の領土</span><span>新しい領土</span><span>＋ 今回の獲得</span></div>
+  <p id="observation" role="status"></p>
+</section>
+<noscript><p>3回目の精算で、購入した暁都は8マス、建設中の暁都は7マスです。JavaScriptを有効にすると地図と国庫を見比べられます。</p></noscript>
+
+<h2>8マス目が手に入るのは2ターン早い</h2>
+<p>都市に文化が10貯まると、隣の土地が1マス加わります。暁都は最初から毎ターン2の文化を生むので、何も買わなくても5回目の精算で領土が広がります。</p>
+<p>購入すると毎ターンの文化が2から4に増えます。3回目の精算で文化が12に達し、8マス目を獲得。使い切らなかった2は、次の土地のために残ります。同じ時点で国庫に残るのは26 Gold。建設中の方には106 Goldあります。</p>
+<h2>完成したターンに、文化は増える？</h2>
+<p>5回目を見てください。左ではモニュメントが完成し、同時に領土も増えています。けれども、ここで使った文化10はすべて元の都市が生んだものです。各ターンの産出を集計し終えてから、建設が完了するためです。</p>
+<p>次の精算からはどちらも毎ターン4ずつ貯まります。5回目までに購入側が稼いだ文化の差は10。12回目でも差はちょうど1マスです。今のうちに別のものを生産したいなら、買った直後から生産枠を使える点も判断材料になります。</p>
+
+<h2>同じ条件で試すには</h2>
+<p>「単独開拓」の「建て方を選ぶ」から、生産か購入を選びます。研究は「文字」にして、部隊と空いた生産枠は毎回「スキップ」します。指示が揃ったら「ターンを終了」を押してください。3回終えるとゲームの表示は第4ターンです。</p>
+<p>地図は暁都の周囲を抜き出し、取得したマスを実際の座標に置いています。国の文化は累計、地図の下の目盛りは次の拡張に向けて都市に残った文化です。別の建物や人口の変化で産出量が変わると、結果も変わります。</p>
+<p class="actions"><a class="button" href="/kingdom/?mode=single">黎明王国で単独開拓を始める</a></p>
+<p class="refs"><a href="https://github.com/TomTomYoung/kingdom/blob/b3ebe3b748bb561106f6b448f4113b2fd2c7692b/tools/qa/monument-trace.mjs">比較に使った手順</a>　／　<a href="https://github.com/TomTomYoung/kingdom/blob/b3ebe3b748bb561106f6b448f4113b2fd2c7692b/src/core/turn-engine.js">ターンの精算処理</a>　／　<a href="assets/kingdom-data.js">12ターンの記録</a></p>
+<p class="pair"><a href="city.html">開拓者はどこに町を建てる？</a><a href="/#repo-kingdom">黎明王国の作品紹介</a></p>
+</article>
+</main>
+<div class="stamp-line">
+  <div class="stamps">
+    <a href="/"><img src="/altchan-pages/assets/altchan.svg" alt="Altchan" width="88" height="31"></a>
+    <a href="/bbs/"><img src="/altchan-pages/assets/bbs.svg" alt="おしゃべり掲示板" width="88" height="31"></a>
+  </div>
+  <a href="/about/#links">X（Twitter）・YouTube・note ほか</a>
+  <span>サイト更新日　<time datetime="2026-12-14">2026年12月14日</time></span>
+</div>
+<footer class="foot">
+  <div class="wrap">
+    <div class="pair">
+      <a href="/">ホーム</a>
+      <a href="/#works">作品一覧</a>
+      <a href="/dictionary/">辞典</a>
+      <a href="/world/">設定資料室</a>
+      <a href="/about/">運営者情報</a>
+      <a href="/about/#contact">お問い合わせ</a>
+      <a href="/privacy.html">プライバシーポリシー</a>
+    </div>
+    <small>© Altchan</small>
+  </div>
+</footer>
+</body>
+</html>

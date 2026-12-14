@@ -1,0 +1,53 @@
+#kingdom {
+  --ink: #203f36;
+  --moss: #216049;
+  --paper: #fffaf0;
+  --leaf: #69ac86;
+  --new: #f8c85e;
+  color: var(--ink);
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  box-shadow: 0 4px 0 #c3d6c3;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+  overflow: hidden;
+  scroll-margin-top: 12px;
+}
+#kingdom .ruler { display:flex; justify-content:space-between; align-items:baseline; padding:12px 6% 0; font-weight:700 }
+#kingdom output { font-size:1.25rem }
+#kingdom .stepper, #kingdom .stops { display:grid; gap:8px; margin:8px 5%; grid-template-columns:48px minmax(0,1fr) 48px }
+#kingdom .stops { grid-template-columns:repeat(4,1fr); margin-bottom:16px }
+#kingdom button { font:inherit; font-size:.9rem; font-weight:700; border:1px solid #91ac99; border-radius:5px; background:white; color:var(--ink); min-height:44px; padding:.4em .1em; cursor:pointer }
+#kingdom button:hover { background:#e2f1df }
+#kingdom button:disabled { cursor:default; opacity:.5 }
+#kingdom button[aria-pressed="true"] { background:var(--moss); color:#fff }
+#kingdom :focus-visible { outline:3px solid #ca6026; outline-offset:2px }
+#round { width:100%; margin:0; accent-color:var(--moss); cursor:pointer }
+#kingdom .kingdoms { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); text-align:center; background:var(--ink); color:var(--paper); border-block:1px solid var(--ink) }
+#kingdom .route + .route { border-left:1px solid #7d9a82 }
+#kingdom .strategy { background:#e5edda; color:var(--ink); font-weight:700; padding:8px 0 }
+#kingdom .construction { font-size:.85rem; padding:10px 0 4px; color:#f8e6b9 }
+#kingdom svg { display:block; width:95%; max-width:240px; margin:auto }
+#kingdom .outside { fill:#305549; stroke:#547264 }
+#kingdom .home { fill:var(--leaf) }
+#kingdom .extension { fill:var(--new); stroke:#ffecaf; stroke-width:1.5 }
+#kingdom .added { stroke:#303c29; stroke-width:4 }
+#kingdom .castle { fill:#fff3ce; stroke:var(--ink); stroke-width:1.3 }
+#kingdom .area { font-size:1.4rem; font-weight:700; margin-top:2px }
+#kingdom .budget { font-weight:700; color:#f9d277 }
+#kingdom .total, #kingdom .bank { font-size:.86rem }
+#kingdom .meter { width:78%; max-width:210px; height:10px; margin:8px auto 4px; background:repeating-linear-gradient(to right, transparent 0 calc(10% - 2px),var(--ink) calc(10% - 2px) 10%),linear-gradient(to right, #f5d087 var(--fill), #526f65 var(--fill)) }
+#kingdom .bank { padding-bottom:14px }
+#kingdom .key { display:flex; gap:6%; justify-content:center; font-size:.85rem; padding:12px 2%; background:var(--ink); color:#fff; border-top:1px solid #537568 }
+#kingdom .key span { display:flex; align-items:center; gap:4px }
+#kingdom .key span:nth-child(-n + 2)::before { content:""; width:.8em; height:.8em; background:var(--leaf); border-radius:2px }
+#kingdom .key span:nth-child(2)::before { background:var(--new) }
+#kingdom #observation { font-size:.95rem; line-height:1.65; margin:0; padding:14px 5%; min-height:5.25em; color:var(--ink); font-weight:600 }
+@media(max-width:480px) {
+  #kingdom .key { gap:3%; font-size:.72rem }
+  #kingdom .strategy { font-size:.88rem }
+  #kingdom .construction, #kingdom .total, #kingdom .bank { font-size:.78rem }
+  #kingdom #observation { min-height:7em; font-size:.86rem }
+  #kingdom button { font-size:.84rem }
+}
