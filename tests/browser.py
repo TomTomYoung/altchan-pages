@@ -8,6 +8,7 @@ from pathlib import Path
 from threading import Thread
 import os
 import json
+import wave
 from playwright.sync_api import sync_playwright
 
 
@@ -460,6 +461,51 @@ def aipaint(page):
         assert page.locator('a[href^="/altchan-pages/scarf.html"]').count() == 1
 
 
+def aimusic(page):
+    app = project_url + 'apps/AIMusic/'
+    page.goto(origin)
+    page.check('#filters [type=checkbox]')
+    page.fill('[type=search]', 'ベロシティ')
+    card = page.locator('#repo-AIMusic')
+    assert card.is_visible()
+    assert card.get_by_text('作曲室を開く').get_attribute('href') == '/altchan-pages/apps/AIMusic/'
+    card.locator('a[href="/altchan-pages/dynamics.html"]').click()
+    page.wait_for_selector('#play-a:enabled')
+    assert '弱打' in page.inner_text('#take-a') and '強打' in page.inner_text('#take-b')
+    page.click('#play-a')
+    page.wait_for_selector('#play-a.playing')
+    page.click('#play-b')
+    page.wait_for_selector('#play-b.playing')
+    assert not page.locator('#play-a.playing').count()
+    page.click('#stop')
+    page.check('#match')
+    assert page.inner_text('#take-a').split('RMS ')[1] == page.inner_text('#take-b').split('RMS ')[1]
+    page.click('[data-strength="78"]')
+    page.wait_for_selector('#play-b:enabled')
+    assert '弱打' in page.inner_text('#take-b')
+    page.click('#edit')
+    page.wait_for_function('() => !!window.musicAgent')
+    assert page.url == app + '?demo=piano&velocity=78'
+    assert not page.is_checked('#autosave')
+    assert not page.is_visible('#resources') and page.is_visible('#published')
+    assert page.evaluate("musicAgent.getProject().tracks[0].notes.every(n => n.velocity === 78)")
+    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+    page.click('#listen')
+    page.wait_for_function("() => document.querySelector('#listen').textContent.includes('再生中')")
+    page.click('#stop')
+    with page.expect_download(timeout=15000) as result:
+        page.click('#saveWav')
+    with wave.open(str(result.value.path()),'rb') as f:
+        assert f.getnchannels() == 2 and f.getframerate() == 44100
+        assert f.getnframes() > 4*44100 and any(f.readframes(44100))
+    page.goto(origin + 'tools/')
+    page.click('a[href="/altchan-pages/apps/AIMusic/"]')
+    page.wait_for_function('() => window.musicAgent?.getState().tracks === 6')
+    for directory in ['notes/', 'experiments/']:
+        page.goto(origin + directory)
+        assert page.locator('a[href^="/altchan-pages/dynamics.html"]').count() == 1
+
+
 with sync_playwright() as pw:
     browser = pw.chromium.launch(executable_path=os.getenv('CHROMIUM'))
     errors = []
@@ -476,12 +522,13 @@ with sync_playwright() as pw:
         mines(page)
         errand(page)
         kingdom(page)
+        aimusic(page)
         aipaint(page)
         pinball(page)
         shooting(page)
         geometry(page)
         workshops(page)
-        for name in ['index', 'addition', 'pixels', 'sudoku', 'privacy', 'geometry', 'word-sets', 'layers', 'stg', 'mines', 'flipper', 'errand', 'kingdom', 'scarf']:
+        for name in ['index', 'addition', 'pixels', 'sudoku', 'privacy', 'geometry', 'word-sets', 'layers', 'stg', 'mines', 'flipper', 'errand', 'kingdom', 'scarf', 'dynamics']:
             base = origin if name in ('index', 'privacy') else project_url
             response = page.goto(base + name + '.html')
             assert response.ok, response.url

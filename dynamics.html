@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ピアノの強さを79から80にすると、何が変わる？｜Altchan</title>
+  <meta name="description" content="同じ9音を弾くピアノ。鍵盤をたたく強さを1だけ変えて、音の立ち上がりを聴き比べます。">
+  <meta name="author" content="Altchan">
+  <link rel="canonical" href="https://tomtomyoung.github.io/altchan-pages/dynamics.html">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="ピアノの強さを79から80にすると、何が変わる？｜Altchan">
+  <meta property="og:description" content="同じ9音を弾くピアノ。鍵盤をたたく強さを1だけ変えて、音の立ち上がりを聴き比べます。">
+  <meta property="og:url" content="https://tomtomyoung.github.io/altchan-pages/dynamics.html">
+  <meta property="og:image" content="https://tomtomyoung.github.io/altchan-pages/assets/coast.png">
+  <link rel="icon" type="image/png" href="assets/cat.png">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/dynamics.css">
+  <script type="module" src="assets/dynamics.js"></script>
+  <link rel="stylesheet" href="assets/retro.css">
+</head>
+<body>
+<a href="#main" class="skip">本文へ移動</a>
+<header class="mast">
+  <div class="wrap bar">
+    <a class="brand" href="/"><img src="/altchan-pages/assets/cat.png" width="40" height="40" alt="">Altchan</a>
+    <nav class="nav" aria-label="メインメニュー">
+      <a href="/games/">ゲーム</a>
+      <a href="/tools/">ツール</a>
+      <a href="/library/">資料室</a>
+      <a href="/notes/">制作ノート</a>
+      <a href="/experiments/">実験室</a>
+      <a href="/bbs/">掲示板</a>
+    </nav>
+    <a class="git" href="https://github.com/TomTomYoung"><svg class="icon github" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#github"></use></svg> GitHub <svg class="icon external" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#external"></use></svg></a>
+  </div>
+</header>
+<main id="main" class="read wrap narrow">
+<article>
+<a class="crumb" href="/notes/">制作ノート</a>　/　AIMusic
+<h1>ピアノの強さを79から80にすると、何が変わる？</h1>
+<div class="byline">Altchan　·　<time datetime="2026-12-14">2026年12月14日</time></div>
+<p>最初の「ド」に耳をすませてみてください。まずは強さ79の A と、80の B を交互に。次に B を78に変えて、もう一度。どちらも A との差は1ですが、聞こえ方も同じでしょうか。</p>
+<section id="piano" aria-label="ピアノの聴き比べ">
+  <div class="study-heading"><strong>雨あがり</strong><span>2小節　♩ = 112</span></div>
+  <div class="listen-row">
+    <button id="play-a" disabled>▶ A　79</button>
+    <div><span id="take-a"></span><canvas id="wave-a" width="960" height="132" aria-label="強さ79の波形"></canvas></div>
+  </div>
+  <div class="listen-row">
+    <button id="play-b" disabled>▶ B　80</button>
+    <div><span id="take-b"></span><canvas id="wave-b" width="960" height="132" aria-label="選択した強さの波形"></canvas></div>
+  </div>
+  <div class="change"><label for="strength">B の強さ</label><input id="strength" type="range" min="1" max="127" value="80"><output for="strength" id="value">80</output></div>
+  <div class="presets"><button data-strength="78">78</button><button data-strength="79">79</button><button data-strength="80">80</button><button data-strength="110">110</button></div>
+  <label class="level"><input type="checkbox" id="match">音量の目安（RMS）をそろえる</label>
+  <div class="actions"><button id="stop" disabled>■ 停止</button><a id="edit" href="apps/AIMusic/?demo=piano&amp;velocity=80">B を作曲室で編集 →</a></div>
+  <div id="listen-status" role="status">試聴用の音を準備しています。</div>
+</section>
+<noscript>聴き比べには JavaScript が必要です。</noscript>
+<p>波形は左から右に進み、縦に広がるほど振幅が大きくなります。横軸も縦軸も A と B で共通です。音量をそろえると、曲全体の波形の二乗平均平方根（RMS）が一致するように試聴用の倍率を調整します。人の耳で感じる大きさには差が残ることがあります。</p>
+<h2>79までは、同じ録音を使う</h2>
+<p>鍵盤をたたく強さを音符ごとに指定する数値を、ベロシティと呼びます。AIMusic では1から127まで選べます。78と79で使うのは、どちらもピアノを弱く弾いた録音です。音量をそろえる設定を外すと、78の波形の振幅は79のときの約98.7％です。</p>
+<h2>80で、弾き方ごと変わる</h2>
+<p>この音源は、80から強く弾いた別の録音を読みます。再生時の倍率は79から80へ約1.3％だけ上がりますが、もとになる波形が変わるため、音の立ち上がりや余韻の違いも聞こえます。この境目は AIMusic のピアノに設定した値です。</p>
+<p>試しに B を80にして作曲室を開き、最初の音符だけ「音符の設定」で強さを79に変更してみてください。残りの8音は強打のままです。練習曲を開くと自動保存はオフになるので、元の曲を残したまま試せます。</p>
+<p>録音には <a href="apps/AIMusic/assets/instruments/CREDITS.md">Versilian Community Sample Library のピアノ</a>を使いました。配布用に各録音の音量を調整しているため、ここで聴ける強弱の比率は収録時のものとは異なります。</p>
+<p><a href="apps/AIMusic/">作曲室を開く</a>　·　<a href="synthesis.html">ベルの余韻から高い音が先に消える仕組み</a></p>
+</article>
+</main>
+<div class="stamp-line">
+  <div class="stamps">
+    <a href="/"><img src="/altchan-pages/assets/altchan.svg" alt="Altchan" width="88" height="31"></a>
+    <a href="/bbs/"><img src="/altchan-pages/assets/bbs.svg" alt="おしゃべり掲示板" width="88" height="31"></a>
+  </div>
+  <a href="/about/#links">X（Twitter）・YouTube・note ほか</a>
+  <span>サイト更新日　<time datetime="2026-12-14">2026年12月14日</time></span>
+</div>
+<footer class="foot">
+  <div class="wrap">
+    <div class="pair">
+      <a href="/">ホーム</a>
+      <a href="/#works">作品一覧</a>
+      <a href="/dictionary/">辞典</a>
+      <a href="/world/">設定資料室</a>
+      <a href="/about/">運営者情報</a>
+      <a href="/about/#contact">お問い合わせ</a>
+      <a href="/privacy.html">プライバシーポリシー</a>
+    </div>
+    <small>© Altchan</small>
+  </div>
+</footer>
+</body>
+</html>
