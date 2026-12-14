@@ -1,0 +1,42 @@
+#piano {
+  --ink:#234638; --green:#14694e;
+  display:grid; gap:13px; padding:16px 4%; margin:1.4rem 0; border:2px solid var(--ink);
+  border-radius:10px; background:#fffbef; box-shadow:0 4px #c1d6c5; scroll-margin-top:12px;
+  color:var(--ink); font-variant-numeric:tabular-nums; font-size:.94rem;
+}
+#piano .study-heading,#piano .level,#piano .change,#piano .actions {
+  display:flex; align-items:center; justify-content:space-between; gap:10px; margin:0; padding:0;
+}
+#piano .study-heading strong { font-size:1.2rem }
+#piano .listen-row { display:grid; grid-template-columns:108px minmax(0,1fr); gap:16px; align-items:center }
+#piano .listen-row div { position:relative; font:600 .82rem/1.5 system-ui,sans-serif; overflow:hidden }
+#piano .listen-row div::after { content:''; position:absolute; top:1.5em; bottom:0; left:var(--cursor,-3px); width:2px; background:#16211d }
+#piano canvas { display:block; width:100%; height:62px; background:#ebf2e8; border-radius:4px }
+#piano #wave-b { background:#f9e9d9 }
+#piano button,#piano a {
+  font:inherit; font-weight:700; line-height:1.5; display:flex; justify-content:center; align-items:center;
+  color:var(--ink); background:#fff; border:1px solid #91ac99; border-radius:6px; min-height:44px;
+  text-decoration:none; cursor:pointer; padding:5px 9px; margin:0;
+}
+#piano button:disabled { opacity:.56; cursor:default }
+#piano :focus-visible { outline:3px solid #cb5612; outline-offset:2px }
+#piano button:hover:enabled,#piano a:hover { box-shadow:inset 0 0 0 2px #d68d2f }
+#piano .listen-row button { color:var(--green); border-color:currentColor; min-height:60px }
+#piano #play-b { color:#a03f1c }
+#piano button[aria-pressed=true],#piano a,#piano .listen-row button.playing { background:var(--green); color:#fff }
+#piano #play-b.playing { background:#a03f1c; color:#fff }
+#piano .presets { display:grid; grid-template-columns:repeat(4,1fr); gap:7px }
+#piano input { accent-color:var(--green); margin:0 }
+#piano .change input { flex:1; min-width:0; min-height:32px }
+#piano output { font:bold 1.2rem monospace; width:3ch; text-align:right }
+#piano .level { justify-content:flex-start; cursor:pointer; font-size:.9rem }
+#piano .level input { width:19px; height:19px; flex:none }
+#piano .actions a { flex:1 }
+#listen-status { font-size:.86rem; line-height:1.55; min-height:1.55em }
+@media (max-width:480px) {
+  #piano { font-size:.86rem; padding:13px 10px; gap:9px }
+  #piano .listen-row { grid-template-columns:86px minmax(0,1fr); gap:10px }
+  #piano .level { font-size:.8rem; gap:6px }
+  #piano button,#piano a { padding:5px 6px }
+  #piano canvas { height:46px }
+}
