@@ -142,7 +142,7 @@ ${body}
 <p><a class="old-button" href="charge-v2-lab.html">実験を広い画面で開く</a></p>
 <iframe class="charge-lab-frame" src="charge-v2-lab.html" title="チャージ理論 Ver.2 の実験" loading="lazy"></iframe>
 </section>
-<nav class="chapter-links" aria-label="関連ページ"><a href="dict-pinball-01.html#pb-plunger">プランジャーとチャージ曲線へ</a><a href="dict-pinball-02.html#pb-timing-combine">チャージと精度の合成へ</a><a href="dict-pinball-04.html#pb-launcher18">公開版の第18台の充填へ</a><a href="/dictionary/#pinball">Pinball の全項目</a><a href="docs/charge-theory-v2.md">この設計ノートの Markdown 原稿</a><a href="${examplePath}" download>第13章の実装例（charge-launcher-v2.js）</a></nav>
+<nav class="chapter-links" aria-label="関連ページ"><a href="ui-api-composition-theory.html">APIの合成によるUI構成理論へ</a><a href="dict-pinball-01.html#pb-plunger">プランジャーとチャージ曲線へ</a><a href="dict-pinball-02.html#pb-timing-combine">チャージと精度の合成へ</a><a href="dict-pinball-04.html#pb-launcher18">公開版の第18台の充填へ</a><a href="/dictionary/#pinball">Pinball の全項目</a><a href="docs/charge-theory-v2.md">この設計ノートの Markdown 原稿</a><a href="${examplePath}" download>第13章の実装例（charge-launcher-v2.js）</a></nav>
 </main>
 ${footer}
 </body>

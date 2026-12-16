@@ -1,0 +1,289 @@
+<!doctype html>
+<!-- Generated from docs/ui-api-composition-theory.md by tools/build_ui_api_composition.mjs. -->
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>APIの合成によるUI構成理論｜Altchan</title>
+  <meta name="description" content="押下・解放・位置・値を最小単位に、状態と時間から操作を組み立てるUI構成理論。既成API、チャージ、ゲームの公式操作例、編集UIや非同期APIへの応用を6章で解説。">
+  <meta name="author" content="Altchan">
+  <link rel="canonical" href="https://tomtomyoung.github.io/altchan-pages/ui-api-composition-theory.html">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="APIの合成によるUI構成理論｜Altchan">
+  <meta property="og:description" content="押下・解放・位置・値を最小単位に、状態と時間から操作を組み立てるUI構成理論。既成API、チャージ、ゲームの公式操作例、編集UIや非同期APIへの応用を6章で解説。">
+  <meta property="og:url" content="https://tomtomyoung.github.io/altchan-pages/ui-api-composition-theory.html">
+  <meta property="og:image" content="https://tomtomyoung.github.io/altchan-pages/assets/coast.png">
+  <link rel="icon" type="image/png" href="assets/cat.png">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/retro.css">
+  <link rel="stylesheet" href="assets/dictionary.css">
+  <link rel="stylesheet" href="assets/charge-theory-v2.css">
+  <link rel="stylesheet" href="assets/ui-api-composition-theory.css">
+</head>
+<body>
+<a href="#main" class="skip">本文へ移動</a>
+<header class="mast">
+  <div class="wrap bar">
+    <a class="brand" href="/"><img src="/altchan-pages/assets/cat.png" width="40" height="40" alt="">Altchan</a>
+    <nav class="nav" aria-label="メインメニュー">
+      <a href="/games/">ゲーム</a>
+      <a href="/tools/">ツール</a>
+      <a href="/library/">資料室</a>
+      <a href="/notes/">制作ノート</a>
+      <a href="/experiments/">実験室</a>
+      <a href="/bbs/">掲示板</a>
+    </nav>
+    <a class="git" href="https://github.com/TomTomYoung"><svg class="icon github" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#github"></use></svg> GitHub <svg class="icon external" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#external"></use></svg></a>
+  </div>
+</header>
+<main id="main" class="read wrap narrow chapter theme-pinball theory ui-theory">
+<div class="crumb"><a href="/library/">資料室</a>　/　<a href="/notes/">制作ノート</a>　/　UI構成理論</div>
+<div class="chapter-no">設計ノート　第1版</div>
+<h1>APIの合成によるUI構成理論</h1>
+<div class="byline">Altchan　<time datetime="2026-12-16">2026年12月16日</time></div>
+<p class="guide">入力の最小単位から、既成API、チャージ、ゲームの実例、応用までをたどる本稿です。<a href="charge-theory-v2.html">チャージ理論 ver2</a>の入力と状態の分解を、UI全体の構成へ広げます。</p>
+<nav class="toc" id="toc" aria-label="この設計ノートの目次"><strong>この設計ノートの目次</strong><ol>
+<li><a href="#section-01">入力の最小単位としてイベントとAPIを捉える</a></li>
+<li><a href="#section-02">本当の最小単位となる入力を列挙する</a></li>
+<li><a href="#section-03">言語やAPIが組み合わせて提供する操作</a></li>
+<li><a href="#section-04">チャージの場合</a></li>
+<li><a href="#section-05">その他のゲームにおける実例</a></li>
+<li><a href="#section-06">応用によって考えられるもの</a></li>
+</ol></nav>
+<article class="theory-copy">
+<p>第1版　2026年12月16日</p>
+<p>クリック、ドラッグ、長押し、チャージ、コマンド入力は、いずれも複数の情報から成立する操作です。押したこと、離したこと、位置や軸の値、経過時間、操作している対象、ゲーム内の状態を組み合わせると、それぞれの意味が生まれます。</p>
+<p>この構成を下から順にたどると、UIを作る仕事は、入力を受け取るAPI、入力の意味を認識する処理、内部状態を変更するAPI、結果を表示するAPIの接続として捉えられます。基本となる入力から出発し、既成の複合操作、チャージ、実在ゲームの操作、さらに新しいUIへの応用までを一続きに説明します。</p>
+<h2 id="section-01">1 入力の最小単位としてイベントとAPIを捉える</h2>
+<h3 id="section-01-1">1.1 イベントは起きたこと APIは受け渡しの窓口</h3>
+<p>イベントは、ある時点に何が起きたかを表す情報です。たとえば「このキーが押された」「このボタンが離された」「この指の位置が更新された」という通知が該当します。イベントには種類だけでなく、入力元、対象のキーやボタン、時刻、位置や値などが付随します。</p>
+<p>APIは、その情報を受け取ったり、状態を調べたり、処理を依頼したりするための窓口です。イベントを受け取る関数の登録、現在のボタン状態の取得、当たり判定、部品の移動、描画は、それぞれAPIとして提供できます。イベントは情報、APIは情報や処理の接続面なので、両者は同じものではありません。</p>
+<p>たとえば、ボタンの状態を読む <code>readButton()</code> と、ボタンが押されたときに通知を受ける仕組みは、同じ機器を扱っていても意味が違います。前者は「今どうなっているか」を読み、後者は「何が起きたか」を受け取ります。WebのGamepad APIには、接続済み機器の状態を取得する <code>navigator.getGamepads()</code> があり、入力を受け取る経路がすべて個別の押下イベントになるわけではありません。<a href="https://www.w3.org/TR/gamepad/#dom-navigator-getgamepads">Gamepad API</a></p>
+<p>操作は、これらの情報を目的に沿って解釈した結果です。「左ボタンを押した」は入力ですが、「この図形を選択した」は対象と規則を加えた操作です。「ポインターが移動した」は入力ですが、「図形をドラッグした」には、どの図形をつかんだか、どの位置を基準に動かすか、いつ確定するかという状態が必要です。</p>
+<h3 id="section-01-2">1.2 最小単位を定める境界</h3>
+<p>ここで扱う最小単位は、OS、ブラウザー、ゲームエンジンなどから、アプリケーションが利用できる入力情報の単位です。その層でクリックや長押しを組み立てる前に得られる、押下、解放、位置や値の報告を基礎に置きます。</p>
+<p>さらに下にはスイッチの電圧、センサーの測定、機器の通信があります。しかし、ゲームやUIの構成を説明するためにそこまで下げると、機器固有の仕組みが中心になります。逆に <code>click</code> や <code>drag</code> を最小とすると、その操作がどう作られたかを説明できません。扱う境界を明示することで、必要な粒度まで分解します。</p>
+<p>また、APIの通知一個が、計測一回とは限りません。ブラウザーは複数のポインター更新をまとめて通知する場合があり、対応するAPIでは、その通知に含まれる細かな更新を取り出せます。イベント名に <code>raw</code> が含まれていても、物理世界の無加工な最小単位だと解釈することはできません。<a href="https://www.w3.org/TR/pointerevents3/#coalesced-events">Pointer Eventsの更新の集約</a></p>
+<h3 id="section-01-3">1.3 押した瞬間 押されている状態 経過時間を分ける</h3>
+<p>「押した瞬間」は状態の変化です。「押されている」は、その後も続く状態です。「押してから0.5秒経った」は、開始時刻と現在時刻の差です。長押しやチャージを作るときには、この三つを別々に扱います。</p>
+<p>ボタンbの状態を0または1で表すと、押下を受け取った後は1、通常の解放を受け取った後は0になります。</p>
+<div class="math-block" tabindex="0"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>b</mi><mo stretchy="false">(</mo><msup><mi>t</mi><mo>+</mo></msup><mo stretchy="false">)</mo><mo>=</mo><mrow><mo fence="true">{</mo><mtable rowspacing="0.36em" columnalign="left left" columnspacing="1em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>1</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mtext>押下を受理したとき</mtext></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>0</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mtext>解放を受理したとき</mtext></mstyle></mtd></mtr></mtable></mrow></mrow><annotation encoding="application/x-tex">b(t^+)=
+\begin{cases}
+1 &amp; \text{押下を受理したとき}\\
+0 &amp; \text{解放を受理したとき}
+\end{cases}</annotation></semantics></math></span></div>
+<p>この途中で通知が来なくても、状態を保持するモデルならbは1のままです。押されていることを知るために、同じ押下イベントが毎フレーム届く必要はありません。</p>
+<p>状態を定期的に取得する場合には、前回値と今回値から変化を作れます。ただし、二回の取得の間に押されて離された操作は、両方の取得時点で0なら見えません。現在値だけを読んだ履歴と、途中の変化を記録したイベント列は、保存している情報が違います。SDLも、現在のキーボード状態の取得では、処理前に押されて離された状態を捉えられない場合を説明しています。<a href="https://wiki.libsdl.org/SDL3/SDL_GetKeyboardState">SDL_GetKeyboardState</a></p>
+<div class="math-block" tabindex="0"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mrow><mi mathvariant="normal">Down</mi><mo>⁡</mo></mrow><mi>n</mi></msub><mo>=</mo><mo stretchy="false">(</mo><msub><mi>b</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>=</mo><mn>0</mn><mo stretchy="false">)</mo><mo>∧</mo><mo stretchy="false">(</mo><msub><mi>b</mi><mi>n</mi></msub><mo>=</mo><mn>1</mn><mo stretchy="false">)</mo><mo separator="true">,</mo><mspace width="2em"/><msub><mrow><mi mathvariant="normal">Up</mi><mo>⁡</mo></mrow><mi>n</mi></msub><mo>=</mo><mo stretchy="false">(</mo><msub><mi>b</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>=</mo><mn>1</mn><mo stretchy="false">)</mo><mo>∧</mo><mo stretchy="false">(</mo><msub><mi>b</mi><mi>n</mi></msub><mo>=</mo><mn>0</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\operatorname{Down}_n=(b_{n-1}=0)\land(b_n=1),\qquad
+\operatorname{Up}_n=(b_{n-1}=1)\land(b_n=0)</annotation></semantics></math></span></div>
+<p>長押しに必要な時間は、押下時刻t0と現在時刻tから求めます。更新ループが呼ばれた回数や、キーの自動反復回数を、そのまま保持時間として数えません。同じ時計と時間単位で記録し、一時停止中に時間を進めるかも操作の仕様として決めます。</p>
+<h3 id="section-01-4">1.4 入力から表示までの最小構成</h3>
+<p>入力を受け取った後の仕事は、入力状態を更新し、その状態と履歴から操作を認識し、対象の状態を変更し、結果を表示することです。認識器とは、基本入力の列から「クリックが成立した」「ドラッグが始まった」などを判断する処理を指します。</p>
+<figure class="ui-diagram" id="ui-composition-flow"><div class="diagram-scroll" tabindex="0" role="region" aria-label="図1　基本入力をそろえ、状態・履歴・時間から操作を作る。外部APIの結果も状態更新へ戻る。。狭い画面では横にスクロールできます。"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 660" role="img" aria-labelledby="ui-composition-flow-title ui-composition-flow-desc">
+<title id="ui-composition-flow-title">入力から操作・表示への構成</title><desc id="ui-composition-flow-desc">入力イベントと状態の取得から、正規化、操作の認識、対象の更新へ進む。時計とゲーム内の条件も認識へ入る。更新結果は表示や外部APIへ渡り、その完了・失敗の通知が対象の更新へ戻る。</desc>
+<defs><marker id="ui-composition-flow-arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="strokeWidth"><path d="M0 0 L10 4 L0 8 Z" fill="#315b61"/></marker><marker id="ui-composition-flow-cancel" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="strokeWidth"><path d="M0 0 L10 4 L0 8 Z" fill="#95521d"/></marker></defs><path class="diagram-edge" d="M370 79 V110" marker-end="url(#ui-composition-flow-arrow)"/><path class="diagram-edge" d="M370 164 V210" marker-end="url(#ui-composition-flow-arrow)"/><path class="diagram-edge" d="M165 180 H180 V237 H200" marker-end="url(#ui-composition-flow-arrow)"/><path class="diagram-edge" d="M370 264 V310" marker-end="url(#ui-composition-flow-arrow)"/><path class="diagram-edge" d="M370 364 V394 H160 V425" marker-end="url(#ui-composition-flow-arrow)"/><path class="diagram-edge" d="M370 364 V394 H550 V425" marker-end="url(#ui-composition-flow-arrow)"/><path class="diagram-edge" d="M550 489 V555" marker-end="url(#ui-composition-flow-arrow)"/><path class="diagram-edge" d="M700 587 H730 V337 H540" marker-end="url(#ui-composition-flow-arrow)"/><g class="diagram-node "><rect x="200" y="25" width="340" height="54" rx="8"/><text x="370" y="58" text-anchor="middle"><tspan x="370" dy="0">入力イベントと状態の取得</tspan></text></g><g class="diagram-node "><rect x="200" y="110" width="340" height="54" rx="8"/><text x="370" y="143" text-anchor="middle"><tspan x="370" dy="0">入力元と単位をそろえる</tspan></text></g><g class="diagram-node "><rect x="200" y="210" width="340" height="54" rx="8"/><text x="370" y="243" text-anchor="middle"><tspan x="370" dy="0">状態と履歴から操作を認識</tspan></text></g><g class="diagram-node diagram-condition"><rect x="15" y="135" width="150" height="90" rx="8"/><text x="90" y="174" text-anchor="middle"><tspan x="90" dy="0">時計と</tspan><tspan x="90" dy="24">ゲーム内の条件</tspan></text></g><g class="diagram-node "><rect x="200" y="310" width="340" height="54" rx="8"/><text x="370" y="343" text-anchor="middle"><tspan x="370" dy="0">対象の状態を更新</tspan></text></g><g class="diagram-node "><rect x="10" y="425" width="300" height="64" rx="8"/><text x="160" y="463" text-anchor="middle"><tspan x="160" dy="0">描画 音 操作意味を提示</tspan></text></g><g class="diagram-node "><rect x="400" y="425" width="300" height="64" rx="8"/><text x="550" y="463" text-anchor="middle"><tspan x="550" dy="0">外部APIへの要求</tspan></text></g><g class="diagram-node "><rect x="400" y="555" width="300" height="64" rx="8"/><text x="550" y="593" text-anchor="middle"><tspan x="550" dy="0">完了 失敗の通知</tspan></text></g></svg></div><figcaption>図1　基本入力をそろえ、状態・履歴・時間から操作を作る。外部APIの結果も状態更新へ戻る。</figcaption><details class="diagram-text"><summary>図の関係をテキストで読む</summary><ul><li>入力イベントと状態の取得 → 入力元と単位をそろえる → 状態と履歴から操作を認識。</li><li>時計とゲーム内の条件 → 状態と履歴から操作を認識。</li><li>状態と履歴から操作を認識 → 対象の状態を更新。</li><li>対象の状態を更新 → 描画・音・操作意味を提示。</li><li>対象の状態を更新 → 外部APIへの要求 → 完了・失敗の通知 → 対象の状態を更新。</li></ul></details></figure>
+<p>ここでの正規化は、入力元の違いを必要な範囲でそろえる処理です。マウス、キーボード、ゲームパッドから同じ決定操作へ進めることはできますが、ポインター位置や筆圧など、用途に必要な情報は残します。</p>
+<p>状態S、受け取ったイベントe、外部へ依頼する処理Qを用いると、更新を次の形にできます。表示Vと、名前・現在値・フォーカス可能性などの操作意味Aは、その状態から生成します。</p>
+<div class="math-block" tabindex="0"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo stretchy="false">(</mo><msub><mi>S</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msub><mo separator="true">,</mo><msub><mi>Q</mi><mi>n</mi></msub><mo stretchy="false">)</mo><mo>=</mo><mi>δ</mi><mo stretchy="false">(</mo><msub><mi>S</mi><mi>n</mi></msub><mo separator="true">,</mo><msub><mi>e</mi><mi>n</mi></msub><mo stretchy="false">)</mo><mo separator="true">,</mo><mspace width="2em"/><mo stretchy="false">(</mo><msub><mi>V</mi><mi>n</mi></msub><mo separator="true">,</mo><msub><mi>A</mi><mi>n</mi></msub><mo stretchy="false">)</mo><mo>=</mo><mi>π</mi><mo stretchy="false">(</mo><msub><mi>S</mi><mi>n</mi></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(S_{n+1},Q_n)=\delta(S_n,e_n),\qquad
+(V_n,A_n)=\pi(S_n)</annotation></semantics></math></span></div>
+<p>描画だけを二度実行しても、チャージ量や確定回数は増えない構成にします。こうして、状態の更新と表示の役割を分けます。状態、表示、メッセージによる更新という骨格は、既存の<a href="https://guide.elm-lang.org/architecture/">Elm Architecture</a>にも見られます。</p>
+<h2 id="section-02">2 本当の最小単位となる入力を列挙する</h2>
+<p>まず、ボタン、ポインター、アナログ軸、接触を扱う共通の入力語彙を定めます。以下の英語名は、複数環境のAPIを説明するための共通名です。特定のライブラリに、同じ名前のイベントがすべて存在するという意味ではありません。</p>
+<h3 id="section-02-1">2.1 押下 ButtonDown</h3>
+<p>指定したキーやボタンが、押されていない状態から押された状態へ変化したことです。機器の識別子、キーやボタンの識別子、時刻を持ちます。ポインター機器なら、その時点の座標などが同梱されることもあります。</p>
+<p>ここでは一回の状態変化だけを意味します。Webのキーボードでは <code>keydown</code> が押下側の通知ですが、押し続けた結果として生成された反復通知を、新しい押下と分けます。ゲームパッドのアナログトリガーから押下を作る場合には、どの値を超えたら押下とするかという判定がすでに入ります。<a href="https://www.w3.org/TR/uievents/#interface-keyboardevent">KeyboardEvent</a></p>
+<h3 id="section-02-2">2.2 解放 ButtonUp</h3>
+<p>指定したキーやボタンが、押されている状態から押されていない状態へ変化したことです。Webのキーボードでは <code>keyup</code> が対応します。押下と組み合わせれば、保持時間を測れます。</p>
+<p>解放自体には「発射」「決定」「取消」という意味はありません。チャージを解放で発射するのか、長く押した後の解放では何もしないのかは、上の層が決めます。物理的なボタン解放と、操作を確定する命令を別にすることが、操作を組み替えるための前提です。</p>
+<h3 id="section-02-3">2.3 絶対位置の報告 PositionSample</h3>
+<p>ポインターや接触点が、ある座標系でどこにあるかという情報です。位置pだけでなく、どの入力元の位置か、どの座標系か、いつの値かを持ちます。</p>
+<p>位置の報告を受け取っただけでは、ドラッグは成立しません。何も押さずにカーソルを動かす場合も、ドラッグ中に動かす場合も、位置は変わります。対象をつかんだ状態や、そこまでの入力履歴を加えて初めて意味が分かれます。</p>
+<p>画面座標、ウィンドウ内座標、部品の親座標、部品自身の座標は区別します。たとえば、親が2倍に拡大されている部品を画面上で10動かしたいなら、単純な拡大だけの場合、親座標では5動かします。座標の変換は、位置情報を利用するための処理です。</p>
+<h3 id="section-02-4">2.4 相対量の報告 DeltaSample</h3>
+<p>基準からどれだけ変化したかを表す情報です。マウスの相対移動量や、ホイールから得られる増分が該当します。絶対位置の「今ここにいる」と、相対量の「今回これだけ動いた」を分けます。</p>
+<p>相対量は、現在の向きへ加算してカメラを回す、現在値へ加算して項目を送る、といった処理に使えます。WebではPointer Lock関連の <code>movementX</code> と <code>movementY</code> が、相対移動を扱う窓口になります。<a href="https://www.w3.org/TR/pointerlock-2/#extensions-to-the-mouseevent-interface">Pointer Lock 2.0</a></p>
+<p>ホイールの値を常にピクセルだと仮定することもできません。WebのWheelEventでは、増分の単位を <code>deltaMode</code> で区別します。入力の増分と、その結果として起きるページのスクロールは別です。ホイール入力をズームへ割り当てることも、スクロールを別の入力で起こすこともできます。<a href="https://www.w3.org/TR/uievents/#interface-wheelevent">WheelEvent</a></p>
+<h3 id="section-02-5">2.5 軸値や測定値の報告 ValueSample</h3>
+<p>スティックの倒れ具合、アナログトリガーの深さ、ペンの筆圧、傾き、回転量など、数値として報告される入力です。一つの数値とは限らず、二次元の軸や三次元の姿勢など、複数成分をまとめて扱う場合があります。</p>
+<p>必要なのは、入力チャネル、値、時刻、単位、値域、必要なら基準となる座標系です。「右へ倒した」という二値判定は、軸の値を閾値と比較した結果です。「強く押した」も、圧力や押込み量に条件を加えた結果になります。</p>
+<p>アナログ値からボタンを作る場合は、押下の閾値と解放の閾値を別にする構成も取れます。たとえば押下を0.7以上、解放を0.5以下にすると、その中間で値が揺れても押下と解放が頻繁に切り替わりません。この数値は説明用の設計例です。</p>
+<p>逆に、二値ボタンの押下履歴だけから、その指が実際にどれだけ強く押したかを復元することはできません。時間から強さを作るチャージと、圧力を直接使う操作は、似た出力を作れても元の入力情報が異なります。</p>
+<h3 id="section-02-6">2.6 接触の開始 ContactBegin と終了 ContactEnd</h3>
+<p>タッチパネルでは、指が新たに触れたことと、離れたことを識別します。接触中の位置や圧力は、前の位置・値の報告として更新できます。ここで不可欠なのは、どの接触点の系列かを区別する識別子です。</p>
+<p>二本の指を使う場合、単に「どこかが押されている」という一つの真偽値へまとめると、どちらが移動し、どちらが離れたかが失われます。接触点ごとの開始、更新、終了を保つことで、二点間距離から拡大率を作る、二点を結ぶ角度から回転を作る、といった操作を構成できます。</p>
+<p>WebのPointer Eventsは、マウス、ペン、タッチを共通の枠組みで扱います。ただし <code>pointerdown</code> を各ボタンの押下と一対一に対応させてはいけません。マウスで複数ボタンを重ねて押す場合、追加の押下では <code>button</code> と <code>buttons</code> の変化を見る必要があります。共通モデルへ変換する際は、API名ではなく、実際に報告される状態変化を読みます。<a href="https://www.w3.org/TR/pointerevents3/#chorded-button-interactions">Pointer Eventsの複数ボタン</a></p>
+<h3 id="section-02-7">2.7 この列挙で残す情報</h3>
+<p>以上をイベント名として展開すると、押下、解放、絶対位置の報告、相対量の報告、軸値などの報告、接触開始、接触終了が入力本体の基礎になります。接触中の移動は位置の報告、接触中の圧力変化は値の報告として表せます。複数の情報が一つのAPI通知に同梱されている場合には、その対応関係も保持します。</p>
+<p>「すべて値の変化」とまとめることも可能ですが、それだけでは、値を上書きするのか、増分を足すのか、新しい接触点を作るのかが分からなくなります。この分類は、上の層が操作を組み立てるときに必要な意味を残すためのものです。</p>
+<p>入力の記録には、少なくとも時刻、入力元、チャネル、種類、値を持たせます。同時刻の通知をどう並べるか、同じ機器の同じ接触点をどう追跡するかも、利用する入力層の契約に含めます。描線や方向コマンドのように途中の経路を使う操作では、最新値だけに置き換えると必要な情報を失います。</p>
+<h3 id="section-02-8">2.8 取消 フォーカス 接続状態は入力を成立させる通知</h3>
+<p>操作を正しく終えるには、通常の解放以外の通知も必要です。入力系列の取消、フォーカスの喪失、ポインターの捕捉の終了、機器の切断、画面の休止、操作対象の削除などです。これらは、ユーザーの物理操作を表す最小入力とは別に、入力を継続して信頼できるかを伝えます。</p>
+<p>たとえばタッチ操作では、ブラウザー側の処理に引き継がれるなどの理由で <code>pointercancel</code> を受ける場合があります。フォーカスを失った後は、元の画面が通常の解放通知を受け取れると決めつけられません。操作セッションを取り消し、復帰時には入力状態を再確認するか、新しい押下を要求する規則を置きます。<a href="https://www.w3.org/TR/pointerevents3/#suppressing-a-pointer-event-stream">Pointer Eventsの入力系列の抑止</a></p>
+<p><code>lostpointercapture</code> は捕捉先の変更に関する通知です。通常終了に伴って届く場合もあるため、それだけで一律に「失敗」と決めません。操作がすでに確定済みか、まだ進行中かを見て扱います。取消を解放へ変換してしまうと、チャージやドラッグが中断時にも確定してしまいます。</p>
+<h3 id="section-02-9">2.9 文字入力は別の境界から受け取る</h3>
+<p>キーを押したことと、文字が入力されたことは異なります。日本語の変換では複数のキー入力から文字列が作られますし、貼り付け、音声入力、手書き入力などでは、対応するキーの列をアプリケーションが得られるとは限りません。</p>
+<p>テキストを扱うUIでは、文字列の挿入、削除などの編集意図や結果、変換中の文字列を、文字入力系のAPIから受け取ります。WebのInput Eventsは、こうした編集操作を扱うための <code>beforeinput</code> と <code>input</code> の仕組みを定めています。<a href="https://www.w3.org/TR/input-events-2/">Input Events Level 2</a></p>
+<p>変換開始、変換更新、変換終了も別の情報です。変換終了という通知だけを、一つの文字列の確定挿入と同一視しません。キーの物理入力の層と、OSや入力方式が作った文字・編集の層を接続し、同じ入力を二重に処理しないようにします。文字入力の層では編集通知が基本入力になりますが、物理入力まで分解した意味での最小イベントではありません。</p>
+<h3 id="section-02-10">2.10 時間経過は時計から与える</h3>
+<p>一定時間が経過した通知や、更新ループに渡される経過時間は、時間を使う操作の材料です。ユーザーが新しい入力をしていなくても発生できます。</p>
+<p>長押しは、保持状態と開始時刻から作ります。チャージは、保持状態と経過時間から量を作ります。連射は、保持状態と次の実行時刻から発生回数を決めます。どれも、時間を入力状態へ組み合わせた結果です。</p>
+<p>したがって、クリック、ダブルクリック、長押し、ドラッグ、スワイプ、ピンチ、キーの自動反復、チャージ、方向コマンドは、この入力境界での最小イベントには含めません。次の章では、これらがすでに合成された形で提供される場合を見ます。</p>
+<h2 id="section-03">3 言語やAPIが組み合わせて提供する操作</h2>
+<h3 id="section-03-1">3.1 標準で提供される粒度は環境によって違う</h3>
+<p>プログラミング言語の文法と、その実行環境が提供する入力機能は分けて考えます。JavaScriptから使うブラウザーのイベント、C#から使うUnityの入力機能、CやC++から使うSDLは、それぞれ異なるAPIです。</p>
+<p>ある環境がクリックを一つの通知で渡すなら、利用側はその通知を操作の入口として使えます。その背後には、対象の決定、押下と解放の処理、時刻や移動の許容、他の操作との調整があります。APIが使いやすい粒度にまとめてくれたことで、合成が見えなくなっているわけです。</p>
+<h3 id="section-03-2">3.2 クリックとダブルクリック</h3>
+<p>ポインターによるクリックを自前で構成するなら、対象上での押下、候補対象の保持、移動や取消の確認、解放時の成立判定を組み合わせます。ブラウザーの <code>click</code> は、こうした低い粒度の通知よりも意味をまとめたイベントとして利用できます。</p>
+<p>ただし、実際のWebの <code>click</code> はマウスの押下と解放だけに限定されません。キーボードや支援技術による要素の起動でも使われます。画面上のボタンへ決定動作を結び付ける場合、ポインターだけからクリックを作り直すと、別の入力経路を落とすことがあります。<a href="https://www.w3.org/TR/pointerevents3/#the-click-auxclick-and-contextmenu-events">Pointer Eventsのclick</a></p>
+<p>ダブルクリックでは、複数回のクリックの時刻、対象、位置などの関係が加わります。自前で同じものを作るなら、二回の間隔や移動の許容を決めます。ブラウザーやOSが用いる条件と、自作した固定の待ち時間が一致するとは限りません。</p>
+<p>さらに、単クリックを即座に実行してからダブルクリックも実行するのか、単クリックの決定を待つのかという競合があります。単クリックは選択、ダブルクリックは開く、と意味を両立させる構成も取れます。この競合は、両方のイベントハンドラーを登録するだけでは解消しません。</p>
+<h3 id="section-03-3">3.3 キーの自動反復</h3>
+<p>キーを保持していると、環境が繰り返し通知を生成する場合があります。これは保持状態、反復開始までの待ち時間、その後の周期を組み合わせた機能です。Webの <code>KeyboardEvent.repeat</code> は反復による通知を区別する情報で、反復の速度や開始までの時間は環境の設定に依存します。<a href="https://www.w3.org/TR/uievents/#dom-keyboardevent-repeat">UI Eventsのrepeat</a></p>
+<p>メニュー項目を送り続ける用途では、その反復を利用する選択肢があります。一方、ゲームの移動やチャージ量を反復回数から作ると、同じ保持時間でも設定によって結果が変わります。ゲーム内の時間規則を使いたい場合には、保持状態を記録し、ゲームの時計で更新します。</p>
+<h3 id="section-03-4">3.4 長押し タップ 連続タップ</h3>
+<p>タップは、押下から解放までが指定時間以内に収まる操作として構成できます。長押しは、保持時間が閾値へ達した時点で成立させられます。長く押してから離した時点で成立させる操作も作れます。この二つは、同じ「長押し」という呼び方でも、実行時点が違います。</p>
+<p>Unity Input Systemには、Press、Tap、SlowTap、Hold、MultiTapといったInteractionがあります。Holdは保持時間の条件、SlowTapは一定時間以上の保持に続く解放の条件を扱います。基本入力と時間の関係を、設定できる認識器として提供している例です。<a href="https://docs.unity3d.com/Packages/com.unity.inputsystem@1.14/manual/Interactions.html">Unity Input System 1.14のInteractions</a></p>
+<p>この公式資料には、同じ入力へ <code>tap,slowTap</code> を設定し、短い操作とチャージを分ける例もあります。どちらも解放時に実行し、途中の開始や取消を表示へ反映させます。基本入力に時間条件を加え、その状態をUIへ知らせる仕組みが、すでにAPIとして提供されています。</p>
+<p>長押しの認識が提供されていても、操作領域の外へ出たときにどうするか、ドラッグへ移ったら取り消すか、どの対象へ適用するかは、利用する機能とアプリケーションの構成次第です。時間条件の認識と、UI全体の振る舞いを区別します。</p>
+<h3 id="section-03-5">3.5 複数ボタンを一つの値へ合成する</h3>
+<p>左右のボタンから一つの軸を作る場合、それぞれの保持状態を、押下中は1、解放中は0として表します。その差を取るモデルを置けます。</p>
+<div class="math-block" tabindex="0"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>x</mi><mo>=</mo><msub><mi>b</mi><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">g</mi><mi mathvariant="normal">h</mi><mi mathvariant="normal">t</mi></mrow></msub><mo>−</mo><msub><mi>b</mi><mrow><mi mathvariant="normal">l</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">f</mi><mi mathvariant="normal">t</mi></mrow></msub></mrow><annotation encoding="application/x-tex">x=b_{\mathrm{right}}-b_{\mathrm{left}}</annotation></semantics></math></span></div>
+<p>このモデルでは、右だけなら1、左だけなら−1、両方とも押されていない場合と両方押されている場合は0です。同時押しで最後に押した方を優先したいなら、状態だけでなく押下の順序を使う別の規則が必要です。</p>
+<p>上下左右から二次元ベクトルを作る場合にも、斜めの長さをどうするかを決めます。成分をそのまま使えば斜めの長さは√2になり、正規化すれば最大の長さを1にそろえられます。どちらを採るかによって移動の結果が変わります。</p>
+<p>Unity Input SystemのComposite Bindingsは、複数の入力を1D Axisや2D Vectorなどへまとめる仕組みです。ここでは、時間を使う認識とは別に、複数の現在値から一つの値を作る合成が行われています。<a href="https://docs.unity3d.com/Packages/com.unity.inputsystem@1.14/manual/ActionBindings.html#composite-bindings">UnityのComposite Bindings</a></p>
+<h3 id="section-03-6">3.6 ドラッグ スワイプ ピンチ</h3>
+<p>ドラッグは、押下した対象、開始位置、保持状態、現在位置、移動閾値、終了理由を組み合わせます。スワイプは、位置の列から移動距離、方向、時間、必要なら速度を判断します。ピンチは、複数の接触点の対応を保ち、その間の距離の変化を使います。</p>
+<p>これらを一つのAPIで受け取れる環境では、認識器が用意されています。たとえばProcessingの <code>mouseDragged()</code> は、マウスボタンを押しながらマウスを動かした際に呼ばれます。押されていない移動は <code>mouseMoved()</code> へ分けられます。保持状態と移動を環境側が組み合わせた例です。<a href="https://processing.org/reference/mouseDragged_">ProcessingのmouseDragged</a></p>
+<p>Processingには、押してから離した後に呼ばれる <code>mouseClicked()</code> もあります。ただし <code>mouseDragged()</code> が呼ばれたことで、図形をつかみ、適切な座標へ移動し、取消で戻す処理まで自動的に完成するわけではありません。通知がまとめてくれた範囲と、アプリケーションが加える意味を分けます。<a href="https://processing.org/reference/mouseClicked_">ProcessingのmouseClicked</a></p>
+<p>また、画面内の部品を動かすドラッグと、ファイルやデータを別の受け手へ渡すドラッグ＆ドロップでは、必要な情報と終了時の処理が異なります。動きが似ていることと、同じ契約であることは分けます。</p>
+<h3 id="section-03-7">3.7 基本入力から操作を作る合成規則</h3>
+<p>基本となる合成には、順序、重なり、継続、反復、軌跡、条件があります。順序は「下、右下、右、攻撃」、重なりは「方向を保持しながら別ボタン」、継続は「押してから一定時間」、反復は「期限内に複数回」、軌跡は「位置がこの経路を通る」、条件は「接地中だけ受理する」といった形になります。</p>
+<p>これは文字列を単純に連結する処理ではありません。途中で別の入力が入ったらどうするか、一つの入力を複数の候補が使ってよいか、失敗した候補をいつ捨てるかも必要です。長押し候補からドラッグへ移る場合や、通常攻撃とコマンド技の候補が同時にある場合には、優先順位や入力を消費する規則を決めます。</p>
+<p>同時押しも、イベントの時刻が完全一致することだけを意味しません。二つの保持状態が重なること、一定の許容時間内に押されること、後のボタンが押された瞬間に前のボタンが有効であることなど、目的に応じた定義があります。</p>
+<h2 id="section-04">4 チャージの場合</h2>
+<h3 id="section-04-1">4.1 チャージを基本入力へ分解する</h3>
+<p>ここでは、押下でため始め、保持時間に応じて量が増え、解放時にその量を使い、取消では出力しないチャージを考えます。<a href="https://tomtomyoung.github.io/altchan-pages/charge-theory-v2.html">チャージ理論 ver2</a>の内部量、表示、出力の分離を、入力の合成として読み直したものです。</p>
+<p>必要な入力は押下と解放です。それに保持状態、時計、上限、出力条件、取消通知を加えます。チャージ開始専用の物理イベントや、押した強さを測るセンサーがなくても、二値のボタンから時間を介して連続量を作れます。</p>
+<p>押下時には、操作を開始できるかを調べ、開始時刻と入力元を記録します。保持中には内部量を更新します。解放時には、その時刻までの内部量を確定し、出力へ渡します。取消では候補を捨て、通常の解放と区別して終了します。</p>
+<figure class="ui-diagram" id="ui-charge-states"><div class="diagram-scroll" tabindex="0" role="region" aria-label="図2　解放時だけ出力するチャージ。上限に達しても解放を待ち、取消（破線）では出力しない。。狭い画面では横にスクロールできます。"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 580" role="img" aria-labelledby="ui-charge-states-title ui-charge-states-desc">
+<title id="ui-charge-states-title">チャージの状態遷移</title><desc id="ui-charge-states-desc">待機から押下を受理してチャージ中へ進み、時間に応じて量を更新する。上限へ達すると上限到達状態へ進む。どちらの状態からも解放時には出力して待機へ戻り、取消時には出力せずに待機へ戻る。</desc>
+<defs><marker id="ui-charge-states-arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="strokeWidth"><path d="M0 0 L10 4 L0 8 Z" fill="#315b61"/></marker><marker id="ui-charge-states-cancel" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="strokeWidth"><path d="M0 0 L10 4 L0 8 Z" fill="#95521d"/></marker></defs><circle class="diagram-initial" cx="380" cy="18" r="7"/><path class="diagram-edge" d="M380 25 V60" marker-end="url(#ui-charge-states-arrow)"/><path class="diagram-edge" d="M380 120 V230" marker-end="url(#ui-charge-states-arrow)"/><path class="diagram-edge" d="M380 290 V480" marker-end="url(#ui-charge-states-arrow)"/><path class="diagram-edge" d="M280 280 H235 V330 H320 V290" marker-end="url(#ui-charge-states-arrow)"/><path class="diagram-edge" d="M280 260 H180 V90 H280" marker-end="url(#ui-charge-states-arrow)"/><path class="diagram-edge" d="M280 510 H110 V90 H280" marker-end="url(#ui-charge-states-arrow)"/><path class="diagram-edge diagram-cancel" d="M480 260 H580 V90 H480" marker-end="url(#ui-charge-states-cancel)"/><path class="diagram-edge diagram-cancel" d="M480 510 H650 V90 H480" marker-end="url(#ui-charge-states-cancel)"/><g class="diagram-node "><rect x="280" y="60" width="200" height="60" rx="8"/><text x="380" y="96" text-anchor="middle"><tspan x="380" dy="0">待機</tspan></text></g><g class="diagram-node "><rect x="280" y="230" width="200" height="60" rx="8"/><text x="380" y="266" text-anchor="middle"><tspan x="380" dy="0">チャージ中</tspan></text></g><g class="diagram-node "><rect x="280" y="480" width="200" height="60" rx="8"/><text x="380" y="516" text-anchor="middle"><tspan x="380" dy="0">上限到達</tspan></text></g><text class="diagram-label " x="395" y="179" text-anchor="start">押下を受理</text><text class="diagram-label " x="395" y="395" text-anchor="start">上限へ到達</text><text class="diagram-label " x="365" y="357" text-anchor="end">時間に応じて量を更新</text><text class="diagram-label " x="195" y="198" text-anchor="start">解放して出力</text><text class="diagram-label " x="125" y="425" text-anchor="start">解放して出力</text><text class="diagram-label cancel-label" x="592" y="198" text-anchor="start">取消</text><text class="diagram-label cancel-label" x="663" y="425" text-anchor="start">取消</text></svg></div><figcaption>図2　解放時だけ出力するチャージ。上限に達しても解放を待ち、取消（破線）では出力しない。</figcaption><details class="diagram-text"><summary>図の関係をテキストで読む</summary><ul><li>初期状態は待機。待機 → 押下を受理 → チャージ中。</li><li>チャージ中 → 時間に応じて量を更新 → チャージ中。</li><li>チャージ中 → 上限へ到達 → 上限到達。</li><li>チャージ中 → 解放して出力 → 待機。</li><li>上限到達 → 解放して出力 → 待機。</li><li>チャージ中 → 取消（出力しない）→ 待機。</li><li>上限到達 → 取消（出力しない）→ 待機。</li></ul></details></figure>
+<p>上限到達で自動実行する仕様なら、その遷移を別に定めます。この図では、上限でも解放を待つ仕様にしています。</p>
+<h3 id="section-04-2">4.2 保持時間を内部量へ変換する</h3>
+<p>毎秒の増加率r、初期量C0、上限Cmax、押下時刻t0を使う一定型なら、保持が中断されていない区間の内部量は次で求められます。rは0以上、初期量は0から上限までとします。</p>
+<div class="math-block" tabindex="0"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>C</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mi>min</mi><mo>⁡</mo><mrow><mo fence="true">(</mo><msub><mi>C</mi><mi>max</mi><mo>⁡</mo></msub><mo separator="true">,</mo><mtext> </mtext><msub><mi>C</mi><mn>0</mn></msub><mo>+</mo><mi>r</mi><mo stretchy="false">(</mo><mi>t</mi><mo>−</mo><msub><mi>t</mi><mn>0</mn></msub><mo stretchy="false">)</mo><mo fence="true">)</mo></mrow><mo separator="true">,</mo><mspace width="2em"/><mi>t</mi><mo>≥</mo><msub><mi>t</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">C(t)=\min\left(C_{\max},\ C_0+r(t-t_0)\right),\qquad t\ge t_0</annotation></semantics></math></span></div>
+<p>たとえば、初期量0、毎秒40、上限100なら、0.75秒保持した時点で30、2.5秒で100になります。この値は説明用の仕様です。描画が30回でも120回でも、同じ時刻を評価すれば同じ内部量になります。</p>
+<p>解放が描画の間に起きた場合は、最後に描いた時点の量をそのまま使わず、解放時刻まで進めてから確定します。保持開始が更新区間の途中で起きた場合も、区間全体を保持していた扱いにはしません。入力の時刻と更新の境界を対応させる必要があります。</p>
+<p>増加率が入力やゲーム内の状態によって変わるなら、各区間に対応する増加量を積分または適切に積算します。一定型の経過時間の式を、そのまま変動する速度へ当てはめることはできません。</p>
+<h3 id="section-04-3">4.3 内部量 表示 出力を分ける</h3>
+<p>内部量をC、ゲージなどの表示をG、実際の出力をOとすると、表示と出力はそれぞれ独立に定義できます。</p>
+<div class="math-block" tabindex="0"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>G</mi><mo>=</mo><mi>g</mi><mo stretchy="false">(</mo><mi>C</mi><mo stretchy="false">)</mo><mo separator="true">,</mo><mspace width="2em"/><mi>O</mi><mo>=</mo><mi>h</mi><mo stretchy="false">(</mo><mi>C</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">G=g(C),\qquad O=h(C)</annotation></semantics></math></span></div>
+<p>同じ内部量でも、ゲージは線形に伸ばし、出力は段階的に上げることができます。反対に、ゲージの終盤をゆっくり見せ、出力は内部量に比例させることもできます。見た目の伸び方を変えることと、実際に得られる効果を変えることは別の調整です。</p>
+<p>ピンボールのプランジャーなら、内部量を引いた距離、出力を球に与える速度や力積へ対応させられます。ただし、ゲーム上で設定した出力関数と、ばね・質量・損失から導く物理モデルは区別します。どの量を保持し、どの変換を使ったかを明示すれば、見た目と挙動の関係を検討できます。</p>
+<h3 id="section-04-4">4.4 APIの組合せとしてのチャージ</h3>
+<p>入力を読む処理が押下と解放を伝え、時計が経過時間を与え、状態更新がCを作り、描画APIがg(C)を表示し、解放時の出力APIがh(C)を受け取ります。このとき、内部量を変更する責任は状態更新へ集めます。</p>
+<p>ゲージ描画APIの呼出し回数でCを増やしたり、出力APIを描画のたびに呼んだりすると、同じ入力から異なる結果が生じます。出力は、受理した解放による一回の確定へ結び付けます。同じ操作の終了通知が重複して届いても、二度確定しない状態を持たせます。</p>
+<p>マウス、スペースキー、ゲームパッドを同じチャージへ割り当てる場合には、複数の入力元が重なったときの規則も必要です。最初に押した入力元だけを所有者とする方式なら、その入力元の解放で確定します。いずれかが押されている間を保持とする方式なら、最後の入力元の解放まで続きます。両者を混ぜると、一方を保持したまま他方を離しただけで発射するなどの不整合が起きます。</p>
+<h3 id="section-04-5">4.5 取消と時間の方針を含めて完成する</h3>
+<p>フォーカスの喪失、入力系列の取消、機器の切断、対象の削除、メニューへの切替などを受けたとき、ためた量を破棄するのか、保存するのか、一時停止するのかを決めます。取消通知そのものに、どの方針が正しいかは含まれていません。</p>
+<p>画面を離れている間も進むチャージと、ゲームの一時停止とともに止まるチャージでは、使う時間の意味が違います。一秒あたりの増加率だけでなく、どの時間を数えるかまで含めて仕様になります。</p>
+<p>この構造を変えると、満タンで自動実行するチャージ、ためた量を保存して後で使うチャージ、時間とともに減衰するチャージ、連打で量を増やすチャージも作れます。変わるのは、内部量へ入る入力と、その更新・確定の規則です。</p>
+<h2 id="section-05">5 その他のゲームにおける実例</h2>
+<p>以下の操作は、各ゲームの公式説明に基づきます。その操作を基本入力へ分けた説明は、同種の仕組みを構成するためのモデルです。製品内部の認識処理や、公開されていない受付時間を推定したものではありません。</p>
+<h3 id="section-05-1">5.1 ストリートファイターII ターボの波動拳 順序から意味を作る</h3>
+<p>『ストリートファイターII ターボ ハイパーファイティング』の電子説明書では、右向きのリュウの波動拳を、下、右下、右の方向入力にパンチを組み合わせるコマンドとして説明しています。<a href="https://www.nintendo.co.jp/data/software/manual/man_JAYJ_00.pdf#page=10">公式電子説明書の必殺技紹介</a></p>
+<p>十字キーを使う説明モデルなら、下を押し、下を保持したまま右を押し、下を離して右だけを保持することで、下、右下、右という方向の列を作れます。右下という方向は、必ずしも独立した一個の物理ボタンではありません。二つの方向の保持状態から作られます。</p>
+<p>この方向履歴にパンチの入力を加え、成立条件に合ったときに波動拳という操作へ変換します。使ったボタンの種類だけでなく、入力の順番も操作を区別する条件になります。必要な材料は、基本入力、保持状態、履歴、順序の判定、対象キャラクターの向きです。</p>
+<h3 id="section-05-2">5.2 スーパーマリオメーカーのダッシュジャンプ 保持中へ入力を加える</h3>
+<p>Wii U版『スーパーマリオメーカー』の操作ガイドでは、Wii U GamePadの例として、Yを保持しながらの移動がダッシュ、Bがジャンプ、Bの長押しが高いジャンプと説明されています。ダッシュ中にジャンプすると、より高く遠くへ跳びます。<a href="https://www.nintendo.co.jp/wiiu/amaj/guide/page_03.html">マリオの操作</a></p>
+<p>構成モデルでは、方向入力とYの押下・解放から、移動方向とダッシュ入力の保持状態を更新します。ゲームの移動処理によってダッシュしている状態になり、そこでBの押下を受けると、その状態に応じたジャンプを始めます。Bを保持するか離すかも、ジャンプ中の変化へ使えます。</p>
+<p>これは、二つのボタンを同じ瞬間に押すという説明だけでは捉えられません。すでに続いている保持状態と、新たな押下と、移動の結果として生じたゲーム内の状態が組み合わされています。</p>
+<h3 id="section-05-3">5.3 大乱闘スマッシュブラザーズ SPECIALの小ジャンプ攻撃 同時入力をまとめる</h3>
+<p>『大乱闘スマッシュブラザーズ SPECIAL』では、Aボタンとジャンプボタンの組み合わせで小ジャンプ攻撃を出せます。<a href="https://www.smashbros.com/ja_JP/howtoplay/technique.html">公式テクニック紹介</a></p>
+<p>この操作を説明するモデルでは、Aとジャンプを独立した入力として読みながら、条件を満たす組み合わせには一つの操作を割り当てます。Aの通常の意味とジャンプの通常の意味を別々に実行するだけでなく、そのまとまりを認識します。具体的な許容時間は、構成する側が規約として持つ値です。</p>
+<p>同じ公式ページのジャストシールドは、攻撃を受ける直前にシールドボタンを離す操作です。こちらは、解放した時刻をゲーム世界の別の出来事と照合します。チャージが押下からの経過時間を量へ変えるのに対し、ジャストシールド型の認識では、相手の攻撃に対していつ解放したかが条件になります。</p>
+<h3 id="section-05-4">5.4 Minecraftの飛行 二度押しで操作モードを変える</h3>
+<p>『Minecraft』の公式操作案内では、マウスとキーボードの操作として、スペースキーでジャンプし、クリエイティブモードでは二度押しで飛行を始め、保持すると上昇すると説明されています。<a href="https://www.minecraft.net/en-us/article/minecraft-controls">Minecraft Controls</a></p>
+<p>説明モデルでは、スペースキーを押す、離す、再び押すという履歴を記録し、二度押しの条件とクリエイティブモードの条件を照合します。成立すると飛行状態へ移り、その後の保持状態を上昇として解釈します。</p>
+<p>ここで変化するのは、入力の列だけではありません。操作がゲームの状態を変え、その状態が次の入力の意味を変えます。二度押しも上昇も専用の物理イベントではなく、同じキーの変化と履歴を異なる状態で解釈した結果です。</p>
+<h3 id="section-05-5">5.5 スプラトゥーン3のイカロール 現在の進行方向を条件にする</h3>
+<p>『スプラトゥーン3』の任天堂掲載の操作案内では、イカダッシュで移動中、インクが飛び散っているときに、進行方向と逆向きへLスティックを倒しながらBを押すとイカロールを使えると説明されています。イカニンジャ装備時には飛沫が見えないという注記もあります。<a href="https://www.nintendo.com/jp/topics/article/af825de6-16d5-4653-ba00-a7e775cc54b9">イカロールの操作案内</a></p>
+<p>構成モデルでは、スティックの現在値とBの押下だけでなく、イカダッシュ中か、直前までどちらへ進んでいたかを参照します。「逆向き」は、画面上の左や右に固定された入力ではなく、現在の進行方向に対する関係です。</p>
+<p>この例では、条件の判定に、入力に加えてゲーム側に保持された状態を参照します。状態の取得をAPIとして分ける設計なら、入力APIと組み合わせて構成できます。飛沫は操作時機を利用者へ伝える目安として扱い、基本入力イベントへ追加する必要はありません。</p>
+<h3 id="section-05-6">5.6 初音ミク Project DIVA MEGA39’sのタッチプレイ 場所と軌跡を使う</h3>
+<p>『初音ミク Project DIVA MEGA39’s』のアーケードモードのタッチプレイでは、縦に四分割された画面の各領域に触れたり、触れたままにしたりして対応するアイコンを操作します。スライド系のアイコンでは、示された方向へ短く、または長めにフリックします。<a href="https://miku.sega.jp/mega39s/etc/">セガ公式のタッチプレイ説明</a></p>
+<p>構成モデルでは、接触開始時の位置から操作する領域を決め、接触中の状態と位置の列を保持します。その列から移動方向や経路を判断し、提示されているノーツの種類と対応させます。どこに触れたか、どのように保持したか、どちらへ動かしたかが、別々の材料として働きます。</p>
+<p>同じ公式ページでは、二個、三個、四個のアイコンの同時押しを、一個のボタンへ割り当てる設定も説明されています。物理的には一回の押下でも、意味の層では複数の入力へ対応させられます。基本入力から複合操作を作る方向に加えて、複合操作を別の一入力へ割り当てる方向も成立します。</p>
+<p>これらの実例を並べると、操作を作る材料が見えてきます。波動拳は順序、ダッシュジャンプは保持と状態、小ジャンプ攻撃は入力のまとまり、飛行は反復とモード、イカロールは相対的な方向、タッチプレイは場所と軌跡を使います。次の応用では、この構成をゲーム以外のUIにも移します。</p>
+<h2 id="section-06">6 応用によって考えられるもの</h2>
+<h3 id="section-06-1">6.1 時間チャージを空間チャージへ置き換える</h3>
+<p>チャージでは、時間を内部量へ変換しました。同じ位置に、ポインターの位置を置くとスライダーになります。つまみの中心が動ける区間の左端をa、長さをL、つまみ中心の候補位置を同じ座標系のxとし、Lを正とします。つまみをつかんだ位置を保つ場合は、ポインター位置からそのずれを補正してxを求めます。</p>
+<div class="math-block" tabindex="0"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>c</mi><mo>=</mo><mi mathvariant="normal">clamp</mi><mo>⁡</mo><mrow><mo fence="true">(</mo><mfrac><mrow><mi>x</mi><mo>−</mo><mi>a</mi></mrow><mi>L</mi></mfrac><mo separator="true">,</mo><mn>0</mn><mo separator="true">,</mo><mn>1</mn><mo fence="true">)</mo></mrow><mo separator="true">,</mo><mspace width="2em"/><mi>v</mi><mo>=</mo><msub><mi>v</mi><mi>min</mi><mo>⁡</mo></msub><mo>+</mo><mo stretchy="false">(</mo><msub><mi>v</mi><mi>max</mi><mo>⁡</mo></msub><mo>−</mo><msub><mi>v</mi><mi>min</mi><mo>⁡</mo></msub><mo stretchy="false">)</mo><mi>H</mi><mo stretchy="false">(</mo><mi>c</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">c=\operatorname{clamp}\left(\frac{x-a}{L},0,1\right),\qquad
+v=v_{\min}+(v_{\max}-v_{\min})H(c)</annotation></semantics></math></span></div>
+<p>最小値は最大値より小さく、Hは0から1の入力を0から1の出力へ写すものとします。両端を最小値と最大値に対応させるなら、H(0)=0、H(1)=1を満たすようにします。連続的に値と位置を一対一に対応させる場合は、Hを連続かつ狭義単調増加にして逆変換を使えます。段階値など複数の位置が同じ値になる場合は、値から戻す代表位置を別に定めます。</p>
+<p>時間から量を作るか、位置から量を作るかが変わっても、内部量、表示、出力、確定、取消の構成は共有できます。入力源をスティックの倒れ具合、筆圧、接触点間の距離へ変えれば、別の操作系になります。</p>
+<h3 id="section-06-2">6.2 一つのボタンへ複数の操作を載せる</h3>
+<p>短押しで選択、長押しで詳細表示、保持したまま移動するとドラッグ、という部品を構成できます。基本入力は同じですが、経過時間、移動量、現在の候補状態によって、採用する操作を分けます。</p>
+<p>この設計では、長押しが成立した後の解放でも選択を実行するのか、ドラッグへ移った時点で長押し候補を消すのかを決めます。操作を増やすだけではなく、候補同士の関係を設計します。機能を一つのボタンへ集めるほど操作を見つけにくくなる可能性があるため、表示や学習の仕方も同時に用意します。</p>
+<p>さらに、短押しは一段階進める、保持は連続して進める、二回押しは先頭へ戻る、といった時間構造も作れます。単押しをすぐ実行してよいのか、二回押しとの区別を待つ必要があるのかは、各操作の意味次第です。</p>
+<h3 id="section-06-3">6.3 ためながら狙い 途中で別の操作へ変える</h3>
+<p>保持時間で出力の大きさを作り、ポインター位置やスティックで方向を作れば、大きさと方向を独立に調整する操作になります。チャージ中のスクロールで範囲を変える、修飾ボタンで別の出力へ切り替える、といった拡張もできます。</p>
+<p>この場合、入力が一つ増えるたびに、どの状態を変更するかを明示します。方向変更がチャージ量をリセットするのか、出力方式を切り替えると量を換算するのか、切替前の候補を捨てるのかが仕様になります。</p>
+<p>ゲーム内の能力設計にも、図形編集にも使えます。たとえば図形編集で、保持時間を変形の強さ、ポインター方向を変形の向きへ対応させ、解放で確定、取消で元の状態を保つ方式を試せます。これはここで提案する応用であり、使いやすさは実際の課題で検証します。</p>
+<h3 id="section-06-4">6.4 ドッキングを候補のチャージとして構成する</h3>
+<p>パネルをドラッグして配置先へ近づけ、一定時間その候補領域にとどまるとプレビューを安定させ、解放で配置を確定する操作を考えます。ここでは、位置が候補を選び、滞留時間が候補の採用条件を作ります。</p>
+<p>必要なのは、対象の当たり判定、ドラッグの認識、候補領域の検出、滞留時間、サイズ等の制約、プレビュー、レイアウト木の更新です。NotionのGUIドッキング設計にある、候補・制約・プレビュー・確定の分解を、この入力の構成へ接続できます。</p>
+<p>操作中は候補を別に持ち、確定したレイアウトをすぐ書き換えない構成にすれば、取消で候補を捨てられます。確定時には、対象パネルやレイアウトが途中で変更されていないかを確認します。共有編集で他者が変更した状態を、操作開始時の全体スナップショットで丸ごと戻す、といった取消は避けます。</p>
+<h3 id="section-06-5">6.5 入力の置換とアクセシビリティ</h3>
+<p>同じ意味の操作へ、複数の入力経路を用意できます。スライダーの値変更を、ドラッグ、矢印キー、数値入力から呼べる構成にすれば、値域や刻みの制約を共通化できます。<a href="https://www.w3.org/WAI/ARIA/apg/patterns/slider/">WAI-ARIAのSlider Pattern</a>も、範囲と現在値に加えて、キーボード操作や名前を扱います。</p>
+<p>保持が難しい利用者向けには、一回押して開始し、もう一回押して終了する方式や、あらかじめ出力段階を選ぶ方式を用意する案があります。チャージの内部量と出力を、物理的な保持操作から分けておくと、入力側を置き換えやすくなります。</p>
+<p>置換後に何を同じにするかは、用途に応じて決めます。最終値が同じであればよい編集UIもあれば、対戦ゲームのように到達時間や操作上の負担がゲーム性へ関わる場合もあります。同じAPIを呼ぶことだけで、利用体験や競技条件まで等価になるとは限りません。</p>
+<h3 id="section-06-6">6.6 入力の記録と再生から検証を作る</h3>
+<p>基本入力、時刻、初期状態、必要な外部条件を記録すると、同じ操作を再生して比較できます。短押しと長押しの境界、ドラッグ閾値の直前と直後、チャージ中の取消、複数入力元の重なり、解放通知の重複などを具体的な入力列として扱えます。</p>
+<p>検証する性質は、範囲を超えないこと、一回の操作から二度確定しないこと、取消で未確定の候補を適用しないこと、破棄した対象へ結果を渡さないことなどです。描画回数を変えても同じ結果になるべき操作では、描画頻度を変えて比較できます。</p>
+<p>再生だけで一致が保証されるわけではありません。ゲームの乱数、物理更新、非同期結果、初期状態が結果に影響するなら、それらもそろえる必要があります。入力記録は、操作を検証可能な対象へするための一部です。</p>
+<h3 id="section-06-7">6.7 非同期APIへ接続する</h3>
+<p>検索欄では、文字入力に一定の待ち時間を組み合わせて検索要求を送れます。これは入力、時計、外部APIを接続する例です。その後は、要求した検索語と、返ってきた結果の対応を保つ必要があります。</p>
+<p>古い検索の結果が後から届いても現在の結果を上書きしないよう、要求の識別子や入力の版で受理条件を決めます。保存中に編集が進んだ場合も、送信した版の保存成功と、現在の版が保存済みであることを区別します。</p>
+<p>取消要求を送ること、処理が止まったこと、適用済みの変更が戻ったことも別です。WebのAbortSignalは中止の意思を伝える仕組みで、完了済みなどの場合にはAPIが要求を無視することもあります。<a href="https://dom.spec.whatwg.org/#interface-abortsignal">DOM StandardのAbortSignal</a>を踏まえ、UI上の待機終了を外部処理の巻戻しと同一視しない構成にします。</p>
+<h3 id="section-06-8">6.8 能力を持つ部品へまとめる</h3>
+<p>GUIの要件230719には、描画の <code>GUI</code>、当たり判定の <code>IHit</code>、移動の <code>ITranslate</code>、原点取得の <code>HasOrigin</code>、クリックの <code>IClickable</code>、ドラッグの <code>IDraggable</code> を組み合わせる案があります。</p>
+<pre><code class="language-java">class GObject implements
+    GUI, HasOrigin, IHit, ITranslate, IClickable, IDraggable
+</code></pre>
+<p>この能力分解を、基本入力、操作の認識、対象の更新、表示という層へ接続できます。クリックやドラッグは、その下にある押下・解放・位置・時間を組み合わせた能力です。描画や移動のAPIは、その操作が対象に働きかける窓口です。</p>
+<p>合成する際には、座標系、単位、状態の所有者、入力の優先権、確定と取消、対象の寿命をそろえます。見える形と入力を受ける形も分けられます。小さな記号の周囲まで押せる範囲を広げる場合や、透明な取っ手を置く場合には、その区別が役立ちます。</p>
+<p>表示するデータと表示形式を分けるGUI Formatは表示側の構成へ、ダブルクリック・ドラッグ＆ドロップのノートは入力認識側の構成へ位置付けられます。APIの名前を集める段階から、それらの間でどの情報と規則を共有するかを記述する段階へ進めます。</p>
+<h3 id="section-06-9">6.9 合成規則の検証と今後の課題</h3>
+<p>この枠組みは、基本入力と状態と時間から、どの操作が構成できるかという関係を記述します。順序、保持、重なり、軌跡、条件を明示すれば、既成APIの機能を分解し、別の入力や別の出力へ組み替える道筋ができます。</p>
+<p>今後の検証では、合成規則のうち何を共通の部品にできるか、異なる実装をどの観測項目で比較するかを確かめる必要があります。値、表示、フォーカス、実行回数、取消結果、応答時間を区別して比較します。型や座標系の整合性は機械的な検査へ進めやすく、操作の分かりやすさや狙いやすさは、利用者と課題を含む評価が必要になります。</p>
+<p>入力を最小単位まで分ける意義は、既存の操作を説明できるだけでなく、チャージの入力源や確定条件を置き換えたり、ゲームの入力認識を編集UIへ移したりできることです。<strong>UIを、基本入力を材料にして状態と時間を組み合わせ、意味のある操作とその表示を作る構成として扱います。</strong></p>
+
+</article>
+<nav class="chapter-links" aria-label="関連ページ"><a href="charge-theory-v2.html">チャージ理論 ver2</a><a href="dict-pinball-01.html#pb-plunger">プランジャーとチャージ曲線</a><a href="/library/#tech">資料室の技術ノート</a><a href="/notes/">制作ノート</a><a href="docs/ui-api-composition-theory.md">この設計ノートの Markdown 原稿</a></nav>
+</main>
+<div class="stamp-line">
+  <div class="stamps">
+    <a href="/"><img src="/altchan-pages/assets/altchan.svg" alt="Altchan" width="88" height="31"></a>
+    <a href="/bbs/"><img src="/altchan-pages/assets/bbs.svg" alt="おしゃべり掲示板" width="88" height="31"></a>
+  </div>
+  <a href="/about/#links">X（Twitter）・YouTube・note ほか</a>
+  <span>サイト更新日　<time datetime="2026-12-16">2026年12月16日</time></span>
+</div>
+<footer class="foot">
+  <div class="wrap">
+    <div class="pair">
+      <a href="/">ホーム</a>
+      <a href="/#works">作品一覧</a>
+      <a href="/dictionary/">辞典</a>
+      <a href="/world/">設定資料室</a>
+      <a href="/about/">運営者情報</a>
+      <a href="/about/#contact">お問い合わせ</a>
+      <a href="/privacy.html">プライバシーポリシー</a>
+    </div>
+    <small>© Altchan</small>
+  </div>
+</footer>
+</body>
+</html>
