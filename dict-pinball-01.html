@@ -39,8 +39,8 @@
 <div class="crumb"><a href="/library/">資料室</a>　/　<a href="/dictionary/">アルゴリズム辞典</a>　/　<a href="/dictionary/#pinball">Pinball</a></div>
 <div class="chapter-no">Pinball　 第 01 章　全5項目</div>
 <h1>プランジャーとチャージ曲線</h1>
-<div class="byline">Altchan　<time datetime="2026-12-13">2026年12月13日</time></div>
-<p class="guide">初期の設計ノートにある計算例と、Pinball Arcade の公開版を区別しています。別作品の Pinball6 については<a href="impact.html">衝突と反発の実験</a>もどうぞ。</p>
+<div class="byline">Altchan　<time datetime="2026-12-16">2026年12月16日</time></div>
+<p class="guide">設計ノートの全文は<a href="charge-theory-v2.html">チャージ理論 ver2</a>にあります。この章では、初期に検討したプランジャーの操作例を残しながら、入力・蓄積・解放と出力の関係を説明します。Pinball Arcade の公開版の実装は第4章で区別して扱います。別作品の Pinball6 については<a href="impact.html">衝突と反発の実験</a>もどうぞ。</p>
 <nav class="toc" id="toc" aria-label="この章の目次"><strong>この章の目次</strong><ol>
 <li><a href="#pb-plunger">押す・保つ・離すを分ける</a></li>
 <li><a href="#pb-triangle">往復ゲージの三角波</a><small>実験</small></li>
@@ -53,7 +53,8 @@
 <h2>押す・保つ・離すを分ける</h2>
 <p class="lead">発射操作を三つの状態と二つの入力の変化で記録する。</p>
 <p>プランジャーは球を台へ送り出す装置。押し始めで「待機」から「充填中」へ移り、押し続けた時間だけ値を更新する。充填中に離した瞬間の値を読み取って初速を決め、球を「運動中」に移す。初速を書き込んだ後でゲージを初期化するのが肝心だ。</p><div class="formula">押下開始 = uₜ ∧ ¬uₜ₋₁　　解放 = ¬uₜ ∧ uₜ₋₁</div><p>入力が 0,1,1,1,0,0 と並べば、開始と解放はそれぞれ一度だけ。押しっぱなしで届くキーリピートは再度の開始に数えない。フォーカス喪失のような取消は充填値を捨てて待機へ戻す。解放と同じ扱いにすると画面を離れた瞬間に球が飛ぶ。</p><p>公開版の通常の初球では、発射待ちのときに台データの launch.x と launch.y をそのまま速度に設定し、物理計算を再開する。以下の往復式は初期に検討した操作モデル。実際に充填が効く装置は第18台で比較できる。</p>
-<p class="sources">設計ノート「プランジャー」／公開版 src/index.template.html の launchBall</p>
+<p>この項は、解放ですぐに発射し、蓄積を全消費する操作の例。離した値を保管する方式や、満量で自動発動する方式では、解放後の状態と出力の条件を別に定義する。</p>
+<p class="sources"><a href="charge-theory-v2.html#section-04">チャージ理論 ver2 第4章　入力信号と入力イベント</a>・<a href="charge-theory-v2.html#section-07">第7章　解放・保持・取消</a>／公開版の<a href="https://github.com/TomTomYoung/Pinball/blob/18f40a3006914a1cff8e0dc7427205dc6204d217/src/index.template.html">launchBall</a></p>
 <div class="pair back"><a href="#pb-plunger" aria-label="押す・保つ・離すを分けるの固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="/dictionary/#pinball">索引へ</a></div>
 </section>
 <section id="pb-triangle" class="entry">
@@ -61,7 +62,8 @@
 <h2>往復ゲージの三角波</h2>
 <p class="lead">同じ強さを行きと帰りで二度通り、待ちすぎると弱くなる仕組みを作る。</p>
 <p>充填率 C を 0 から 1、進む向き d を +1 または −1 とする。Δ は経過ミリ秒を約 16.666 で割った基準フレーム数。更新ごとに 2 で頭打ちにするので、100 ms 止まっても一度に進む量は 0.05 までになる。</p><div class="formula">C′ = clamp(C + 0.025 d Δ, 0, 1)</div><p>上端に着いたら d を −1、下端では +1 にする。Δ=1 なら40刻みで満タン、80刻みで一周。20刻みと60刻みの強さはどちらも半分だが、さらに5刻み待つと 0.625 と 0.375 に分かれる。</p><div class="formula">位相 p = (n mod 80) / 80　　C = 1 − |2p − 1|</div><p>この閉じた式は一定刻みでの比較用。端を越えて 1.02 になった更新で切り詰める方式は 1、折り返して余りを使う方式は 0.98。長く押すと頂点の時刻がずれるため、録画を再現するなら更新幅と端の処理も揃える。</p>
-<div class="lab try" data-experiment="charge" hidden><h3>解放する時刻を動かす</h3><p>基準の60刻みを1秒として往復ゲージと初速を比べます。次の項の二成分の式を使います。</p><svg role="img" aria-label="解放する時刻を動かす" viewBox="0 0 360 156" width="540"></svg><label>押してからの刻み <b>20</b><input type="range" min="0" max="80" value="20"></label><output aria-live="polite"></output><button class="tiny-button" type="button">初期値に戻す</button></div><p class="sources">設計ノート「チャージ」「プランジャー」</p>
+<p>基準フレーム数を使うことと、経過時間の余りを捨てることは別。この試案では更新幅を2で切り捨てるため、停止中の実時間すべてが進むわけではない。ver2では秒と係数の単位をそろえ、往復の位相と境界通過イベントを分けて扱う。</p>
+<div class="lab try" data-experiment="charge" hidden><h3>解放する時刻を動かす</h3><p>基準の60刻みを1秒として往復ゲージと初速を比べます。次の項の二成分の式を使います。</p><svg role="img" aria-label="解放する時刻を動かす" viewBox="0 0 360 156" width="540"></svg><label>押してからの刻み <b>20</b><input type="range" min="0" max="80" value="20"></label><output aria-live="polite"></output><button class="tiny-button" type="button">初期値に戻す</button></div><p class="sources"><a href="charge-theory-v2.html#section-06">チャージ理論 ver2 第6章　上限と下限と往復と過充填</a>・<a href="charge-theory-v2.html#section-12">第12章　時間の単位と更新方法</a>／数値は初期プランジャー試案</p>
 <p class="See">関連項目　<a href="dict-pinball-04.html#pb-launcher18">Pinball　第18台の捕獲と充填率</a></p>
 <div class="pair back"><a href="#pb-triangle" aria-label="往復ゲージの三角波の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="/dictionary/#pinball">索引へ</a></div>
 </section>
@@ -70,27 +72,38 @@
 <h2>強さを二方向の速度へ写す</h2>
 <p class="lead">上向きの速さと横への流れを別々に変えると、狙える入口が変わる。</p>
 <p>画面の右と下が正方向。解放時の C に対して横と縦の速度を別々の一次式で与える。負の符号は左と上へ進むことを表す。単位は基準フレームあたりの座標量。</p><div class="formula">vₓ = −1.8 − 1.2 C　　 vᵧ = −(8 + 10 C)</div><p>C=0.5 なら (−2.4, −13)。速さは √(2.4² + 13²) ≈ 13.22 となる。重力が効く前に上へ 13 進む間の横ずれは 2.4。最弱の横縦比は 1.8/8=0.225、最強なら 3/18≈0.167 で、強いほど鉛直に近づく。</p><p>発射方向を固定したいときは単位ベクトルとスカラー速度を分け、両成分に同じ倍率を掛ける。どのゲージ位置でレール側面に触れるかを調整するなら、二成分の比も観察したい。</p>
-<p class="sources">設計ノート「プランジャー」「弾理論」</p>
+<p class="sources"><a href="charge-theory-v2.html#section-08">チャージ理論 ver2 第8章　表示関数と出力関数</a>／この項の数値は基準フレームあたりの初期試案。ver2の秒あたりの速度例とは単位が異なる。</p>
 <div class="pair back"><a href="#pb-launch" aria-label="強さを二方向の速度へ写すの固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="/dictionary/#pinball">索引へ</a></div>
 </section>
 <section id="pb-charge-flow" class="entry">
 <div class="entry-no">01.04</div>
 <h2>一定・漸近・加速・放電の四つの蓄積則</h2>
 <p class="lead">ゲージの増え方を、いまの蓄積量と押下状態から決める。</p>
-<p>押下を u=1、離した状態を u=0 と置く。一定型は dC/dt=a u。毎秒 0.5 なら2秒で端に着く。漸近型の dC/dt=a u(1−C) は残りが少ないほど遅い。C(0)=0、押下中の a=1 なら1秒で約63%、3秒で約95%に届く。満量イベントには到達と見なす閾値が要る。</p><div class="formula">加速型　dC/dt = aC + b　　 放電型　dC/dt = au − λC</div><p>加速型は a が正なら後半ほど速い。初期値と b が両方ゼロだと永遠に始まらない。放電型を離すと C は exp(−λt) 倍。λ=ln 2 /秒なら1秒ごとに半減し、短い連打でも残量を引き継げる。</p><p>押している間の挙動と解放後に値を残すかを独立に決める。上端で止める、反転する、過充填で失うという規則は、どの増加式にも付けられる。</p>
-<p class="sources">設計ノート「チャージ理論」</p>
+<p>C は0から1に正規化した内部量、t は秒。押下を u=1、離した状態を u=0 とする。一定型は dC/dt=ru。r=0.5 /秒なら、ゼロから2秒で上限へ着く。上限で止める処理は微分方程式とは別に加える。</p>
+<p>漸近型は押下中に dC/dt=a(1−C)。初期値 C₀=0、a=1 /秒なら、C=1−exp(−t) より1秒で約63.2%、3秒で約95.0%になる。有限時間で厳密な1へ届かないため、満量と見なす閾値 θ&lt;1 と、到達後に1へ補正するかを決める。</p>
+<div class="formula">漸近型の閾値到達時間　Tθ = (1/a) ln((1−C₀)/(1−θ))　　C₀&lt;θ&lt;1</div>
+<p>加速型の一例は押下中の dC/dt=aC+b。a&gt;0、C₀≥0、b≥0で初期の増加率が正なら後半ほど速い。C₀とbが両方ゼロでは増加が始まらない。非押下中の保持・減衰は、この押下中の式とは別に選ぶ。</p>
+<div class="formula">放電型　dC/dt = ru − λC　　 平衡値　C∞ = ru/λ　　λ&gt;0</div>
+<p>放電型は入力による増加と漏れを同時に扱う。押下中でも現在値が平衡値より高ければ減少する。押下中の平衡値が1未満なら、ゼロから溜めて上限1へ届くことはない。離して u=0 にすると C=C₀ exp(−λt)。λ=ln 2 /秒なら1秒ごとに半減する。λ=0では一定型に戻る。</p>
+<p>押下中の増加式、解放時の消費、満量イベント、上限での停止や反転は別々の規則。反転には方向または位相が必要で、過充填には上限を超えられる内部量や熱量が必要になる。Cを0から1へ切り詰めるだけでは、それらの履歴は残らない。</p>
+<p class="sources"><a href="charge-theory-v2.html#section-05">チャージ理論 ver2 第5章　四つの蓄積則</a>・<a href="charge-theory-v2.html#section-06">第6章　境界と往復</a>・<a href="charge-theory-v2.html#charge-v2-lab">操作できる実験</a></p>
 <div class="pair back"><a href="#pb-charge-flow" aria-label="一定・漸近・加速・放電の四つの蓄積則の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="/dictionary/#pinball">索引へ</a></div>
 </section>
 <section id="pb-charge-map" class="entry">
 <div class="entry-no">01.05</div>
 <h2>表示・出力・ばねのエネルギー</h2>
 <p class="lead">ゲージの半分が初速の半分になる条件を調べる。</p>
-<p>内部量 C、表示 G(C)、速度の上乗せ h(C) を分ける。C=0.5 で h を C、C²、√C とすると、上向き速度 8+10h は順に 13、10.5、約15.07。二乗型は終盤での操作が大きく効き、平方根型は短押しでも強い。</p><div class="formula">ばねの蓄積 E = kx²/2　　 mv²/2 = ηE　　 v = x√(ηk/m)</div><p>x は引いた長さ、k はばね定数、m は球の質量、η は運動に移る割合。長さを半分にするとエネルギーは 1/4、静止からの速さは 1/2。ゲージがエネルギーの割合を示す設計なら半分で速さは最大の約71%になる。</p><p>飽和曲線 1−exp(−kC) は C=1 でも 1 に届かない。両端を 0 と 1 に揃えるには k&gt;0 で 1−exp(−k) で割る。表示にも同じ変換を掛けるかで、目盛りの読み方が変わる。</p>
-<p class="sources">設計ノート「チャージ理論」／数値は比較例</p>
+<p>内部量 C、表示 G=g(C)、出力 O=h(C) を分ける。速度を v=8+10H(C) とし、C=0.5でHをC、C²、√Cとすれば、順に13、10.5、約15.071。これは同じCに対する出力の比較。解放時刻に対する操作感は、蓄積則C(t)も含めたv(t)で比べる。</p>
+<div class="formula">ばねの蓄積 E = kx²/2　　 mv²/2 = ηE　　 v = x√(ηk/m)</div>
+<p>xは自然長からの変位量で、予圧を含めない。k&gt;0はばね定数、m&gt;0は球の質量、0≤η≤1は球の並進運動へ移る割合。線形ばねで、球が静止から発射され、k・m・ηを一定とする簡略モデルでは、変位量を半分にするとエネルギーは1/4、速さは1/2。最大エネルギーの半分まで溜めた場合の速さは、最大速度の約70.7%になる。</p>
+<div class="formula">引き量の割合 Cₓ = x/xmax　　 エネルギーの割合 Cₑ = E/Emax = Cₓ²</div>
+<p>内部量を引き量からエネルギーへ取り替えると、蓄積曲線の形も変わる。増加則と表示・出力を一緒に変換すれば、同じ入力に対する結果は同じになる。内部量の曲線名だけで、操作感が変わったと判断しない。</p>
+<p>飽和曲線1−exp(−κC)はC=1でも1に届かない。H(C)=[1−exp(−κC)]/[1−exp(−κ)]、κ&gt;0とすれば両端が0と1にそろう。κは曲線の係数で、ばね定数kとは別。Cを見せる表示とH(C)を見せる表示では目盛りの意味が異なる。速度8のような基礎出力はゲーム上の規則で、無変形のばねからエネルギーが生じるという説明ではない。</p>
+<p class="sources"><a href="charge-theory-v2.html#section-03">チャージ理論 ver2 第3章　内部量の選び方</a>・<a href="charge-theory-v2.html#section-08">第8章　表示と出力</a>・<a href="charge-theory-v2.html#section-09">第9章　ばねモデル</a>・<a href="charge-theory-v2.html#section-10">第10章　操作感</a></p>
 <div class="pair back"><a href="#pb-charge-map" aria-label="表示・出力・ばねのエネルギーの固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="/dictionary/#pinball">索引へ</a></div>
 </section>
 <p class="guide">参照した公開ソース　<a href="https://github.com/TomTomYoung/Pinball/tree/18f40a3006914a1cff8e0dc7427205dc6204d217">Pinball　18f40a3</a></p>
-<nav class="chapter-links" aria-label="章の移動"><a href="dict-pinball-02.html">次の章 →　タイミングの数理</a><a href="/dictionary/#pinball">Pinball の全項目</a><a href="/library/">資料室へ</a></nav>
+<nav class="chapter-links" aria-label="章の移動"><a href="charge-theory-v2.html">チャージ理論 ver2 の全文と実験</a><a href="dict-pinball-02.html">次の章 →　タイミングの数理</a><a href="/dictionary/#pinball">Pinball の全項目</a><a href="/library/">資料室へ</a></nav>
 </main>
 <div class="stamp-line">
   <div class="stamps">
@@ -98,7 +111,7 @@
     <a href="/bbs/"><img src="/altchan-pages/assets/bbs.svg" alt="おしゃべり掲示板" width="88" height="31"></a>
   </div>
   <a href="/about/#links">X（Twitter）・YouTube・note ほか</a>
-  <span>サイト更新日　<time datetime="2026-12-14">2026年12月14日</time></span>
+  <span>サイト更新日　<time datetime="2026-12-16">2026年12月16日</time></span>
 </div>
 <footer class="foot">
   <div class="wrap">

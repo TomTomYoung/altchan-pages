@@ -39,7 +39,7 @@
 <div class="crumb"><a href="/library/">資料室</a>　/　<a href="/dictionary/">アルゴリズム辞典</a>　/　<a href="/dictionary/#pinball">Pinball</a></div>
 <div class="chapter-no">Pinball　 第 02 章　全4項目</div>
 <h1>タイミングの数理</h1>
-<div class="byline">Altchan　<time datetime="2026-12-13">2026年12月13日</time></div>
+<div class="byline">Altchan　<time datetime="2026-12-16">2026年12月16日</time></div>
 <p class="guide">初期の設計ノートにある計算例と、Pinball Arcade の公開版を区別しています。別作品の Pinball6 については<a href="impact.html">衝突と反発の実験</a>もどうぞ。</p>
 <nav class="toc" id="toc" aria-label="この章の目次"><strong>この章の目次</strong><ol>
 <li><a href="#pb-time-error">基準時刻と入力誤差</a></li>
@@ -77,7 +77,8 @@
 <h2>チャージと精度の合成</h2>
 <p class="lead">強く打つ操作と、狙った位相で打つ操作の役割を分ける。</p>
 <p>強さ C と精度 Q を 0～1 で用意する。積 CQ は片方が低いと伸びず、重み付き和 αC+(1−α)Q は片方で補える。C=0.8、Q=0.5 なら積は 0.4、等分の和は 0.65。ゲート式なら Q≥0.6 のときだけ C を通すので今回は 0。</p><div class="formula">速度 = v₀ + kC　　 方向 = θ₀ + βδ</div><p>二つを別の出力へ割り当ててもよい。速度は保持量、方向は符号付き位相差 δ で決めれば、早いと左、遅いと右へ散る。絶対値の精度 Q だけでは左右が区別できない。</p><p>往復ゲージの頂点だけが理想時刻なら C 自体が頂点への近さを表す。ここで Q=C を掛けると同じずれを二度反映し、出力は C² になる。動く別の標的があるか、頂点付近を意図的に厳しくしたいかを先に決める。</p>
-<p class="sources">設計ノート「タイミング理論」「チャージ理論」</p>
+<p>解放時刻のずれが強さへ与える影響は、滑らかな区間なら δO≈h′(C)f(C,u,t)δt で見積もれる。同じ内部量に対する出力だけでなく、同じ時間のずれに対する出力差で比べる。折返しで微分できない点や、閾値で出力が跳ぶ場所は、この近似とは別に扱う。</p>
+<p class="sources">設計ノート「タイミング理論」／<a href="charge-theory-v2.html#section-10">チャージ理論 ver2 第10章　関数の組合せと操作感</a>・<a href="charge-theory-v2.html#section-11">第11章　目標と許容時間</a></p>
 <div class="pair back"><a href="#pb-timing-combine" aria-label="チャージと精度の合成の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="/dictionary/#pinball">索引へ</a></div>
 </section>
 <p class="guide">参照した公開ソース　<a href="https://github.com/TomTomYoung/Pinball/tree/18f40a3006914a1cff8e0dc7427205dc6204d217">Pinball　18f40a3</a></p>
@@ -89,7 +90,7 @@
     <a href="/bbs/"><img src="/altchan-pages/assets/bbs.svg" alt="おしゃべり掲示板" width="88" height="31"></a>
   </div>
   <a href="/about/#links">X（Twitter）・YouTube・note ほか</a>
-  <span>サイト更新日　<time datetime="2026-12-14">2026年12月14日</time></span>
+  <span>サイト更新日　<time datetime="2026-12-16">2026年12月16日</time></span>
 </div>
 <footer class="foot">
   <div class="wrap">

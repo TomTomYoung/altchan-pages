@@ -1,0 +1,358 @@
+<!doctype html>
+<!-- Generated from docs/charge-theory-v2.md by tools/build_charge_theory.mjs. -->
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>チャージ理論 ver2｜Altchan</title>
+  <meta name="description" content="入力・蓄積・境界・解放を分け、連打、残量、往復ゲージ、過充填、タイミング判定を一つのモデルで扱うチャージ理論 Ver.2。数式の導出と操作できる実験を掲載。">
+  <meta name="author" content="Altchan">
+  <link rel="canonical" href="https://tomtomyoung.github.io/altchan-pages/charge-theory-v2.html">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="チャージ理論 ver2｜Altchan">
+  <meta property="og:description" content="入力・蓄積・境界・解放を分け、連打、残量、往復ゲージ、過充填、タイミング判定を一つのモデルで扱うチャージ理論 Ver.2。数式の導出と操作できる実験を掲載。">
+  <meta property="og:url" content="https://tomtomyoung.github.io/altchan-pages/charge-theory-v2.html">
+  <meta property="og:image" content="https://tomtomyoung.github.io/altchan-pages/assets/coast.png">
+  <link rel="icon" type="image/png" href="assets/cat.png">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/retro.css">
+  <link rel="stylesheet" href="assets/dictionary.css">
+  <link rel="stylesheet" href="assets/charge-theory-v2.css">
+  <script defer src="assets/charge-theory-v2.js"></script>
+</head>
+<body>
+<a href="#main" class="skip">本文へ移動</a>
+<header class="mast">
+  <div class="wrap bar">
+    <a class="brand" href="/"><img src="/altchan-pages/assets/cat.png" width="40" height="40" alt="">Altchan</a>
+    <nav class="nav" aria-label="メインメニュー">
+      <a href="/games/">ゲーム</a>
+      <a href="/tools/">ツール</a>
+      <a href="/library/">資料室</a>
+      <a href="/notes/">制作ノート</a>
+      <a href="/experiments/">実験室</a>
+      <a href="/bbs/">掲示板</a>
+    </nav>
+    <a class="git" href="https://github.com/TomTomYoung"><svg class="icon github" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#github"></use></svg> GitHub <svg class="icon external" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#external"></use></svg></a>
+  </div>
+</header>
+<main id="main" class="read wrap narrow chapter theme-pinball theory">
+<div class="crumb"><a href="/library/">資料室</a>　/　<a href="/dictionary/#pinball">Pinball</a>　/　チャージ理論 Ver.2</div>
+<div class="chapter-no">設計ノート　Ver.2</div>
+<h1>チャージ理論 ver2</h1>
+<div class="byline">Altchan　<time datetime="2026-12-16">2026年12月16日</time></div>
+<p class="guide">入力から発射までの状態と、蓄積量の変化を扱う設計ノートの全文です。<a href="#charge-v2-lab">操作できる実験</a>と<a href="dict-pinball-01.html#pb-charge-flow">辞典の解説</a>を行き来できます。</p>
+<nav class="toc" id="toc" aria-label="この設計ノートの目次"><strong>この設計ノートの目次</strong><ol>
+<li><a href="#section-01">1 チャージの定義</a></li>
+<li><a href="#section-02">2 内部状態と表示と出力</a></li>
+<li><a href="#section-03">3 正規化と内部量の選び方</a></li>
+<li><a href="#section-04">4 入力信号と入力イベント</a></li>
+<li><a href="#section-05">5 四つの蓄積則</a></li>
+<li><a href="#section-06">6 上限と下限と往復と過充填</a></li>
+<li><a href="#section-07">7 解放と保持と取消と発動後の残量</a></li>
+<li><a href="#section-08">8 表示関数と出力関数</a></li>
+<li><a href="#section-09">9 プランジャーのばねモデル</a></li>
+<li><a href="#section-10">10 関数の組合せから操作感を考える</a></li>
+<li><a href="#section-11">11 曲線を選ぶための設計目標</a></li>
+<li><a href="#section-12">12 時間の単位と更新方法</a></li>
+<li><a href="#section-13">13 実行できるJavaScript例</a></li>
+<li><a href="#section-14">14 動作を確かめる具体例</a></li>
+<li><a href="#section-15">15 ver2で整理した関係</a></li>
+<li><a href="#charge-v2-lab">チャージ曲線と入力を試す</a></li>
+</ol></nav>
+<article class="theory-copy">
+<p>2026年12月16日</p>
+<p>チャージを設計するには、何を内部に保持するか、どの入力でどう変化するか、いつ出力を発生させるか、発動後に何を残すかを決めます。ゲージの見た目と発射速度は、その内部状態から別々に計算します。</p>
+<p>本稿は、ゲームの溜め操作を、連続的な状態変化とイベント時の状態変更の組合せとして説明します。一定速度の溜め、上限へ近づく溜め、加速する溜め、自然に抜ける溜め、往復するゲージを同じ枠組みで扱い、プランジャーのばねモデル、操作感の評価、時間刻みに依存しにくい更新、実行できるJavaScript例までつなぎます。分類と数値例は設計用の整理であり、特定の公開ゲームがすべてを実装しているという説明ではありません。</p>
+<h2 id="section-01">1 チャージの定義</h2>
+<p>ここでいうチャージは、発動を待つ間に、発動時の強さ・種類・可否を決める内部状態を形成し、所定の条件で出力する仕組みです。ボタンの保持時間だけでなく、連打、敵との距離、受けたダメージ、自動的な時間経過も状態を変える入力にできます。</p>
+<p>入力は状態を変える信号や条件です。ゲームのボタン入力を、必ず物理エネルギーと解釈する必要はありません。内部状態にエネルギーを選ぶ場合にはエネルギー収支を考えますが、引き量、時間、熱、周期の位相などを選ぶ場合は、それぞれの意味に合う更新規則を使います。</p>
+<p>狭い意味の溜めは、資源や強さが蓄積される仕組みです。往復ゲージは、出力を決める周期状態を選ぶ仕組みです。本稿では共通の操作設計として両方を扱いますが、周期状態を保存可能な資源と同一視はしません。</p>
+<h2 id="section-02">2 内部状態と表示と出力</h2>
+<p>単純な溜め量を C とし、通常は0から1に正規化します。表示 G と出力 O は、それぞれ独立の関数で求めます。</p>
+<div class="math-block" tabindex="0"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mn>0</mn><mo>≤</mo><mi>C</mi><mo>≤</mo><mn>1</mn><mo separator="true">,</mo><mspace width="2em"/><mi>G</mi><mo>=</mo><mi>g</mi><mo stretchy="false">(</mo><mi>C</mi><mo stretchy="false">)</mo><mo separator="true">,</mo><mspace width="2em"/><mi>O</mi><mo>=</mo><mi>h</mi><mo stretchy="false">(</mo><mi>C</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">0\le C\le1,\qquad G=g(C),\qquad O=h(C)</annotation></semantics></math></span></div>
+<p>ゲージが半分でも、エネルギーや速度が半分とは限りません。表示はプレイヤーへ何を伝えるか、出力はゲーム内でどんな結果を起こすかを担当します。表示を経由して出力を決める必要はありません。</p>
+<p>ただし、内部状態は C 一つで十分とは限りません。待機中・蓄積中・保持中・冷却中などのモード q と、蓄積量・位相・熱量などの数値状態 z を組み合わせます。</p>
+<div class="math-block" tabindex="0"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>s</mi><mo>=</mo><mo stretchy="false">(</mo><mi>q</mi><mo separator="true">,</mo><mi>z</mi><mo stretchy="false">)</mo><mo separator="true">,</mo><mspace width="2em"/><mover accent="true"><mi>z</mi><mo>˙</mo></mover><mo>=</mo><msub><mi>f</mi><mi>q</mi></msub><mo stretchy="false">(</mo><mi>z</mi><mo separator="true">,</mo><mi>u</mi><mo separator="true">,</mo><mi>t</mi><mo stretchy="false">)</mo><mo separator="true">,</mo><mspace width="2em"/><mi>G</mi><mo>=</mo><msub><mi>g</mi><mi>q</mi></msub><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">s=(q,z),\qquad
+\dot z=f_q(z,u,t),\qquad
+G=g_q(z)</annotation></semantics></math></span></div>
+<p>最も単純な場合は z=C です。往復を逐次更新するなら増減方向または位相も必要です。過熱の履歴が後の操作に影響するなら、熱量を別の状態として保持します。現在の状態と今後の入力から次の変化を決められるだけの情報を残す、という基準で状態を選びます。</p>
+<p>あるモード内の連続的な変化と、イベント時の状態変更を分ける構成は、ハイブリッド系の標準的な考え方に対応します。<a href="https://underactuated.mit.edu/contact.html">MITの講義資料</a>では、モード、遷移条件、状態のリセット写像を使ってこの関係を整理しています。</p>
+<h2 id="section-03">3 正規化と内部量の選び方</h2>
+<p>引き量 x と、引き量の割合 Cx は異なる量です。エネルギー E と、その割合 CE も区別します。正の最大値xmax、Emaxを基準にして、</p>
+<div class="math-block" tabindex="0"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>C</mi><mi>x</mi></msub><mo>=</mo><mfrac><mi>x</mi><msub><mi>x</mi><mi>max</mi><mo>⁡</mo></msub></mfrac><mo separator="true">,</mo><mspace width="2em"/><msub><mi>C</mi><mi>E</mi></msub><mo>=</mo><mfrac><mi>E</mi><msub><mi>E</mi><mi>max</mi><mo>⁡</mo></msub></mfrac></mrow><annotation encoding="application/x-tex">C_x=\frac{x}{x_{\max}},\qquad
+C_E=\frac{E}{E_{\max}}</annotation></semantics></math></span></div>
+<p>線形ばねで、同じ最大引き量を基準にすれば、</p>
+<div class="math-block" tabindex="0"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>E</mi><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>k</mi><msup><mi>x</mi><mn>2</mn></msup><mo separator="true">,</mo><mspace width="2em"/><msub><mi>E</mi><mi>max</mi><mo>⁡</mo></msub><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>k</mi><msubsup><mi>x</mi><mi>max</mi><mo>⁡</mo><mn>2</mn></msubsup><mo separator="true">,</mo><mspace width="2em"/><msub><mi>C</mi><mi>E</mi></msub><mo>=</mo><msubsup><mi>C</mi><mi>x</mi><mn>2</mn></msubsup></mrow><annotation encoding="application/x-tex">E=\frac12kx^2,\qquad
+E_{\max}=\frac12kx_{\max}^2,\qquad
+C_E=C_x^2</annotation></semantics></math></span></div>
+<p>となります。引き量を一定速度で増やす一つの操作でも、引き量の割合は線形、エネルギーの割合は二次的に増えます。したがって、蓄積曲線を線形・非線形と呼ぶときは、何を蓄積量としているかを明示します。</p>
+<p>内部量を別の座標 D=φ(C) に置き換えるときは、増加則と表示・出力も一緒に変換します。φが使用範囲で可逆かつ微分可能なら、滑らかな区間で、</p>
+<div class="math-block" tabindex="0"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mover accent="true"><mi>D</mi><mo>˙</mo></mover><mo>=</mo><msup><mi>ϕ</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo stretchy="false">(</mo><mi>C</mi><mo stretchy="false">)</mo><mover accent="true"><mi>C</mi><mo>˙</mo></mover><mo separator="true">,</mo><mspace width="2em"/><mover accent="true"><mi>g</mi><mo stretchy="true">~</mo></mover><mo stretchy="false">(</mo><mi>D</mi><mo stretchy="false">)</mo><mo>=</mo><mi>g</mi><mo stretchy="false">(</mo><msup><mi>ϕ</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mo stretchy="false">(</mo><mi>D</mi><mo stretchy="false">)</mo><mo stretchy="false">)</mo><mo separator="true">,</mo><mspace width="2em"/><mover accent="true"><mi>h</mi><mo stretchy="true">~</mo></mover><mo stretchy="false">(</mo><mi>D</mi><mo stretchy="false">)</mo><mo>=</mo><mi>h</mi><mo stretchy="false">(</mo><msup><mi>ϕ</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mo stretchy="false">(</mo><mi>D</mi><mo stretchy="false">)</mo><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\dot D=\phi&#x27;(C)\dot C,\qquad
+\widetilde g(D)=g(\phi^{-1}(D)),\qquad
+\widetilde h(D)=h(\phi^{-1}(D))</annotation></semantics></math></span></div>
+<p>です。同じ軌道をD=φ(C)で表し、初期値・閾値・イベント後の状態も対応させる限り、同じ入力に対する画面と結果は変わりません。変数名を変更することと、ゲームの挙動を変更することを区別します。</p>
+<p>例えば、正規化時間 τ が0から1へ進む区間で、C=τ、O=C²とするモデルと、D=τ²、O=Dとするモデルは、どちらも O=τ²です。操作感を比較するときは、内部量の曲線だけでなく、入力時間に対する表示と最終出力を比較します。</p>
+<h2 id="section-04">4 入力信号と入力イベント</h2>
+<p>保持入力を u=1、離している状態を u=0とします。押している状態と、押し始めた瞬間は異なります。</p>
+<div class="math-block" tabindex="0"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mrow><mi mathvariant="normal">p</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">s</mi></mrow><mi>n</mi></msub><mo>=</mo><mo stretchy="false">(</mo><msub><mi>u</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>=</mo><mn>0</mn><mo stretchy="false">)</mo><mo>∧</mo><mo stretchy="false">(</mo><msub><mi>u</mi><mi>n</mi></msub><mo>=</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\mathrm{press}_n=(u_{n-1}=0)\land(u_n=1)</annotation></semantics></math></span></div>
+<div class="math-block" tabindex="0"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">e</mi></mrow><mi>n</mi></msub><mo>=</mo><mo stretchy="false">(</mo><msub><mi>u</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>=</mo><mn>1</mn><mo stretchy="false">)</mo><mo>∧</mo><mo stretchy="false">(</mo><msub><mi>u</mi><mi>n</mi></msub><mo>=</mo><mn>0</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\mathrm{release}_n=(u_{n-1}=1)\land(u_n=0)</annotation></semantics></math></span></div>
+<p>キーボードの自動リピートは、押下開始イベントに数え直しません。入力が0、1、1、1、0、0と並んだ場合、開始と解放は一度ずつです。短い押下と解放が同じ描画フレーム内に起きる操作では、フレームごとの現在値だけでなく、イベントの順序と時刻を保持します。</p>
+<p>連打や被ダメージのように、一回ごとの出来事で蓄積が増える場合は、連続的な増加率とは別に、イベント時の加算として記述できます。</p>
+<div class="math-block" tabindex="0"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msup><mi>C</mi><mo>+</mo></msup><mo>=</mo><mi mathvariant="normal">clamp</mi><mo>⁡</mo><mo stretchy="false">(</mo><msup><mi>C</mi><mo>−</mo></msup><mo>+</mo><msub><mi>b</mi><mi>e</mi></msub><mo separator="true">,</mo><mn>0</mn><mo separator="true">,</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">C^+=\operatorname{clamp}(C^-+b_e,0,1)</annotation></semantics></math></span></div>
+<p>上付きの − はイベント直前、＋は直後、beはそのイベントによる増加量です。フォーカス喪失、入力機器の切断、メニュー遷移などで操作を中断する場合は、解放とは別の取消イベントとして扱うと、意図しない発射を避けられます。</p>
+<h2 id="section-05">5 四つの蓄積則</h2>
+<p>以下では、tを秒、Cを無次元の割合とします。係数と入力が一定の区間について解を示します。上限に達した後の扱い、解放時の消費、満量イベントは、これらの微分方程式とは別に定義します。</p>
+<p>蓄積量を流入・流出・損失で表す場合、それぞれを単位時間あたりの率I、Q、Lとして、次のように書けます。</p>
+<div class="math-block" tabindex="0"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mover accent="true"><mi>C</mi><mo>˙</mo></mover><mo>=</mo><mi>I</mi><mo>−</mo><mi>Q</mi><mo>−</mo><mi>L</mi><mo separator="true">,</mo><mspace width="2em"/><mi>C</mi><mo stretchy="false">(</mo><msub><mi>t</mi><mn>1</mn></msub><mo stretchy="false">)</mo><mo>=</mo><mi>C</mi><mo stretchy="false">(</mo><msub><mi>t</mi><mn>0</mn></msub><mo stretchy="false">)</mo><mo>+</mo><msubsup><mo>∫</mo><msub><mi>t</mi><mn>0</mn></msub><msub><mi>t</mi><mn>1</mn></msub></msubsup><mo stretchy="false">(</mo><mi>I</mi><mo>−</mo><mi>Q</mi><mo>−</mo><mi>L</mi><mo stretchy="false">)</mo><mtext> </mtext><mi>d</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">\dot C=I-Q-L,\qquad
+C(t_1)=C(t_0)+\int_{t_0}^{t_1}(I-Q-L)\,dt</annotation></semantics></math></span></div>
+<p>率を離散更新へ使うなら時間幅を掛けます。すでにその区間で増減した量として計算した値なら、再び時間幅を掛けません。発射速度のような出力値を蓄積量からそのまま差し引くことはできず、消費する量へ対応させます。瞬間的な消費は第7節のイベント規則で処理します。</p>
+<h3 id="section-05-1">5.1 一定型</h3>
+<p>押下中だけ一定速度 r で増やすなら、</p>
+<div class="math-block" tabindex="0"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mover accent="true"><mi>C</mi><mo>˙</mo></mover><mo>=</mo><mi>r</mi><mi>u</mi><mo separator="true">,</mo><mspace width="2em"/><mi>C</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><msub><mi>C</mi><mn>0</mn></msub><mo>+</mo><mi>r</mi><mi>u</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">\dot C=ru,\qquad
+C(t)=C_0+rut</annotation></semantics></math></span></div>
+<p>です。rの単位は毎秒です。r=0.5、C0=0なら2秒で1に達します。押下中の残り時間は、上限を1とした場合、</p>
+<div class="math-block" tabindex="0"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>T</mi><mrow><mi mathvariant="normal">f</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">l</mi></mrow></msub><mo>=</mo><mfrac><mrow><mn>1</mn><mo>−</mo><msub><mi>C</mi><mn>0</mn></msub></mrow><mi>r</mi></mfrac><mo separator="true">,</mo><mspace width="2em"/><mi>r</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">T_{\mathrm{full}}=\frac{1-C_0}{r},\qquad r&gt;0</annotation></semantics></math></span></div>
+<p>です。上限で保持する設計では、到達後のCを1に固定します。連続式そのものには上限がないため、上限処理を省略しません。</p>
+<h3 id="section-05-2">5.2 漸近型</h3>
+<p>残りが少ないほど増加を遅くするなら、押下中に、</p>
+<div class="math-block" tabindex="0"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mover accent="true"><mi>C</mi><mo>˙</mo></mover><mo>=</mo><mi>a</mi><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>C</mi><mo stretchy="false">)</mo><mo separator="true">,</mo><mspace width="2em"/><mi>C</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mn>1</mn><mo>−</mo><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><msub><mi>C</mi><mn>0</mn></msub><mo stretchy="false">)</mo><msup><mi>e</mi><mrow><mo>−</mo><mi>a</mi><mi>t</mi></mrow></msup><mo separator="true">,</mo><mspace width="2em"/><mi>a</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\dot C=a(1-C),\qquad
+C(t)=1-(1-C_0)e^{-at},\qquad a&gt;0</annotation></semantics></math></span></div>
+<p>とします。aの単位は毎秒です。C0=0、a=1なら、1秒後に約0.632、3秒後に約0.950です。数学上、C0が1未満なら、有限時間で1には達しません。</p>
+<p>満量判定を C≥θ、0&lt;θ&lt;1と定義すれば、C0&lt;θのとき、</p>
+<div class="math-block" tabindex="0"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>T</mi><mi>θ</mi></msub><mo>=</mo><mfrac><mn>1</mn><mi>a</mi></mfrac><mi>log</mi><mo>⁡</mo><mfrac><mrow><mn>1</mn><mo>−</mo><msub><mi>C</mi><mn>0</mn></msub></mrow><mrow><mn>1</mn><mo>−</mo><mi>θ</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">T_\theta=\frac1a\log\frac{1-C_0}{1-\theta}</annotation></semantics></math></span></div>
+<p>です。例えば95％を2秒で到達させるなら、C0=0、θ=0.95として a=−log(0.05)/2、約1.498毎秒にします。</p>
+<p>閾値へ達したときにCを1へ補正するか、内部値をそのまま残して満量フラグだけ立てるかも選びます。補正は追加のイベント規則です。ここでの漸近型は押下中の式であり、非押下中の保持・減衰は別途決めます。</p>
+<h3 id="section-05-3">5.3 加速型</h3>
+<p>押下中に、現在の蓄積量が多いほど増加を速くする一例は、</p>
+<div class="math-block" tabindex="0"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mover accent="true"><mi>C</mi><mo>˙</mo></mover><mo>=</mo><mi>a</mi><mi>C</mi><mo>+</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">\dot C=aC+b</annotation></semantics></math></span></div>
+<p>です。aは毎秒、bは割合毎秒です。aがゼロでない場合、</p>
+<div class="math-block" tabindex="0"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>C</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><msub><mi>C</mi><mn>0</mn></msub><msup><mi>e</mi><mrow><mi>a</mi><mi>t</mi></mrow></msup><mo>+</mo><mfrac><mi>b</mi><mi>a</mi></mfrac><mo stretchy="false">(</mo><msup><mi>e</mi><mrow><mi>a</mi><mi>t</mi></mrow></msup><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">C(t)=C_0e^{at}+\frac{b}{a}(e^{at}-1)</annotation></semantics></math></span></div>
+<p>となります。a=0なら C(t)=C0+btです。a&gt;0、C0≥0、b≥0で、初期の増加率が正なら後半ほど増加が速くなります。C0=0かつb=0なら増加は始まりません。</p>
+<p>C0=0からT秒で1になる比較用の曲線は、</p>
+<div class="math-block" tabindex="0"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>C</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mrow><msup><mi>e</mi><mrow><mi>a</mi><mi>t</mi></mrow></msup><mo>−</mo><mn>1</mn></mrow><mrow><msup><mi>e</mi><mrow><mi>a</mi><mi>T</mi></mrow></msup><mo>−</mo><mn>1</mn></mrow></mfrac><mo separator="true">,</mo><mspace width="2em"/><mn>0</mn><mo>≤</mo><mi>t</mi><mo>≤</mo><mi>T</mi><mo separator="true">,</mo><mspace width="1em"/><mi>a</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">C(t)=\frac{e^{at}-1}{e^{aT}-1},\qquad 0\le t\le T,\quad a&gt;0</annotation></semantics></math></span></div>
+<p>です。これは b=a/(e^{aT}−1)を選んだ場合に相当します。T以後は上限規則を適用します。ここでの暴走感はゲーム上の呼び方であり、この式が有限時間で無限大になるという意味ではありません。</p>
+<h3 id="section-05-4">5.4 放電型</h3>
+<p>入力による増加と、蓄積量に比例する漏れを同時に扱うなら、r≥0として、</p>
+<div class="math-block" tabindex="0"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mover accent="true"><mi>C</mi><mo>˙</mo></mover><mo>=</mo><mi>r</mi><mi>u</mi><mo>−</mo><mi>λ</mi><mi>C</mi><mo separator="true">,</mo><mspace width="2em"/><mi>λ</mi><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\dot C=ru-\lambda C,\qquad \lambda\ge0</annotation></semantics></math></span></div>
+<p>とします。λ&gt;0で、uが一定の区間では、</p>
+<div class="math-block" tabindex="0"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>C</mi><mi mathvariant="normal">∞</mi></msub><mo>=</mo><mfrac><mrow><mi>r</mi><mi>u</mi></mrow><mi>λ</mi></mfrac></mrow><annotation encoding="application/x-tex">C_\infty=\frac{ru}{\lambda}</annotation></semantics></math></span></div>
+<div class="math-block" tabindex="0"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>C</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><msub><mi>C</mi><mi mathvariant="normal">∞</mi></msub><mo>+</mo><mo stretchy="false">(</mo><msub><mi>C</mi><mn>0</mn></msub><mo>−</mo><msub><mi>C</mi><mi mathvariant="normal">∞</mi></msub><mo stretchy="false">)</mo><msup><mi>e</mi><mrow><mo>−</mo><mi>λ</mi><mi>t</mi></mrow></msup></mrow><annotation encoding="application/x-tex">C(t)=C_\infty+(C_0-C_\infty)e^{-\lambda t}</annotation></semantics></math></span></div>
+<p>です。押下中でも、現在値が平衡値より高ければ減少します。押下中の平衡値が1未満なら、ゼロから溜めても上限1には届きません。平衡値が1と等しい場合は漸近し、1より大きい場合は上限規則がなければ1を超えます。</p>
+<p>離してu=0にすると、C(t)=C0 exp(−λt)です。λ=log 2なら1秒ごとに半減します。λ=0では一定型に戻ります。</p>
+<p>C0&lt;θ&lt;C∞なら、閾値θへの到達時刻は、</p>
+<div class="math-block" tabindex="0"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>T</mi><mi>θ</mi></msub><mo>=</mo><mfrac><mn>1</mn><mi>λ</mi></mfrac><mi>log</mi><mo>⁡</mo><mfrac><mrow><msub><mi>C</mi><mi mathvariant="normal">∞</mi></msub><mo>−</mo><msub><mi>C</mi><mn>0</mn></msub></mrow><mrow><msub><mi>C</mi><mi mathvariant="normal">∞</mi></msub><mo>−</mo><mi>θ</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">T_\theta=\frac1\lambda
+\log\frac{C_\infty-C_0}{C_\infty-\theta}</annotation></semantics></math></span></div>
+<p>です。平衡値が閾値以下なら、この式で有限の到達時刻を求める状況にはなりません。</p>
+<h2 id="section-06">6 上限と下限と往復と過充填</h2>
+<p>上限へ達したときに止める、折り返す、発動する、失敗する、別の状態を増やす、という規則は区別します。Cを0から1へ切り詰める処理だけでは、反転方向や過充填の経過を表現できません。</p>
+<p>往復ゲージには位相pを使うと、複数回の折返しをまたぐ更新も簡潔に表せます。</p>
+<div class="math-block" tabindex="0"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mn>0</mn><mo>≤</mo><mi>p</mi><mo>&lt;</mo><mn>2</mn><mo separator="true">,</mo><mspace width="2em"/><msub><mi>p</mi><mrow><mi mathvariant="normal">n</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">w</mi></mrow></msub><mo>=</mo><mo stretchy="false">(</mo><mi>p</mi><mo>+</mo><mi>r</mi><mi mathvariant="normal">Δ</mi><mi>t</mi><mo stretchy="false">)</mo><mtext> </mtext><mo lspace="0.22em" rspace="0.22em"><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">d</mi></mrow></mo><mtext> </mtext><mn>2</mn></mrow><annotation encoding="application/x-tex">0\le p&lt;2,\qquad
+p_{\mathrm{new}}=(p+r\Delta t)\bmod2</annotation></semantics></math></span></div>
+<div class="math-block" tabindex="0"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>C</mi><mo>=</mo><mn>1</mn><mo>−</mo><mi mathvariant="normal">∣</mi><mi>p</mi><mo>−</mo><mn>1</mn><mi mathvariant="normal">∣</mi></mrow><annotation encoding="application/x-tex">C=1-|p-1|</annotation></semantics></math></span></div>
+<p>p=0から1までは増加、1から2までは減少します。r=0.5なら2秒で頂点、4秒で一周です。p=0.5とp=1.5はどちらもC=0.5ですが、その後の進む向きが異なります。入力開始時にpをゼロへ戻すか、前回の位相を引き継ぐかも仕様です。</p>
+<p>位相の剰余で最終値を求めても、途中で何回頂点を通過したかというイベント履歴は得られません。頂点ごとに音・得点・発動を起こす場合は、通過した境界も別途処理します。</p>
+<p>過充填を扱う場合、上限でCを固定してから超過量を参照することはできません。上限を超えられる内部量Aを持ち、表示だけを0から1へ制限するか、満量後に熱量Hや経過時間を増やします。表示範囲と内部状態の範囲は、目的に合わせて別々に定義できます。</p>
+<h2 id="section-07">7 解放と保持と取消と発動後の残量</h2>
+<p>イベントeが発生したとき、出力の有無と、イベント後の状態を定義します。</p>
+<div class="math-block" tabindex="0"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>O</mi><mi>e</mi></msub><mo>=</mo><msub><mi>H</mi><mi>e</mi></msub><mo stretchy="false">(</mo><msup><mi>s</mi><mo>−</mo></msup><mo separator="true">,</mo><mi>u</mi><mo separator="true">,</mo><mi>t</mi><mo stretchy="false">)</mo><mo separator="true">,</mo><mspace width="2em"/><msup><mi>s</mi><mo>+</mo></msup><mo>=</mo><msub><mi>R</mi><mi>e</mi></msub><mo stretchy="false">(</mo><msup><mi>s</mi><mo>−</mo></msup><mo separator="true">,</mo><mi>u</mi><mo separator="true">,</mo><mi>t</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O_e=H_e(s^-,u,t),\qquad
+s^+=R_e(s^-,u,t)</annotation></semantics></math></span></div>
+<p>Hは出力を返さない場合もあります。発射を行うときは、消費前の状態で出力を求めてから残量を変えます。</p>
+<p>解放即発射の設計では、押下開始で蓄積へ入り、解放イベントで一度だけ発射し、残量をゼロへ戻します。満量で待てる設計なら、満量後も解放まではC=1を保ちます。</p>
+<p>解放して保管する設計では、解放時に発射せず保持モードへ移り、別の発射イベントで出力します。保持中に減衰するか、再押下で残量から再開するかもここで定義します。発射後の残量を保持する仕様とは別の選択です。</p>
+<p>部分消費では、例えば所定量cを消費するなら、</p>
+<div class="math-block" tabindex="0"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msup><mi>C</mi><mo>+</mo></msup><mo>=</mo><mi>max</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>0</mn><mo separator="true">,</mo><msup><mi>C</mi><mo>−</mo></msup><mo>−</mo><mi>c</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">C^+=\max(0,C^- -c)</annotation></semantics></math></span></div>
+<p>とします。出力が消費前の全蓄積量に依存するのか、実際に消費した量に依存するのかを明示します。エネルギーとして解釈するなら、出力へ渡したエネルギーと残量の収支を合わせます。</p>
+<p>取消では出力を発生させず、残量を破棄するか保持するかを決めます。取消後に遅れてキー解放が届いても、発射済みと同様に二重処理を起こさないよう、モードと入力イベントを確認します。</p>
+<p>満量時の自動発動は、一回の押下につき一発か、保持中に何発も繰り返すかを区別します。一発だけなら、発動後は解放まで再発動を禁止します。自動反復なら、到達時刻で発動と消費を処理し、更新区間の残り時間を次の蓄積へ渡します。</p>
+<p>同時刻に取消・解放・満量などが重なる場合の優先順位も決めます。本稿の実装例を使う呼び出し側では、同時刻の取消を解放より先に処理する方針とします。クラス自身は受け取った呼び出し順に処理し、取消後に届いた解放では発射しません。</p>
+<h2 id="section-08">8 表示関数と出力関数</h2>
+<p>以下は、0から1の内部量に対して、0から1の出力割合Hを返す例です。線形はH=C、二次型はH=C²、平方根型はH=√Cです。</p>
+<p>速度の最小値と最大値を指定するときは、</p>
+<div class="math-block" tabindex="0"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>v</mi><mo stretchy="false">(</mo><mi>C</mi><mo stretchy="false">)</mo><mo>=</mo><msub><mi>v</mi><mi>min</mi><mo>⁡</mo></msub><mo>+</mo><mo stretchy="false">(</mo><msub><mi>v</mi><mi>max</mi><mo>⁡</mo></msub><mo>−</mo><msub><mi>v</mi><mi>min</mi><mo>⁡</mo></msub><mo stretchy="false">)</mo><mi>H</mi><mo stretchy="false">(</mo><mi>C</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">v(C)=v_{\min}+(v_{\max}-v_{\min})H(C)</annotation></semantics></math></span></div>
+<p>とします。これにより、H(0)=0、H(1)=1なら、指定した端点に一致します。vmin&gt;0の設定は、チャージがゼロでも基礎出力を与えるゲーム上の規則です。無変形のばねからエネルギーが生じるという意味ではありません。</p>
+<p>指数飽和型の両端をそろえるには、</p>
+<div class="math-block" tabindex="0"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>H</mi><mo stretchy="false">(</mo><mi>C</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mrow><mn>1</mn><mo>−</mo><msup><mi>e</mi><mrow><mo>−</mo><mi>κ</mi><mi>C</mi></mrow></msup></mrow><mrow><mn>1</mn><mo>−</mo><msup><mi>e</mi><mrow><mo>−</mo><mi>κ</mi></mrow></msup></mrow></mfrac><mo separator="true">,</mo><mspace width="2em"/><mi>κ</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">H(C)=\frac{1-e^{-\kappa C}}{1-e^{-\kappa}},\qquad \kappa&gt;0</annotation></semantics></math></span></div>
+<p>とします。κは曲線の形状を決める無次元の係数です。κがゼロへ近づく極限はH=Cです。単に1−exp(−κC)とすると、C=1で1に届かないため、満量出力としての最大値と漸近値を区別します。計算上はexpm1を使うと、小さなκでの差の計算を安定させられます。</p>
+<p>表示Gにも同様の関数を使えます。ただし、表示の意味を決めてから選びます。蓄積割合を見せるならG=C、出力割合を見せるならG=H(C)、残り時間を示すなら到達時刻から求める、という違いがあります。プレイヤーが何を読み取るべきかに合わせます。</p>
+<p>例えば内部量C=0.5、vmin=8、vmax=18なら、線形出力は13、二次出力は10.5、平方根出力は約15.071です。これらは出力関数だけを比較した値です。時間に対する操作性を比較するには、蓄積則も組み合わせます。</p>
+<h2 id="section-09">9 プランジャーのばねモデル</h2>
+<p>プランジャーの引き量x、ばね定数k、球の質量m、球の並進運動へ移る割合ηを使います。線形ばねで、ばねの自然長をx=0とし、予圧のない引き量x≥0を考えます。球が静止から発射され、k&gt;0、m&gt;0、0≤η≤1を一定として扱える場合、</p>
+<div class="math-block" tabindex="0"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>E</mi><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>k</mi><msup><mi>x</mi><mn>2</mn></msup><mo separator="true">,</mo><mspace width="2em"/><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>m</mi><msup><mi>v</mi><mn>2</mn></msup><mo>=</mo><mi>η</mi><mi>E</mi><mo separator="true">,</mo><mspace width="2em"/><mi>v</mi><mo>=</mo><mi>x</mi><msqrt><mfrac><mrow><mi>η</mi><mi>k</mi></mrow><mi>m</mi></mfrac></msqrt></mrow><annotation encoding="application/x-tex">E=\frac12kx^2,\qquad
+\frac12mv^2=\eta E,\qquad
+v=x\sqrt{\frac{\eta k}{m}}</annotation></semantics></math></span></div>
+<p>です。ばねの弾性エネルギーと運動エネルギーの関係は、<a href="https://openstax.org/books/university-physics-volume-1/pages/15-2-energy-in-simple-harmonic-motion">OpenStaxの力学解説</a>に対応します。ηは、この簡略モデルで球の並進運動へ配分する割合として導入しています。</p>
+<p>同じ仮定では、引き量を半分にするとエネルギーは4分の1、速さは半分です。最大エネルギーの半分を与えた場合の速さは、最大速度の1/√2、約70.7％です。</p>
+<p>単位を実物のSI単位にそろえるなら、xはメートル、kはニュートン毎メートル、mはキログラム、Eはジュール、vはメートル毎秒、ηは無次元です。ゲーム座標へ移す場合は、メートルからピクセルなどへの換算を定義します。</p>
+<p>これは、発射時の速度をエネルギー収支から与える簡略モデルです。プランジャー自身の質量、接触時間、球の回転、摩擦、ばねの非線形性などを個別に再現するモデルではありません。それらが目的に重要なら、状態と運動方程式を追加します。</p>
+<p>内部量をCx=x/xmaxとすれば、</p>
+<div class="math-block" tabindex="0"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>v</mi><mo stretchy="false">(</mo><msub><mi>C</mi><mi>x</mi></msub><mo stretchy="false">)</mo><mo>=</mo><msub><mi>x</mi><mi>max</mi><mo>⁡</mo></msub><msub><mi>C</mi><mi>x</mi></msub><msqrt><mfrac><mrow><mi>η</mi><mi>k</mi></mrow><mi>m</mi></mfrac></msqrt></mrow><annotation encoding="application/x-tex">v(C_x)=x_{\max}C_x\sqrt{\frac{\eta k}{m}}</annotation></semantics></math></span></div>
+<p>と直接書けます。中間のEを計算する形と、式をまとめる形は同じ仮定の下で同じ結果になります。物理的な中間量を明示することは、依存関係や単位を確かめるために有効です。一般モデルを使うことによって、物理モデルの正確さが自動的に失われるわけではありません。</p>
+<h2 id="section-10">10 関数の組合せから操作感を考える</h2>
+<p>滑らかな蓄積区間では、</p>
+<div class="math-block" tabindex="0"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mi>h</mi><mo stretchy="false">(</mo><mi>C</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo stretchy="false">)</mo><mo separator="true">,</mo><mspace width="2em"/><mfrac><mrow><mi>d</mi><mi>O</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>=</mo><msup><mi>h</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo stretchy="false">(</mo><mi>C</mi><mo stretchy="false">)</mo><mi>f</mi><mo stretchy="false">(</mo><mi>C</mi><mo separator="true">,</mo><mi>u</mi><mo separator="true">,</mo><mi>t</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(t)=h(C(t)),\qquad
+\frac{dO}{dt}=h&#x27;(C)f(C,u,t)</annotation></semantics></math></span></div>
+<p>です。小さな解放時刻の誤差δtに対する出力の変化は、</p>
+<div class="math-block" tabindex="0"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>δ</mi><mi>O</mi><mo>≈</mo><msup><mi>h</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo stretchy="false">(</mo><mi>C</mi><mo stretchy="false">)</mo><mi>f</mi><mo stretchy="false">(</mo><mi>C</mi><mo separator="true">,</mo><mi>u</mi><mo separator="true">,</mo><mi>t</mi><mo stretchy="false">)</mo><mtext> </mtext><mi>δ</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">\delta O\approx h&#x27;(C)f(C,u,t)\,\delta t</annotation></semantics></math></span></div>
+<p>と見積もれます。出力の時間変化率が大きい場所ほど、同じ時間のずれが大きな出力差になります。三角波の折返しのように微分できない点や、しきい値による補正、発射・取消で状態が飛ぶ点には、この近似をそのまま適用しません。</p>
+<p>一定型で毎秒0.5増加し、v=8+10Cとするなら、速度の変化率は毎秒5です。解放時刻の誤差が±0.04秒なら、速度の誤差は約±0.2です。二次出力v=8+10C²では変化率が10Cとなり、C=0.2では毎秒2、C=0.8では毎秒8です。</p>
+<p>ただし、Cをエネルギーに取り替えるなどして蓄積則も変更すると、この比較は変わります。曲線名だけで操作感を決めず、同じ入力に対するO(t)を比較します。</p>
+<p>表示については、</p>
+<div class="math-block" tabindex="0"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mfrac><mrow><mi>d</mi><mi>G</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>=</mo><msup><mi>g</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo stretchy="false">(</mo><mi>C</mi><mo stretchy="false">)</mo><mi>f</mi><mo stretchy="false">(</mo><mi>C</mi><mo separator="true">,</mo><mi>u</mi><mo separator="true">,</mo><mi>t</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\frac{dG}{dt}=g&#x27;(C)f(C,u,t)</annotation></semantics></math></span></div>
+<p>です。gが単調で、その場所でg′がゼロでなければ、</p>
+<div class="math-block" tabindex="0"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mfrac><mrow><mi>d</mi><mi>O</mi></mrow><mrow><mi>d</mi><mi>G</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><msup><mi>h</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo stretchy="false">(</mo><mi>C</mi><mo stretchy="false">)</mo></mrow><mrow><msup><mi>g</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo stretchy="false">(</mo><mi>C</mi><mo stretchy="false">)</mo></mrow></mfrac></mrow><annotation encoding="application/x-tex">\frac{dO}{dG}=\frac{h&#x27;(C)}{g&#x27;(C)}</annotation></semantics></math></span></div>
+<p>と書けます。画面上でゲージが一定量動くとき、結果がどれだけ変わるかを示します。平方根の傾きはC=0で有限ではないため、端点付近では差分や有限区間で評価します。</p>
+<p>蓄積則が往復したり、放電型で現在値が平衡値より高かったりする区間では、待つほど出力が小さくなることがあります。内部量に対して出力が単調増加であることと、時間に対して出力が単調増加であることは別です。</p>
+<h2 id="section-11">11 曲線を選ぶための設計目標</h2>
+<p>まず、プレイヤーにどんな結果を狙わせるかを決めます。最大出力を素早く出す操作、特定の速度帯を狙う操作、蓄積を保管して使う操作では、必要な性質が違います。</p>
+<p>ピンボールで目標速度v*に許容差εを設定するなら、成功する解放時刻の範囲は、</p>
+<div class="math-block" tabindex="0"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">∣</mi><mi>v</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>−</mo><msub><mi>v</mi><mo>∗</mo></msub><mi mathvariant="normal">∣</mi><mo>≤</mo><mi>ε</mi></mrow><annotation encoding="application/x-tex">|v(t)-v_*|\le\varepsilon</annotation></semantics></math></span></div>
+<p>を満たす区間です。滑らかで変化率がゼロではない目標付近では、片側の許容時間を、</p>
+<div class="math-block" tabindex="0"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>δ</mi><msub><mi>t</mi><mrow><mi mathvariant="normal">a</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">w</mi></mrow></msub><mo>≈</mo><mfrac><mi>ε</mi><mrow><mi mathvariant="normal">∣</mi><mi>d</mi><mi>v</mi><mi mathvariant="normal">/</mi><mi>d</mi><mi>t</mi><mi mathvariant="normal">∣</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">\delta t_{\mathrm{allow}}\approx
+\frac{\varepsilon}{|dv/dt|}</annotation></semantics></math></span></div>
+<p>と見積もれます。往復ゲージでは一周に複数の候補区間があり、同じ速度でもその後の変化の向きが異なります。</p>
+<p>曲線を比較するときは、初期値、最大出力、到達基準、目標の許容幅をそろえます。漸近型の比較では、厳密な100％ではなく95％などの共通閾値への到達時間を用い、その後に満量へ補正するかも同じ条件にします。</p>
+<p>長く待つほど価値が単調に増え、待つことに危険・消費・機会損失がなく、目標を通り過ぎることもないなら、満量まで待つ選択に偏ります。途中で発動する利点は、発動回数、相手の隙、移動制限、失敗時の損失、狙う速度帯などと結びつけて設計します。</p>
+<p>原理を確かめるときは、満量までの時間だけでなく、目標を狙える時間幅、同じ操作を繰り返したときの結果、取消後の挙動、画面で読み取った割合と出力の関係を観察します。</p>
+<h2 id="section-12">12 時間の単位と更新方法</h2>
+<p>モデルへ渡す時間幅Δtは、有限の非負値として扱います。秒、ミリ秒、基準フレーム数のどれを使っても、速度などの係数の単位が一致していれば表現できます。</p>
+<p>60FPSの基準フレーム数をΔτとすると、秒によるΔtとの関係は、</p>
+<div class="math-block" tabindex="0"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>τ</mi><mo>=</mo><mn>60</mn><mi mathvariant="normal">Δ</mi><mi>t</mi><mo separator="true">,</mo><mspace width="2em"/><msub><mi>r</mi><mrow><mi mathvariant="normal">f</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">m</mi><mi mathvariant="normal">e</mi></mrow></msub><mo>=</mo><mfrac><msub><mi>r</mi><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">d</mi></mrow></msub><mn>60</mn></mfrac></mrow><annotation encoding="application/x-tex">\Delta\tau=60\Delta t,\qquad
+r_{\mathrm{frame}}=\frac{r_{\mathrm{second}}}{60}</annotation></semantics></math></span></div>
+<p>なので、rframe Δτとrsecond Δtは同じ増分です。基準フレームという単位を使うこと自体は、精度を落としません。</p>
+<p>一方、時間幅へ上限を付けて余りを捨てると、経過した時間と状態が進む時間が変わります。例えば経過ミリ秒を約16.666で割り、結果を2で頭打ちにする方式では、100ミリ秒経過しても約33.3ミリ秒分しか進みません。これは時間の切り捨てという設計判断であり、単位換算とは別です。</p>
+<p>前進Euler法は、</p>
+<div class="math-block" tabindex="0"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>C</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><msub><mi>C</mi><mi>n</mi></msub><mo>+</mo><mi>f</mi><mo stretchy="false">(</mo><msub><mi>C</mi><mi>n</mi></msub><mo separator="true">,</mo><msub><mi>u</mi><mi>n</mi></msub><mo separator="true">,</mo><msub><mi>t</mi><mi>n</mi></msub><mo stretchy="false">)</mo><mi mathvariant="normal">Δ</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">C_{n+1}=C_n+f(C_n,u_n,t_n)\Delta t</annotation></semantics></math></span></div>
+<p>という近似です。増加率が状態や時刻に依存する場合は、Δtを掛けただけで刻み依存がなくなるわけではありません。例えばdC/dt=1−C、C0=0の1秒後は厳密には約0.632ですが、1秒刻みでは1、0.5秒刻みを二度使うと0.75になります。</p>
+<p>入力と係数が区間内で一定なら、漸近型は、</p>
+<div class="math-block" tabindex="0"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>C</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><mn>1</mn><mo>−</mo><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><msub><mi>C</mi><mi>n</mi></msub><mo stretchy="false">)</mo><msup><mi>e</mi><mrow><mo>−</mo><mi>a</mi><mi mathvariant="normal">Δ</mi><mi>t</mi></mrow></msup></mrow><annotation encoding="application/x-tex">C_{n+1}=1-(1-C_n)e^{-a\Delta t}</annotation></semantics></math></span></div>
+<p>放電型はλ&gt;0について、</p>
+<div class="math-block" tabindex="0"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>C</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><msub><mi>C</mi><mi>n</mi></msub><msup><mi>e</mi><mrow><mo>−</mo><mi>λ</mi><mi mathvariant="normal">Δ</mi><mi>t</mi></mrow></msup><mo>+</mo><mfrac><mrow><mi>r</mi><mi>u</mi></mrow><mi>λ</mi></mfrac><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><msup><mi>e</mi><mrow><mo>−</mo><mi>λ</mi><mi mathvariant="normal">Δ</mi><mi>t</mi></mrow></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">C_{n+1}
+=C_ne^{-\lambda\Delta t}
++\frac{ru}{\lambda}(1-e^{-\lambda\Delta t})</annotation></semantics></math></span></div>
+<p>という解析的な更新ができます。λ=0では一定型の更新を使います。これはその区間の連続式に対して厳密であり、浮動小数点の丸めは別に残ります。</p>
+<p>入力が途中で変わった場合は、その時刻で区間を分けます。満量イベントが途中にある場合も、到達時刻まで進め、イベントを処理し、残り時間を次の状態へ渡します。式を解析的にしただけでは、区間内のイベント処理まで自動的に正しくなりません。</p>
+<p>実時間、ゲーム内で進める時間、一時停止中の時間も区別します。本稿の実装例は呼び出し側が渡した秒数だけ進み、一時停止中はstepを呼ばない方針です。描画間隔と入力時刻を分けて管理すると、同じ入力列を異なる描画間隔で再現しやすくなります。</p>
+<p><a href="https://docs.phaser.io/api-documentation/3.88.2/class/scene">PhaserのScene API</a>のdeltaはミリ秒で、平滑化・上限処理が含まれます。<a href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/time">UnityのTime API</a>のdeltaTimeは秒で、ゲーム内時間の設定と関係します。<a href="https://docs.godotengine.org/en/stable/tutorials/scripting/idle_and_physics_processing.html">Godotの処理解説</a>もdeltaを秒で説明し、描画に伴う更新と物理更新を区別しています。エンジンから受け取る値の意味を確認して、モデルが使う時間へ変換します。</p>
+<h2 id="section-13">13 実行できるJavaScript例</h2>
+<p>ここでは、一回の押下から解放までを一回の溜めとし、2秒で満量、上限では保持、解放で全消費する方式を実装します。取消では発射せず全量を破棄します。蓄積・表示・速度への変換は線形です。</p>
+<p>出力速度は8から18のゲーム座標単位毎秒とします。ゼロ時間の短押しにも速度8を与える仕様です。この基礎出力はゲーム上の設定であり、前節の静止ばねモデルの実物パラメータではありません。</p>
+<p>pressには押下開始イベント、releaseには解放イベントを渡します。キーボードを接続する場合は自動リピートを無視し、イベント時刻までstepで状態を進めてからイベントを適用します。実際に球を発射できる状態かどうかは、ゲーム側が判定します。</p>
+<pre><code class="language-javascript">&quot;use strict&quot;;
+
+class ChargeLauncher {
+  constructor({ fillSeconds = 2, minSpeed = 8, maxSpeed = 18 } = {}) {
+    if (!Number.isFinite(fillSeconds) || fillSeconds &lt;= 0 ||
+        !Number.isFinite(minSpeed) || minSpeed &lt; 0 ||
+        !Number.isFinite(maxSpeed) || maxSpeed &lt; minSpeed) {
+      throw new RangeError(&quot;Invalid launcher parameters&quot;);
+    }
+    this.fillSeconds = fillSeconds;
+    this.minSpeed = minSpeed;
+    this.maxSpeed = maxSpeed;
+    this.mode = &quot;idle&quot;;
+    this.charge = 0;
+  }
+
+  press() {
+    if (this.mode === &quot;charging&quot;) return false;
+    this.mode = &quot;charging&quot;;
+    this.charge = 0;
+    return true;
+  }
+
+  step(dt) {
+    if (!Number.isFinite(dt) || dt &lt; 0) {
+      throw new RangeError(&quot;dt must be finite, nonnegative seconds&quot;);
+    }
+    if (this.mode === &quot;charging&quot;) {
+      this.charge = Math.min(1, this.charge + dt / this.fillSeconds);
+    }
+    return this.snapshot();
+  }
+
+  release() {
+    if (this.mode !== &quot;charging&quot;) return null;
+    const charge = this.charge;
+    const shot = {
+      charge,
+      speed: this.minSpeed + (this.maxSpeed - this.minSpeed) * charge
+    };
+    this.mode = &quot;idle&quot;;
+    this.charge = 0;
+    return shot;
+  }
+
+  cancel() {
+    this.mode = &quot;idle&quot;;
+    this.charge = 0;
+  }
+
+  snapshot() {
+    return { mode: this.mode, charge: this.charge, gauge: this.charge };
+  }
+}
+</code></pre>
+<p>次の例は、上のクラス定義に続けてJavaScript環境で実行できます。</p>
+<pre><code class="language-javascript">const launcher = new ChargeLauncher();
+
+launcher.press();
+launcher.step(0.5);
+launcher.press(); // 押しっぱなしの重複通知では初期化しない
+launcher.step(0.5);
+
+const shot = launcher.release();
+console.log(shot);               // { charge: 0.5, speed: 13 }
+console.log(launcher.release()); // null：解放の重複で再発射しない
+
+launcher.press();
+launcher.step(0.75);
+launcher.cancel();
+console.log(launcher.release()); // null：取消後の解放は発射しない
+</code></pre>
+<p>この例のstepは、蓄積中だけ進む一定型なので、上限で保持する方針も含めて時間分割に依存しません。ただし、浮動小数点の丸めによる小さな差は許容します。保存型・自動発動型・過熱型へ拡張する際は、対応するモードとイベント規則を追加します。</p>
+<h2 id="section-14">14 動作を確かめる具体例</h2>
+<p>一定型の実装例では、1秒保持した解放でchargeが0.5、speedが13になることを確かめます。同じ1秒を一度に渡す場合、0.1秒を10回渡す場合、不均等な区間へ分ける場合で、出力が丸め誤差の範囲で一致すれば、更新回数で蓄積量が変わる不具合を検出できます。</p>
+<p>蓄積の途中でpressを重複させても、それまでの量は消えません。releaseを重複させても出力は一度だけです。取消の後にreleaseを呼ぶ場合はnullになり、球を発射しません。十分長く保持しても内部量は1を超えません。負・無限大・NaNの時間幅は、状態を変更する前に拒否します。</p>
+<p>漸近型を追加する場合は、a=log 2、C0=0で1秒後0.5、3秒後0.875になることを基準にできます。放電型では、u=0、λ=log 2、C0=0.8で1秒後0.4になることと、押下中でも平衡値より高い状態からは減少することを確認します。</p>
+<p>往復型では、p=0.25とp=1.75のように現在値が同じで方向が異なる二つの状態を比較し、長い更新で複数の折返しを越えても位相が合うことを確かめます。頂点イベントを使う場合は、値だけでなくイベント回数も調べます。</p>
+<p>出力関数は、端点、範囲、単調性を確認します。保存・自動発動などを追加した場合は、同じ時刻付き入力列を異なる描画刻みで再生し、出力の回数・値・発生時刻が設計どおりになるかを確認します。</p>
+<h2 id="section-15">15 ver2で整理した関係</h2>
+<p>一般モデルに対するばねモデルの位置付けを具体例として明確にし、物理的な中間量を明示することとモデルの一般性を分けました。入力信号、押下・解放・取消イベント、発動後の残量、保持と自動発動、往復の位相を、蓄積曲線と並ぶ基本要素として加えています。</p>
+<p>数式では、漸近型の満量閾値、放電型の平衡値、加速型の初期条件、出力端点の正規化、単位の対応を明示しました。時間単位、時間の切り捨て、数値積分の誤差を区別し、関数の合成から操作感と許容時間を考える説明へつないでいます。</p>
+
+</article>
+<section class="entry" id="charge-v2-lab" aria-labelledby="charge-lab-title">
+<span id="charge-lab" aria-hidden="true"></span>
+<h2 id="charge-lab-title">チャージ曲線と入力を試す</h2>
+<p>保持時間、蓄積のしかた、表示と出力への変換を選び、内部量C・表示G・出力Hの三つの曲線を比較できます。解放・取消・残量の処理は本文の状態モデルとJavaScript例で扱います。</p>
+<p><a class="old-button" href="charge-v2-lab.html">実験を広い画面で開く</a></p>
+<iframe class="charge-lab-frame" src="charge-v2-lab.html" title="チャージ理論 Ver.2 の実験" loading="lazy"></iframe>
+</section>
+<nav class="chapter-links" aria-label="関連ページ"><a href="dict-pinball-01.html#pb-plunger">プランジャーとチャージ曲線へ</a><a href="dict-pinball-02.html#pb-timing-combine">チャージと精度の合成へ</a><a href="dict-pinball-04.html#pb-launcher18">公開版の第18台の充填へ</a><a href="/dictionary/#pinball">Pinball の全項目</a><a href="docs/charge-theory-v2.md">この設計ノートの Markdown 原稿</a><a href="assets/charge-launcher-v2.js" download>第13章の実装例（charge-launcher-v2.js）</a></nav>
+</main>
+<div class="stamp-line">
+  <div class="stamps">
+    <a href="/"><img src="/altchan-pages/assets/altchan.svg" alt="Altchan" width="88" height="31"></a>
+    <a href="/bbs/"><img src="/altchan-pages/assets/bbs.svg" alt="おしゃべり掲示板" width="88" height="31"></a>
+  </div>
+  <a href="/about/#links">X（Twitter）・YouTube・note ほか</a>
+  <span>サイト更新日　<time datetime="2026-12-16">2026年12月16日</time></span>
+</div>
+<footer class="foot">
+  <div class="wrap">
+    <div class="pair">
+      <a href="/">ホーム</a>
+      <a href="/#works">作品一覧</a>
+      <a href="/dictionary/">辞典</a>
+      <a href="/world/">設定資料室</a>
+      <a href="/about/">運営者情報</a>
+      <a href="/about/#contact">お問い合わせ</a>
+      <a href="/privacy.html">プライバシーポリシー</a>
+    </div>
+    <small>© Altchan</small>
+  </div>
+</footer>
+</body>
+</html>

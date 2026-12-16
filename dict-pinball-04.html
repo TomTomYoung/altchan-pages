@@ -39,7 +39,7 @@
 <div class="crumb"><a href="/library/">資料室</a>　/　<a href="/dictionary/">アルゴリズム辞典</a>　/　<a href="/dictionary/#pinball">Pinball</a></div>
 <div class="chapter-no">Pinball　 第 04 章　全7項目</div>
 <h1>Pinball Arcade の装置とイベント</h1>
-<div class="byline">Altchan　<time datetime="2026-12-13">2026年12月13日</time></div>
+<div class="byline">Altchan　<time datetime="2026-12-16">2026年12月16日</time></div>
 <p class="guide">初期の設計ノートにある計算例と、Pinball Arcade の公開版を区別しています。別作品の Pinball6 については<a href="impact.html">衝突と反発の実験</a>もどうぞ。</p>
 <nav class="toc" id="toc" aria-label="この章の目次"><strong>この章の目次</strong><ol>
 <li><a href="#pb-launcher18">第18台の捕獲と充填率</a></li>
@@ -56,7 +56,8 @@
 <p class="lead">公開版で長押し1秒と満充填の解放速度を求める。</p>
 <p>「チャージ・ランチャー」は台上の装置が球を捕獲する。球を保持した状態で E または特殊ボタンを押すと、毎秒55ずつ最大100まで蓄積する。台固有の設定で方向は −115°、保持の上限は6秒。満量をまたいだときだけ chargeFull が生じる。</p><div class="formula">q = min(100, 55t) / 100　　 s = min(1200, 420 + 650q)</div><p>空から1秒なら q=0.55 で秒速 777.5。100/55≈1.82 秒で上限、秒速1070に達する。解放時は方向から速度ベクトルを作って装置の移動速度を加える。上式はその加算前の値で、t は充填できた時間の合計。</p><p>短いタップと長押しの境は 0.18 秒。短い入力でも蓄積でき、長押しを離すと解放する。操作しなくても保持時間を過ぎれば自動解放を試みる。出口が塞がっているときは再試行するので、満量と発射は別の出来事になる。</p>
 <p class="sources">src/lab-tables.js・src/entity-model.js・src/entity-runtime.js の release</p>
-<p class="See">関連項目　<a href="dict-pinball-01.html#pb-triangle">Pinball　往復ゲージの三角波</a></p>
+<p>この装置の保持中の充填をver2の記号で読むと、内部量は最大値100で割った割合、押下中の増加率は毎秒0.55となる。満量イベントと解放による発射は別。ここに示した速度・方向・保持時間は参照した公開版の設定値であり、ver2の一般モデルの必須値ではない。</p>
+<p class="See">関連項目　<a href="charge-theory-v2.html#section-05">チャージ理論 ver2　四つの蓄積則</a>・<a href="charge-theory-v2.html#section-07">解放・保持・発動後の残量</a>・<a href="dict-pinball-01.html#pb-triangle">Pinball　往復ゲージの三角波</a></p>
 <div class="pair back"><a href="#pb-launcher18" aria-label="第18台の捕獲と充填率の固定リンク">この項のリンク</a><a href="#toc">章の目次へ ↑</a><a href="/dictionary/#pinball">索引へ</a></div>
 </section>
 <section id="pb-entity" class="entry">
@@ -117,7 +118,7 @@
     <a href="/bbs/"><img src="/altchan-pages/assets/bbs.svg" alt="おしゃべり掲示板" width="88" height="31"></a>
   </div>
   <a href="/about/#links">X（Twitter）・YouTube・note ほか</a>
-  <span>サイト更新日　<time datetime="2026-12-14">2026年12月14日</time></span>
+  <span>サイト更新日　<time datetime="2026-12-16">2026年12月16日</time></span>
 </div>
 <footer class="foot">
   <div class="wrap">
