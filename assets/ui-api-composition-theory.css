@@ -1,0 +1,61 @@
+.ui-theory .theory-copy { overflow-wrap:anywhere }
+.ui-theory .ui-diagram {
+  margin:1.8em 0;
+  border:1px solid #b5cace;
+  background:var(--sheet);
+}
+.ui-theory .diagram-scroll {
+  max-width:100%;
+  overflow-x:auto;
+  overflow-y:hidden;
+  overscroll-behavior-x:contain;
+  padding:.5em;
+}
+.ui-theory .diagram-scroll:focus-visible {
+  outline:3px solid #a94810;
+  outline-offset:3px;
+}
+.ui-theory .ui-diagram svg {
+  display:block;
+  width:100%;
+  min-width:620px;
+  height:auto;
+  color:var(--ink);
+  font-family:inherit;
+  font-size:18px;
+}
+.ui-theory .diagram-node rect {
+  fill:#f5f9f1;
+  stroke:#315b61;
+  stroke-width:2;
+}
+.ui-theory .diagram-condition rect { fill:#fff1d6 }
+.ui-theory .diagram-node text,.ui-theory .diagram-label { fill:#203d42 }
+.ui-theory .diagram-edge {
+  fill:none;
+  stroke:#315b61;
+  stroke-width:2;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+.ui-theory .diagram-initial { fill:#315b61 }
+.ui-theory .diagram-cancel {
+  stroke:#95521d;
+  stroke-dasharray:7 5;
+}
+.ui-theory .cancel-label { fill:#7c3e12 }
+.ui-theory .ui-diagram figcaption {
+  border-top:1px solid #c8d8d6;
+  padding:.8em 1em;
+  font-size:.92em;
+  line-height:1.7;
+}
+.ui-theory .diagram-text { padding:0 1em 1em }
+.ui-theory .diagram-text summary { cursor:pointer; font-size:.92em }
+.ui-theory .diagram-text li { margin:.45em 0 }
+@media print {
+  .ui-theory .ui-diagram { break-inside:avoid }
+  .ui-theory .diagram-scroll { overflow:visible }
+  .ui-theory .ui-diagram svg { min-width:0 }
+  .ui-theory .diagram-text { display:none }
+}
