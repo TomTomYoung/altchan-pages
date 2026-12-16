@@ -129,7 +129,7 @@ ${mast}
 <div class="byline">Altchan　<time datetime="${date}">2026年12月16日</time></div>
 <p class="guide">入力から発射までの状態と、蓄積量の変化を扱う設計ノートの全文です。<a href="#charge-v2-lab">操作できる実験</a>と<a href="dict-pinball-01.html#pb-charge-flow">辞典の解説</a>を行き来できます。</p>
 <nav class="toc" id="toc" aria-label="この設計ノートの目次"><strong>この設計ノートの目次</strong><ol>
-${toc.map(item => `<li><a href="#${item.id}">${esc(item.label.replace(/\*\*/g, ''))}</a></li>`).join('\n')}
+${toc.map(item => `<li><a href="#${item.id}">${esc(item.label.replace(/^\d+\s+/, '').replace(/\*\*/g, ''))}</a></li>`).join('\n')}
 <li><a href="#charge-v2-lab">チャージ曲線と入力を試す</a></li>
 </ol></nav>
 <article class="theory-copy">
