@@ -7,7 +7,9 @@
     "charge:check": "node build_charge_theory.mjs --check",
     "charge:test": "node --test ../tests/charge-launcher-v2.test.cjs",
     "ui-theory": "node build_ui_api_composition.mjs",
-    "ui-theory:check": "node build_ui_api_composition.mjs --check"
+    "ui-theory:check": "node build_ui_api_composition.mjs --check",
+    "ability-theory": "node build_ability_event_api_theory.mjs",
+    "ability-theory:check": "node build_ability_event_api_theory.mjs --check"
   },
   "engines": {
     "node": ">=20"
