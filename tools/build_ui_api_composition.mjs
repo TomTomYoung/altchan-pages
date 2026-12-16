@@ -217,7 +217,7 @@ ${toc.map(item => `<li><a href="#${item.id}">${esc(item.label.replace(/^\d+\s+/,
 <article class="theory-copy">
 ${body}
 </article>
-<nav class="chapter-links" aria-label="関連ページ"><a href="charge-theory-v2.html">チャージ理論 ver2</a><a href="dict-pinball-01.html#pb-plunger">プランジャーとチャージ曲線</a><a href="/library/#tech">資料室の技術ノート</a><a href="/notes/">制作ノート</a><a href="${sourcePath}">この設計ノートの Markdown 原稿</a></nav>
+<nav class="chapter-links" aria-label="関連ページ"><a href="ability-event-api-theory.html">イベントとAPIの合成による異能構成理論</a><a href="charge-theory-v2.html">チャージ理論 ver2</a><a href="dict-pinball-01.html#pb-plunger">プランジャーとチャージ曲線</a><a href="/library/#tech">資料室の技術ノート</a><a href="/notes/">制作ノート</a><a href="${sourcePath}">この設計ノートの Markdown 原稿</a></nav>
 </main>
 ${footer}
 </body>
