@@ -1,0 +1,63 @@
+.theory .theory-copy > h2 {
+  padding-top:1.2em;
+  border-top:2px solid var(--tab);
+  margin-top:2.5em;
+}
+.theory [id] { scroll-margin-top:22px }
+.theory h2:target,.theory h3:target {
+  background:linear-gradient(transparent 68%,#ffecae 68%);
+}
+.theory .math-block {
+  margin:1.3em 0;
+  padding:1em;
+  border-left:4px solid var(--tab);
+  background:var(--sheet);
+  color:var(--ink);
+  overflow-x:auto;
+  overflow-y:hidden;
+  max-width:100%;
+}
+.theory .math-block:focus-visible {
+  outline:3px solid #a94810;
+  outline-offset:3px;
+}
+.theory .math-block math {
+  min-width:max-content;
+  margin:0;
+}
+.theory math { font-size:1.08em }
+.theory pre {
+  max-width:100%;
+  overflow-x:auto;
+  padding:1rem;
+  border:1px solid #b5cace;
+  background:#f0f4ef;
+  line-height:1.7;
+  font-size:.9rem;
+  tab-size:2;
+}
+.theory pre code { background:transparent; padding:0; white-space:pre }
+.theory blockquote {
+  margin:1.4em 0;
+  padding:.2em 1.2em;
+  border-left:4px solid var(--tab);
+  background:var(--sheet);
+}
+.theory .charge-lab-frame {
+  display:block;
+  width:100%;
+  min-height:900px;
+  border:1px solid #b5cace;
+  background:var(--paper);
+}
+@media(max-width:450px) {
+  .theory .math-block { padding:.75em .5em; font-size:.95em }
+  .theory pre { padding:.7em; font-size:.82rem }
+  .theory .charge-lab-frame { min-height:1250px }
+}
+@media print {
+  .theory .math-block { overflow:visible; break-inside:avoid }
+  .theory .charge-lab-frame,.theory #charge-v2-lab,.theory .toc { display:none }
+  .theory pre { overflow:visible; white-space:pre-wrap; overflow-wrap:anywhere }
+  .theory pre code { white-space:pre-wrap }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "altchan-theory-build",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "charge": "node build_charge_theory.mjs",
+    "charge:check": "node build_charge_theory.mjs --check",
+    "charge:test": "node --test ../tests/charge-launcher-v2.test.cjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "katex": "0.19.1",
+    "marked": "17.0.5"
+  }
+}
