@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>誰もいない迷宮で、なぜ鐘が鳴るのか｜Altchan</title>
+  <meta name="description" content="最深部へ駆け下り、人を背負って地上へ戻る赤綱救助隊。無人のベースに届く鐘の仕組みと、ルカが救助のあとに請求書を届ける事情を紹介します。">
+  <meta name="author" content="Altchan">
+  <link rel="canonical" href="https://tomtomyoung.github.io/altchan-pages/akatsuna.html">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="誰もいない迷宮で、なぜ鐘が鳴るのか｜Altchan">
+  <meta property="og:description" content="最深部へ駆け下り、人を背負って地上へ戻る赤綱救助隊。無人のベースに届く鐘の仕組みと、ルカが救助のあとに請求書を届ける事情を紹介します。">
+  <meta property="og:url" content="https://tomtomyoung.github.io/altchan-pages/akatsuna.html">
+  <meta property="og:image" content="https://tomtomyoung.github.io/altchan-pages/assets/coast.png">
+  <link rel="icon" type="image/png" href="assets/cat.png">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/retro.css">
+  <style>
+    .signal { margin:1.8rem 0; border:1px solid #c6d3ce; background:#fff; border-radius:12px; overflow:hidden }
+    .signal svg { width:100%; display:block }
+    .signal .controls { display:flex; margin:1rem 1rem 0; gap:.5rem; flex-wrap:wrap }
+    .signal button { background:#fafaf7; border:1px solid #8faaa0; border-radius:6px; font-weight:bold; color:#154e3b; padding:.4em .7em; min-height:44px; flex:1 1 auto; font-size:.92rem }
+    .signal button[aria-pressed="true"] { color:white; background:#165541; border-color:#165541; box-shadow:inset 0 -4px #e2c281 }
+    .read .signal figcaption { margin:.85rem 1.2rem 1.2rem; font-size:.97rem; line-height:1.8; color:var(--body) }
+    .signal figcaption strong { display:block; color:#783622; margin-bottom:.3em }
+    .signal [data-state] { display:none }
+    .signal[data-mode="test"] [data-state="test"],.signal[data-mode="call"] [data-state="call"],.signal[data-mode="cut"] [data-state="cut"] { display:inline }
+    .signal[data-mode="cut"] .rings,.signal[data-mode="cut"] .connected { display:none }
+    .signal[data-mode="test"] .ground-ring { display:none }
+    @media(max-width:440px) { .signal .controls { margin:.8rem .6rem 0; gap:.35rem } .signal button { padding:.4em .28em; font-size:.88rem } .read .signal figcaption { margin:.8rem } }
+  </style>
+</head>
+<body>
+<a href="#main" class="skip">本文へ移動</a>
+<header class="mast">
+  <div class="wrap bar">
+    <a class="brand" href="/"><img src="/altchan-pages/assets/cat.png" width="40" height="40" alt="">Altchan</a>
+    <nav class="nav" aria-label="メインメニュー">
+      <a href="/games/">ゲーム</a>
+      <a href="/tools/">ツール</a>
+      <a href="/library/">資料室</a>
+      <a href="/notes/">制作ノート</a>
+      <a href="/experiments/">実験室</a>
+      <a href="/bbs/">掲示板</a>
+    </nav>
+    <a class="git" href="https://github.com/TomTomYoung"><svg class="icon github" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#github"></use></svg> GitHub <svg class="icon external" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#external"></use></svg></a>
+  </div>
+</header>
+<main id="main" class="read wrap narrow">
+<div class="crumb"><a href="/world/">設定資料室</a>　/　灯帰りの迷宮　/　赤綱救助隊</div>
+<h1>誰もいない迷宮で、なぜ鐘が鳴るのか</h1>
+<div class="byline">Altchan　<time datetime="2026-12-20">2026年12月20日</time></div>
+<p>何日も地下にいると、朝か晩かは腹の減り具合で見当をつけるようになります。そんなとき、奥のベースから鐘が聞こえてくる。前にここを通った一隊は、とうに引き揚げたはずです。</p>
+<p>いつもの時刻に鳴ったのなら、安心してかまいません。心配なのは、鳴るはずの鐘がいつまでも鳴らないときです。</p>
+<h2>地上から、綱をたどって</h2>
+<p>灯帰りの町にある赤綱救助隊の通信室には、いくつもの鐘が並んでいます。鐘の下には迷宮の名、階層、野営や補給に使うベースの名を刻んだ札が一枚ずつ。古参の通信員は、音を聞いたところでどの札を見ればいいか分かります。</p>
+<p>地上とベースを結ぶ赤い綱には、魔力を伝える繊維が編み込まれています。弱った手でほんの少し綱を引く。すると受け側の魔導器が魔力の変化を増幅し、鐘の金属そのものを震わせます。鐘の中をのぞいても、打ち鳴らすための舌はありません。</p>
+<figure class="signal" data-mode="test">
+  <svg viewBox="0 0 560 228" role="img" aria-labelledby="bell-title bell-desc" xmlns="http://www.w3.org/2000/svg">
+    <title id="bell-title">赤綱でつながる地上の通信室と迷宮のベース</title>
+    <desc id="bell-desc">地上からの試験信号を受け、無人のベースで鐘が鳴り、装置が自動で信号を返す。</desc>
+    <defs>
+      <linearGradient id="brass"><stop stop-color="#ad642b"/><stop offset=".28" stop-color="#ffd98e"/><stop offset=".53" stop-color="#f3b962"/><stop offset=".92" stop-color="#9a5227"/></linearGradient>
+      <g id="bell" stroke="#362922" stroke-width="3" stroke-linejoin="round">
+        <path d="M-56 0V-7H56V0ZM-51 0H-42V87H-51ZM42 0H51V87H42Z" fill="#986446"/>
+        <path d="M-51 29L-20 0M51 29L20 0" stroke="#a67350" stroke-width="6"/>
+        <rect x="-9" y="1" width="18" height="15" rx="5" fill="#deb16e"/>
+        <path d="M-35 65Q-26 58-25 39Q-24 16 0 13Q24 16 25 39Q26 58 35 65V70H-35Z" fill="url(#brass)"/>
+        <ellipse cy="70" rx="35" ry="6" fill="#714129" stroke="#e7aa58"/>
+        <path d="M-24 39Q0 35 24 39M-30 58Q0 52 30 58" stroke="#8c5729" fill="none"/>
+        <path d="M0 28L7 42L0 51L-7 42Z" fill="#ab382b" stroke="#f7dbaa" stroke-width="2"/>
+        <path d="M-60 88H60" stroke="#dfb17e" stroke-width="5"/>
+      </g>
+      <g id="sound" fill="none" stroke="#ffe092" stroke-width="3.5" stroke-linecap="round">
+        <path d="M-60 28Q-70 40-60 52M-70 19Q-86 40-70 61M60 28Q70 40 60 52M70 19Q86 40 70 61"/>
+      </g>
+      <g id="flow" stroke="#ffe3ac" stroke-width="3.5" stroke-linecap="round" fill="none">
+        <path d="M-74 0H74L61 -7M74 0L61 7"/>
+      </g>
+    </defs>
+    <rect width="560" height="228" fill="#182f42"/>
+    <path d="M0 0H560V60L530 38L510 46L480 31L458 46L423 37L393 71L365 54L353 23H0Z" fill="#30485a"/>
+    <path d="M0 169H146L174 183L199 172L240 195L275 189L311 218L356 199L389 191L411 169H560V228H0Z" fill="#2d4853"/>
+    <g fill="#f8edce" text-anchor="middle" font-size="23" font-weight="bold">
+      <text x="93" y="40">地上の通信室</text><text x="467" y="40">迷宮のベース</text>
+    </g>
+    <use href="#bell" x="93" y="72"/><use href="#bell" x="467" y="72"/>
+    <g class="rings"><use class="ground-ring" href="#sound" x="93" y="72"/><use href="#sound" x="467" y="72"/></g>
+    <path d="M93 162V182Q93 193 110 193H257M303 193H450Q467 193 467 182V162" stroke="#fa7358" stroke-width="7" fill="none"/>
+    <path class="connected" d="M256 193H304" stroke="#fa7358" stroke-width="7"/>
+    <g stroke="#eec58b" stroke-width="2" fill="#773e29"><rect x="82" y="154" width="22" height="17" rx="3"/><rect x="456" y="154" width="22" height="17" rx="3"/></g>
+    <g fill="#fff6e3" text-anchor="middle" font-size="22" font-weight="bold">
+      <g data-state="test">
+        <text x="280" y="75">試験信号</text><use href="#flow" transform="translate(280 90)"/>
+        <text x="280" y="135">自動で返す</text><use href="#flow" transform="translate(280 150) rotate(180)"/>
+      </g>
+      <g data-state="call">
+        <text x="280" y="75">救援要請</text><use href="#flow" transform="translate(280 90) rotate(180)"/>
+        <text x="280" y="135">通信員の応答</text><use href="#flow" transform="translate(280 150)"/>
+      </g>
+      <g data-state="cut">
+        <text x="280" y="75">試験信号</text>
+        <path d="M206 90H267L254 83M267 90L254 97" fill="none" stroke="#ffe3ac" stroke-width="3.5"/>
+        <text x="280" y="141" fill="#ffb398">応答なし</text>
+        <path d="M269 183L291 204M269 204L291 183" stroke="#ffb398" stroke-width="5"/>
+      </g>
+    </g>
+  </svg>
+  <div class="controls" hidden role="group" aria-label="赤綱の信号を切り替える">
+    <button type="button" data-mode="test" aria-pressed="true">定時点検</button>
+    <button type="button" data-mode="call" aria-pressed="false">救援要請</button>
+    <button type="button" data-mode="cut" aria-pressed="false">断線時</button>
+  </div>
+  <figcaption aria-live="polite" aria-atomic="true">
+    <span data-state="test"><strong>定時点検　地上から送る</strong>誰もいないベースで鐘が鳴ります。装置が信号の一部を自動で折り返し、地上で回線の往復を確かめられます。</span>
+    <span data-state="call"><strong>救援要請　ベースで綱を引く</strong>地上の鐘を聞いた通信員が綱を引き返します。ベースで応答の鐘が聞こえたら、救援の合図は地上に届いています。</span>
+    <span data-state="cut"><strong>途中で綱が切れた場合</strong>信号がベースまで届かず、地上に返事が戻りません。どの回線かは分かりますが、切れた場所は現地で探します。</span>
+  </figcaption>
+</figure>
+<script>
+{
+  const figure = document.querySelector('.signal');
+  const controls = figure.querySelector('.controls');
+  const buttons = controls.querySelectorAll('button');
+  controls.hidden = false;
+  for (const button of buttons) {
+    button.addEventListener('click', () => {
+      figure.dataset.mode = button.dataset.mode;
+      for (const item of buttons) item.setAttribute('aria-pressed', String(item === button));
+      figure.querySelector('#bell-desc').textContent =
+        figure.querySelector('figcaption [data-state="' + button.dataset.mode + '"]').textContent;
+    });
+  }
+}
+</script>
+<p>定刻には地上から試験信号を送ります。ベースには誰も詰めていません。鐘を鳴らした装置が自動で信号を返すので、綱が切れれば地上で気づけます。通じなくなったのがどの回線かまでは分かっても、どこで切れたかは、敷設班が潜ってみるまで分かりません。</p>
+<p>では、ベースまで走ってきた人が助けを求めて綱を引いたときはどうでしょう。今度は地上の鐘が鳴ります。通信員はそれを聞くと綱を引き返します。遭難者の耳に届く鐘の音は、地上の誰かが確かに知らせを受け取ったという返事です。</p>
+<h2>行きには飛び降りられた段差</h2>
+<p>鐘の札で分かるのは、綱を引いた人がいる場所です。足を折った仲間をずっと手前の分かれ道に残してきたのなら、救助隊はまずベースで話を聞いて、分かれ道へ引き返さなければなりません。</p>
+<p>いつもの巡灯路が尽き、最初の一隊しか通ったことのない道にも、赤綱の敷設班は鐘を担いで入ります。そこで救援の綱が引かれれば、深層救助班の出番です。最深部まで一気に駆け下り、歩けなくなった人を背負って地上まで上がってくる。赤綱の精鋭は、その往復を専門にしています。</p>
+<p>探索隊の全員が一人ずつ飛び降りた段差で、救助班の後ろの者が足を止めます。帰りには、一人の背にもう一人が載っています。先頭が負傷者のもとへ急ぐ間に、ここで引き上げに使う器具を用意しておくのです。</p>
+<p>角で担架を回せるか。水が入ったら、どの低い道から通れなくなるか。落盤で坑夫が挟まれ、迂回路にはガスがたまっていたら、どちらから迎えに行けるか。救助隊の地図には、探索隊が素通りした場所ほど書き込みが増えていきます。</p>
+<h2>帰り火亭の軒先にあった目印</h2>
+<p>赤綱がまだ通信に使われていなかった頃、いちばん腕の立つ冒険者に救助を頼もうにも、たいてい本人が迷宮の奥にいました。そこで探索隊同士が日当を出し合い、持ち回りで一隊を町に残しました。</p>
+<p>当番は帰り火亭の軒先に赤い綱を一巻き掛けて待ちます。知らせが届けば、その綱を持って店を出る。次に助けを求めて走ってきた人は、軒先を見上げるだけで、先に誰かが呼びに来たと分かりました。</p>
+<p>遠征を一日延ばすより、日当を弾んで当番を代わってもらいたい。そういう隊が増え、第一線を退いた冒険者たちがいくつもの隊の当番を引き受けるようになります。灯帰りの民間の救助組織、赤綱救助隊の始まりです。</p>
+<h2>ルカが持ってくる請求書</h2>
+<div style="display:flow-root">
+<p><a href="party.html#luka"><img src="assets/portraits/luka.webp" width="132" height="132" loading="lazy" style="float:left;max-width:32%;height:auto;margin:0 1em .5em 0" alt="人物名鑑のルカへ"></a>赤綱の金主は貴族の未亡人です。彼女が費用を出すおかげで、まだ使う人の少ない奥のベースにも綱を延ばし、鐘を据えられます。</p>
+<p>依頼「救助の請求書」では、助けられた採集者の家に、槍使いの<a href="party.html#luka">ルカ</a>が請求書を持ってきます。担架の修理代。交代で運んだ隊員の日当。地上へ生きて帰ってきた人が、家族と一緒にその金額を見て黙り込みます。</p>
+</div>
+<p>鉱山や工房が、事故のときにすぐ来てもらえるように契約を結びます。迷宮探索組合や、直営の救助隊を持つ灯番組合も赤綱に仕事を頼みます。何も起きなかった水門工事の日にも、現場で待った班には日当が出ます。</p>
+<p>それでも、最深部へ一度迎えに行けば、こうして稼いだ分が尽きることもあります。ルカが今日の救助の代金をもらいに行くのは、明日、誰かが助けを求めて走ってきたときに、町にもう一隊を残しておくためです。</p>
+<details>
+  <summary>依頼「救助の請求書」で家族と相談できること（ネタバレ）</summary>
+  <p>採集者の家族は今すぐ全額を払えません。食費を削らずに済むように分割払いを相談する道と、本人が同意した範囲で収入と休業の事情を伝え、共同救済費を申請する道があります。ルカが一人で代金を消せる仕組みにはなっていません。</p>
+</details>
+<div class="refs"><strong>この記事の資料</strong><br>『灯帰りの迷宮』の<a href="https://github.com/TomTomYoung/adv/blob/ac26b2321643bd544a88e7be5efa9a5726d97325/doc/world/AKATSUNA_RESCUE.md">赤綱救助隊の世界設定</a>と<a href="https://github.com/TomTomYoung/adv/blob/ac26b2321643bd544a88e7be5efa9a5726d97325/doc/scenarios/editions/e2/COMPANION_LUKA.md">第2版・ルカ編</a>を参照しました。図は作中の通信の仕組みを説明するものです。リンク先には依頼の結末を含みます。</div>
+<nav class="actions" aria-label="次に読む">
+  <a class="go" href="water.html">水の豊かな土地で、なぜ灯番が要るのか <svg class="icon right" aria-hidden="true"><use href="assets/icons.svg#right"></use></svg></a>
+  <p class="pair"><a href="party.html#luka">ルカの人物紹介</a><a href="/world/">設定資料室の目次</a><a href="/#repo-adv">作品紹介</a></p>
+</nav>
+</main>
+<div class="stamp-line">
+  <div class="stamps">
+    <a href="/"><img src="/altchan-pages/assets/altchan.svg" alt="Altchan" width="88" height="31"></a>
+    <a href="/bbs/"><img src="/altchan-pages/assets/bbs.svg" alt="おしゃべり掲示板" width="88" height="31"></a>
+  </div>
+  <a href="/about/#links">X（Twitter）・YouTube・note ほか</a>
+  <span>サイト更新日　<time datetime="2026-12-20">2026年12月20日</time></span>
+</div>
+<footer class="foot">
+  <div class="wrap">
+    <div class="pair">
+      <a href="/">ホーム</a>
+      <a href="/#works">作品一覧</a>
+      <a href="/dictionary/">辞典</a>
+      <a href="/world/">設定資料室</a>
+      <a href="/about/">運営者情報</a>
+      <a href="/about/#contact">お問い合わせ</a>
+      <a href="/privacy.html">プライバシーポリシー</a>
+    </div>
+    <small>© Altchan</small>
+  </div>
+</footer>
+</body>
+</html>
