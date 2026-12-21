@@ -1,0 +1,26 @@
+.atlas .opening h1 { letter-spacing:.025em; font-size:clamp(1.65rem,4vw,2.75rem) }
+#lookup,.entries li,#frontier { scroll-margin-top:1rem }
+#lookup .choices div { flex:1 1 490px; gap:.45rem }
+#lookup button { font-size:.9rem; padding:.35rem .75rem; cursor:pointer }
+.reading { color:#435d56; font-size:.93rem; margin:1rem 0 }
+.collection[data-kind="魔力"],.collection[data-kind="文化"] { --accent:#64448a; --shade:#eee9f5 }
+.collection[data-kind="兵種"],.collection[data-kind="開拓者"] { --accent:#854217; --shade:#f7ebd9 }
+.entries .period { color:#54726a; font-size:.8rem; font-weight:600; margin:0 }
+.entries li h3 { font-size:1.25rem; padding-bottom:.5rem; border-bottom:1px solid #dde5de; margin:.12rem 0 .5rem }
+.entries li p { margin:.3rem 0; line-height:1.62 }
+.entries li strong { font-size:.85rem; color:#364e5b }
+.entries li a { text-decoration:underline; text-underline-offset:3px; display:inline-block }
+.atlas #more { display:block; margin:1.45rem auto; min-width:14em; cursor:pointer }
+.guide table { border-collapse:collapse; width:100%; font-size:.94rem; line-height:1.5 }
+.guide td,.guide th { padding:.65rem .5rem; text-align:left; border-bottom:1px solid #cfdfd5 }
+.guide thead { background:#1f5d4d; color:#fff }
+.guide tbody tr:nth-child(even) { background:#eef6ee }
+@media(max-width:790px) {
+  .atlas .island { display:none }
+  .atlas .opening { padding:1rem 0 }
+  .atlas .opening p { margin:.65rem 0 }
+  .atlas .tools { padding:.85rem }
+  .atlas .switches select { width:100%; margin:0 }
+  .guide table { font-size:.83rem }
+  .guide td,.guide th { padding:.6rem .25rem }
+}

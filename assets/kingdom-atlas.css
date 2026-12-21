@@ -73,3 +73,5 @@
   .collection { margin-top:1.5rem }
 }
 @media(max-width:365px) { .island { transform:scale(.32); top:1rem } }
+
+.atlas [hidden] { display:none !important }
