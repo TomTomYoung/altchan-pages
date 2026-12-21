@@ -453,6 +453,23 @@ def kingdom(page):
     page.goto(project_url + 'city.html')
     page.click('a[href="kingdom.html"]')
     page.wait_for_selector('#kingdom')
+    page.click('a[href="kingdom-atlas.html"]')
+    page.wait_for_selector('#edition')
+    assert page.locator('.entries li:visible').count() == 18
+    assert page.locator('.badge:visible').count() == 0
+    page.select_option('#edition', 'plus')
+    assert page.locator('.entries li:visible').count() == 54
+    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+    page.fill('#keywords', '工学　竜骨')
+    assert page.locator('.entries li:visible').count() == 1
+    assert '神殺しの大炉' in page.inner_text('.entries li:visible h3')
+    page.click('[data-kind="city"]')
+    assert page.is_visible('#empty')
+    page.click('#clear')
+    page.select_option('#edition', 'new')
+    assert page.locator('.entries li:visible').count() == 36
+    page.click('[data-kind="land"]')
+    assert page.locator('.entries li:visible').count() == 12
 
 
 def aipaint(page):

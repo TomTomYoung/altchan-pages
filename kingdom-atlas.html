@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>黎明王国　大陸図鑑｜自由都市・自然遺産・世界遺産｜Altchan</title>
+  <meta name="description" content="人心30でどの兵を雇う？　黎明王国の自由都市、自然遺産、世界遺産を効果や研究名で検索。公開版18件と開発版の追加36件を比較できます。">
+  <meta name="author" content="Altchan">
+  <link rel="canonical" href="https://tomtomyoung.github.io/altchan-pages/kingdom-atlas.html">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="黎明王国　大陸図鑑｜自由都市・自然遺産・世界遺産｜Altchan">
+  <meta property="og:description" content="人心30でどの兵を雇う？　黎明王国の自由都市、自然遺産、世界遺産を効果や研究名で検索。公開版18件と開発版の追加36件を比較できます。">
+  <meta property="og:url" content="https://tomtomyoung.github.io/altchan-pages/kingdom-atlas.html">
+  <meta property="og:image" content="https://tomtomyoung.github.io/altchan-pages/assets/coast.png">
+  <link rel="icon" type="image/png" href="assets/cat.png">
+  <link rel="stylesheet" href="assets/site.css">
+  <script defer src="assets/kingdom-atlas.js"></script>
+  <link rel="stylesheet" href="assets/retro.css">
+  <link rel="stylesheet" href="assets/kingdom-atlas.css">
+</head>
+<body>
+<a href="#main" class="skip">本文へ移動</a>
+<header class="mast">
+  <div class="wrap bar">
+    <a class="brand" href="/"><img src="/altchan-pages/assets/cat.png" width="40" height="40" alt="">Altchan</a>
+    <nav class="nav" aria-label="メインメニュー">
+      <a href="/games/">ゲーム</a>
+      <a href="/tools/">ツール</a>
+      <a href="/library/">資料室</a>
+      <a href="/notes/">制作ノート</a>
+      <a href="/experiments/">実験室</a>
+      <a href="/bbs/">掲示板</a>
+    </nav>
+    <a class="git" href="https://github.com/TomTomYoung"><svg class="icon github" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#github"></use></svg> GitHub <svg class="icon external" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#external"></use></svg></a>
+  </div>
+</header>
+<main id="main" class="wrap atlas">
+<div class="trail"><a href="/library/">資料室</a>　／　<a href="/#repo-kingdom">黎明王国</a>　／　大陸争覇</div>
+<div class="opening">
+  <div>
+    <h1>大陸図鑑</h1>
+    <p>攻城に弩砲が要るなら轟輪市へ。人心が足りなければ夜明けの石環に兵を残す。自由都市、自然遺産、世界遺産から、次の一手を探せます。</p>
+    <nav aria-label="大陸争覇を始める"><a class="button" href="/kingdom/?mode=continent&amp;radius=18&amp;nations=4">4か国で遊ぶ</a><a class="button light" href="/kingdom/?mode=continent&amp;radius=24&amp;nations=6">6か国で遊ぶ</a><a href="#guide">遊び方 ↓</a></nav>
+  </div>
+  <div class="island" aria-hidden="true"><img src="/kingdom/assets/graphics/terrain-forest/v001/image.png" alt="" width="64" height="64" style="left:0px;top:0px"><img src="/kingdom/assets/graphics/terrain-plains/v001/image.png" alt="" width="64" height="64" style="left:74px;top:0px"><img src="/kingdom/assets/graphics/terrain-hills/v001/image.png" alt="" width="64" height="64" style="left:148px;top:0px"><img src="/kingdom/assets/graphics/terrain-arcane/v001/image.png" alt="" width="64" height="64" style="left:222px;top:0px"><img src="/kingdom/assets/graphics/terrain-grassland/v001/image.png" alt="" width="64" height="64" style="left:37px;top:62px"><img src="/kingdom/assets/graphics/terrain-grassland/v001/image.png" alt="" width="64" height="64" style="left:111px;top:62px"><img src="/kingdom/assets/graphics/terrain-forest/v001/image.png" alt="" width="64" height="64" style="left:185px;top:62px"><img src="/kingdom/assets/graphics/terrain-hills/v001/image.png" alt="" width="64" height="64" style="left:0px;top:124px"><img src="/kingdom/assets/graphics/terrain-forest/v001/image.png" alt="" width="64" height="64" style="left:74px;top:124px"><img src="/kingdom/assets/graphics/terrain-plains/v001/image.png" alt="" width="64" height="64" style="left:148px;top:124px"><img src="/kingdom/assets/graphics/terrain-grassland/v001/image.png" alt="" width="64" height="64" style="left:222px;top:124px"><img src="/kingdom/assets/graphics/unit-warrior/v001/image.png" alt="" width="64" height="64" class="piece" style="left:43px;top:66px"><img src="/kingdom/assets/graphics/unit-archer/v001/image.png" alt="" width="64" height="64" class="piece" style="left:191px;top:66px"><img src="/kingdom/assets/graphics/building-city/v001/image.png" alt="" width="64" height="64" class="piece" style="left:111px;top:54px"></div>
+</div>
+<div class="tools" hidden>
+  <div class="switches"><label for="edition">収録範囲</label>
+    <select id="edition"><option value="main">公開版のみ（18件）</option><option value="plus">開発版を含む（54件）</option><option value="new">開発版の追加分（36件）</option></select>
+    <label for="keywords">検索</label><input id="keywords" type="search" placeholder="例　弩砲、工学、金、人心" autocomplete="off">
+  </div>
+  <div class="choices"><div role="group" aria-label="分類"><button type="button" aria-pressed="true" data-kind="all">すべて</button><button type="button" aria-pressed="false" data-kind="city">自由都市</button><button type="button" aria-pressed="false" data-kind="land">自然遺産</button><button type="button" aria-pressed="false" data-kind="wonder">世界遺産</button></div>
+  <output id="result" aria-live="polite"></output></div>
+  <p id="tip"></p>
+</div>
+<noscript>全54件を掲載しています。「開発版」の印が付いた36件は追加予定です。</noscript>
+<div id="empty" hidden>条件に合う項目がありません。<button id="clear" type="button">絞り込みを解除</button></div>
+<section id="city" class="collection" aria-labelledby="city-title">
+  <h2 id="city-title"><img src="/kingdom/assets/graphics/building-city/v001/image.png" alt="" width="64" height="64">自由都市 <span></span></h2>
+  <p>使節を送り、支持が単独首位になると、収入・徴兵・交易を利用できます。同点なら中立です。</p>
+  <ul class="entries">
+    <li><h3>鉄門砦</h3><p class="detail">徴兵　戦士・戦士・戦士</p><p>毎ターン 金+2 ／ 交易 金+28</p></li>
+    <li><h3>潮待ち港</h3><p class="detail">徴兵　戦士・弓兵・弓兵</p><p>毎ターン 金+1・魔力+1 ／ 交易 金+15・魔力+6</p></li>
+    <li><h3>弦森郷</h3><p class="detail">徴兵　弓兵・弓兵・弓兵</p><p>毎ターン 文化+2 ／ 交易 文化+14・金+8</p></li>
+    <li><h3>灯晶院</h3><p class="detail">徴兵　戦士・戦士・弓兵</p><p>毎ターン 魔力+2 ／ 交易 魔力+14</p></li>
+    <li><h3>轟輪市</h3><p class="detail">徴兵　戦士・戦士・弩砲</p><p>毎ターン 科学+1 ／ 交易 科学+7・金+10</p></li>
+    <li><h3>白鷺の渡し</h3><p class="detail">徴兵　戦士・弓兵・弩砲</p><p>毎ターン 文化+1・科学+1 ／ 交易 科学+4・文化+8</p></li>
+    <li><h3>赤獅子傭兵団領<span class="badge">開発版</span></h3><p class="detail">徴兵　重装傭兵　戦士・戦士・戦士</p><p>毎ターン 金+2 ／ 交易 金+20。自国の赤獅子隊との契約を金20で2ターン延長できる。契約中に1回。</p></li>
+    <li><h3>草原都市群カラハ<span class="badge">開発版</span></h3><p class="detail">徴兵　騎馬弓兵　弓兵・弓兵・弓兵</p><p>毎ターン 金+1・文化+1 ／ 交易 金+14。徴兵隊は移動力4。交易で全自軍の次の3手番の移動力＋1。</p></li>
+    <li><h3>黒鉄山塞<span class="badge">開発版</span></h3><p class="detail">徴兵　装甲砲兵　戦士・弩砲・弩砲</p><p>毎ターン 科学+1 ／ 交易 金+12。交易で自国の常備軍全員の防御力＋2。累計＋6まで。</p></li>
+    <li><h3>百戦ヶ原<span class="badge">開発版</span></h3><p class="detail">徴兵　軍師と近衛兵　戦士・戦士・弓兵</p><p>毎ターン 文化+2 ／ 交易 文化+10。交易で常備軍全員の近接・遠隔の得意な攻撃＋2。累計＋6まで。</p></li>
+    <li><h3>黄金商都メリダ<span class="badge">開発版</span></h3><p class="detail">徴兵　商隊護衛　戦士・弓兵・戦士</p><p>毎ターン 金+3 ／ 交易 金+35。人心を使わず金60を借りられる。各決算で最大金12、計72を返済。</p></li>
+    <li><h3>七港共和国<span class="badge">開発版</span></h3><p class="detail">徴兵　海兵隊　戦士・弓兵・弩砲</p><p>毎ターン 金+2 ／ 交易 金+16・魔力+4。人心5で自国都市にいる1部隊を港へ輸送。到着時に行動終了。</p></li>
+    <li><h3>石工都市バザル<span class="badge">開発版</span></h3><p class="detail">徴兵　工兵隊　戦士・戦士・弩砲</p><p>毎ターン 科学+1 ／ 交易 科学+5。交易で自国の着工済み世界遺産すべてに生産力8を加算。決算で完成。</p></li>
+    <li><h3>豊穣都市ミレア<span class="badge">開発版</span></h3><p class="detail">徴兵　開拓護衛隊　戦士・弓兵・戦士</p><p>毎ターン 金+1・文化+1 ／ 交易 金+10。交易で自国の全都市に食料8を備蓄。</p></li>
+    <li><h3>魔導自治学院<span class="badge">開発版</span></h3><p class="detail">徴兵　魔術師団　弓兵・弓兵・弓兵</p><p>毎ターン 魔力+2 ／ 交易 魔力+15。交易で魔弾・魔力波の残り回数を全回復。魔術師団は魔力＋12。</p></li>
+    <li><h3>迷宮都市アビス<span class="badge">開発版</span></h3><p class="detail">徴兵　迷宮案内人　戦士・弓兵・弓兵</p><p>毎ターン 科学+1・魔力+1 ／ 交易 魔力+8。徴兵隊は抜け道の反撃増加を無効化。交易後5ターンは自国の全部隊にも適用。</p></li>
+    <li><h3>白衣の聖都<span class="badge">開発版</span></h3><p class="detail">徴兵　治療師団　戦士・戦士・戦士</p><p>毎ターン 魔力+1・文化+1 ／ 交易 魔力+6。交易で全部隊の生存者をHP25回復し、治癒の残り回数を全回復。</p></li>
+    <li><h3>千面都市ナルカ<span class="badge">開発版</span></h3><p class="detail">徴兵　諜報隊　弓兵・戦士・弓兵</p><p>毎ターン 金+1・科学+1 ／ 交易 科学+8。交易で各国の研究内容と戦力を調査。人心10で他国の遺産工事を8遅らせる。</p></li>
+  </ul>
+</section>
+<section id="land" class="collection" aria-labelledby="land-title">
+  <h2 id="land-title"><img src="/kingdom/assets/graphics/terrain-arcane/v001/image.png" alt="" width="64" height="64">自然遺産 <span></span></h2>
+  <p>発見報酬は各国が初回だけ受け取れます。決算まで部隊を残すと、駐留収入が入ります。</p>
+  <ul class="entries">
+    <li><h3>鏡塩湖（1マス）</h3><p class="detail">初回　金+40</p><p>駐留　金+5</p></li>
+    <li><h3>蒼炎の噴気孔（1マス）</h3><p class="detail">初回　魔力+18</p><p>駐留　魔力+4</p></li>
+    <li><h3>逆さ樹海（1マス）</h3><p class="detail">初回　科学+10</p><p>駐留　科学+3</p></li>
+    <li><h3>千鈴峡（1マス）</h3><p class="detail">初回　文化+16</p><p>駐留　文化+4</p></li>
+    <li><h3>夜明けの石環（1マス）</h3><p class="detail">初回　人心+8</p><p>駐留　人心+1</p></li>
+    <li><h3>星砂の浜（1マス）</h3><p class="detail">初回　金+18・魔力+8</p><p>駐留　金+3・魔力+2</p></li>
+    <li><h3>世界樹（7マス）<span class="badge">開発版</span></h3><p class="detail">初回　魔力+20</p><p>駐留　魔力+3。決算で区域内とその隣の部隊の生存者をHP12回復。中心から4マス以内の都市に食料と魔力各2。</p></li>
+    <li><h3>竜の墓場（4マス）<span class="badge">開発版</span></h3><p class="detail">初回　科学+12</p><p>駐留　魔力+4。発見国は竜骨を獲得し、神殺しの大炉の威力が上がる。駐留中は3ターンごとに骨竜が現れる。</p></li>
+    <li><h3>天空の浮遊群島（5マス）<span class="badge">開発版</span></h3><p class="detail">初回　魔力+30・科学+14</p><p>駐留　科学+4。工学で進入を解禁。浮遊鉱石の発見で大転移宮の転移費用を免除。</p></li>
+    <li><h3>神々の大瀑布（3マス）<span class="badge">開発版</span></h3><p class="detail">初回　金+25</p><p>駐留　金+4。中心から4マス以内の全都市に毎回食料3。工房があれば生産力も2増加。</p></li>
+    <li><h3>巨人の足跡（6マス）<span class="badge">開発版</span></h3><p class="detail">初回　科学+8</p><p>駐留　科学+2。6地点を踏破すると科学30と文化20を獲得。調査進捗は国別に記録。</p></li>
+    <li><h3>永久吹雪の霊峰（4マス）<span class="badge">開発版</span></h3><p class="detail">初回　魔力+20</p><p>駐留　科学+3。農業の研究で防寒装備を解禁。発見国は討伐時に結界を使うと反撃がさらに20％減る。</p></li>
+    <li><h3>赤月の火口（7マス）<span class="badge">開発版</span></h3><p class="detail">初回　金+30・魔力+12</p><p>駐留　金+6・魔力+3。6ターンごとに噴火。区域と隣接マスの兵に20ダメージ。HPは1残る。</p></li>
+    <li><h3>死者の海（6マス）<span class="badge">開発版</span></h3><p class="detail">初回　文化+14</p><p>駐留　魔力+4。周囲3マスで戦死者が出ると亡者が出現。発見国は戦死者1人につき魔力2を得る。</p></li>
+    <li><h3>海割れの瀬（5マス）<span class="badge">開発版</span></h3><p class="detail">初回　金+35</p><p>駐留　金+5。6ターン周期の最初の2ターンだけ通行可能。工学習得後はいつでも通行できる。</p></li>
+    <li><h3>七色の珊瑚礁（4マス）<span class="badge">開発版</span></h3><p class="detail">初回　金+24・魔力+6</p><p>駐留　金+4・文化+2。発見国は自由都市との交易ごとに珊瑚を売却して金12を追加取得。</p></li>
+    <li><h3>地底世界の大穴（3マス）<span class="badge">開発版</span></h3><p class="detail">初回　科学+10・魔力+8</p><p>駐留　科学+2・魔力+1。区域にいる部隊は、発見済みの別の自然遺産の中心へ地下通路で移動できる。</p></li>
+    <li><h3>眠れる大地の巨獣（7マス）<span class="badge">開発版</span></h3><p class="detail">初回　金+40</p><p>駐留　金+6。駐留して採掘するたびに覚醒度が1増える。3で巨獣が出現し都市へ進む。魔力で鎮静、誘導、部隊で討伐可能。</p></li>
+  </ul>
+</section>
+<section id="wonder" class="collection" aria-labelledby="wonder-title">
+  <h2 id="wonder-title"><img src="/kingdom/assets/graphics/building-library/v001/image.png" alt="" width="64" height="64">世界遺産 <span></span></h2>
+  <p>世界に一つだけ建設できます。他国に先を越されると、投入した生産力と同額の金が戻ります。</p>
+  <ul class="entries">
+    <li><h3>百旗の議場</h3><p class="detail">着工　文字・生産32</p><p>毎ターン 人心+1</p></li>
+    <li><h3>雲海の書庫</h3><p class="detail">着工　文字・生産22</p><p>毎ターン 科学+3・文化+3</p></li>
+    <li><h3>双潮の船渠</h3><p class="detail">着工　農業・生産30</p><p>毎ターン 金+9</p></li>
+    <li><h3>月汲みの庭</h3><p class="detail">着工　農業・生産34</p><p>毎ターン 魔力+6</p></li>
+    <li><h3>六道の烽火台</h3><p class="detail">着工　工学・生産36</p><p>新たな徴兵の契約期間が2ターン延長</p></li>
+    <li><h3>天球観測殿</h3><p class="detail">着工　工学・生産26</p><p>自然遺産の駐留収入が2倍</p></li>
+    <li><h3>王祖の巨大墳墓<span class="badge">開発版</span></h3><p class="detail">着工　文字・生産30・周囲2マスに丘陵</p><p>常備軍の兵が倒れるたびに人心2と文化4を獲得。</p></li>
+    <li><h3>千柱の大神殿<span class="badge">開発版</span></h3><p class="detail">着工　文字・生産36・モニュメント</p><p>毎ターン人心＋2。占領都市の独立を防ぐ。</p></li>
+    <li><h3>七王の大街道<span class="badge">開発版</span></h3><p class="detail">着工　工学・生産40・自国都市3以上</p><p>国内で手番を始めた部隊は移動力＋2。自国領の移動コストは1。</p></li>
+    <li><h3>大陸の穀倉<span class="badge">開発版</span></h3><p class="detail">着工　農業・生産28・穀物庫</p><p>各都市に食料2を追加し、人口の多い都市から少ない都市へ食料を融通。</p></li>
+    <li><h3>不落の大城壁<span class="badge">開発版</span></h3><p class="detail">着工　工学・生産42・城壁</p><p>敵が自国領を通るときの移動コストを2にし、全都市の既存の城壁を毎回10補修。</p></li>
+    <li><h3>万国交易市場<span class="badge">開発版</span></h3><p class="detail">着工　文字・生産38・自国都市2以上</p><p>単独首位でなくても全自由都市と交易できる。交易に使う人心は3。禁輸は有効。</p></li>
+    <li><h3>英傑の円卓<span class="badge">開発版</span></h3><p class="detail">着工　文字・生産40・人口3以上</p><p>常備部隊の隊長を英雄に任命。手番開始時に隊長の得意な攻撃＋6、最大HPと現在HP＋20。各人1回。</p></li>
+    <li><h3>深淵探索者の大本営<span class="badge">開発版</span></h3><p class="detail">着工　工学・生産38・自然遺産を2か所発見</p><p>全部隊が迷宮の抜け道を安全に利用でき、魔境内の生存者は毎回HP10回復。</p></li>
+    <li><h3>天穿つ魔導塔<span class="badge">開発版</span></h3><p class="detail">着工　工学・生産48・図書館</p><p>魔力24で建設都市から8マス以内の敵1部隊全員に30ダメージ。HPは1残る。3ターンに1度。</p></li>
+    <li><h3>双門の大転移宮<span class="badge">開発版</span></h3><p class="detail">着工　工学・生産44・自国都市2以上</p><p>魔力8で自国都市間を1部隊が即時移動。到着時に行動終了。毎ターン1回。</p></li>
+    <li><h3>不死者の霊廟<span class="badge">開発版</span></h3><p class="detail">着工　文字・生産44・自然遺産を3か所発見</p><p>常備部隊の倒れた隊長1人を3ターン後にHP半分で復活。全滅した部隊は建設都市で再編。</p></li>
+    <li><h3>神殺しの大炉<span class="badge">開発版</span></h3><p class="detail">着工　工学・生産52・工房</p><p>討伐に出る各部隊の先頭の戦闘員1人の威力を2倍にする。竜骨があれば3倍。</p></li>
+  </ul>
+</section>
+<section class="guide" id="guide">
+<h2>人心30で、どこまで頼める？</h2>
+<p>地図の左上で「自由都市・遺産」を開きます。他国がまだ使節を出していない都市で中心が空いていれば、最初のターンに三つの行動を続けて実行できます。</p>
+<ol class="steps">
+<li><strong>使節を送る</strong>人心を6使って支持を1上げ、単独首位に。<b>残り 24</b></li>
+<li><strong>徴兵する</strong>人心を12使って3人の隊を6ターン指揮。<b>残り 12</b></li>
+<li><strong>交易する</strong>人心を5使い、選んだ都市の交易品を受け取る。<b>残り 7</b></li>
+</ol>
+<p>第1ターンに雇うと、通常は第6ターンの終わりまで動かせます。第7ターンには帰還し、再び同じ都市で雇えるのは第9ターンです。交易は同じ国と都市の組み合わせごとに5ターンに1回です。</p>
+<h2>魔王城に着いたら、誰の手番か</h2>
+<p>工学を習得するか、弩砲を含む戦闘員の合計HPが450以上の部隊を用意すると、魔境に入れます。封竜の迷宮を3層突破し、黒鉄の門を破ったら魔王ヴェルガとの決戦です。敵も同じ魔王を攻めています。先に城門を開けても、その直後に別の国がとどめを刺せば、その国が勝ちます。</p>
+<p>もう一つの勝ち方は、他国の最後の都市まで占領すること。自由都市は制圧の対象から外れます。第120ターンを終えても勝者がいなければ引き分けです。</p>
+<h2>開発版で変わること</h2>
+<p>自由都市・自然遺産・世界遺産が各18件に増えます。抽選では1,027マスで順に6・6・10件、1,801マスで9・10・14件が登場し、全54件を一局で試す設定も選べます。世界遺産の件数は建設候補の数です。</p>
+<p>自由都市と協定を結べます。例えば共同遠征に人心25を使うと、魔境を越えられる部隊が来ます。占領した都市は人心10未満で中心と隣接マスに自軍がいないまま5回の決算を迎えると独立します。最後の都市や世界遺産のある都市は対象外です。</p>
+<p>竜の墓場で竜骨を手に入れてから神殺しの大炉を建設すると、魔王軍への攻撃が強くなります。検索範囲を「開発版を含む」に切り替え、「竜骨」で両方の効果を見比べてください。</p>
+<p class="refs">2026年12月21日　<a href="https://github.com/TomTomYoung/kingdom/blob/82943d39064505f4c3c0700eb455565053fe6833/doc/REALMS.md">公開版のルールと試合結果</a>　／　<a href="https://github.com/TomTomYoung/kingdom/pull/35">開発版の変更点</a></p>
+<p class="pair"><a href="kingdom.html">80 Goldで領土の拡張を早める</a><a href="city.html">開拓者はどこに町を建てる？</a><a href="/#repo-kingdom">黎明王国の作品紹介</a></p>
+</section>
+</main>
+<div class="stamp-line">
+  <div class="stamps">
+    <a href="/"><img src="/altchan-pages/assets/altchan.svg" alt="Altchan" width="88" height="31"></a>
+    <a href="/bbs/"><img src="/altchan-pages/assets/bbs.svg" alt="おしゃべり掲示板" width="88" height="31"></a>
+  </div>
+  <a href="/about/#links">X（Twitter）・YouTube・note ほか</a>
+  <span>サイト更新日　<time datetime="2026-12-21">2026年12月21日</time></span>
+</div>
+<footer class="foot">
+  <div class="wrap">
+    <div class="pair">
+      <a href="/">ホーム</a>
+      <a href="/#works">作品一覧</a>
+      <a href="/dictionary/">辞典</a>
+      <a href="/world/">設定資料室</a>
+      <a href="/about/">運営者情報</a>
+      <a href="/about/#contact">お問い合わせ</a>
+      <a href="/privacy.html">プライバシーポリシー</a>
+    </div>
+    <small>© Altchan</small>
+  </div>
+</footer>
+</body>
+</html>
