@@ -1,0 +1,75 @@
+.atlas { max-width:1010px; margin-block:1.65rem 4.8rem; overflow-wrap:anywhere }
+.trail { font-size:.9rem; color:var(--muted) }
+.opening { display:flex; align-items:center; justify-content:space-between; gap:5%; padding:1.35rem 2% 2rem 0 }
+.opening h1 { font-size:clamp(2.25rem,5vw,3rem); letter-spacing:.12em }
+.opening p { margin:.7rem 0 1.1rem; max-width:36em }
+.opening nav,.switches,.choices,.choices div { display:flex; align-items:center; flex-wrap:wrap; gap:.65rem }
+.opening nav a:last-child { font-size:.93rem; margin-left:.4rem; font-weight:bold }
+.island { position:relative; width:306px; height:208px; flex:none; filter:drop-shadow(0 5px 0 #d3dfd2) }
+.atlas img { image-rendering:pixelated }
+.island img { position:absolute; width:84px; height:84px }
+.island .piece { width:70px; height:70px }
+.island img:last-child { width:84px; height:84px }
+.atlas .tools { padding:1.15rem 1.45rem; border:1px solid #bdd3c7; border-radius:12px; background:#edf5ee }
+.switches label { font-size:.92rem; font-weight:bold; color:var(--ink) }
+.switches input,.switches select,.atlas button { padding:.45rem .9rem; border:1px solid #9badad; border-radius:6px; color:var(--ink); font:inherit; line-height:1.5; background:white; min-height:42px }
+.switches input { flex:1; min-width:0 }
+.switches select { margin-right:.8rem; max-width:100% }
+.choices { margin-top:.8rem; justify-content:space-between; font-size:.93rem }
+.atlas button { font-weight:bold }
+.atlas button:hover { background:#e0ebe4; border-color:var(--green) }
+.atlas button[aria-pressed=true] { background:#146144; border-color:#146144; color:white }
+.choices output { font-size:1rem; color:var(--green); font-weight:bold }
+#tip { font-size:.875rem; color:#415c54; margin-top:.75rem }
+#empty { text-align:center; padding:2rem 0 }
+.collection { --accent:#12684e; --shade:#e0f0e8; margin-top:2.1rem }
+#land { --accent:#57418b; --shade:#ece8f6 }
+#wonder { --accent:#834815; --shade:#f6ead5 }
+.collection h2 { display:flex; gap:.6rem; align-items:center }
+.collection h2 span { color:var(--accent); font-size:.95rem; padding:.18rem .6rem; background:var(--shade); border-radius:5px }
+.collection h2 img { width:42px; height:42px }
+.collection>p { margin:.6rem 0 1rem }
+.entries { list-style:none; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.85rem; padding:0; margin:0 }
+.entries li { padding:1.1rem; background:white; border:1px solid var(--line); border-top:3px solid var(--accent); border-radius:6px }
+.entries h3 { color:var(--accent); font-size:1.13rem }
+.entries p { font-size:.94rem; line-height:1.7 }
+.entries .detail { margin:.4rem 0; color:#455663; font-weight:600; font-size:.88rem }
+.badge { white-space:nowrap; display:inline-block; vertical-align:middle; font-size:.74rem; padding:.1rem .43rem; margin-left:.4rem; color:#784412; background:#fff0cd; border-radius:4px }
+.guide { margin:3.6rem auto 0; max-width:760px; border-top:2px solid var(--line); line-height:1.95 }
+.guide h2 { margin-top:2rem }
+.guide p { margin:1rem 0 }
+.steps { display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; list-style:none; padding:0 }
+.steps li { background:#e5f1e9; padding:1rem; border-radius:6px; font-size:.95rem }
+.steps strong,.steps b { display:block; font-size:1.04rem; color:#155a44 }
+.steps b { border-top:1px solid #c2d7cc; padding-top:.4rem; margin-top:.4rem }
+.guide .refs { font-size:.89rem; color:var(--muted); margin-block:2rem; border-top:1px solid var(--line); padding-top:1rem }
+@media(max-width:960px) {
+  .entries { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .opening { padding-right:0; gap:2% }
+  .opening .button { padding-inline:13px }
+}
+@media(max-width:790px) {
+  .opening { position:relative; display:block; padding:2.1rem 0 1.4rem }
+  .island { position:absolute; top:.1rem; right:0; transform:scale(.42); transform-origin:top right; pointer-events:none }
+  .opening p { max-width:none; margin-top:1.25rem }
+  .switches { display:grid; grid-template-columns:auto minmax(0,1fr); gap:.5rem }
+  .switches select { margin:0; width:100% }
+  .choices { gap:.4rem }
+  .choices div { gap:.35rem }
+  .atlas button { font-size:.88rem; padding:.35rem .65rem }
+  .atlas .tools { padding:.95rem }
+}
+@media(max-width:580px) {
+  .entries,.steps { grid-template-columns:minmax(0,1fr); gap:.65rem }
+  .entries li { padding:.9rem }
+  .choices div { display:grid; grid-template-columns:1fr 1fr; width:100% }
+  .switches select,.switches input { padding-inline:.45rem }
+  .choices output { font-size:.9rem }
+  #tip { margin-top:.25rem }
+  .opening nav { gap:.4rem }
+  .opening nav .button { padding-inline:.66rem; font-size:.87rem }
+  .opening nav a:last-child { margin:0; font-size:.85rem }
+  .trail { font-size:.8rem }
+  .collection { margin-top:1.5rem }
+}
+@media(max-width:365px) { .island { transform:scale(.32); top:1rem } }
