@@ -24,3 +24,13 @@
   .guide table { font-size:.83rem }
   .guide td,.guide th { padding:.6rem .25rem }
 }
+.collection[data-kind="海軍"] { --accent:#13546d; --shade:#e2f3f6 }
+.collection[data-kind="気候・水域"] { --accent:#215a49; --shade:#e8f4e6 }
+#waters h3 { margin:1.7em 0 .5em; color:#194f46 }
+#waters th { word-break:keep-all; overflow-wrap:normal }
+#waters table:first-of-type td:nth-child(2) { white-space:nowrap }
+#waters table:last-of-type td:nth-child(n+3) { text-align:center }
+@media(max-width:360px) {
+  #waters th { word-break:normal; overflow-wrap:anywhere }
+  #waters table { font-size:.77rem }
+}
