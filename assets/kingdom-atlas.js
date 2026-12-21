@@ -37,8 +37,10 @@
     root.querySelector('#result').textContent = total + '件表示';
     root.querySelector('#empty').hidden = total > 0;
     root.querySelector('#tip').textContent = edition.value === 'main'
-      ? '公開版は各6件。収録範囲を切り替えると、開発版の追加36件も検索できます。'
-      : '「開発版」の印は追加36件です。このページの対局リンクは公開版を開きます。';
+      ? '初出の自由都市・自然遺産・世界遺産を各6件に絞っています。'
+      : edition.value === 'new'
+        ? '後から加わった各12件を表示しています。すべてゲーム本編で利用できます。'
+        : '標準の対局には各18件が登場します。複数の語を空白で区切ると、すべてに当てはまる項目を探せます。';
   }
 
   filters.forEach(button => button.addEventListener('click', () => {
