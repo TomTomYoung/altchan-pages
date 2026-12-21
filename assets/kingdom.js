@@ -20,7 +20,7 @@ function drawMap(svg, row, before) {
     for (let q = -3; q <= 3; q++) {
       const s = -q - r;
       if (Math.abs(s) > 3) continue;
-      const key = [q, r, s].join(',');
+      const key = [q - 11, r, s + 11].join(',');
       const tile = !land.has(key) ? 'outside' : initial.has(key) ? 'home' : 'extension';
       const x = Math.sqrt(3) * 18 * (q + r / 2);
       shapes.push(`<g transform="translate(${x} ${27 * r})"><polygon class="${tile}" points="${points}"/>`);
@@ -65,12 +65,12 @@ function compare(turn) {
   if (turn === 3) return '購入側が先に8マスへ。文化12のうち10を使い、次の拡張に2を持ち越しました。';
   if (turn === 4) return '左は生産があと4、文化があと2。次のターンを終えると両方が揃います。';
   if (turn === 5) return '左で建設が完了。元の産出だけで8マス目を獲得しました。右はすでに9マス目です。';
-  if (turn === 6) return '左もモニュメントの効果で、文化が前回から4増えました。両都市の次の拡張までの進み具合が揃います。';
-  if (turn === 9) return '両方の国が同時に「文字」の研究を完了しました。ここまでの科学の累計も同じです。';
   const left = runs.produce[turn], right = runs.buy[turn];
-  const gain = left.land.length > runs.produce[turn - 1].land.length;
-  return (gain ? '両都市が同時に1マスずつ獲得しました。' : '両都市は同じ速さで文化を蓄えています。') +
-    `購入側は領土が${right.land.length - left.land.length}マス多く、国庫は${left.gold - right.gold} Gold少ないままです。`;
+  const gain = key => runs[key][turn].culture - runs[key][turn - 1].culture;
+  const gap = right.land.length - left.land.length;
+  const area = gap ? `購入側が${gap}マス先行しています。` : `どちらも領土は${left.land.length}マスです。`;
+  return `今回の文化は生産側が＋${gain('produce')}、購入側が＋${gain('buy')}。${area}国庫は生産側が${left.gold - right.gold} Gold多く残っています。`;
+
 }
 
 const produce = route('produce', '生産で建てる');

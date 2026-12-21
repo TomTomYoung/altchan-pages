@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>黎明王国　研究・兵種・建設図鑑｜Altchan</title>
+  <meta name="description" content="黎明王国の研究・魔力・文化90項目、兵種110種と開拓者、区画42種、施設185種を検索。解禁に必要な知識と建物、費用、射程、産出、遠征効果を確認できます。">
+  <meta name="author" content="Altchan">
+  <link rel="canonical" href="https://tomtomyoung.github.io/altchan-pages/kingdom-guide.html">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="黎明王国　研究・兵種・建設図鑑｜Altchan">
+  <meta property="og:description" content="黎明王国の研究・魔力・文化90項目、兵種110種と開拓者、区画42種、施設185種を検索。解禁に必要な知識と建物、費用、射程、産出、遠征効果を確認できます。">
+  <meta property="og:url" content="https://tomtomyoung.github.io/altchan-pages/kingdom-guide.html">
+  <meta property="og:image" content="https://tomtomyoung.github.io/altchan-pages/assets/coast.png">
+  <link rel="icon" type="image/png" href="assets/cat.png">
+  <link rel="stylesheet" href="assets/site.css">
+  <script defer src="assets/kingdom-reference.js"></script>
+  <script defer src="assets/kingdom-guide.js"></script>
+  <link rel="stylesheet" href="assets/retro.css">
+  <link rel="stylesheet" href="assets/kingdom-atlas.css">
+  <link rel="stylesheet" href="assets/kingdom-guide.css">
+</head>
+<body>
+<a href="#main" class="skip">本文へ移動</a>
+<header class="mast">
+  <div class="wrap bar">
+    <a class="brand" href="/"><img src="/altchan-pages/assets/cat.png" width="40" height="40" alt="">Altchan</a>
+    <nav class="nav" aria-label="メインメニュー">
+      <a href="/games/">ゲーム</a>
+      <a href="/tools/">ツール</a>
+      <a href="/library/">資料室</a>
+      <a href="/notes/">制作ノート</a>
+      <a href="/experiments/">実験室</a>
+      <a href="/bbs/">掲示板</a>
+    </nav>
+    <a class="git" href="https://github.com/TomTomYoung"><svg class="icon github" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#github"></use></svg> GitHub <svg class="icon external" aria-hidden="true"><use href="/altchan-pages/assets/icons.svg#external"></use></svg></a>
+  </div>
+</header>
+<main id="main" class="wrap atlas">
+<div class="trail"><a href="/library/">資料室</a>　／　<a href="/#repo-kingdom">黎明王国</a>　／　発展と遠征</div>
+<div class="opening">
+  <div>
+    <h1>研究・兵種・建設図鑑</h1>
+    <p>弩砲を増やすには何を研究する？　洞窟案内人を迎えるにはどの施設が要る？　名前を選ぶと、必要な知識と建物を順にたどれます。</p>
+    <nav aria-label="ゲームと関連図鑑"><a class="button" href="/kingdom/">黎明王国を遊ぶ</a><a href="kingdom-atlas.html">自由都市と遺産</a><a href="#field">遠征と討伐 ↓</a></nav>
+  </div>
+  <div class="island" aria-hidden="true"><img src="/kingdom/assets/graphics/terrain-forest/v001/image.png" alt="" width="64" height="64" style="left:0px;top:0px"><img src="/kingdom/assets/graphics/terrain-plains/v001/image.png" alt="" width="64" height="64" style="left:74px;top:0px"><img src="/kingdom/assets/graphics/terrain-hills/v001/image.png" alt="" width="64" height="64" style="left:148px;top:0px"><img src="/kingdom/assets/graphics/terrain-arcane/v001/image.png" alt="" width="64" height="64" style="left:222px;top:0px"><img src="/kingdom/assets/graphics/terrain-grassland/v001/image.png" alt="" width="64" height="64" style="left:37px;top:62px"><img src="/kingdom/assets/graphics/terrain-grassland/v001/image.png" alt="" width="64" height="64" style="left:111px;top:62px"><img src="/kingdom/assets/graphics/terrain-forest/v001/image.png" alt="" width="64" height="64" style="left:185px;top:62px"><img src="/kingdom/assets/graphics/terrain-hills/v001/image.png" alt="" width="64" height="64" style="left:0px;top:124px"><img src="/kingdom/assets/graphics/terrain-forest/v001/image.png" alt="" width="64" height="64" style="left:74px;top:124px"><img src="/kingdom/assets/graphics/terrain-plains/v001/image.png" alt="" width="64" height="64" style="left:148px;top:124px"><img src="/kingdom/assets/graphics/terrain-grassland/v001/image.png" alt="" width="64" height="64" style="left:222px;top:124px"><img src="/kingdom/assets/graphics/unit-warrior/v001/image.png" alt="" width="64" height="64" class="piece" style="left:43px;top:66px"><img src="/kingdom/assets/graphics/unit-archer/v001/image.png" alt="" width="64" height="64" class="piece" style="left:191px;top:66px"><img src="/kingdom/assets/graphics/building-city/v001/image.png" alt="" width="64" height="64" class="piece" style="left:111px;top:54px"></div>
+</div>
+<div class="tools" hidden id="lookup">
+  <div class="switches">
+    <label for="keywords">検索</label><input id="keywords" type="search" placeholder="名前・前提・効果" autocomplete="off">
+    <label for="kind">種類</label><select id="kind"><option value="">すべて</option></select>
+    <label for="era">世代</label><select id="era"><option value="">全世代</option></select>
+  </div>
+  <div class="choices"><div><button type="button" data-search="弩砲">弩砲</button><button type="button" data-search="洞窟案内人">洞窟案内人</button><button type="button" data-search="軍師">軍師</button><button type="button" data-search="学術区">学術区</button><button type="button" id="expedition" aria-pressed="false">遠征効果あり</button></div>
+  <output id="result" aria-live="polite"></output><button id="clear" type="button">全件に戻す</button></div>
+</div>
+<p class="reading">研究・魔力・文化が各30項目。兵種110種と開拓者、区画42種、都市施設20種、区画内施設165種を合わせて検索できます。累計は共通の前提を一度だけ数えた研究費です。生産と購入はどちらか一方を選びます。</p>
+<noscript><p>検索にはJavaScriptが必要です。下の分野別の一覧からも全項目を確認できます。</p></noscript>
+<div id="listings"></div>
+<p id="empty" hidden>該当する項目がありません。「全件に戻す」で条件を解除できます。</p>
+<button id="more" hidden type="button">次の項目を見る</button>
+<section class="guide" id="field">
+<h2>最初の研究を三つ選ぶ</h2>
+<p>「研究」を開き、研究で文字、魔力で魔力感知、文化で狩猟団を目標にします。1ターンに各系統で最大1件ずつ習得できます。科学と文化は既に投入した分を引いた残りから、魔力は国庫の最低備蓄を残して使います。都市が領土を広げる文化は別に貯まります。</p>
+<p>「総覧」では目標の兵や建物を指定して研究を一括予約できます。研究が済んだら前提の施設を同じ都市で完成させます。初期配備と自由都市の期限付き徴兵は、研究前から使えます。軍師の常時強化、暗殺専用の標的指定、転職と経験継承は構想段階です。</p>
+<h2>都市の土地をどう使う？</h2>
+<p>地形・地質・植生と鉱床、霊脈を重ねた産出をYで確認できます。都市ごとに均衡・人口成長・工業・科学・魔力・文化・商業から方針を選び、先に指定した土地以外は市民に任せます。区画を予約した土地では市民が働けなくなります。</p>
+<p>人口1〜3人で1区画、以降3人ごとに1枠増え、22人で上限8枠です。隣の区画による加算は完成後に有効になり、同じ条件は一度だけ数えます。<a href="city.html">開拓者の建設地選び</a>　・　<a href="kingdom.html">モニュメントを買うときの領土比較</a></p>
+<h2>蛍石の迷宮に入る</h2>
+<p>文化10で狩猟団を習得し、「遠征」で初期部隊を選んで首都から2マスの入口を調査します。洞窟案内人を連れて行くなら冒険者街、冒険者ギルドの順に建てます。初期2隊、入口管理所と地下輸送路で最大4隊。守護者を倒すと次の階が開きますが、自国が習得した最高世代までしか進めません。</p>
+<table><thead><tr><th>地下と階層名</th><th>守護者</th><th>遺物</th></tr></thead><tbody><tr><th scope="row">1階　蛍石の洞窟</th><td>苔むした岩鬼</td><td>星刻の骨笛</td></tr><tr><th scope="row">2階　水没した参道</th><td>青銅の番犬</td><td>潮読みの盃</td></tr><tr><th scope="row">3階　忘れられた街道</th><td>石の百人隊長</td><td>旅人の石版</td></tr><tr><th scope="row">4階　鐘の鳴る地下城</th><td>鐘楼の騎士</td><td>暁の聖印</td></tr><tr><th scope="row">5階　逆さの書庫</th><td>頁を喰らう竜</td><td>宙に浮く写本</td></tr><tr><th scope="row">6階　灰の鋳造所</th><td>炉心の巨人</td><td>消えない火種</td></tr><tr><th scope="row">7階　無人の停車場</th><td>鉄路の番人</td><td>真鍮の時刻表</td></tr><tr><th scope="row">8階　夢を見る機関室</th><td>水晶の演算機</td><td>記憶の歯車</td></tr><tr><th scope="row">9階　折り重なる天空</th><td>鏡像の飛竜</td><td>裏返る羅針盤</td></tr><tr><th scope="row">10階　世界樹の根</th><td>名を失った古神</td><td>最初の王冠</td></tr></tbody></table>
+<h2 id="frontier">魔王城への進軍と国境の守り</h2>
+<p>各国の研究・建設・迷宮探索は独立して進みます。自軍が地下にいる間も、AIは国を育て、地上を進軍します。「保留して1T進む」で全国家の手番と決算まで進むため、先に動かす部隊には指示を出しておきます。</p>
+<p>魔境は工学・広域結界・近代医学のどれかを習得すると全軍が通れます。弩砲を含む戦闘員の現在HP合計450以上の隊、HP50以上で近接・遠隔・魔法のいずれかが35以上の兵を含む隊、自由都市の共同遠征隊も通れます。</p>
+<p>封竜の迷宮3層と魔王城は全国家が同じ地上の戦場で攻めます。魔王に最後の一撃を与えるか、他国の都市をすべて制圧すれば勝利。自由都市は制圧対象外です。自国の最後の都市を失うと敗北し、第120ターン終了時に勝者がいなければ引き分けです。</p>
+<p>蛮族と巣は全国家のうち最も進んだ世代で変わります。空き地と上限に余裕があれば通常は第4ターンから蛮族、第7ターンから巣が現れます。巣を破壊すると新しい魔物の出撃が止まります。</p>
+<table><thead><tr><th>世代</th><th>蛮族</th><th>魔物の巣</th></tr></thead><tbody><tr><th scope="row">1　部族</th><td>石斧の一族</td><td>狼の巣</td></tr><tr><th scope="row">2　古代文明</th><td>戦車の掠奪隊</td><td>大蜘蛛の巣</td></tr><tr><th scope="row">3　帝国</th><td>赤槍の傭兵団</td><td>大蠍の巣</td></tr><tr><th scope="row">4　騎士</th><td>野盗騎士団</td><td>岩鬼の巣</td></tr><tr><th scope="row">5　大魔法</th><td>呪術騎兵</td><td>飛竜の巣</td></tr><tr><th scope="row">6　火薬・魔導</th><td>火筒の略奪団</td><td>火蜥蜴の巣</td></tr><tr><th scope="row">7　産業革命</th><td>装甲馬賊</td><td>鉄喰いの巣</td></tr><tr><th scope="row">8　機械文明</th><td>機兵の反乱軍</td><td>機竜の巣</td></tr><tr><th scope="row">9　超文明</th><td>次元海賊</td><td>虚空獣の巣</td></tr><tr><th scope="row">10　神話</th><td>神狩りの軍勢</td><td>古竜の巣</td></tr></tbody></table>
+<h2>分野別の一覧</h2>
+<p class="pair"><a href="https://github.com/TomTomYoung/kingdom/blob/main/doc/RESEARCH.md">発展90項目</a><a href="https://github.com/TomTomYoung/kingdom/blob/main/doc/UNITS.md">兵種と開拓者</a><a href="https://github.com/TomTomYoung/kingdom/blob/main/doc/DISTRICTS.md">区画42種</a><a href="https://github.com/TomTomYoung/kingdom/blob/main/doc/BUILDINGS.md">施設185種</a><a href="https://github.com/TomTomYoung/kingdom/blob/main/doc/README.md">仕様・試験記録</a></p>
+<p class="refs">2026年12月21日　<a href="https://github.com/TomTomYoung/kingdom/blob/main/tools/build-reference.mjs">数値と条件の算出方法</a>　／　<a href="#main">検索へ戻る</a></p>
+</section>
+</main>
+<div class="stamp-line">
+  <div class="stamps">
+    <a href="/"><img src="/altchan-pages/assets/altchan.svg" alt="Altchan" width="88" height="31"></a>
+    <a href="/bbs/"><img src="/altchan-pages/assets/bbs.svg" alt="おしゃべり掲示板" width="88" height="31"></a>
+  </div>
+  <a href="/about/#links">X（Twitter）・YouTube・note ほか</a>
+  <span>サイト更新日　<time datetime="2026-12-21">2026年12月21日</time></span>
+</div>
+<footer class="foot">
+  <div class="wrap">
+    <div class="pair">
+      <a href="/">ホーム</a>
+      <a href="/#works">作品一覧</a>
+      <a href="/dictionary/">辞典</a>
+      <a href="/world/">設定資料室</a>
+      <a href="/about/">運営者情報</a>
+      <a href="/about/#contact">お問い合わせ</a>
+      <a href="/privacy.html">プライバシーポリシー</a>
+    </div>
+    <small>© Altchan</small>
+  </div>
+</footer>
+</body>
+</html>

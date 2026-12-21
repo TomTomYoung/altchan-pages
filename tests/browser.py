@@ -411,12 +411,13 @@ def errand(page):
 def kingdom(page):
     page.goto(origin)
     card = page.locator('#repo-kingdom')
-    for mode in ('single', 'ai-conquest'):
-        assert card.locator(f'a[href="/kingdom/?mode={mode}"]').count() >= 1
+    assert card.locator('a[href="/kingdom/"]').count() >= 1
+    assert card.locator('a[href="/kingdom/?radius=24&nations=6"]').count() == 1
+    assert card.locator('a[href="/altchan-pages/kingdom-guide.html"]').count() == 1
     card.locator('a[href="/altchan-pages/kingdom.html"]').click()
     page.wait_for_load_state('domcontentloaded')
     assert page.url == project_url + 'kingdom.html'
-    assert page.locator('a.button[href="/kingdom/?mode=single"]').count() == 1
+    assert page.locator('a.button[href="/kingdom/"]').count() == 1
 
     def verify(side, land, gold, culture, border, gain):
         root = page.locator('#' + side)
@@ -436,17 +437,17 @@ def kingdom(page):
     verify('produce', 7, 100, 0, 0, 0)
     page.click('[data-turn="5"]')
     verify('produce', 8, 110, 10, 0, 1)
-    verify('buy', 9, 30, 20, 0, 1)
+    verify('buy', 9, 32, 20, 0, 1)
     page.click('#previous')
     assert page.inner_text('#produce .construction') == '生産 16 / 20'
     page.locator('#round').press('ArrowRight')
     assert page.inner_text('#produce .construction') == '建設済み'
     page.click('#next')
-    verify('produce', 8, 112, 14, 4, 0)
+    verify('produce', 8, 113, 15, 5, 0)
     page.click('[data-turn="12"]')
     assert page.is_disabled('#next')
-    verify('buy', 11, 44, 48, 8, 0)
-    verify('produce', 10, 124, 38, 8, 0)
+    verify('buy', 11, 68, 48, 8, 0)
+    verify('produce', 11, 134, 44, 4, 1)
     for path in ['games/', 'experiments/', 'notes/']:
         page.goto(origin + path)
         assert page.locator('a[href^="/altchan-pages/kingdom.html"]').count() == 1
@@ -455,6 +456,8 @@ def kingdom(page):
     page.wait_for_selector('#kingdom')
     page.click('a[href="kingdom-atlas.html"]')
     page.wait_for_selector('#edition')
+    assert page.locator('.entries li:visible').count() == 54
+    page.select_option('#edition', 'main')
     assert page.locator('.entries li:visible').count() == 18
     assert page.locator('.badge:visible').count() == 0
     page.select_option('#edition', 'plus')
@@ -470,6 +473,17 @@ def kingdom(page):
     assert page.locator('.entries li:visible').count() == 36
     page.click('[data-kind="land"]')
     assert page.locator('.entries li:visible').count() == 12
+
+    page.goto(project_url + 'kingdom-guide.html')
+    page.wait_for_selector('#lookup')
+    assert '428件中' in page.inner_text('#result')
+    page.click('#expedition')
+    assert '38件中' in page.inner_text('#result')
+    page.click('[data-search="弩砲"]')
+    assert '科学100' in page.inner_text('[data-name="弩砲"]')
+    page.click('[data-name="弩砲"] a:text-is("工学")')
+    assert '科学36' in page.inner_text('[data-name="工学"]')
+    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
 
 
 def aipaint(page):

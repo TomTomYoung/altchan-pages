@@ -25,6 +25,7 @@
         const show = inEdition && (kind === 'all' || kind === node.id)
           && words.every(word => terms.includes(word));
         item.hidden = !show;
+        if (added) item.querySelector('.badge').hidden = edition.value !== 'new';
         if (show) visible++;
       }
       node.hidden = !visible;
@@ -51,6 +52,7 @@
   query.addEventListener('input', render);
   root.querySelector('#clear').addEventListener('click', () => {
     kind = 'all';
+    edition.value = 'plus';
     query.value = '';
     render();
     query.focus();
