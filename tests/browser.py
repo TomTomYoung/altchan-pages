@@ -437,17 +437,17 @@ def kingdom(page):
     verify('produce', 7, 100, 0, 0, 0)
     page.click('[data-turn="5"]')
     verify('produce', 8, 110, 10, 0, 1)
-    verify('buy', 9, 32, 20, 0, 1)
+    verify('buy', 9, 30, 20, 0, 1)
     page.click('#previous')
     assert page.inner_text('#produce .construction') == '生産 16 / 20'
     page.locator('#round').press('ArrowRight')
     assert page.inner_text('#produce .construction') == '建設済み'
     page.click('#next')
-    verify('produce', 8, 113, 15, 5, 0)
+    verify('produce', 8, 117, 14, 4, 0)
     page.click('[data-turn="12"]')
     assert page.is_disabled('#next')
-    verify('buy', 11, 68, 48, 8, 0)
-    verify('produce', 11, 134, 44, 4, 1)
+    verify('buy', 11, 95, 49, 9, 0)
+    verify('produce', 10, 167, 39, 9, 0)
     for path in ['games/', 'experiments/', 'notes/']:
         page.goto(origin + path)
         assert page.locator('a[href^="/altchan-pages/kingdom.html"]').count() == 1
@@ -476,7 +476,15 @@ def kingdom(page):
 
     page.goto(project_url + 'kingdom-guide.html')
     page.wait_for_selector('#lookup')
-    assert '428件中' in page.inner_text('#result')
+    assert '438件中' in page.inner_text('#result')
+    page.click('[data-search="気候・水域"]')
+    assert '7件中' in page.inner_text('#result')
+    assert '金貨15' in page.inner_text('[data-name="橋"]')
+    page.click('[data-search="海軍"]')
+    assert '3件中' in page.inner_text('#result')
+    for ship, cost in [('哨戒艇',104), ('弩砲艦',218), ('装甲艦',564)]:
+        assert '科学'+str(cost) in page.inner_text('[data-name="'+ship+'"]')
+    page.click('#clear')
     page.click('#expedition')
     assert '38件中' in page.inner_text('#result')
     page.click('[data-search="弩砲"]')

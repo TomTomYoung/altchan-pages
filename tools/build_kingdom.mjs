@@ -62,8 +62,27 @@ function trace(buy) {
 }
 const runs = { produce: trace(false), buy: trace(true) };
 
-const {eras, discover, items} = JSON.parse(execFileSync(process.execPath, ['tools/build-reference.mjs','--json'], {cwd:root,encoding:'utf8'}));
+const {knowledge, route} = await source('src/core/chronicle.js');
+const {climates, waters} = await source('src/world/land.js');
+const {bridgePrice} = await source('src/core/naval-data.js');
+const {eras, discover, items, vessels} = JSON.parse(execFileSync(process.execPath, ['tools/build-reference.mjs','--json'], {cwd:root,encoding:'utf8'}));
 assert.equal(discover.length,90);
 assert.equal(items.length,338);
-publish('kingdom-reference.js', '// Generated with node tools/build-reference.mjs --json in TomTomYoung/kingdom.\nwindow.kingdomReference = '+JSON.stringify({eras,discover,items})+';\n');
+const ships = Object.entries(vessels).map(([name,v])=>{
+  const needs=[...new Set(['測量と造船',v.tech])];
+  const path=new Set(needs.flatMap(n=>route(n)));
+  const total=['T','M','C'].map(track=>[...path].map(x=>knowledge.get(x))
+    .reduce((n,k)=>n+(k.track===track?k.cost:0),0)).join(' / ');
+  return {kind:'海軍',name,...v,needs:needs.join('・'),total};
+});
+assert.deepEqual(ships.map(s=>s.total),['104 / 0 / 0','218 / 0 / 0','564 / 0 / 0']);
+const terrain = Object.entries({...climates,...waters}).map(([key,v])=>{
+  const row={kind:'気候・水域',name:v.name,note:v.note,zone:climates[key]?'気候':'水域'};
+  if(key==='bridge') Object.assign(row,{needs:'工学',rule:'「橋・海軍」で架橋。金貨'+bridgePrice+'を支払い、作業部隊の行動を終えます。'});
+  if(key==='sea') Object.assign(row,{needs:'測量と造船',rule:'輸送船で渡海。乗船と上陸は各2、海上の移動は1。輸送中は攻撃・反撃できません。'});
+  if(key==='tundra') row.rule='移動力は平地などで1、丘陵・山地で2。';
+  return row;
+});
+assert.equal(terrain.length,7);
+publish('kingdom-reference.js', '// Generated with node tools/build-reference.mjs --json in TomTomYoung/kingdom.\nwindow.kingdomReference = '+JSON.stringify({eras,discover,items,ships,terrain})+';\n');
 publish('kingdom-data.js','export const runs = '+JSON.stringify(runs,null,2)+';\n');

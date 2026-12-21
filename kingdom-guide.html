@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>黎明王国　研究・兵種・建設図鑑｜Altchan</title>
-  <meta name="description" content="黎明王国の研究・魔力・文化90項目、兵種110種と開拓者、区画42種、施設185種を検索。解禁に必要な知識と建物、費用、射程、産出、遠征効果を確認できます。">
+  <meta name="description" content="黎明王国の研究・魔力・文化90項目、気候と水域7種、陸上兵種110種と開拓者、海軍3種、区画42種、施設185種を検索。解禁に必要な知識と建物、費用、射程、産出、遠征効果を確認できます。">
   <meta name="author" content="Altchan">
   <link rel="canonical" href="https://tomtomyoung.github.io/altchan-pages/kingdom-guide.html">
   <meta property="og:locale" content="ja_JP">
   <meta property="og:type" content="article">
   <meta property="og:title" content="黎明王国　研究・兵種・建設図鑑｜Altchan">
-  <meta property="og:description" content="黎明王国の研究・魔力・文化90項目、兵種110種と開拓者、区画42種、施設185種を検索。解禁に必要な知識と建物、費用、射程、産出、遠征効果を確認できます。">
+  <meta property="og:description" content="黎明王国の研究・魔力・文化90項目、気候と水域7種、陸上兵種110種と開拓者、海軍3種、区画42種、施設185種を検索。解禁に必要な知識と建物、費用、射程、産出、遠征効果を確認できます。">
   <meta property="og:url" content="https://tomtomyoung.github.io/altchan-pages/kingdom-guide.html">
   <meta property="og:image" content="https://tomtomyoung.github.io/altchan-pages/assets/coast.png">
   <link rel="icon" type="image/png" href="assets/cat.png">
@@ -42,8 +42,8 @@
 <div class="opening">
   <div>
     <h1>研究・兵種・建設図鑑</h1>
-    <p>弩砲を増やすには何を研究する？　洞窟案内人を迎えるにはどの施設が要る？　名前を選ぶと、必要な知識と建物を順にたどれます。</p>
-    <nav aria-label="ゲームと関連図鑑"><a class="button" href="/kingdom/">黎明王国を遊ぶ</a><a href="kingdom-atlas.html">自由都市と遺産</a><a href="#field">遠征と討伐 ↓</a></nav>
+    <p>川に橋を架けるには？　軍艦をどこで造る？　地形や艦名で検索すると、必要な研究や費用を調べられます。兵や建物の名前を選ぶと前提を順にたどれます。</p>
+    <nav aria-label="ゲームと関連図鑑"><a class="button" href="/kingdom/">黎明王国を遊ぶ</a><a href="kingdom-atlas.html">自由都市と遺産</a><a href="#waters">地形・架橋・海軍 ↓</a><a href="#field">遠征と討伐 ↓</a></nav>
   </div>
   <div class="island" aria-hidden="true"><img src="/kingdom/assets/graphics/terrain-forest/v001/image.png" alt="" width="64" height="64" style="left:0px;top:0px"><img src="/kingdom/assets/graphics/terrain-plains/v001/image.png" alt="" width="64" height="64" style="left:74px;top:0px"><img src="/kingdom/assets/graphics/terrain-hills/v001/image.png" alt="" width="64" height="64" style="left:148px;top:0px"><img src="/kingdom/assets/graphics/terrain-arcane/v001/image.png" alt="" width="64" height="64" style="left:222px;top:0px"><img src="/kingdom/assets/graphics/terrain-grassland/v001/image.png" alt="" width="64" height="64" style="left:37px;top:62px"><img src="/kingdom/assets/graphics/terrain-grassland/v001/image.png" alt="" width="64" height="64" style="left:111px;top:62px"><img src="/kingdom/assets/graphics/terrain-forest/v001/image.png" alt="" width="64" height="64" style="left:185px;top:62px"><img src="/kingdom/assets/graphics/terrain-hills/v001/image.png" alt="" width="64" height="64" style="left:0px;top:124px"><img src="/kingdom/assets/graphics/terrain-forest/v001/image.png" alt="" width="64" height="64" style="left:74px;top:124px"><img src="/kingdom/assets/graphics/terrain-plains/v001/image.png" alt="" width="64" height="64" style="left:148px;top:124px"><img src="/kingdom/assets/graphics/terrain-grassland/v001/image.png" alt="" width="64" height="64" style="left:222px;top:124px"><img src="/kingdom/assets/graphics/unit-warrior/v001/image.png" alt="" width="64" height="64" class="piece" style="left:43px;top:66px"><img src="/kingdom/assets/graphics/unit-archer/v001/image.png" alt="" width="64" height="64" class="piece" style="left:191px;top:66px"><img src="/kingdom/assets/graphics/building-city/v001/image.png" alt="" width="64" height="64" class="piece" style="left:111px;top:54px"></div>
 </div>
@@ -53,14 +53,44 @@
     <label for="kind">種類</label><select id="kind"><option value="">すべて</option></select>
     <label for="era">世代</label><select id="era"><option value="">全世代</option></select>
   </div>
-  <div class="choices"><div><button type="button" data-search="弩砲">弩砲</button><button type="button" data-search="洞窟案内人">洞窟案内人</button><button type="button" data-search="軍師">軍師</button><button type="button" data-search="学術区">学術区</button><button type="button" id="expedition" aria-pressed="false">遠征効果あり</button></div>
+  <div class="choices"><div><button type="button" data-search="気候・水域">気候・水域</button><button type="button" data-search="海軍">海軍</button><button type="button" data-search="弩砲">弩砲</button><button type="button" data-search="洞窟案内人">洞窟案内人</button><button type="button" data-search="軍師">軍師</button><button type="button" data-search="学術区">学術区</button><button type="button" id="expedition" aria-pressed="false">遠征効果あり</button></div>
   <output id="result" aria-live="polite"></output><button id="clear" type="button">全件に戻す</button></div>
 </div>
-<p class="reading">研究・魔力・文化が各30項目。兵種110種と開拓者、区画42種、都市施設20種、区画内施設165種を合わせて検索できます。累計は共通の前提を一度だけ数えた研究費です。生産と購入はどちらか一方を選びます。</p>
+<p class="reading">研究・魔力・文化が各30項目。気候と水域7種、陸上兵種110種と開拓者、海軍3種、区画42種、都市施設20種、区画内施設165種を合わせて検索できます。累計は共通の前提を一度だけ数えた研究費です。軍艦は地図の「橋・海軍」で建造します。気候と水域をすべて見るには世代を「全世代」にしてください。</p>
 <noscript><p>検索にはJavaScriptが必要です。下の分野別の一覧からも全項目を確認できます。</p></noscript>
 <div id="listings"></div>
 <p id="empty" hidden>該当する項目がありません。「全件に戻す」で条件を解除できます。</p>
 <button id="more" hidden type="button">次の項目を見る</button>
+<section class="guide" id="waters" aria-labelledby="water-title">
+<h2 id="water-title">川を渡る、海に出る</h2>
+<p>まず地図上部の<strong>「橋・海軍」</strong>を開きます。「工学」または「測量と造船」を研究目標にすると、必要な前提から順に研究できます。候補地を確かめるには「地図で見る」を押します。</p>
+<p>Vで絵地図と景観を切り替え、Gで絵地図のマス目、Yで産出を確認できます。雪原・ツンドラ・砂漠と水域は各首都から2マス以内には発生しません。</p>
+<table><thead><tr><th>地形</th><th>移動力</th><th>食料と通行条件</th></tr></thead><tbody>
+<tr><th>雪原・砂漠</th><td>2</td><td>食料0。鉱床や霊脈は利用できます。</td></tr>
+<tr><th>ツンドラ</th><td>1〜2</td><td>平地と谷底平野でのみ食料1。丘陵・山地は移動力2。</td></tr>
+<tr><th>川</th><td>通行不可</td><td>飛び石のある浅瀬か橋を探します。</td></tr>
+<tr><th>浅瀬</th><td>2</td><td>最初から歩いて渡れます。</td></tr>
+<tr><th>橋</th><td>1</td><td>完成すると、敵も含めてすべての国が渡れます。</td></tr>
+<tr><th>海</th><td>1</td><td>測量と造船が必要。乗船・上陸はそれぞれ2。</td></tr>
+</tbody></table>
+<p>川・浅瀬・橋・海は産出がなく、領土に加えたり都市や区画を置いたりできません。川と海があるセーブでは、そのまま研究を進められます。水域が導入される前の地図を遊んでいる場合は新しい対局で試してください。</p>
+<h3>川沿いに戦闘部隊を置く</h3>
+<p>「文字」から「工学」まで累計科学36。川に隣接する陸地に、移動力と攻撃回数の残る戦闘部隊を置きます。「橋・海軍」で部隊と川を選び、金貨15で橋を架けるとその部隊の手番が終わります。完成した橋はずっと残ります。</p>
+<h3>輸送船で対岸に上陸する</h3>
+<p>「工学」と「車輪」を経て「測量と造船」まで累計科学104。海岸から隣の海へ移動すると自動で輸送船に乗ります。港の建設や船の購入は不要です。輸送中は攻撃・反撃・再編成ができず、上陸すると元の隊列に戻ります。</p>
+<p>例えば移動力2の部隊で海を2マス挟んだ対岸に渡るなら、1手番目に乗船、2手番目に隣の海へ移動。残り1では上陸できないので、3手番目に陸へ移ります。</p>
+<h3 id="shipyard">海岸で軍艦を建造する</h3>
+<p>「橋・海軍」で自国の海岸と隣の空いている海を選びます。未所有の海岸では、架橋と同じ条件の戦闘部隊を置き、その部隊の手番を使います。敵のいる海岸は使えません。海岸1マスにつき毎ターン1隻まで。新造艦は次の手番から動けます。</p>
+<p>全艦に「測量と造船」が必要です。艦名を押すと追加研究や耐久力、港ごとの建造費も確認できます。</p>
+<table><thead><tr><th>艦種</th><th>追加研究</th><th>金貨</th><th>移動</th><th>射程</th><th>遠隔</th></tr></thead><tbody>
+<tr><th><a href="?q=哨戒艇#lookup">哨戒艇</a></th><td>なし</td><td>38</td><td>5</td><td>2</td><td>24</td></tr>
+<tr><th><a href="?q=弩砲艦#lookup">弩砲艦</a></th><td>精密加工</td><td>68</td><td>3</td><td>3</td><td>32</td></tr>
+<tr><th><a href="?q=装甲艦#lookup">装甲艦</a></th><td>蒸気輸送</td><td>110</td><td>4</td><td>3</td><td>42</td></tr>
+</tbody></table>
+<p>海に隣接する陸地に港湾区を完成させると、そのマスから建造する艦は金貨10引き。軍港区なら20引きです。軍港区には文化「海事法」も必要です。川沿いだけの土地にはどちらも置けません。</p>
+<p>軍艦は海上を1隻ずつ移動し、敵艦や輸送船、射程内の陸上部隊と沿岸都市を砲撃できます。都市を占領するには兵を上陸させます。他国も自国の研究と金貨を使って橋を架け、渡海・建造・砲撃を行います。</p>
+<p class="pair"><a href="/kingdom/">対局で試す</a><a href="?kind=海軍#lookup">軍艦3種を比較する</a><a href="https://github.com/TomTomYoung/kingdom/blob/main/doc/MARITIME.md">地形と海軍の手引き</a></p>
+</section>
 <section class="guide" id="field">
 <h2>最初の研究を三つ選ぶ</h2>
 <p>「研究」を開き、研究で文字、魔力で魔力感知、文化で狩猟団を目標にします。1ターンに各系統で最大1件ずつ習得できます。科学と文化は既に投入した分を引いた残りから、魔力は国庫の最低備蓄を残して使います。都市が領土を広げる文化は別に貯まります。</p>
@@ -78,8 +108,8 @@
 <p>蛮族と巣は全国家のうち最も進んだ世代で変わります。空き地と上限に余裕があれば通常は第4ターンから蛮族、第7ターンから巣が現れます。巣を破壊すると新しい魔物の出撃が止まります。</p>
 <table><thead><tr><th>世代</th><th>蛮族</th><th>魔物の巣</th></tr></thead><tbody><tr><th scope="row">1　部族</th><td>石斧の一族</td><td>狼の巣</td></tr><tr><th scope="row">2　古代文明</th><td>戦車の掠奪隊</td><td>大蜘蛛の巣</td></tr><tr><th scope="row">3　帝国</th><td>赤槍の傭兵団</td><td>大蠍の巣</td></tr><tr><th scope="row">4　騎士</th><td>野盗騎士団</td><td>岩鬼の巣</td></tr><tr><th scope="row">5　大魔法</th><td>呪術騎兵</td><td>飛竜の巣</td></tr><tr><th scope="row">6　火薬・魔導</th><td>火筒の略奪団</td><td>火蜥蜴の巣</td></tr><tr><th scope="row">7　産業革命</th><td>装甲馬賊</td><td>鉄喰いの巣</td></tr><tr><th scope="row">8　機械文明</th><td>機兵の反乱軍</td><td>機竜の巣</td></tr><tr><th scope="row">9　超文明</th><td>次元海賊</td><td>虚空獣の巣</td></tr><tr><th scope="row">10　神話</th><td>神狩りの軍勢</td><td>古竜の巣</td></tr></tbody></table>
 <h2>分野別の一覧</h2>
-<p class="pair"><a href="https://github.com/TomTomYoung/kingdom/blob/main/doc/RESEARCH.md">発展90項目</a><a href="https://github.com/TomTomYoung/kingdom/blob/main/doc/UNITS.md">兵種と開拓者</a><a href="https://github.com/TomTomYoung/kingdom/blob/main/doc/DISTRICTS.md">区画42種</a><a href="https://github.com/TomTomYoung/kingdom/blob/main/doc/BUILDINGS.md">施設185種</a><a href="https://github.com/TomTomYoung/kingdom/blob/main/doc/README.md">仕様・試験記録</a></p>
-<p class="refs">2026年12月21日　<a href="https://github.com/TomTomYoung/kingdom/blob/main/tools/build-reference.mjs">数値と条件の算出方法</a>　／　<a href="#main">検索へ戻る</a></p>
+<p class="pair"><a href="https://github.com/TomTomYoung/kingdom/blob/main/doc/RESEARCH.md">発展90項目</a><a href="https://github.com/TomTomYoung/kingdom/blob/main/doc/UNITS.md">陸上兵種・開拓者・海軍</a><a href="https://github.com/TomTomYoung/kingdom/blob/main/doc/DISTRICTS.md">区画42種</a><a href="https://github.com/TomTomYoung/kingdom/blob/main/doc/BUILDINGS.md">施設185種</a><a href="https://github.com/TomTomYoung/kingdom/blob/main/doc/README.md">仕様・試験記録</a></p>
+<p class="refs">2026年12月22日　<a href="https://github.com/TomTomYoung/kingdom/blob/main/tools/build-reference.mjs">数値と条件の算出方法</a>　／　<a href="#main">検索へ戻る</a></p>
 </section>
 </main>
 <div class="stamp-line">
@@ -88,7 +118,7 @@
     <a href="/bbs/"><img src="/altchan-pages/assets/bbs.svg" alt="おしゃべり掲示板" width="88" height="31"></a>
   </div>
   <a href="/about/#links">X（Twitter）・YouTube・note ほか</a>
-  <span>サイト更新日　<time datetime="2026-12-21">2026年12月21日</time></span>
+  <span>サイト更新日　<time datetime="2026-12-22">2026年12月22日</time></span>
 </div>
 <footer class="foot">
   <div class="wrap">
