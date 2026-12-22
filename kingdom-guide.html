@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>黎明王国　研究・兵種・建設図鑑｜Altchan</title>
-  <meta name="description" content="黎明王国の研究・魔力・文化90項目、気候と水域7種、宗教8種、陸上兵種111種と開拓者、海軍3種、区画42種、施設185種を検索。解禁に必要な知識と建物、費用、射程、産出、遠征効果を確認できます。">
+  <meta name="description" content="黎明王国の研究・魔力・文化90項目、気候と水域7種、アイテム28種、宗教8種、陸上兵種111種と開拓者、海軍3種、区画42種、施設185種を検索。解禁に必要な知識と建物、費用、射程、産出、遠征効果を確認できます。">
   <meta name="author" content="Altchan">
   <link rel="canonical" href="https://tomtomyoung.github.io/altchan-pages/kingdom-guide.html">
   <meta property="og:locale" content="ja_JP">
   <meta property="og:type" content="article">
   <meta property="og:title" content="黎明王国　研究・兵種・建設図鑑｜Altchan">
-  <meta property="og:description" content="黎明王国の研究・魔力・文化90項目、気候と水域7種、宗教8種、陸上兵種111種と開拓者、海軍3種、区画42種、施設185種を検索。解禁に必要な知識と建物、費用、射程、産出、遠征効果を確認できます。">
+  <meta property="og:description" content="黎明王国の研究・魔力・文化90項目、気候と水域7種、アイテム28種、宗教8種、陸上兵種111種と開拓者、海軍3種、区画42種、施設185種を検索。解禁に必要な知識と建物、費用、射程、産出、遠征効果を確認できます。">
   <meta property="og:url" content="https://tomtomyoung.github.io/altchan-pages/kingdom-guide.html">
   <meta property="og:image" content="https://tomtomyoung.github.io/altchan-pages/assets/coast.png">
   <link rel="icon" type="image/png" href="assets/cat.png">
@@ -43,7 +43,7 @@
   <div>
     <h1>研究・兵種・建設図鑑</h1>
     <p>国教で軍はどう変わる？　川に橋を架けるには？　軍艦をどこで造る？　地形や艦名で検索すると、必要な研究や費用を調べられます。兵や建物の名前を選ぶと前提を順にたどれます。</p>
-    <nav aria-label="ゲームと関連図鑑"><a class="button" href="/kingdom/">黎明王国を遊ぶ</a><a href="kingdom-atlas.html">自由都市と遺産</a><a href="#faith">宗教と探索 ↓</a><a href="#waters">地形・架橋・海軍 ↓</a><a href="#field">遠征と討伐 ↓</a></nav>
+    <nav aria-label="ゲームと関連図鑑"><a class="button" href="/kingdom/">黎明王国を遊ぶ</a><a href="kingdom-atlas.html">自由都市と遺産</a><a href="#items">アイテム ↓</a><a href="#faith">宗教と探索 ↓</a><a href="#waters">地形・架橋・海軍 ↓</a><a href="#field">遠征と討伐 ↓</a></nav>
   </div>
   <div class="island" aria-hidden="true"><img src="/kingdom/assets/graphics/terrain-forest/v001/image.png" alt="" width="64" height="64" style="left:0px;top:0px"><img src="/kingdom/assets/graphics/terrain-plains/v001/image.png" alt="" width="64" height="64" style="left:74px;top:0px"><img src="/kingdom/assets/graphics/terrain-hills/v001/image.png" alt="" width="64" height="64" style="left:148px;top:0px"><img src="/kingdom/assets/graphics/terrain-arcane/v001/image.png" alt="" width="64" height="64" style="left:222px;top:0px"><img src="/kingdom/assets/graphics/terrain-grassland/v001/image.png" alt="" width="64" height="64" style="left:37px;top:62px"><img src="/kingdom/assets/graphics/terrain-grassland/v001/image.png" alt="" width="64" height="64" style="left:111px;top:62px"><img src="/kingdom/assets/graphics/terrain-forest/v001/image.png" alt="" width="64" height="64" style="left:185px;top:62px"><img src="/kingdom/assets/graphics/terrain-hills/v001/image.png" alt="" width="64" height="64" style="left:0px;top:124px"><img src="/kingdom/assets/graphics/terrain-forest/v001/image.png" alt="" width="64" height="64" style="left:74px;top:124px"><img src="/kingdom/assets/graphics/terrain-plains/v001/image.png" alt="" width="64" height="64" style="left:148px;top:124px"><img src="/kingdom/assets/graphics/terrain-grassland/v001/image.png" alt="" width="64" height="64" style="left:222px;top:124px"><img src="/kingdom/assets/graphics/unit-warrior/v001/image.png" alt="" width="64" height="64" class="piece" style="left:43px;top:66px"><img src="/kingdom/assets/graphics/unit-archer/v001/image.png" alt="" width="64" height="64" class="piece" style="left:191px;top:66px"><img src="/kingdom/assets/graphics/building-city/v001/image.png" alt="" width="64" height="64" class="piece" style="left:111px;top:54px"></div>
 </div>
@@ -53,14 +53,24 @@
     <label for="kind">種類</label><select id="kind"><option value="">すべて</option></select>
     <label for="era">世代</label><select id="era"><option value="">全世代</option></select>
   </div>
-  <div class="choices"><div><button type="button" data-search="宗教">宗教</button><button type="button" data-search="気候・水域">気候・水域</button><button type="button" data-search="海軍">海軍</button><button type="button" data-search="弩砲">弩砲</button><button type="button" data-search="洞窟案内人">洞窟案内人</button><button type="button" data-search="軍師">軍師</button><button type="button" data-search="学術区">学術区</button><button type="button" id="expedition" aria-pressed="false">遠征効果あり</button></div>
+  <div class="choices"><div><button type="button" data-search="アイテム">アイテム</button><button type="button" data-search="宗教">宗教</button><button type="button" data-search="気候・水域">気候・水域</button><button type="button" data-search="海軍">海軍</button><button type="button" data-search="弩砲">弩砲</button><button type="button" data-search="洞窟案内人">洞窟案内人</button><button type="button" data-search="軍師">軍師</button><button type="button" data-search="学術区">学術区</button><button type="button" id="expedition" aria-pressed="false">遠征効果あり</button></div>
   <output id="result" aria-live="polite"></output><button id="clear" type="button">全件に戻す</button></div>
 </div>
-<p class="reading">研究・魔力・文化が各30項目。気候と水域7種、宗教8種、陸上兵種111種と開拓者、海軍3種、区画42種、都市施設20種、区画内施設165種を合わせて検索できます。累計は共通の前提を一度だけ数えた研究費です。軍艦は地図の「橋・海軍」で建造します。気候と水域をすべて見るには世代を「全世代」にしてください。</p>
+<p class="reading">研究・魔力・文化が各30項目。気候と水域7種、アイテム28種、宗教8種、陸上兵種111種と開拓者、海軍3種、区画42種、都市施設20種、区画内施設165種を合わせて検索できます。累計は共通の前提を一度だけ数えた研究費です。軍艦は地図の「橋・海軍」で建造します。気候と水域をすべて見るには世代を「全世代」にしてください。</p>
 <noscript><p>検索にはJavaScriptが必要です。下の分野別の一覧からも全項目を確認できます。</p></noscript>
 <div id="listings"></div>
 <p id="empty" hidden>該当する項目がありません。「全件に戻す」で条件を解除できます。</p>
 <button id="more" hidden type="button">次の項目を見る</button>
+<section class="guide" id="items" aria-labelledby="item-title">
+<h2 id="item-title">アイテムの配置と交換</h2>
+<p>地図の「アイテム」を開き、置き先と枠を選びます。ユニットは3枠、市庁舎と完成した施設・区画はそれぞれ2枠です。どの枠にも同じルールで配置できます。</p>
+<p>戦士に<a href="?q=魔導杖#lookup">魔導杖</a>を渡すと「効果なし」。攻撃魔法が使える弓兵に渡すと戦力が5増えます。一方、大型作品の<a href="?q=豊穣の織物#lookup">豊穣の織物</a>はユニットに置けません。市庁舎に飾ると文化が毎ターン1増えます。</p>
+<h3>自国領を出る前に準備する</h3>
+<p>自国領内では倉庫と自由にやり取りできます。領土外と迷宮遠征中は同じ部隊内の移動と交換に限られます。施設どうしなら自分の手番でいつでも移せます。交換時は両方の品が新しい場所に置ける必要があります。</p>
+<h3>汎用品9種とユニーク品19種</h3>
+<p>汎用品は金で購入できます。耐久があるのは使い槍と徹甲矢筒です。ユニーク品は世界に各1点。放浪者の討伐、施設の完成、迷宮からの搬出で獲得します。<a href="?q=星刻の骨笛#lookup">星刻の骨笛</a>などの迷宮の遺物は、ユニットに持たせるか、施設で展示するかを選べます。</p>
+<p><a href="?kind=アイテム#lookup">全28種類を検索する</a> ・ <a href="https://github.com/TomTomYoung/kingdom/blob/main/doc/ITEMS.md">対応施設と耐久のルール</a></p>
+</section>
 <section class="guide" id="faith" aria-labelledby="faith-title">
 <h2 id="faith-title">宗教を創始し、国教を選ぶ</h2>
 <p>地図上部の「宗教」で、最初の信仰12から10を使って創始できます。暁都で黄金律を創始すると支持は55%。毎ターン金貨が3増え、人心は1減ります。国教にも選べば遠隔戦力が2上がり、防御が1下がります。</p>
