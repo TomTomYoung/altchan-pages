@@ -145,7 +145,7 @@ export const runs = {
     {
       "turn": 7,
       "built": true,
-      "gold": 124,
+      "gold": 123,
       "work": 0,
       "population": 3,
       "culture": 18,
@@ -166,7 +166,7 @@ export const runs = {
     {
       "turn": 8,
       "built": true,
-      "gold": 131,
+      "gold": 129,
       "work": 0,
       "population": 3,
       "culture": 22,
@@ -188,7 +188,7 @@ export const runs = {
     {
       "turn": 9,
       "built": true,
-      "gold": 138,
+      "gold": 135,
       "work": 0,
       "population": 3,
       "culture": 26,
@@ -210,12 +210,13 @@ export const runs = {
     {
       "turn": 10,
       "built": true,
-      "gold": 145,
+      "gold": 141,
       "work": 0,
       "population": 3,
       "culture": 30,
       "border": 0,
       "land": [
+        "-13,2,11",
         "-12,0,12",
         "-12,1,11",
         "-12,2,10",
@@ -223,7 +224,6 @@ export const runs = {
         "-11,-1,12",
         "-11,0,11",
         "-11,1,10",
-        "-11,3,8",
         "-10,-1,11",
         "-10,0,10"
       ],
@@ -233,12 +233,13 @@ export const runs = {
     {
       "turn": 11,
       "built": true,
-      "gold": 156,
+      "gold": 148,
       "work": 0,
       "population": 4,
       "culture": 34,
       "border": 4,
       "land": [
+        "-13,2,11",
         "-12,0,12",
         "-12,1,11",
         "-12,2,10",
@@ -246,7 +247,6 @@ export const runs = {
         "-11,-1,12",
         "-11,0,11",
         "-11,1,10",
-        "-11,3,8",
         "-10,-1,11",
         "-10,0,10"
       ],
@@ -256,12 +256,13 @@ export const runs = {
     {
       "turn": 12,
       "built": true,
-      "gold": 167,
+      "gold": 160,
       "work": 0,
       "population": 4,
-      "culture": 39,
-      "border": 9,
+      "culture": 38,
+      "border": 8,
       "land": [
+        "-13,2,11",
         "-12,0,12",
         "-12,1,11",
         "-12,2,10",
@@ -269,7 +270,6 @@ export const runs = {
         "-11,-1,12",
         "-11,0,11",
         "-11,1,10",
-        "-11,3,8",
         "-10,-1,11",
         "-10,0,10"
       ],
@@ -427,7 +427,7 @@ export const runs = {
     {
       "turn": 7,
       "built": true,
-      "gold": 44,
+      "gold": 43,
       "work": 0,
       "population": 3,
       "culture": 28,
@@ -449,7 +449,7 @@ export const runs = {
     {
       "turn": 8,
       "built": true,
-      "gold": 51,
+      "gold": 49,
       "work": 0,
       "population": 3,
       "culture": 32,
@@ -472,7 +472,7 @@ export const runs = {
     {
       "turn": 9,
       "built": true,
-      "gold": 62,
+      "gold": 59,
       "work": 0,
       "population": 3,
       "culture": 36,
@@ -495,7 +495,7 @@ export const runs = {
     {
       "turn": 10,
       "built": true,
-      "gold": 73,
+      "gold": 69,
       "work": 0,
       "population": 3,
       "culture": 40,
@@ -519,7 +519,7 @@ export const runs = {
     {
       "turn": 11,
       "built": true,
-      "gold": 84,
+      "gold": 80,
       "work": 0,
       "population": 4,
       "culture": 44,
@@ -543,7 +543,7 @@ export const runs = {
     {
       "turn": 12,
       "built": true,
-      "gold": 95,
+      "gold": 91,
       "work": 0,
       "population": 4,
       "culture": 49,

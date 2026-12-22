@@ -446,8 +446,8 @@ def kingdom(page):
     verify('produce', 8, 117, 14, 4, 0)
     page.click('[data-turn="12"]')
     assert page.is_disabled('#next')
-    verify('buy', 11, 95, 49, 9, 0)
-    verify('produce', 10, 167, 39, 9, 0)
+    verify('buy', 11, 91, 49, 9, 0)
+    verify('produce', 10, 160, 38, 8, 0)
     for path in ['games/', 'experiments/', 'notes/']:
         page.goto(origin + path)
         assert page.locator('a[href^="/altchan-pages/kingdom.html"]').count() == 1
@@ -476,7 +476,14 @@ def kingdom(page):
 
     page.goto(project_url + 'kingdom-guide.html')
     page.wait_for_selector('#lookup')
-    assert '438件中' in page.inner_text('#result')
+    assert '447件中' in page.inner_text('#result')
+    page.click('[data-search="宗教"]')
+    assert '8件中' in page.inner_text('#result')
+    assert '人心−1' in page.inner_text('[data-name="黄金律"]')
+    assert '攻撃魔法＋4' in page.inner_text('[data-name="星霊教"]')
+    page.click('#clear')
+    page.fill('#keywords','狩猟犬')
+    assert '視界4マス' in page.inner_text('[data-name="狩猟犬"]')
     page.click('[data-search="気候・水域"]')
     assert '7件中' in page.inner_text('#result')
     assert '金貨15' in page.inner_text('[data-name="橋"]')

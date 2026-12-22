@@ -1,12 +1,12 @@
 (() => {
-  const { eras, discover, items, ships, terrain } = window.kingdomReference;
+  const { eras, discover, items, ships, terrain, beliefs } = window.kingdomReference;
   const $ = id => document.getElementById(id);
   const query = $('keywords'), kind = $('kind'), era = $('era'), expedition = $('expedition');
   const groups = [
     ['研究', 'science'], ['魔力', 'mana'], ['文化', 'culture'], ['兵種', 'gate'],
-    ['海軍','gate'], ['気候・水域','relief'], ['開拓者', 'food'], ['区画', 'production'], ['都市施設', 'gold'], ['区画内施設', 'academy']
+    ['宗教','religion'], ['海軍','gate'], ['気候・水域','relief'], ['開拓者', 'food'], ['区画', 'production'], ['都市施設', 'gold'], ['区画内施設', 'academy']
   ];
-  const entries = [...discover, ...items, ...ships, ...terrain];
+  const entries = [...discover, ...items, ...ships, ...terrain, ...beliefs];
   const normalize = value => value.normalize('NFKC').toLowerCase().trim();
   const searchable = new Map(entries.map(r => [r,normalize([...Object.values(r),eras[r.era-1],
     r.kind==='海軍' ? '軍艦 造船 進水 港湾区 軍港区' : '', r.range ? '射程'+r.range : '', r.effect ? '効果' : ''].join(' '))]));
@@ -45,6 +45,15 @@
       }
       li.append(p);
     }
+    if(r.kind==='宗教'){
+      line('都市の主流',r.city);
+      line('国教',r.army);
+      const a=element('a','創始・布教の費用と支持率を見る');
+      a.href='#faith';
+      li.append(a);
+      return li;
+    }
+    if(r.name==='狩猟犬')line('探索','視界4マス。放浪者への与ダメージ1.5倍。2マス以内でネズミの食害を防ぎます。');
     if (r.zone) {
       line('地図',r.note);
       related('研究',r.needs);
@@ -125,7 +134,7 @@
     render();
   }
   function reset(value) {
-    const category=['気候・水域','海軍'].includes(value);
+    const category=['気候・水域','海軍','宗教'].includes(value);
     query.value=category?'':value;
     kind.value=category?value:'';
     era.value='';
