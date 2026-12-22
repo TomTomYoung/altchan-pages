@@ -67,7 +67,7 @@ const {climates, waters} = await source('src/world/land.js');
 const {bridgePrice} = await source('src/core/naval-data.js');
 const {eras, discover, items, vessels} = JSON.parse(execFileSync(process.execPath, ['tools/build-reference.mjs','--json'], {cwd:root,encoding:'utf8'}));
 assert.equal(discover.length,90);
-assert.equal(items.length,338);
+assert.equal(items.length,339);
 const ships = Object.entries(vessels).map(([name,v])=>{
   const needs=[...new Set(['測量と造船',v.tech])];
   const path=new Set(needs.flatMap(n=>route(n)));
@@ -84,5 +84,13 @@ const terrain = Object.entries({...climates,...waters}).map(([key,v])=>{
   return row;
 });
 assert.equal(terrain.length,7);
-publish('kingdom-reference.js', '// Generated with node tools/build-reference.mjs --json in TomTomYoung/kingdom.\nwindow.kingdomReference = '+JSON.stringify({eras,discover,items,ships,terrain})+';\n');
+const {doctrines}=await source('src/systems/faith.js');
+const names={gold:'金貨',food:'食料',production:'生産',science:'科学',culture:'文化',mana:'魔力',support:'人心',magic:'攻撃魔法',melee:'近接',ranged:'遠隔',defense:'防御'};
+const effects=values=>Object.entries(values).map(([k,n])=>names[k]+(n>0?'＋':'−')+Math.abs(n)).join('・');
+const beliefs=Object.values(doctrines).map(d=>({
+  kind:'宗教',zone:'教義・信仰',name:d.name,
+  city:effects({...d.income,...(d.support?{support:d.support}:{})}),army:effects(d.army)
+}));
+assert.equal(beliefs.length,8);
+publish('kingdom-reference.js', '// Generated with node tools/build-reference.mjs --json in TomTomYoung/kingdom.\nwindow.kingdomReference = '+JSON.stringify({eras,discover,items,ships,terrain,beliefs})+';\n');
 publish('kingdom-data.js','export const runs = '+JSON.stringify(runs,null,2)+';\n');
