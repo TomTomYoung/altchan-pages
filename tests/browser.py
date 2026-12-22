@@ -476,7 +476,12 @@ def kingdom(page):
 
     page.goto(project_url + 'kingdom-guide.html')
     page.wait_for_selector('#lookup')
-    assert '447件中' in page.inner_text('#result')
+    assert '475件中' in page.inner_text('#result')
+    page.click('[data-search="アイテム"]')
+    assert '28件中' in page.inner_text('#result')
+    assert '耐久4' in page.inner_text('[data-name="徹甲矢筒"]')
+    assert '攻撃魔法＋7' in page.inner_text('[data-name="星刻の骨笛"]')
+    assert '宗教区' in page.inner_text('[data-name="巡礼の聖像"]')
     page.click('[data-search="宗教"]')
     assert '8件中' in page.inner_text('#result')
     assert '人心−1' in page.inner_text('[data-name="黄金律"]')

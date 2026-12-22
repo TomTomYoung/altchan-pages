@@ -92,5 +92,16 @@ const beliefs=Object.values(doctrines).map(d=>({
   city:effects({...d.income,...(d.support?{support:d.support}:{})}),army:effects(d.army)
 }));
 assert.equal(beliefs.length,8);
-publish('kingdom-reference.js', '// Generated with node tools/build-reference.mjs --json in TomTomYoung/kingdom.\nwindow.kingdomReference = '+JSON.stringify({eras,discover,items,ships,terrain,beliefs})+';\n');
+const {items:catalog,describe}=await source('src/systems/items.js');
+const equipment=Object.entries(catalog).map(([key,d])=>({
+  kind:'アイテム',name:d.name,zone:d.unique?'ユニーク・世界に1点':'汎用品',
+  obtain:d.source??'購入　金'+d.price,
+  wear:d.life?'耐久'+d.life+'（対応する攻撃1回で−1）':'耐久制限なし',
+  unit:d.stat?describe({[d.stat]:d.amount}):d.form==='art'?'配置不可':'携行のみ',
+  exhibit:d.output?describe(d.output):'配置不可',
+  venues:d.venues?[...new Set(d.venues.map(x=>({library:'図書館',monument:'モニュメント'})[x]??x))].join('・'):'',
+  requirement:({collar:'狩猟犬専用',arrows:'遠隔攻撃が必要',staff:'魔力が必要'})[key]??''
+}));
+assert.equal(equipment.length,28);
+publish('kingdom-reference.js', '// Generated with node tools/build-reference.mjs --json in TomTomYoung/kingdom.\nwindow.kingdomReference = '+JSON.stringify({eras,discover,items,ships,terrain,beliefs,equipment})+';\n');
 publish('kingdom-data.js','export const runs = '+JSON.stringify(runs,null,2)+';\n');

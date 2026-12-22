@@ -1,12 +1,12 @@
 (() => {
-  const { eras, discover, items, ships, terrain, beliefs } = window.kingdomReference;
+  const { eras, discover, items, ships, terrain, beliefs, equipment } = window.kingdomReference;
   const $ = id => document.getElementById(id);
   const query = $('keywords'), kind = $('kind'), era = $('era'), expedition = $('expedition');
   const groups = [
     ['研究', 'science'], ['魔力', 'mana'], ['文化', 'culture'], ['兵種', 'gate'],
-    ['宗教','religion'], ['海軍','gate'], ['気候・水域','relief'], ['開拓者', 'food'], ['区画', 'production'], ['都市施設', 'gold'], ['区画内施設', 'academy']
+    ['アイテム','medal'], ['宗教','religion'], ['海軍','gate'], ['気候・水域','relief'], ['開拓者', 'food'], ['区画', 'production'], ['都市施設', 'gold'], ['区画内施設', 'academy']
   ];
-  const entries = [...discover, ...items, ...ships, ...terrain, ...beliefs];
+  const entries = [...discover, ...items, ...ships, ...terrain, ...beliefs, ...equipment];
   const normalize = value => value.normalize('NFKC').toLowerCase().trim();
   const searchable = new Map(entries.map(r => [r,normalize([...Object.values(r),eras[r.era-1],
     r.kind==='海軍' ? '軍艦 造船 進水 港湾区 軍港区' : '', r.range ? '射程'+r.range : '', r.effect ? '効果' : ''].join(' '))]));
@@ -44,6 +44,18 @@
         p.append(a,'　');
       }
       li.append(p);
+    }
+    if(r.kind==='アイテム'){
+      line('入手',r.obtain);
+      line('ユニット',r.unit);
+      line('条件',r.requirement);
+      line('施設',r.exhibit);
+      line('展示先',r.venues);
+      line('使用',r.wear);
+      const a=element('a','配置と交換のルールを見る');
+      a.href='#items';
+      li.append(a);
+      return li;
     }
     if(r.kind==='宗教'){
       line('都市の主流',r.city);
@@ -134,7 +146,7 @@
     render();
   }
   function reset(value) {
-    const category=['気候・水域','海軍','宗教'].includes(value);
+    const category=['気候・水域','海軍','宗教','アイテム'].includes(value);
     query.value=category?'':value;
     kind.value=category?value:'';
     era.value='';
