@@ -1,5 +1,5 @@
-import { intersections, point, format } from '../apps/GeoMaster/src/geometry.js';
-import { frameAt, presets } from '../apps/p5geometry/src/patterns.js';
+import { intersections, point, format } from '/GeoMaster/src/geometry.js';
+import { frameAt, presets } from '/p5geometry/src/patterns.js';
 
 const get=id=>document.getElementById(id);
 function triangle() {

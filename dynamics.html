@@ -16,7 +16,7 @@
   <link rel="icon" type="image/png" href="assets/cat.png">
   <link rel="stylesheet" href="assets/site.css">
   <link rel="stylesheet" href="assets/dynamics.css">
-  <script type="module" src="assets/dynamics.js"></script>
+  <script type="module" src="assets/dynamics.js?v=pages1"></script>
   <link rel="stylesheet" href="assets/retro.css">
 </head>
 <body>
@@ -54,7 +54,7 @@
   <div class="change"><label for="strength">B の強さ</label><input id="strength" type="range" min="1" max="127" value="80"><output for="strength" id="value">80</output></div>
   <div class="presets"><button data-strength="78">78</button><button data-strength="79">79</button><button data-strength="80">80</button><button data-strength="110">110</button></div>
   <label class="level"><input type="checkbox" id="match">音量の目安（RMS）をそろえる</label>
-  <div class="actions"><button id="stop" disabled>■ 停止</button><a id="edit" href="apps/AIMusic/?demo=piano&amp;velocity=80">B を作曲室で編集 →</a></div>
+  <div class="actions"><button id="stop" disabled>■ 停止</button><a id="edit" href="/AIMusic/?demo=piano&amp;velocity=80">B を作曲室で編集 →</a></div>
   <div id="listen-status" role="status">試聴用の音を準備しています。</div>
 </section>
 <noscript>聴き比べには JavaScript が必要です。</noscript>
@@ -64,8 +64,8 @@
 <h2>80で、弾き方ごと変わる</h2>
 <p>この音源は、80から強く弾いた別の録音を読みます。再生時の倍率は79から80へ約1.3％だけ上がりますが、もとになる波形が変わるため、音の立ち上がりや余韻の違いも聞こえます。この境目は AIMusic のピアノに設定した値です。</p>
 <p>試しに B を80にして作曲室を開き、最初の音符だけ「音符の設定」で強さを79に変更してみてください。残りの8音は強打のままです。練習曲を開くと自動保存はオフになるので、元の曲を残したまま試せます。</p>
-<p>録音には <a href="apps/AIMusic/assets/instruments/CREDITS.md">Versilian Community Sample Library のピアノ</a>を使いました。配布用に各録音の音量を調整しているため、ここで聴ける強弱の比率は収録時のものとは異なります。</p>
-<p><a href="apps/AIMusic/">作曲室を開く</a>　·　<a href="synthesis.html">ベルの余韻から高い音が先に消える仕組み</a></p>
+<p>録音には <a href="/AIMusic/assets/instruments/CREDITS.md">Versilian Community Sample Library のピアノ</a>を使いました。配布用に各録音の音量を調整しているため、ここで聴ける強弱の比率は収録時のものとは異なります。</p>
+<p><a href="/AIMusic/">作曲室を開く</a>　·　<a href="synthesis.html">ベルの余韻から高い音が先に消える仕組み</a></p>
 </article>
 </main>
 <div class="stamp-line">

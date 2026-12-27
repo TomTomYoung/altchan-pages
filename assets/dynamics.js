@@ -1,6 +1,6 @@
-import {pianoStudy} from '../apps/AIMusic/src/study.mjs';
-import {selectTake} from '../apps/AIMusic/src/recorded-samples.mjs';
-import {renderProjectPCM} from '../apps/AIMusic/src/audio.mjs';
+import {pianoStudy} from '/AIMusic/src/study.mjs';
+import {selectTake} from '/AIMusic/src/recorded-samples.mjs';
+import {renderProjectPCM} from '/AIMusic/src/audio.mjs';
 
 const $ = id => document.getElementById(id);
 const message = text => { $('listen-status').textContent = text; };
@@ -74,7 +74,7 @@ function update() {
   const token = ++version;
   const value = strength();
   $('value').textContent = value;
-  $('edit').href = 'apps/AIMusic/?demo=piano&velocity='+value;
+  $('edit').href = '/AIMusic/?demo=piano&velocity='+value;
   $('play-b').textContent = '▶ B　'+value;
   for (const b of document.querySelectorAll('[data-strength]')) {
     b.setAttribute('aria-pressed',String(Number(b.dataset.strength)===value));

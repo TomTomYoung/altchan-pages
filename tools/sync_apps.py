@@ -1,9 +1,9 @@
-"""Reproduce the published tools from sibling TomTomYoung Git checkouts.
+"""Reproduce pinned excerpts used by the interactive articles only.
 
-Fetch the desired commits in sibling checkouts named in SOURCES. After testing each
-upstream change, update the pinned SHA and files below, run python tools/sync_apps.py,
-and commit the generated apps/ diff with this script. --check only compares bytes.
-Pass --app AIPaint to sync just that tool. The website needs neither Git nor Python at runtime.
+The full applications are served by their own GitHub Pages projects.
+Do not add launchable apps here. Their former entry points are redirects.
+Check out the article sources beside this repository before running this tool.
+Use --check to compare bytes without writing files, or --app to select an excerpt.
 """
 import argparse
 from pathlib import Path
@@ -22,69 +22,6 @@ SOURCES = {
         "src/rules.js", "src/physics.js", "src/render.js", "src/table.js",
     )),
     "saw": ("cda93e4400bc4bc3eaad90c0f2f6fae0f0998f74", ("src/core/patrol.js",)),
-    "AIMusic": ("a6d40351f7f672357b647c50555e63c866a30258", (
-        "index.html",
-        "src/studio.css",
-        "src/app.mjs",
-        "src/core.mjs",
-        "src/roll.mjs",
-        "src/agent.mjs",
-        "src/audio.mjs",
-        "src/compose.mjs",
-        "src/worker.mjs",
-        "src/download.mjs",
-        "src/recorded-samples.mjs",
-        "src/study.mjs",
-        "assets/bells/CREDITS.md",
-        "assets/instruments/CREDITS.md",
-        "assets/instruments/sources.json",
-        "assets/instruments/rendered.json",
-        "assets/bells/handbell.wav",
-        "assets/bells/temple-bell.wav",
-        "assets/bells/tubular-bell.wav",
-        "assets/instruments/piano-low-soft.wav",
-        "assets/instruments/piano-low-strong.wav",
-        "assets/instruments/piano-mid-soft.wav",
-        "assets/instruments/piano-mid-strong.wav",
-        "assets/instruments/piano-high-soft.wav",
-        "assets/instruments/piano-high-strong.wav",
-        "assets/instruments/marimba-soft.wav",
-        "assets/instruments/marimba-strong.wav",
-        "assets/instruments/xylophone-soft.wav",
-        "assets/instruments/xylophone-hard.wav",
-        "assets/instruments/recorder-short.wav",
-        "assets/instruments/recorder-sustain.wav",
-        "assets/instruments/hat-closed.wav",
-        "assets/instruments/acoustic-kick.wav",
-        "assets/instruments/acoustic-snare.wav",
-        "assets/instruments/hat-open.wav",
-    )),
-    "AIPaint": ("d15fea2002748fe0eb60b1813d2230cfe8a34325", (
-        "index.html", "style.css", "modeler.html", "modeler.css", "examples/slime.json",
-        "src/app.js", "src/agent.js", "src/core.js", "src/workspace.js", "src/samples.js",
-        "src/tool-router.js", "src/modeler-app.js", "src/modeler-core.js",
-    )),
-    "shoot": ("41c7f186398629dbaa80fe162ff2a428f253556d", (
-        "index.html", "style.css", "utils.js", "engine.js", "art.js", "arcade.js",
-        "data/core.js", "data/library/enemies.js", "data/library/bosses.js",
-        "data/library/bullets.js", "data/library/terrains.js", "data/library/scripts.js",
-        "data/collision_lab_pack.js", "data/bullet_hell.js", "data/fantasy.js", "data/scifi.js",
-    )),
-    "GeoMaster": ("b30b957e8f65441eef97ad60f548abe505a520de", (
-        "index.html", "src/app.js", "src/interaction.js", "src/geometry.js", "src/renderer.js",
-    )),
-    "p5geometry": ("3f757b94f0679e2bb3bbcdca56fbcf2d44ec772b", (
-        "index.html", "studio.css", "src/studio.js", "src/patterns.js", "src/system/evaluator.js",
-        "src/core/geometry.js", "src/core/math.js", "src/core/params.js", "src/core/transform.js",
-    )),
-    "calendar": ("34155b82612b5bb99916b23436a1045cd6958bb7", (
-        "index.html", "calendar.css", "calendar-algorithms.js", "calendar-core.js",
-        "calendar-extensions.js", "calendar-views.js", "data-export.js", "calendar-ui.js",
-    )),
-    "multimodal": ("005ba53195655ab16534093b1950c45b3bf536ea", (
-        "index.html", "editor.css", "project-data.js", "geometry-adapter.js",
-        "narrative-geometry.js", "prompt-core.js", "geometry-board.js", "main.js",
-    )),
 }
 
 
@@ -109,7 +46,7 @@ def main():
         else:
             dest.parent.mkdir(parents=True, exist_ok=True)
             dest.write_bytes(contents)
-    print(len(files), "published files match the pinned source commits")
+    print(len(files), "article files match the pinned source commits")
 
 
 if __name__ == "__main__":

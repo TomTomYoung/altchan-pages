@@ -1,5 +1,5 @@
-import { executeJob } from '../apps/AIPaint/src/agent.js';
-import { nightCat, scarfCommand } from '../apps/AIPaint/src/samples.js';
+import { executeJob } from '/AIPaint/src/agent.js';
+import { nightCat, scarfCommand } from '/AIPaint/src/samples.js';
 
 const lab = document.querySelector('#scarf');
 const choice = { patch:'neck', color:'mint' };
@@ -34,7 +34,7 @@ function draw(method, label) {
   ctx.strokeRect(x,y,16,16);
   panel.querySelector('strong').textContent = count + 'ドット';
   const link = panel.querySelector('a');
-  link.href = 'apps/AIPaint/?' + params;
+  link.href = '/AIPaint/?' + params;
   link.setAttribute('aria-label', label + 'の絵を編集');
   return count;
 }

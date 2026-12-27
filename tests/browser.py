@@ -1,8 +1,9 @@
 """Run with python tests/browser.py and Playwright for Python + Chromium.
 
 Check out TomTomYoung/tomtomyoung.github.io next to this repository or
-set ALTCHAN_HOME to its checkout. A sibling D3 checkout also enables the
-3D preview and export-to-editor checks. All sites run on the same local origin.
+set ALTCHAN_HOME to its checkout. Check out the seven PAGE_APPS next to
+altchan-pages or point ALTCHAN_PROJECTS to their parent. A sibling D3 checkout
+also enables the 3D preview and export-to-editor checks. All sites run locally.
 """
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -10,10 +11,15 @@ from threading import Thread
 import os
 import json
 import wave
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import expect, sync_playwright
 
 
 project = Path(__file__).resolve().parents[1]
+PAGE_APPS = ('AIMusic', 'AIPaint', 'GeoMaster', 'p5geometry', 'calendar', 'multimodal', 'shoot')
+projects = Path(os.environ.get('ALTCHAN_PROJECTS', project.parent)).expanduser().resolve()
+missing = [name for name in PAGE_APPS if not (projects/name/'index.html').is_file()]
+if missing:
+    raise SystemExit('Missing Pages checkouts in ' + str(projects) + ': ' + ', '.join(missing))
 d3 = project.parent / 'D3'
 has_d3 = (d3 / 'index.html').is_file()
 home = Path(os.environ.get('ALTCHAN_HOME', project.parent / 'tomtomyoung.github.io')).expanduser().resolve()
@@ -25,7 +31,11 @@ class QuietHandler(SimpleHTTPRequestHandler):
     def translate_path(self, path):
         # Mirror the GitHub Pages project mount, including its static assets.
         mount = '/altchan-pages'
-        if path.partition('?')[0] == '/D3/':
+        name = path.split('/', 2)[1].partition('?')[0]
+        if name in PAGE_APPS:
+            self.directory = str(projects / name)
+            path = path[len(name)+1:] or '/'
+        elif path.partition('?')[0] == '/D3/':
             if not has_d3:
                 self.directory = str(project)
                 return super().translate_path('/missing-local-preview')
@@ -60,6 +70,15 @@ def legacy_links(page):
         assert page.locator('h1').is_visible(), new
         if '#' in new:
             assert page.locator(':target').is_visible(), new
+
+
+def migrated_apps(page):
+    # Old bookmarks keep the example settings and anchor, including the modeler.
+    for path in [name + '/' for name in PAGE_APPS] + ['AIPaint/modeler.html']:
+        target = path + '?from=legacy&mode=1#example'
+        page.goto(project_url + 'apps/' + target, wait_until='commit')
+        page.wait_for_url(origin + target)
+        assert page.locator('body').is_visible(), path
 
 
 def drawing(page):
@@ -149,8 +168,8 @@ def tools(page):
         page.fill('[type=search]', keyword)
         card = page.locator('#repo-' + app)
         assert card.is_visible() and card.locator('a.source').count() == 1
-        card.locator('.pair a.go[href^="/altchan-pages/apps/"]').click()
-        page.wait_for_url(project_url + 'apps/' + app + '/')
+        card.locator(f'.pair a.go[href="/{app}/"]').click()
+        page.wait_for_url(origin + app + '/')
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
         if app == 'calendar':
             page.fill('#yearInput', '2024')
@@ -285,7 +304,7 @@ def shooting(page):
     card = page.locator('#repo-shoot')
     assert card.is_visible() and card.locator('a.source').count() == 1
     card.locator('h3 a').click()
-    page.wait_for_url(project_url + 'apps/shoot/')
+    page.wait_for_url(origin + 'shoot/')
     page.tap('#start')
     page.wait_for_function('GAME_STATS.score > 0')
     page.tap('#pause')
@@ -310,7 +329,7 @@ def shooting(page):
         assert page.text_content('#reading') == f'耐久値　{hp}\n得点　{score}\n強化　{power}\n残機　3'
     page.click('#reset-hit')
     assert '耐久値　4' in page.text_content('#reading')
-    page.click('a[href$="apps/shoot/?route=lab"]')
+    page.click('a[href="/shoot/?route=lab"]')
     assert '衝突実験室' in page.inner_text('#routes [aria-pressed=true]')
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
 
@@ -333,7 +352,7 @@ def geometry(page):
     assert page.inner_text('#object-count')=='9個'
     assert '-129.904' in page.inner_text('#info')
     page.go_back()
-    page.click('article a[href$="apps/p5geometry/"]')
+    page.click('article a[href="/p5geometry/"]')
     assert page.locator('#layers button[aria-pressed=true]').inner_text().startswith('青磁の花弁')
 
 
@@ -507,7 +526,7 @@ def kingdom(page):
 
 
 def aipaint(page):
-    app = project_url + 'apps/AIPaint/'
+    app = origin + 'AIPaint/'
     page.goto(origin)
     page.check('#filters [type=checkbox]')
     page.fill('[type=search]', '夜番の猫')
@@ -555,9 +574,9 @@ def aipaint(page):
     page.wait_for_selector('#layers .layer')
     assert page.locator('#layers .layer').count() == 3
     page.click('#demo')
-    page.wait_for_function("document.querySelectorAll('#layers .layer').length === 2")
+    expect(page.locator('#layers .layer')).to_have_count(2)
     page.goto(origin + 'tools/')
-    page.locator('a[href="/altchan-pages/apps/AIPaint/modeler.html"]').click()
+    page.locator('a[href="/AIPaint/modeler.html"]').click()
     page.wait_for_selector('#model-canvas')
     assert page.url == app + 'modeler.html'
     page.goto(app)
@@ -570,13 +589,16 @@ def aipaint(page):
 
 
 def aimusic(page):
-    app = project_url + 'apps/AIMusic/'
+    app = origin + 'AIMusic/'
     page.goto(origin)
     page.check('#filters [type=checkbox]')
     page.fill('[type=search]', 'ベロシティ')
     card = page.locator('#repo-AIMusic')
     assert card.is_visible()
-    assert card.get_by_text('作曲室を開く').get_attribute('href') == '/altchan-pages/apps/AIMusic/'
+    assert card.get_by_text('作曲室を開く').get_attribute('href') == '/AIMusic/'
+    card.locator('a[href="/AIMusic/nodes.html"]').click()
+    expect(page.locator('#list .item')).to_have_count(60)
+    page.go_back()
     card.locator('a[href="/altchan-pages/dynamics.html"]').click()
     page.wait_for_selector('#play-a:enabled')
     assert '弱打' in page.inner_text('#take-a') and '強打' in page.inner_text('#take-b')
@@ -592,14 +614,14 @@ def aimusic(page):
     page.wait_for_selector('#play-b:enabled')
     assert '弱打' in page.inner_text('#take-b')
     page.click('#edit')
-    page.wait_for_function('() => !!window.musicAgent')
+    page.wait_for_selector('#trackList > *', state='attached')
     assert page.url == app + '?demo=piano&velocity=78'
     assert not page.is_checked('#autosave')
-    assert not page.is_visible('#resources') and page.is_visible('#published')
+    assert page.is_visible('#resources') and not page.is_visible('#published')
     assert page.evaluate("musicAgent.getProject().tracks[0].notes.every(n => n.velocity === 78)")
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
     page.click('#listen')
-    page.wait_for_function("() => document.querySelector('#listen').textContent.includes('再生中')")
+    expect(page.locator('#listen')).to_contain_text('再生中')
     page.click('#stop')
     with page.expect_download(timeout=15000) as result:
         page.click('#saveWav')
@@ -607,8 +629,9 @@ def aimusic(page):
         assert f.getnchannels() == 2 and f.getframerate() == 44100
         assert f.getnframes() > 4*44100 and any(f.readframes(44100))
     page.goto(origin + 'tools/')
-    page.click('a[href="/altchan-pages/apps/AIMusic/"]')
-    page.wait_for_function('() => window.musicAgent?.getState().tracks === 6')
+    page.click('a[href="/AIMusic/"]')
+    expect(page.locator('#trackList > *')).to_have_count(6)
+    assert page.evaluate('musicAgent.getState().tracks') == 6
     for directory in ['notes/', 'experiments/']:
         page.goto(origin + directory)
         assert page.locator('a[href^="/altchan-pages/dynamics.html"]').count() == 1
@@ -905,6 +928,7 @@ with sync_playwright() as pw:
         # Keep this check local. No visitor counter or message board requests.
         page.route('**/*', lambda r: r.continue_() if r.request.url.startswith(origin) else r.abort())
         legacy_links(page)
+        migrated_apps(page)
         drawing(page)
         catalog(page)
         selection(page)

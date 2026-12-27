@@ -16,12 +16,12 @@
   <link rel="icon" type="image/png" href="assets/cat.png">
   <link rel="stylesheet" href="assets/site.css">
   <link rel="stylesheet" href="assets/stg.css">
-  <script defer src="apps/shoot/utils.js"></script>
-  <script defer src="apps/shoot/data/core.js"></script>
-  <script defer src="apps/shoot/data/library/bullets.js"></script>
-  <script defer src="apps/shoot/data/library/enemies.js"></script>
-  <script defer src="apps/shoot/engine.js"></script>
-  <script defer src="apps/shoot/art.js"></script>
+  <script defer src="/shoot/utils.js"></script>
+  <script defer src="/shoot/data/core.js"></script>
+  <script defer src="/shoot/data/library/bullets.js"></script>
+  <script defer src="/shoot/data/library/enemies.js"></script>
+  <script defer src="/shoot/engine.js"></script>
+  <script defer src="/shoot/art.js"></script>
   <script defer src="assets/stg.js"></script>
   <link rel="stylesheet" href="assets/retro.css">
 </head>
@@ -85,8 +85,8 @@
 <p>旧版では、弾が触れた相手にも「接触したら消える」という処理が走り、耐久値が残っている敵まで消えることがありました。これでは撃破時の加点にもたどり着けません。公開版は弾を消費し、残りの耐久値を調べ、0以下になったときに撃破を記録します。</p>
 <p>さらに、Pに触れたら強化と加点を済ませ、Pをその場で回収します。強化の前後で残機はどちらも3です。同じ接触でも、拾ったものに被弾の処理が走るとこの数が変わってしまいます。</p>
 <h2>実際に試す</h2>
-<p><a href="apps/shoot/?route=fantasy">星環航路の初級「雲海の竜」</a>を自動射撃で始め、最初は動かずに待ってください。正面の敵が落としたPが自機まで流れ、強化の表示が1になります。敵の耐久値と得点は機種ごとに違います。</p>
-<p><a href="apps/shoot/?route=lab">衝突実験室</a>では、出発前に自動射撃を切ってみてください。最初の試験弾は敵を貫通します。重なっている間に何度もダメージを与えないよう、すでに命中した相手を弾ごとに記録しています。</p>
+<p><a href="/shoot/?route=fantasy">星環航路の初級「雲海の竜」</a>を自動射撃で始め、最初は動かずに待ってください。正面の敵が落としたPが自機まで流れ、強化の表示が1になります。敵の耐久値と得点は機種ごとに違います。</p>
+<p><a href="/shoot/?route=lab">衝突実験室</a>では、出発前に自動射撃を切ってみてください。最初の試験弾は敵を貫通します。重なっている間に何度もダメージを与えないよう、すでに命中した相手を弾ごとに記録しています。</p>
 <details>
   <summary>実験に使ったコードと条件</summary>
   <p>左の図は<a href="dict-shoot-04.html#stg-tick">旧版の連射テスト</a>にある年齢と座標の規則を再現します。右の図と命中実験は公開版と同じ <a href="https://github.com/TomTomYoung/shoot/blob/41c7f186398629dbaa80fe162ff2a428f253556d/engine.js">engine.js</a> を読み込み、敵や壁を自動で追加しない場面で実行しています。命中実験では自機の前に fighter を置き、発射ボタンを必要な回だけ押しています。</p>
