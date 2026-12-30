@@ -118,7 +118,7 @@ const html = `<!doctype html>
   <link rel="stylesheet" href="assets/dictionary.css">
   <link rel="stylesheet" href="assets/charge-theory-v2.css">
   <script defer src="assets/charge-theory-v2.js"></script>
-</head>
+<!-- READING-AD:STYLE --><link rel="stylesheet" href="/assets/reading-ads.css?v=20261230-2"><style data-reading-ad-size>body aside.reading-ad[data-reading-ad] > ins.reading-ad__unit{display:block;width:100%;height:100px}@media(min-width:800px){body aside.reading-ad[data-reading-ad] > ins.reading-ad__unit{height:90px}}</style><!-- /READING-AD:STYLE --></head>
 <body>
 <a href="#main" class="skip">本文へ移動</a>
 ${mast}
@@ -144,6 +144,14 @@ ${body}
 </section>
 <nav class="chapter-links" aria-label="関連ページ"><a href="ui-api-composition-theory.html">APIの合成によるUI構成理論へ</a><a href="dict-pinball-01.html#pb-plunger">プランジャーとチャージ曲線へ</a><a href="dict-pinball-02.html#pb-timing-combine">チャージと精度の合成へ</a><a href="dict-pinball-04.html#pb-launcher18">公開版の第18台の充填へ</a><a href="/dictionary/#pinball">Pinball の全項目</a><a href="docs/charge-theory-v2.md">この設計ノートの Markdown 原稿</a><a href="${examplePath}" download>第13章の実装例（charge-launcher-v2.js）</a></nav>
 </main>
+<!-- READING-AD:START -->
+<aside class="reading-ad" data-reading-ad hidden aria-label="広告">
+  <p class="reading-ad__label">広告</p>
+  <ins class="adsbygoogle reading-ad__unit"></ins>
+</aside>
+<script defer src="/assets/reading-ads-config.js?v=20261230-2"></script>
+<script defer src="/assets/reading-ads.js?v=20261230-2"></script>
+<!-- READING-AD:END -->
 ${footer}
 </body>
 </html>

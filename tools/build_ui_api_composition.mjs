@@ -201,7 +201,7 @@ const html = `<!doctype html>
   <link rel="stylesheet" href="assets/dictionary.css">
   <link rel="stylesheet" href="assets/charge-theory-v2.css">
   <link rel="stylesheet" href="assets/ui-api-composition-theory.css">
-</head>
+<!-- READING-AD:STYLE --><link rel="stylesheet" href="/assets/reading-ads.css?v=20261230-2"><style data-reading-ad-size>body aside.reading-ad[data-reading-ad] > ins.reading-ad__unit{display:block;width:100%;height:100px}@media(min-width:800px){body aside.reading-ad[data-reading-ad] > ins.reading-ad__unit{height:90px}}</style><!-- /READING-AD:STYLE --></head>
 <body>
 <a href="#main" class="skip">本文へ移動</a>
 ${mast}
@@ -219,6 +219,14 @@ ${body}
 </article>
 <nav class="chapter-links" aria-label="関連ページ"><a href="ability-event-api-theory.html">イベントとAPIの合成による異能構成理論</a><a href="charge-theory-v2.html">チャージ理論 ver2</a><a href="dict-pinball-01.html#pb-plunger">プランジャーとチャージ曲線</a><a href="/library/#tech">資料室の技術ノート</a><a href="/notes/">制作ノート</a><a href="${sourcePath}">この設計ノートの Markdown 原稿</a></nav>
 </main>
+<!-- READING-AD:START -->
+<aside class="reading-ad" data-reading-ad hidden aria-label="広告">
+  <p class="reading-ad__label">広告</p>
+  <ins class="adsbygoogle reading-ad__unit"></ins>
+</aside>
+<script defer src="/assets/reading-ads-config.js?v=20261230-2"></script>
+<script defer src="/assets/reading-ads.js?v=20261230-2"></script>
+<!-- READING-AD:END -->
 ${footer}
 </body>
 </html>
